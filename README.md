@@ -22,6 +22,11 @@ system prompt, and the font appears in Settings › General › Fonts and in app
 - **Try It Out**: type in any font before you install it, in any style, with a switch for each OpenType
   feature.
 - **Install and uninstall** fonts system-wide. Installed fonts get their own collection.
+- **My Fonts**: add fonts that aren't in the catalog, like ones you've bought from a foundry, from Files,
+  another app, or a zip archive, and install them for every app through a profile you approve in
+  Settings.
+- **Share** a font, guide, foundry, or designer as a link to its page on typecask.app, which opens in
+  Typecask for anyone who has it, or send a font's files to a Mac with **Install on Mac**.
 - **Stay up to date.** When a new release of Typecask carries a newer version of a font you've
   installed, it offers an update.
 - **See Apple's own fonts**, both the ones built into iOS and the extra ones Settings can download.
@@ -55,8 +60,8 @@ by that license; see [NOTICE](NOTICE).
 Bug reports, font requests, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to
 build the app and run the checks, and [docs/](docs) for how it works:
 
-- [How it works](docs/how-it-works.md): installing, updates, ranking, font pages, Try It Out, and Apple's
-  fonts
+- [How it works](docs/how-it-works.md): installing, updates, ranking, links, Install on Mac, My Fonts, font
+  pages, Try It Out, and Apple's fonts
 - [Accessibility and Siri](docs/accessibility-and-siri.md): VoiceOver, text size, contrast, Siri, and Spotlight
 - [The font pipeline](docs/font-pipeline.md): how the catalog and font assets are built and published
 - [Articles](docs/articles.md): the Start Here guides, their specimen fonts, and the glossary

@@ -49,11 +49,14 @@ paired card sorts by the newer of its two casks, and casks without a date come l
 
 ## Links
 
-`typecask://font/TOKEN` opens a font's page, and so does its typecask.app page's URL, which the site's
-Smart App Banner hands the app when it opens it (`DeepLink`). The token may leave off its `font-`. The
-site's pages aren't universal links: those need the Associated Domains entitlement in the provisioning
-profile, and an `apple-app-site-association` file on the site, and a link on typecask.app to itself would
-still open in Safari.
+`typecask://font/TOKEN` opens a font's page, and so does its typecask.app page's URL (`DeepLink`). The token
+may leave off its `font-`. typecask.app's pages for what the app has open in it as universal links, from the
+Associated Domains entitlement (`applinks:typecask.app`) and the site's `apple-app-site-association`: a font,
+an article or Start Here, a design style or Nerd Fonts, All Fonts, and a foundry or designer and their
+indexes (`SitePage`). A font's page for a font this copy of the app doesn't have, which the site can list
+from a newer catalog, becomes a search for its name, and a maker it doesn't credit opens the index. iOS keeps
+a tap on typecask.app's own pages in Safari, so there the Smart App Banner opens the app instead, handing it
+the page's URL, which it opens the same way.
 
 Share, in the bar of every page the site has a counterpart for, sends that page's typecask.app link
 (`SiteLink`): a font, an article or Start Here, a foundry or designer and their indexes, All Fonts, a design

@@ -78,15 +78,26 @@ scripts/descriptions.py check
   and a urlized path rather than `.Taxonomies.styles.Get`. That path misses names with accents, like
   Łukasz Dziedzic: find a designer's or foundry's page by title, through `_partials/maker-pages.html`.
 - JSON numbers arrive as float64: `printf "%d"` needs an `int` cast first.
-- The app screenshots in `site/assets/screens/` come from `scripts/screenshots.sh`; retake them, don't
-  edit them. `XCUIScreen` captures in portrait whichever way the device is held, so `SiteScreenshots`
-  turns landscape shots upright itself.
+- The app screenshots in `site/assets/screens/VERSION/` come from `scripts/screenshots.sh`; retake them,
+  don't edit them. The site shows the newest set the App Store's version has reached, so a new version's
+  can merge before its release. `XCUIScreen` captures in portrait whichever way the device is held, so
+  `SiteScreenshots` turns landscape shots upright itself.
+- `apple-app-site-association` needs no version gate: iOS reads it only for an app whose entitlements
+  claim typecask.app. Every path it claims must be one `DeepLink` or `SitePage` opens.
 
 ## SwiftUI
 
 - A popover takes the frame of the view it's attached to. Attach it before `.position`, which fills its
   container, and anchor it to a view that's already where it should point: one moved into place as the
   popover opens keeps its old frame. `ArticleParagraph` points a term's popover at the term this way.
+- A font's page is a plain `VStack`, with only the character grid drawing what's near the screen
+  (`SpecimenCharacters`). In a `LazyVStack`, `scrollTo` landed by estimated heights of rows not yet
+  built, negative padding left too few rows built, and ids repeated across groups mixed up their rows.
+- `ScrollViewReader.scrollTo` finds a view only by an `.id` that's its outermost modifier.
+- Don't write `@State` on every frame of a scroll: it rebuilt the page as it moved, and the scroll
+  jumped back. `PageGeometry` is a plain class for that reason.
+- `ScrollPosition.scrollTo(y:)` measures from under the navigation bar; `ScrollGeometry.contentOffset`
+  doesn't.
 
 ## Signing and releases
 
@@ -105,6 +116,17 @@ scripts/descriptions.py check
 - Export detail is in the `.xcdistributionlogs` bundle named on the export's first line, in the
   Darwin per-user temp directory (`TMPDIR` doesn't move it). Read the path from the log.
 - Install the signed `.mobileprovision`, never the plist `security cms -D` decodes from it.
+- A new entitlement, like Associated Domains, needs the capability on the App ID and a new profile in
+  `APPLE_PROVISIONING_PROFILE`; `prepare-export.sh` fails early when the profile doesn't grant one.
+
+## My Fonts
+
+- Settings refuses a whole font profile if any payload holds more than one font as Core Text counts them:
+  a collection goes in as separate files, and a variable font as its default style, its variation tables
+  stripped (`SingleFonts`). Rebuild a font's checksums after changing its tables, or Settings installs the
+  profile and no app can see the font.
+- `ProfileServer` listens afresh for each offer: iOS takes back a suspended app's sockets and leaves a
+  listener that reports ready but that Safari can't reach.
 
 ## Simulator and UI tests
 
@@ -124,3 +146,5 @@ scripts/descriptions.py check
 - iPhone Duo: `idb hinge 180` unfolds it, but only from a fresh idb companion (`idb kill` first) after a
   test run, and folding it back leaves the outer display black until a reboot. Unfolded, `XCUIScreen.main`
   is still the outer display and synthesized drags don't reach the inner one.
+- The iOS 27.2 simulator runtime (24B8117) lists the iPhone Duo as unsupported, so `simctl create` fails
+  for it and `screenshots.sh app-store` can't retake the Duo's shots until a runtime supports it again.

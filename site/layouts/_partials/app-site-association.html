@@ -1,0 +1,24 @@
+{{- /*
+  Writes /.well-known/apple-app-site-association, which opens typecask.app's pages for what the app has
+  in the app, as universal links: a font's, an article's, a style's or Nerd Fonts', and a foundry's or a
+  designer's, which Share sends (Typecask/SiteLink.swift) and Typecask/DeepLink.swift opens. It needs
+  the signing team, which the repository keeps out of its files: site.yml passes the APPLE_TEAM_ID
+  variable as HUGO_PARAMS_APPLETEAMID. Without it there's no file, and links open in Safari.
+
+  It's safe ahead of the App Store's version: iOS reads it only for an app whose entitlements claim
+  typecask.app, which builds before 1.2 don't, and Apple's CDN has it fetched for 1.2's first install.
+*/ -}}
+{{- with site.Params.appleTeamID -}}
+  {{- $file := dict "applinks" (dict "details" (slice (dict
+    "appIDs" (slice (printf "%s.%s" . site.Params.appBundleID))
+    "components" (slice
+      (dict "/" "/fonts/search.*" "exclude" true "comment" "The site's search index, not a page")
+      (dict "/" "/fonts/*" "comment" "All Fonts and each font's page")
+      (dict "/" "/styles/*" "comment" "Each design style's page, and Nerd Fonts")
+      (dict "/" "/start/*" "comment" "Start Here and its articles")
+      (dict "/" "/foundries/*" "comment" "The foundries and each one's page")
+      (dict "/" "/designers/*" "comment" "The designers and each one's page")
+    )
+  ))) -}}
+  {{- (resources.FromString "/.well-known/apple-app-site-association" ($file | jsonify (dict "indent" "  "))).Publish -}}
+{{- end -}}

@@ -8,6 +8,6 @@
 • Fonts built into iOS get a full specimen and Try It Out too.
 • Browse by foundry or designer. A font's page links the studios and people who made it, and each has a page of their fonts.
 • My Fonts: add fonts that aren't in Typecask's catalog, like ones you've bought from a foundry, from Files, another app, or a zip archive. Each gets a full specimen and Try It Out, and installs for every app through a profile you approve in Settings.
-• Share a font, guide, foundry, or designer as a link to its page on typecask.app.
+• Share a font, guide, foundry, or designer as a link to its page on typecask.app, which opens right in Typecask for anyone who has it.
 • Install on Mac: send a font's files to your Mac with AirDrop, ready to install in Font Book.
 • {fonts}
