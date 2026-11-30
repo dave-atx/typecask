@@ -14,6 +14,7 @@
   {{- $catalog := hugo.Data.catalog -}}
   {{- $p := .Params -}}
   {{- $credit := index (hugo.Data.attribution | default dict) $p.token -}}
+  {{- $colrv1 := partial "colrv1.html" $p.preview -}}
 
   <article class="font-page">
     <div class="bar">
@@ -25,7 +26,7 @@
 
       <h1>{{ .Title }}</h1>
 
-      <div class="specimen" id="specimen">
+      <div class="specimen{{ if $colrv1 }} colrv1{{ end }}" id="specimen">
         <p class="specimen-big" style="font-family:'tc-specimen',var(--ui)">{{ $p.sample }}</p>
         <p class="specimen-mid" style="font-family:'tc-specimen',var(--ui)">{{ $p.sample }}</p>
         {{- if $p.glyphs }}
@@ -33,6 +34,7 @@
             aria-label="Nerd Fonts icons">{{ $catalog.glyphSample }}</p>
         {{- end }}
       </div>
+      {{- if $colrv1 }}{{ partial "colrv1-note.html" (dict "name" .Title "page" .) }}{{ end }}
     </div>
 
     {{- /* Try It Out, from the release's web fonts on R2 (data/webfonts.json, which site-catalog.sh fetches),
@@ -40,7 +42,7 @@
     {{- with index ((hugo.Data.webfonts | default dict).casks | default dict) $p.token }}
       {{- $bytes := 0 }}
       {{- range .faces }}{{ $bytes = add $bytes .bytes }}{{ end }}
-      <section class="bar try" aria-labelledby="try-title">
+      <section class="bar try{{ if $colrv1 }} colrv1{{ end }}" aria-labelledby="try-title">
         <h2 id="try-title">Try it out</h2>
         <p class="fine">Type in {{ $.Title }}, in every face it ships{{ if .ligatures }}, with its
           ligatures{{ end }}. Loads {{ partial "bytes.html" $bytes }} of fonts.</p>
@@ -194,8 +196,10 @@
         <div class="related-grid">
           {{- range .cards }}
             <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
-              <span class="related-spec" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
+              {{- $colrv1 := partial "colrv1.html" .previewFile }}
+              <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
                 style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
+              {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
               <span class="related-name">{{ .name }}</span>
             </a>
           {{- end }}
@@ -213,8 +217,10 @@
         <div class="related-grid">
           {{- range . }}
             <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
-              <span class="related-spec" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
+              {{- $colrv1 := partial "colrv1.html" .previewFile }}
+              <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
                 style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
+              {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
               <span class="related-name">{{ .name }}</span>
             </a>
           {{- end }}

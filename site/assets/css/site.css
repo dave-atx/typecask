@@ -496,6 +496,62 @@ img {
     }
 }
 
+@media (min-width: 980px) {
+    .feats-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* A label over a feature grid, across its columns. */
+.feats-head {
+    grid-column: 1 / -1;
+    margin-bottom: -16px;
+}
+
+/* A feature with its screenshots: the words above them, or beside a phone on a wide screen. */
+.showcase {
+    border-top: 1px solid var(--rule);
+}
+
+.showcase-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: clamp(40px, 6vw, 68px);
+}
+
+.showcase-head p:not(.eyebrow),
+.showcase-copy p:not(.eyebrow) {
+    color: var(--ink-2);
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.showcase-head + .tour-grid {
+    padding-top: 32px;
+}
+
+.showcase-grid {
+    display: grid;
+    gap: 40px;
+    padding-block: clamp(40px, 6vw, 68px);
+    align-items: center;
+}
+
+@media (min-width: 880px) {
+    .showcase-grid {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 64px;
+    }
+}
+
+.showcase-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
 .feat {
     display: flex;
     flex-direction: column;
@@ -559,6 +615,15 @@ img {
 }
 
 /* Every foundry or designer, A to Z, in as many columns as fit. */
+/* The count of makers, and the menu that sorts them, on one line where there's room. */
+.maker-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
 .maker-list {
     list-style: none;
     margin: 0;
@@ -1310,4 +1375,47 @@ abbr.term {
     font-family: var(--mono);
     font-size: 0.85em;
     overflow-wrap: anywhere;
+}
+
+/* ---------- COLRv1 color fonts ---------- */
+
+/* Safari can't draw a font whose only color is COLRv1, and draws it as nothing, so there a note takes
+   the text's place (_partials/colrv1.html). A browser that can draws the font and never shows the note. */
+.colrv1-note {
+    display: none;
+    color: var(--ink-3);
+    font-family: var(--ui);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+@supports not font-tech(color-COLRv1) {
+    .colrv1 {
+        display: none !important;
+    }
+
+    .colrv1-note {
+        display: block;
+    }
+}
+
+.colrv1-page {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 24px;
+    margin-block: 8px 28px;
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    background: var(--ground-2);
+    font-size: 1rem;
+    color: var(--ink-2);
+    max-width: 62ch;
+}
+
+@supports not font-tech(color-COLRv1) {
+    .colrv1-page {
+        display: flex;
+    }
 }

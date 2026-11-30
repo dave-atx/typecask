@@ -70,6 +70,8 @@ scripts/descriptions.py check
   typecask.app. See [docs/site.md](docs/site.md#previewing-an-unreleased-version).
 - Previews hold about fifty glyphs, so nothing on the site can be set in a font but the sample line,
   except an article's specimen lines, each with a font of its own from `scripts/articles.py`.
+- Safari can't draw COLRv1 and draws a COLRv1-only font as nothing, not its plain outlines. Anything set in
+  a preview checks `_partials/colrv1.html` and puts `colrv1-note.html` beside it.
 - `layouts/_markup/render-link.html` renders every Markdown link on the site, the catalog's descriptions
   too: it turns the articles' `font:`, `article:`, `collection:` and `term:` links into the site's.
 - Apple's fonts stay off the site; `apple-previews` subsets Apple's own files.

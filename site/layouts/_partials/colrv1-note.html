@@ -1,0 +1,14 @@
+{{- /*
+  What shows in place of a COLRv1 color font where the browser can't draw it (colrv1.html): a line for a
+  row or a card, or, given the page and the font's name, a paragraph and a download button for the font's
+  own page.
+*/ -}}
+{{- with .name -}}
+  <div class="colrv1-note colrv1-page">
+    <p>This browser can't draw {{ . }}, which is a color font in the COLRv1 format. You can see it in
+      Typecask on your iPhone or iPad.</p>
+    {{ partial "download-button.html" (dict "page" $.page "small" true) }}
+  </div>
+{{- else -}}
+  <span class="colrv1-note">A color font this browser can't draw. You can see it in Typecask.</span>
+{{- end -}}

@@ -24,7 +24,7 @@ capitalizeListTitles = false
   foundry = "foundries"
 
 [params]
-  tagline = "Thousands of free fonts, on your iPhone and iPad."
+  tagline = "Thousands of free fonts for your iPhone and iPad."
   # With appStoreLive the download buttons link to the App Store listing; turn it off and they
   # fall back to TestFlight, or to "Coming to the App Store".
   appStoreID = "6826936046"

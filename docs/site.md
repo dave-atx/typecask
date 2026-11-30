@@ -70,7 +70,8 @@ straight out of `catalog.json`. There are no per-font Markdown files to maintain
 changes the catalog and the pages follow.
 
 Designers and foundries are taxonomies too, from each cask's `designers` and `foundries`, with an index
-of each at `/designers/` and `/foundries/`. A catalog from before `scripts/makers.json` lists Google's credits,
+of each at `/designers/` and `/foundries/`, A to Z or, through `assets/js/makers.js`, most fonts first
+(`?sort=fonts`). A catalog from before `scripts/makers.json` lists Google's credits,
 people and foundries together, under `designers`, so the content adapter makes no maker pages for a catalog
 without `foundries` and lists the names on each font's page as before. Hugo would capitalize term titles
 (dtinth as "Dtinth"), so `capitalizeListTitles` is off and each taxonomy's index takes its title from
@@ -99,6 +100,13 @@ search reads descriptions too, from `fonts/search.*.json`: each description's di
 it. Names that match come before descriptions that do. Without JavaScript the whole catalog is still there in the system
 face, and every font still has its own page.
 
+Ten fonts' only color is COLRv1, like Honk and Foldit, which Safari can't draw: it draws them as nothing,
+not as their plain outlines. `scripts/color-fonts.py` finds them among the previews, from each file's table
+directory, and `site-catalog.sh` writes the list to `data/colrv1.json`. Everything set in a preview checks
+it (`_partials/colrv1.html`) and puts a note beside the text (`_partials/colrv1-note.html`), and `site.css`
+shows the note in its place, and hides Try It Out, only under `@supports not font-tech(color-COLRv1)`. Chrome
+and Firefox draw the fonts and never see a note. The app draws them through Core Text, in color.
+
 Apple's fonts aren't on the site. The app lists them, but `apple-previews` subsets Apple's own font
 files, and publishing those on a website is a different kind of distribution from shipping them
 inside an iOS app.
@@ -126,11 +134,17 @@ it under the name the page uses:
   handwriting font. The top of Trending is mostly monospaced fonts, which look alike; the test reads
   the catalog to find that font, so the shot keeps up as Trending changes.
 - `iphone-detail`: Caveat's page. A handwriting font, the style least like the rest.
+- `iphone-specimen`: DINish's character grid, from its full specimen.
+- `iphone-article`: the Inspired by the classics guide in Start Here.
 - `ipad-gallery`: All Fonts by Trending, in landscape.
+- `ipad-specimen`: DINish's page in landscape at its styles, with On This Page beside it.
+
+The build carries the fonts of the two casks whose pages it shows, so their full specimens load.
 
 To add one, add a test that snaps a new name, then use that name in the page.
-`TYPECASK_SCREENSHOT_PHONE` and `TYPECASK_SCREENSHOT_PAD` pick other simulators, and
-`TEST_RUNNER_TYPECASK_SCREENSHOT_CASK` another cask for the detail page. A failing test leaves the
+`TYPECASK_SCREENSHOT_PHONE` and `TYPECASK_SCREENSHOT_PAD` pick other simulators,
+`TEST_RUNNER_TYPECASK_SCREENSHOT_CASK` another cask for the detail page, and
+`TEST_RUNNER_TYPECASK_SCREENSHOT_SPECIMEN` another for the specimen shots. A failing test leaves the
 screenshots as they were, prints why, and keeps `Screenshots.xcresult` (gitignored), with a screen
 recording and the UI hierarchy at the failure.
 

@@ -170,15 +170,18 @@ echo "screenshots.sh: copying the project without its fonts"
 rsync -a --exclude /.git --exclude /.cache --exclude /site --exclude /DerivedData \
     --exclude /Typecask/Fonts.xcassets ./ "$work/src/"
 
-# The detail page loads its cask's full specimen from the cask's fonts, so the copy's debug fonts are
-# that cask's, from the fonts asset or the archive debug-fonts.py keeps in .cache/.
+# The font pages load their casks' full specimens from the casks' fonts, so the copy's debug fonts are
+# those casks', from the fonts asset where it has them, or else from the pinned release's archive,
+# which debug-fonts.py downloads into .cache/ once. A fonts asset unpacked from an older release can
+# be missing a newer cask.
 detail=${TEST_RUNNER_TYPECASK_SCREENSHOT_CASK:-font-caveat}
-if [ -d Typecask/Fonts.xcassets ]; then
+specimen=${TEST_RUNNER_TYPECASK_SCREENSHOT_SPECIMEN:-font-dinish}
+if [ -d "Typecask/Fonts.xcassets/$detail" ] && [ -d "Typecask/Fonts.xcassets/$specimen" ]; then
     ln -s "$PWD/Typecask/Fonts.xcassets" "$work/src/Typecask/Fonts.xcassets"
 fi
 mkdir -p .cache
 ln -s "$PWD/.cache" "$work/src/.cache"
-python3 "$work/src/scripts/debug-fonts.py" "$detail"
+python3 "$work/src/scripts/debug-fonts.py" "$detail" "$specimen"
 
 xcodebuild build-for-testing -project "$work/src/Typecask.xcodeproj" -scheme Typecask \
     -destination "generic/platform=iOS Simulator" -derivedDataPath "$work/DerivedData" -quiet
