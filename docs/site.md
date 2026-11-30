@@ -126,11 +126,18 @@ it under the name the page uses:
   handwriting font. The top of Trending is mostly monospaced fonts, which look alike; the test reads
   the catalog to find that font, so the shot keeps up as Trending changes.
 - `iphone-detail`: Caveat's page. A handwriting font, the style least like the rest.
+- `iphone-specimen`: Fraunces's character grid, from its full specimen. A variable serif with many
+  styles, OpenType features, and a wide character set.
+- `iphone-article`: the Workhorses guide in Start Here.
 - `ipad-gallery`: All Fonts by Trending, in landscape.
+- `ipad-specimen`: Fraunces's page in landscape at its styles, with On This Page beside it.
+
+The build carries the fonts of the two casks whose pages it shows, so their full specimens load.
 
 To add one, add a test that snaps a new name, then use that name in the page.
-`TYPECASK_SCREENSHOT_PHONE` and `TYPECASK_SCREENSHOT_PAD` pick other simulators, and
-`TEST_RUNNER_TYPECASK_SCREENSHOT_CASK` another cask for the detail page. A failing test leaves the
+`TYPECASK_SCREENSHOT_PHONE` and `TYPECASK_SCREENSHOT_PAD` pick other simulators,
+`TEST_RUNNER_TYPECASK_SCREENSHOT_CASK` another cask for the detail page, and
+`TEST_RUNNER_TYPECASK_SCREENSHOT_SPECIMEN` another for the specimen shots. A failing test leaves the
 screenshots as they were, prints why, and keeps `Screenshots.xcresult` (gitignored), with a screen
 recording and the UI hierarchy at the failure.
 

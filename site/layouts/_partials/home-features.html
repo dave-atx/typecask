@@ -1,0 +1,112 @@
+{{- /*
+  The home page's tour of the app and its features, from 1.2 on: what 1.2 added, each with a screenshot
+  where one shows it, then what was there before.
+*/ -}}
+<section class="showcase">
+  <div class="bar showcase-head">
+    <p class="eyebrow">New in 1.2</p>
+    <h2>Every font is a type specimen</h2>
+    <p>A font's page shows every style it comes in, passages set at reading sizes, every character it
+      draws, the OpenType features it has, and the languages it can write. On iPad, On This Page sits
+      beside it and takes you to each part.</p>
+  </div>
+  <div class="bar tour-grid">
+    <figure class="tour-pad">
+      <div class="device device-pad">
+        {{ partial "screenshot.html" (dict "name" "ipad-specimen" "width" 800
+          "alt" "Fraunces in Typecask on iPad, in landscape: its styles, from Thin to Black with their italics, each set in itself, with an On This Page list of the page's sections beside them.") }}
+      </div>
+      <figcaption>Fraunces's styles, with On This Page beside them.</figcaption>
+    </figure>
+    <figure class="tour-phone">
+      <div class="device device-phone">
+        {{ partial "screenshot.html" (dict "name" "iphone-specimen" "width" 260
+          "alt" "Fraunces's character set in Typecask on iPhone: a grid of its letters, each in its own cell, under the one tapped shown large.") }}
+      </div>
+      <figcaption>Every character the font draws.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="showcase">
+  <div class="bar showcase-grid">
+    <div class="showcase-copy">
+      <p class="eyebrow">New in 1.2</p>
+      <h2>Start Here</h2>
+      <p>Eleven short guides to the catalog: everyday workhorses, pixel fonts, the type of film and TV,
+        type beyond Latin, and more. Each font is set in its own face, and terms like x-height and
+        ligature are explained where they come up. Typecask opens on them the first time.</p>
+      <p><a class="more" href="{{ "/start/" | relURL }}">Read the guides →</a></p>
+    </div>
+    <figure class="device device-phone">
+      {{ partial "screenshot.html" (dict "name" "iphone-article" "width" 260
+        "alt" "A Start Here guide, Workhorses, in Typecask on iPhone: a paragraph about everyday fonts, with a sample line in each font it names.") }}
+    </figure>
+  </div>
+</section>
+
+<section class="feats">
+  <div class="bar feats-grid feats-grid-3">
+    <div class="feats-head">
+      <p class="eyebrow">Also new in 1.2</p>
+    </div>
+    <div class="feat">
+      <h2>Try It Out</h2>
+      <p>Type in any font before you install it, in any of its styles, with a switch for each
+        OpenType feature and controls for alignment, line height, and variable axes. It opens from
+        anything on a font's page, set up for what you tapped.</p>
+    </div>
+    <div class="feat">
+      <h2>My Fonts</h2>
+      <p>Bring fonts that aren't in the catalog, like ones you've bought from a foundry, from Files,
+        another app, or a zip archive. Each gets a full specimen and Try It Out, and installs for every
+        app through a profile you approve in Settings.</p>
+    </div>
+    <div class="feat">
+      <h2>Foundries and designers</h2>
+      <p>Browse by the studios and people who made the fonts. A font's page links its makers, and each
+        has a page of their fonts, in the app and here.</p>
+      <p><a class="more" href="{{ "/foundries/" | relURL }}">Browse the foundries →</a></p>
+    </div>
+    <div class="feat">
+      <h2>Share a link</h2>
+      <p>Share a font, guide, foundry, or designer as a link to its page on this site. For anyone who
+        has Typecask, the link opens right in the app.</p>
+    </div>
+    <div class="feat">
+      <h2>Install on Mac</h2>
+      <p>Send a font's files to your Mac with AirDrop, ready to install in Font&nbsp;Book.</p>
+    </div>
+    <div class="feat">
+      <h2>Apple's own fonts</h2>
+      <p>The fonts built into iOS, and the extra ones Settings can download, get a full specimen and
+        Try It Out too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feats">
+  <div class="bar feats-grid">
+    <div class="feat">
+      <h2>Browse the way Font&nbsp;Book does</h2>
+      <p>A collection for each design style, plus Nerd Fonts, Ligatures, Symbols, Legibility, and a look
+        at Apple's own. Sort by name, by how many people install it, or by what's climbing. Search by
+        name, maker, or description.</p>
+    </div>
+    <div class="feat">
+      <h2>Preview before you download</h2>
+      <p>Every card in the gallery is set in its own face, and nothing downloads until you tap
+        Install. The previews come with the app, so browsing downloads nothing.</p>
+    </div>
+    <div class="feat">
+      <h2>Install and remove, system-wide</h2>
+      <p>Installed fonts appear in Settings&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;Fonts and
+        survive app updates. Remove one from Typecask or from Settings.</p>
+    </div>
+    <div class="feat">
+      <h2>Updates when a font changes</h2>
+      <p>Typecask records the version of every font you install. When a later release carries a
+        newer one, the font's page offers Update instead of Install.</p>
+    </div>
+  </div>
+</section>

@@ -8,6 +8,9 @@ final class SiteScreenshots: XCTestCase {
     /// shows everything it can.
     private let detailToken = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_CASK"] ?? "font-caveat"
 
+    /// A variable serif with many styles, OpenType features, and a wide character set, for the full specimen.
+    private let specimenToken = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SPECIMEN"] ?? "font-fraunces"
+
     /// `outer` or `inner` on an iPhone Duo, which `scripts/screenshots.sh` runs folded and then unfolded: the phone
     /// shots are named for the display they came from, so the two runs don't overwrite each other.
     private let duoDisplay = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_DISPLAY"].flatMap {
@@ -47,6 +50,41 @@ final class SiteScreenshots: XCTestCase {
             .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenStyle.'")).firstMatch
         XCTAssertTrue(style.waitForExistence(timeout: 60), "the full specimen didn't load")
         snap("iphone-detail")
+    }
+
+    /// The full specimen's character grid.
+    @MainActor
+    func testPhoneSpecimen() throws {
+        try requireIdiom(.phone)
+        let app = launch()
+        app.open(URL(string: "typecask://font/\(specimenToken)")!)
+        waitForSpecimen(in: app)
+        scrollPage(app, toTop: section("characters", in: app))
+        snap("iphone-specimen")
+    }
+
+    /// A Start Here guide, each font in it set in its own face.
+    @MainActor
+    func testPhoneArticle() throws {
+        try requireIdiom(.phone)
+        let app = launch()
+        app.open(URL(string: "typecask://start/workhorses")!)
+        XCTAssertTrue(app.descendants(matching: .any)["specimen-font-inter"].waitForExistence(timeout: 10))
+        snap("iphone-article")
+    }
+
+    /// A font's page in landscape, at its styles, with On This Page beside it.
+    @MainActor
+    func testPadSpecimen() throws {
+        try requireIdiom(.pad)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = launch()
+        app.open(URL(string: "typecask://font/\(specimenToken)")!)
+        waitForSpecimen(in: app)
+        let index = app.buttons["index.styles"]
+        XCTAssertTrue(index.waitForExistence(timeout: 10), "no On This Page beside the page")
+        index.tap()
+        snap("ipad-specimen")
     }
 
     @MainActor
@@ -120,6 +158,46 @@ final class SiteScreenshots: XCTestCase {
         // height short, so a Duo takes the row anywhere in that span.
         let slack = duoDisplay == nil ? 2 : bar.frame.height
         XCTAssertEqual(row.frame.minY, bar.frame.maxY + gap, accuracy: slack)
+    }
+
+    /// Waits for the font page's full specimen, which it loads as it opens.
+    @MainActor
+    private func waitForSpecimen(in app: XCUIApplication) {
+        XCTAssertTrue(section("styles", in: app).waitForExistence(timeout: 60), "the full specimen didn't load")
+    }
+
+    @MainActor
+    private func section(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)["section.\(name)"].firstMatch
+    }
+
+    /// Drags the page until the element's top sits just under the navigation bar, as `scroll(_:to:from:)` drags the
+    /// list: slow drags that hold at the end, each adding what the last one lost. A section header that stays under
+    /// the bar, like the character grid's, stops a few points short of it and stays there.
+    @MainActor
+    private func scrollPage(_ app: XCUIApplication, toTop element: XCUIElement) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10))
+        let bar = app.navigationBars.firstMatch
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let reach = app.frame.height * 0.4
+        var lost: CGFloat = 0
+        for _ in 0..<40 {
+            let before = element.frame.minY
+            let distance = min(max(bar.frame.maxY - before, -reach), reach)
+            if abs(distance) < 4 {
+                break
+            }
+            let drag = distance < 0 ? distance - lost : distance + lost
+            let start = origin.withOffset(CGVector(dx: app.frame.midX, dy: app.frame.midY))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: drag)),
+                        withVelocity: .slow, thenHoldForDuration: 0.5)
+            let moved = abs(element.frame.minY - before)
+            if moved < 1, distance < 0 {
+                break
+            }
+            lost = min(max(abs(drag) - moved, 0), 30)
+        }
+        XCTAssertEqual(element.frame.minY, bar.frame.maxY, accuracy: 12)
     }
 
     /// Searches for the card, as InstallTests does.
