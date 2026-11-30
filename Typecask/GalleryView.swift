@@ -20,9 +20,12 @@ struct GalleryView: View {
                         case .start: StartHereView(model: model)
                         case .collection: GalleryBrowser(model: model, showsCollectionMenu: false)
                         case .makers(let kind): MakerIndex(model: model, kind: kind)
+                        case .myFonts: MyFontsView()
                         }
                     }
                     .galleryDestinations(model: model)
+                    // After the split view has reset the stack for a new root, so pages a link opened stay.
+                    .task(id: model.root) { model.pushPendingPages() }
                 }
             }
         }
@@ -37,6 +40,7 @@ struct GalleryView: View {
 private struct CollectionSidebar: View {
     @Bindable var model: GalleryModel
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(PersonalFonts.self) private var personalFonts
 
     var body: some View {
         List(selection: $model.selectedRoot) {
@@ -47,6 +51,14 @@ private struct CollectionSidebar: View {
             }
             row(.allFonts)
             row(.installed)
+            Label {
+                Text(PersonalFonts.title)
+            } icon: {
+                Image(systemName: PersonalFonts.symbol)
+            }
+            .badge(dynamicTypeSize.isAccessibilitySize ? 0 : personalFonts.families.count)
+            .tag(GalleryModel.Root.myFonts)
+            .accessibilityIdentifier("myFonts")
             Section("Design Style") {
                 ForEach(model.styles, id: \.self) { style in
                     row(.style(style))
@@ -190,7 +202,9 @@ private struct GalleryBrowser: View {
 }
 
 extension View {
-    /// The pages the gallery's stack pushes, whichever root it starts from.
+    /// The pages the gallery's stack pushes, whichever root it starts from. A font's page is identified by its font:
+    /// a link or shortcut that swaps the page for another font's, at the same place in the stack, otherwise kept its
+    /// state, so the new page showed the old one's specimen.
     func galleryDestinations(model: GalleryModel) -> some View {
         navigationDestination(for: GalleryPage.self) { page in
             switch page {
@@ -198,10 +212,15 @@ extension View {
                 ArticleView(article: article, model: model)
             case .item(.cask(let cask)):
                 CaskDetailView(cask: cask, catalog: model.catalog)
+                    .id(cask.token)
             case .item(.apple(let family)):
                 AppleFontDetailView(family: family, sampleText: model.catalog.sampleText)
+                    .id(family.id)
             case .maker(let maker):
                 MakerPage(maker: maker, model: model)
+            case .personal(let id):
+                PersonalFontPage(id: id)
+                    .id(id)
             }
         }
     }
@@ -337,11 +356,13 @@ private struct CollectionMenu: View {
 #Preview {
     GalleryView(model: GalleryModel(catalog: .bundled))
         .environment(FontInstaller())
+        .environment(PersonalFonts())
 }
 
 #Preview("AX5") {
     GalleryView(model: GalleryModel(catalog: .bundled))
         .environment(FontInstaller())
+        .environment(PersonalFonts())
         .dynamicTypeSize(.accessibility5)
 }
 
@@ -354,6 +375,7 @@ private struct CollectionMenu: View {
             .galleryDestinations(model: model)
     }
     .environment(FontInstaller())
+        .environment(PersonalFonts())
 }
 
 /// The sidebar slid over the gallery on iPhone Duo's exterior display in portrait, at AX1.
@@ -362,5 +384,6 @@ private struct CollectionMenu: View {
         CollectionSidebar(model: GalleryModel(catalog: .bundled))
             .listStyle(.sidebar)
     }
+    .environment(PersonalFonts())
     .dynamicTypeSize(.accessibility1)
 }

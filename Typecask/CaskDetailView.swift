@@ -3,8 +3,9 @@ import SwiftUI
 
 /// A font's page, laid out as a type specimen: a masthead of its letters, name, Install and facts, then, from the
 /// full fonts, each style, passages at reading sizes, the character set and the languages it covers.
-/// The full fonts are the installed copies, or the cask's On-Demand Resources tag downloaded when asked, as Try It
-/// Out does; until then the page has only the preview's few dozen glyphs.
+/// The full fonts are the installed copies, or the cask's On-Demand Resources tag, as Try It Out downloads it:
+/// as the page opens for most casks, or when asked for a big one; until then the page has only the preview's few
+/// dozen glyphs.
 struct CaskDetailView: View {
     let cask: Cask
     let catalog: Catalog
@@ -18,10 +19,14 @@ struct CaskDetailView: View {
     @Namespace private var tryOutNamespace
     /// Whether the page's Install and Try It Out are on screen; once they aren't, the navigation bar has them.
     @State private var actionsVisible = true
-    /// Whether the full specimen was asked for, so VoiceOver hears when it's ready; an installed cask's loads unasked.
+    /// Whether the full specimen was asked for, so VoiceOver hears when it's ready and the page goes to it; most
+    /// load unasked.
     @State private var announcesSpecimen = false
-    /// Where each section starts, relative to the top of the scroll view, for the index to mark the one in view.
-    @State private var offsets: [PageSection: CGFloat] = [:]
+    /// Where the page has scrolled to and where its sections start (see `PageGeometry`).
+    @State private var geometry = PageGeometry()
+    /// The section the index marks as in view, set only when it changes.
+    @State private var currentSection: PageSection?
+    @State private var position = ScrollPosition()
     /// The page's width, index included, which decides whether there's room for the index.
     @State private var width: CGFloat = 0
     private var size = SpecimenSize()
@@ -39,7 +44,7 @@ struct CaskDetailView: View {
                 // narrower page keeps its width, since the character grid and passages need it more.
                 if width >= 760 {
                     SectionIndex(sections: sections, current: currentSection) { section in
-                        withAnimation { proxy.scrollTo(section, anchor: .top) }
+                        jump(to: section, with: proxy)
                     }
                 }
             }
@@ -80,9 +85,8 @@ struct CaskDetailView: View {
                     .navigationTransition(.zoom(sourceID: start.source, in: tryOutNamespace))
             }
         }
-        // An installed cask's fonts are on the device already, so its full specimen needs no asking.
-        .task(id: installer.status(of: cask).isInstalled) {
-            if installer.status(of: cask).isInstalled, loader == nil {
+        .task(id: loadsSpecimenUnasked) {
+            if loadsSpecimenUnasked, loader == nil {
                 loadSpecimen()
             }
         }
@@ -100,8 +104,9 @@ struct CaskDetailView: View {
 
     private var page: some View {
         ScrollView {
-            // Lazy for the character grid's pinned header (see SpecimenCharacters).
-            LazyVStack(alignment: .leading, spacing: 32, pinnedViews: .sectionHeaders) {
+            // No spacing of its own: the section markers carry the gaps. Not lazy, so On This Page knows where
+            // every section is (see SpecimenCharacters).
+            VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 20) {
                     SpecimenMasthead(cask: cask, catalog: catalog)
                     CaskActions(cask: cask, fullSpecimen: fullSpecimenAction)
@@ -117,17 +122,25 @@ struct CaskDetailView: View {
                 if let specimen {
                     anchor(.styles)
                     SpecimenStyles(specimen: specimen, sample: sample, ligatures: ligatures)
-                    anchor(.features)
-                    SpecimenFeatures(specimen: specimen)
-                    anchor(.setting)
-                    SpecimenSetting(specimen: specimen, ligatures: ligatures)
+                    // Each only where the face has it, or its marker's gaps would double up.
+                    if specimen.hasFeatures {
+                        anchor(.features)
+                        SpecimenFeatures(specimen: specimen)
+                    }
+                    if specimen.hasSetting {
+                        anchor(.setting)
+                        SpecimenSetting(specimen: specimen, ligatures: ligatures)
+                    }
                     anchor(.characters)
                     SpecimenCharacters(specimen: specimen)
-                    anchor(.languages)
-                    SpecimenLanguages(specimen: specimen)
+                    if specimen.hasLanguages {
+                        anchor(.languages)
+                        SpecimenLanguages(specimen: specimen)
+                    }
                 } else if loader != nil {
                     // Its download's progress, or why it failed, once asked for from the actions row.
                     FullSpecimenPrompt(cask: cask, loader: loader) { showFullSpecimen() }
+                        .padding(.top, SpecimenGap.height)
                 }
                 if let description = cask.description {
                     anchor(.about)
@@ -147,16 +160,64 @@ struct CaskDetailView: View {
                 }
             }
             .padding()
+            .coordinateSpace(.named(PageGeometry.space))
+        }
+        .scrollPosition($position)
+        .onScrollGeometryChange(for: PageGeometry.Scroll.self) { scroll in
+            PageGeometry.Scroll(offset: scroll.contentOffset.y, top: scroll.contentInsets.top,
+                                end: scroll.contentSize.height + scroll.contentInsets.bottom
+                                    - scroll.containerSize.height + scroll.contentInsets.top)
+        } action: { _, scroll in
+            geometry.scroll = scroll
+            markCurrentSection()
+        }
+        // Scrolling by hand ends the index's mark on the section jumped to.
+        .onScrollPhaseChange { _, phase in
+            if phase == .interacting {
+                geometry.jumpedTo = nil
+                markCurrentSection()
+            }
         }
     }
 
-    /// Where a section starts, for the index to scroll to and to tell which section is in view. A view of its own
-    /// rather than a modifier on the section, which would break the character grid's pinned header.
+    /// Scrolls to the section's start, at once, or not at all if it's there already, as far as the page goes for
+    /// one near the end. Not animated: the index is for getting about a long page quickly. The index marks the
+    /// section until the page is scrolled by hand, not whatever passes under its line on the way, nor an earlier
+    /// section for one near the end, which can't come up to the top.
+    private func jump(to section: PageSection, with proxy: ScrollViewProxy) {
+        geometry.jumpedTo = section
+        if currentSection != section {
+            currentSection = section
+        }
+        switch geometry.target(for: section) {
+        case .there:
+            break
+        case .offset(let target):
+            position.scrollTo(y: target)
+        case .unknown:
+            // Not measured yet: the page lays it out where it is, so it can find it.
+            proxy.scrollTo(section, anchor: .top)
+        }
+    }
+
+    private func markCurrentSection() {
+        guard let current = geometry.current(in: sections), current != currentSection else {
+            return
+        }
+        currentSection = current
+    }
+
+    /// Where a section starts, for the index to scroll to and to tell which section is in view, which it records in
+    /// `geometry`, with the gaps between sections either side of it.
     private func anchor(_ section: PageSection) -> some View {
         Color.clear
             .frame(height: 0)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PageGeometry.space)).minY } action: { start in
+                geometry.starts[section] = start
+                markCurrentSection()
+            }
+            .padding(.vertical, SpecimenGap.height)
             .id(section)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { offsets[section] = $0 }
     }
 
     /// The sections this page has, in order, for the index beside it.
@@ -164,14 +225,14 @@ struct CaskDetailView: View {
         var sections: [PageSection] = catalog.nerdVersions[cask.token] == nil ? [] : [.nerdFont]
         if let specimen {
             sections.append(.styles)
-            if !specimen.features.isEmpty {
+            if specimen.hasFeatures {
                 sections.append(.features)
             }
-            if TryOutText.draws(SpecimenSetting.paragraphs.joined(), specimen.covered) {
+            if specimen.hasSetting {
                 sections.append(.setting)
             }
             sections.append(.characters)
-            if !specimen.languages.isEmpty {
+            if specimen.hasLanguages {
                 sections.append(.languages)
             }
         }
@@ -181,13 +242,19 @@ struct CaskDetailView: View {
         return sections + [.license]
     }
 
-    /// The last section whose start has scrolled to near the top, or the first while none has.
-    private var currentSection: PageSection? {
-        sections.last { (offsets[$0] ?? .infinity) <= 120 } ?? sections.first
+    /// Casks this size or smaller, nineteen in twenty, download their full specimen as their page opens.
+    static let unaskedSpecimenLimit: Int64 = 10_000_000
+
+    /// Whether the full specimen loads as the page opens: an installed cask's, whose fonts are on the device
+    /// already, or a small one's, unless Low Data Mode is on. A bigger one's waits for the actions row's button,
+    /// which says how much it downloads.
+    private var loadsSpecimenUnasked: Bool {
+        let status = installer.status(of: cask)
+        return status.isInstalled || cask.isBundled && status != .builtIn && cask.bytes <= Self.unaskedSpecimenLimit
+            && LowDataMode.shared.isOn == false
     }
 
-    /// Whether the actions row offers the full specimen: for a cask this build carries, until it's asked for. An
-    /// installed cask's loads by itself.
+    /// Whether the actions row offers the full specimen: for a cask this build carries, until it's loading.
     private var canShowFullSpecimen: Bool {
         cask.isBundled && loader == nil && installer.status(of: cask) != .builtIn
     }

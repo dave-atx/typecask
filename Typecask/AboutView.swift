@@ -135,6 +135,17 @@ private struct HelpTopic: Identifiable {
             Open it, tap Install and approve the system's prompt. It shows up in Settings › General › Fonts, and \
             in any app that lets you pick a font.
             """, id: "install"),
+        HelpTopic(question: "Can I add fonts I bought elsewhere?", answer: """
+            Yes, in My Fonts, for any font the catalog doesn't have. Add TrueType or OpenType files, or zip archives \
+            of them, with +, by dragging them in, or with Open With in Files. Each gets a page with its specimen and \
+            Try It Out, and Install there walks you through installing it for every app.
+            """, id: "myFonts"),
+        HelpTopic(question: "Why does a font I added install through Settings?", answer: """
+            iOS lets an app install fonts for every app only from its own catalog. A font you add installs the way \
+            iOS allows for anyone's: Safari downloads a configuration profile, and you install it in Settings › \
+            General › VPN & Device Management, under Downloaded Profile. Delete the profile there to remove the font. \
+            Other apps get only a variable font's default style.
+            """, id: "profiles"),
         HelpTopic(question: "Can I change my iPhone's system font?", answer: """
             No. iOS doesn't let any app replace the font Settings, the Home Screen and the rest of the system use. \
             Installed fonts are for apps that let you choose one for what you're making.

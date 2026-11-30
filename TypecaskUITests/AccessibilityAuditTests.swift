@@ -69,13 +69,14 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.controls(for: token).waitForExistence(timeout: 10))
         try audit(app)
 
-        // The full specimen, at its styles, then Try It Out with its chips, then its Adjust panel.
-        let fullSpecimen = app.buttons["fullSpecimen"]
-        for _ in 0..<10 where !(fullSpecimen.exists && fullSpecimen.isHittable) {
+        // The full specimen, which a cask this small loads unasked, at its styles, then Try It Out with its chips, then
+        // its Adjust panel.
+        let styles = app.staticTexts["section.styles"]
+        // Each look waits for the download, then for the lazy page to build the section as it nears.
+        for _ in 0..<10 where !(styles.waitForExistence(timeout: 6) && styles.isHittable) {
             app.swipeUp(velocity: .slow)
         }
-        fullSpecimen.tap()
-        XCTAssertTrue(app.staticTexts["section.styles"].waitForExistence(timeout: 60))
+        XCTAssertTrue(styles.exists, "the full specimen didn't load")
         try audit(app)
 
         // From the navigation bar, which has Try It Out once the page's own buttons have scrolled away, as they have at
@@ -84,8 +85,12 @@ final class AccessibilityAuditTests: XCTestCase {
         (barButton.exists ? barButton : app.controls(for: token).buttons["tryItOut"]).tap()
         XCTAssertTrue(app.textViews["tryItOutText"].waitForExistence(timeout: 10))
         try audit(app)
-        app.buttons["tryItOutAdjust"].tap()
-        XCTAssertTrue(app.sliders["Line Height"].waitForExistence(timeout: 5))
+        // Open already beside the text where there's room, as on iPad, where tapping Adjust would close it.
+        let lineHeight = app.sliders["Line Height"]
+        if !lineHeight.waitForExistence(timeout: 3) {
+            app.buttons["tryItOutAdjust"].tap()
+        }
+        XCTAssertTrue(lineHeight.waitForExistence(timeout: 5))
         try audit(app)
     }
 

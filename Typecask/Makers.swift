@@ -210,7 +210,8 @@ private struct MakerHeader: View {
     }
 }
 
-/// Its subviews left to right, onto a new row where the next doesn't fit.
+/// Its subviews left to right, onto a new row where the next doesn't fit, each centered in its row's height: a
+/// label like Installed sits level with the buttons beside it.
 struct WrappingRows: Layout {
     let spacing: CGFloat
 
@@ -228,20 +229,24 @@ struct WrappingRows: Layout {
 
     private func place(_ subviews: Subviews, width: CGFloat) -> [CGRect] {
         var frames: [CGRect] = []
+        var rows: [Int] = []
+        var rowHeights: [CGFloat] = [0]
         var origin = CGPoint.zero
-        var rowHeight: CGFloat = 0
         for subview in subviews {
             // No wider than the row, so a long name wraps inside its capsule rather than running off the screen.
             let size = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
             if origin.x > 0, origin.x + size.width > width {
-                origin = CGPoint(x: 0, y: origin.y + rowHeight + spacing)
-                rowHeight = 0
+                origin = CGPoint(x: 0, y: origin.y + rowHeights[rowHeights.count - 1] + spacing)
+                rowHeights.append(0)
             }
             frames.append(CGRect(origin: origin, size: CGSize(width: min(size.width, width), height: size.height)))
+            rows.append(rowHeights.count - 1)
             origin.x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            rowHeights[rowHeights.count - 1] = max(rowHeights[rowHeights.count - 1], size.height)
         }
-        return frames
+        return zip(frames, rows).map { frame, row in
+            frame.offsetBy(dx: 0, dy: (rowHeights[row] - frame.height) / 2)
+        }
     }
 }
 

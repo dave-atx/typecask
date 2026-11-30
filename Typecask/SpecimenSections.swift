@@ -158,101 +158,21 @@ struct SpecimenSetting: View {
     ]
 }
 
-/// Every character the face has, by kind, with the one tapped shown large with its name and code point, as a
-/// specimen's character grid.
-struct SpecimenCharacters: View {
-    let specimen: Specimen
-    @State private var selected: Unicode.Scalar?
-    @State private var expanded: Set<String> = []
-    @ScaledMetric private var cell: CGFloat = 48
-    /// Shown of each kind until asked for the rest: a CJK face has tens of thousands.
-    private static let shown = 240
+extension Specimen {
+    /// Whether the face has a section of OpenType features to show, a setting of the passages, and languages.
+    var hasFeatures: Bool { !features.isEmpty }
+    var hasSetting: Bool { TryOutText.draws(SpecimenSetting.paragraphs.joined(), covered) }
+    var hasLanguages: Bool { !languages.isEmpty }
+}
 
-    /// A section of the page's lazy stack, whose header, the title and the character tapped shown large, pins under
-    /// the navigation bar while the grid scrolls by, so a character's detail stays in sight as you go through them.
+/// The space between a specimen page's sections, where the page's stack has none of its own.
+struct SpecimenGap: View {
+    static let height: CGFloat = 32
+
     var body: some View {
-        Section {
-            VStack(alignment: .leading, spacing: 20) {
-                ForEach(specimen.characters) { group in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(group.title)
-                            .font(.subheadline.weight(.semibold))
-                            .accessibilityAddTraits(.isHeader)
-                        grid(expanded.contains(group.id) ? group.scalars : Array(group.scalars.prefix(Self.shown)))
-                        if group.scalars.count > Self.shown, !expanded.contains(group.id) {
-                            Button("Show All \(group.scalars.count)") { expanded.insert(group.id) }
-                                .font(.callout)
-                        }
-                    }
-                }
-            }
-        } header: {
-            let total = specimen.characters.reduce(0) { $0 + $1.scalars.count }
-            SpecimenSection("Characters", detail: Text("\(total) characters"), identifier: "section.characters") {
-                if let scalar = selected ?? specimen.characters.first?.scalars.first {
-                    inspector(scalar)
-                        .opensTryOut(TryOutStart(source: "character", insert: String(scalar)),
-                                     hint: Text("Opens Try It Out with this character."))
-                        .accessibilityIdentifier("characterDetail")
-                }
-            }
-            .padding(.bottom, 12)
-            .background(Color(.systemBackground))
-        }
-    }
-
-    private func inspector(_ scalar: Unicode.Scalar) -> some View {
-        HStack(alignment: .center, spacing: 16) {
-            Text(String(scalar))
-                .font(Font(font(size: 64)))
-                .frame(width: 96, height: 96)
-                .background(.fill.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(Self.name(of: scalar))
-                    .font(.subheadline.weight(.semibold))
-                Text(Self.codePoint(scalar))
-                    .font(.caption.monospaced())
-                    .foregroundStyle(Color(.captionText))
-            }
-            .accessibilityElement(children: .combine)
-        }
-    }
-
-    private func grid(_ scalars: [Unicode.Scalar]) -> some View {
-        let font = Font(font(size: 26))
-        return LazyVGrid(columns: [GridItem(.adaptive(minimum: cell), spacing: 2)], spacing: 2) {
-            ForEach(scalars, id: \.self) { scalar in
-                Button {
-                    selected = scalar
-                } label: {
-                    Text(String(scalar))
-                        .font(font)
-                        .frame(maxWidth: .infinity, minHeight: cell)
-                        .background(selected == scalar ? AnyShapeStyle(.tint.opacity(0.18))
-                                                       : AnyShapeStyle(.fill.quinary),
-                                    in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(Self.name(of: scalar)))
-                .accessibilityAddTraits(selected == scalar ? .isSelected : [])
-            }
-        }
-    }
-
-    private func font(size: CGFloat) -> CTFont {
-        CTFontCreateWithFontDescriptor(specimen.styles[specimen.regular].descriptor, size, nil)
-    }
-
-    /// The character's Unicode name in title case, "Latin Capital Letter A", or its code point where it has none,
-    /// as a private-use icon doesn't.
-    static func name(of scalar: Unicode.Scalar) -> String {
-        guard let name = scalar.properties.nameAlias ?? scalar.properties.name else { return codePoint(scalar) }
-        return name.lowercased().capitalized
-    }
-
-    static func codePoint(_ scalar: Unicode.Scalar) -> String {
-        "U+" + String(scalar.value, radix: 16, uppercase: true).leftPadded(to: 4)
+        Color.clear
+            .frame(height: Self.height)
+            .accessibilityHidden(true)
     }
 }
 
@@ -278,11 +198,5 @@ struct SpecimenLanguages: View {
                 }
             }
         }
-    }
-}
-
-private extension String {
-    func leftPadded(to length: Int) -> String {
-        count >= length ? self : String(repeating: "0", count: length - count) + self
     }
 }

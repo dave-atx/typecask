@@ -42,16 +42,8 @@ extension GalleryModel {
 
     /// Start Here, or an article over it, as a link from the site opens them, over whatever was showing.
     func showStart(_ start: DeepLink.Start) {
-        showsAbout = false
         let pages: [GalleryPage] = if case .article(let article) = start { [.article(article)] } else { [] }
-        guard root != .start else {
-            path = pages
-            return
-        }
-        root = .start
-        path = []
-        // A new root resets the split view's stack once it shows, which dropped an article pushed with it.
-        Task { @MainActor in path = pages }
+        show(pages, over: .start)
     }
 
     /// The maker's page, if the catalog still credits them with a font.
@@ -71,6 +63,7 @@ extension GalleryModel {
         case .start: "start"
         case .collection(let collection): "collection:\(collection.key)"
         case .makers(let kind): "makers:\(kind.rawValue)"
+        case .myFonts: "myFonts"
         }
         let pages = path.map { page in
             switch page {
@@ -78,9 +71,24 @@ extension GalleryModel {
             case .item(.cask(let cask)): "font:\(cask.token)"
             case .item(.apple(let family)): "apple:\(family.name)"
             case .maker(let maker): "\(maker.kind.rawValue):\(maker.name)"
+            case .personal(let id): "personal:\(id)"
             }
         }
         UserDefaults.standard.set(([root] + pages).joined(separator: "|"), forKey: Self.lastPageKey)
+    }
+
+    /// The root a remembered page starts from, or Start Here for one gone, like a collection no longer there.
+    private static func root(_ key: String) -> Root {
+        if key.hasPrefix("collection:"),
+           let collection = FontCollection(key: String(key.dropFirst("collection:".count))) {
+            .collection(collection)
+        } else if key.hasPrefix("makers:"), let kind = Maker.Kind(rawValue: String(key.dropFirst("makers:".count))) {
+            .makers(kind)
+        } else if key == "myFonts" {
+            .myFonts
+        } else {
+            .start
+        }
     }
 
     /// Back where the app was last time, as far as it can still find: Start Here the first time, or when the
@@ -90,16 +98,7 @@ extension GalleryModel {
         defer { isRestoring = false }
         let parts = (UserDefaults.standard.string(forKey: Self.lastPageKey) ?? "start").split(separator: "|")
             .map(String.init)
-        if let first = parts.first, first.hasPrefix("collection:"),
-           let collection = FontCollection(key: String(first.dropFirst("collection:".count))) {
-            self.collection = collection
-            root = .collection(collection)
-        } else if let first = parts.first, first.hasPrefix("makers:"),
-                  let kind = Maker.Kind(rawValue: String(first.dropFirst("makers:".count))) {
-            root = .makers(kind)
-        } else {
-            root = .start
-        }
+        root = Self.root(parts.first ?? "start")
         var pages: [GalleryPage] = []
         for part in parts.dropFirst() {
             let (kind, name) = (part.prefix { $0 != ":" }, part.drop { $0 != ":" }.dropFirst())
@@ -109,6 +108,7 @@ extension GalleryModel {
             case "apple": catalog.appleFonts.first { $0.name == name }.map { .item(.apple($0)) }
             case "foundry", "designer": maker(Maker(kind: Maker.Kind(rawValue: String(kind)) ?? .foundry,
                                                     name: String(name)))
+            case "personal": PersonalFonts.exists(String(name)) ? .personal(String(name)) : nil
             default: nil
             }
             guard let page else { break }

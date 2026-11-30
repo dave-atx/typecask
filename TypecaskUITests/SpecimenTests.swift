@@ -1,10 +1,10 @@
 import XCTest
 
-/// A font's page as a type specimen: the full fonts it loads when asked, the sections they add below its facts, the
+/// A font's page as a type specimen: the full fonts it loads, the sections they add below its facts, the
 /// ways into Try It Out from it, and the navigation bar's buttons once the page's own scroll away. Roboto for its
 /// styles, a variable font's named instances; Fira Code for its features. Both are in the debug build's fonts.
 final class SpecimenTests: XCTestCase {
-    /// Asking for the full specimen adds its sections, and the actions row stops offering it.
+    /// The full specimen adds its sections, and the actions row stops offering it.
     @MainActor
     func testFullSpecimenAddsItsSections() {
         let app = openFullSpecimen("font-roboto")
@@ -199,16 +199,16 @@ final class SpecimenTests: XCTestCase {
         keep(app.screenshot(), named: "baskerville-try-it-out")
     }
 
-    /// Opens the cask's page and asks for its full specimen, waiting for the styles it adds.
+    /// Opens the cask's page, asking for its full specimen if it doesn't load unasked, and waits for its styles.
     @MainActor
     private func openFullSpecimen(_ token: String) -> XCUIApplication {
         let app = XCUIApplication.typecask()
         app.launch()
         app.openCask(token)
         let styles = app.staticTexts["section.styles"]
-        // An installed cask's page loads it unasked.
+        // A small or installed cask's page loads it unasked, as all of these do unless Low Data Mode is on.
         let button = app.buttons["fullSpecimen"]
-        if !styles.waitForExistence(timeout: 3) {
+        if !styles.waitForExistence(timeout: 10), button.exists {
             XCTAssertTrue(scroll(to: button, in: app), "no Show Full Specimen")
             button.tap()
         }

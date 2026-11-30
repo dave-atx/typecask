@@ -201,10 +201,14 @@ final class InstallTests: XCTestCase {
         let app = XCUIApplication.typecask()
         app.launch()
         app.openCask(token)
-        let disclosure = app.buttons["License"]
+        // Not the License in the index beside a wide page, which only scrolls to it.
+        let disclosure = app.buttons
+            .matching(NSPredicate(format: "label == 'License' AND NOT (identifier BEGINSWITH 'index.')")).firstMatch
         // At the end of the page, after the full specimen an installed cask's page shows: every style, passage and
         // character, which the lazy page builds only as they near.
-        for _ in 0..<60 where !(disclosure.exists && disclosure.isHittable) {
+        // On screen by its frame: asking a button laid out below the screen whether it's hittable fails the test.
+        let window = app.windows.firstMatch
+        for _ in 0..<60 where !(disclosure.exists && window.frame.insetBy(dx: 0, dy: 100).contains(disclosure.frame)) {
             app.swipeUp()
         }
         disclosure.tap()

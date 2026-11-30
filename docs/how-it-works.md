@@ -71,17 +71,43 @@ share sheet: AirDropped to a Mac, it opens to a folder whose fonts Font Book ins
 copies, from the cask's On-Demand Resources tag, named after each file's first face, with the extension
 from the file's first bytes. A Mac goes by the extension.
 
+## My Fonts
+
+My Fonts holds fonts people bring themselves, for those the catalog doesn't have, like ones bought from a
+foundry. They come from the Files picker, Open With in Files, another app's share sheet, or a drag, as TrueType
+or OpenType files, collections, zip archives (`ZipArchive`, stored and deflated entries), or folders.
+`PersonalFonts` checks each file's first bytes, groups the fonts by family, and keeps a copy of each family in
+a folder of its own in Application Support; files that aren't fonts are reported, not kept. Each family gets a
+page like a cask's, with the full specimen and Try It Out, drawn from its files' descriptors without
+registering them.
+
+An app can install fonts for every app only from its own bundle: Core Text won't register a file in the app's
+container persistently (error 306). So Install makes a configuration profile with a font payload (`FontProfile`), which a server on
+127.0.0.1 hands to Safari, as xFonts did; Safari takes a profile from neither the share sheet nor a Safari view.
+The server listens afresh for each download and stops once Safari has the profile, since iOS takes back a
+suspended app's sockets. The page lists the steps in Settings, and shows the family as waiting until Settings
+installs it or about ten minutes pass, after which Settings has thrown the downloaded profile away. A family is
+installed when Core Text finds its first PostScript name.
+
+Settings refuses a whole profile if any payload holds more than one font, as Core Text counts them, so
+`SingleFonts` splits a collection into its fonts and makes a TrueType variable font the static font of its
+default outlines, without its variation tables. Other apps get the variable font's default style alone; the
+page says so. Each file is rebuilt with its checksums made good: an earlier build, which zeroed the `fvar`
+table's instance count in place and left its checksum stale, installed a profile whose font no app showed.
+
 ## A font's page
 
 A font's page is laid out like a printed type specimen: a masthead of a few of the face's letters, large,
 with its name, Install, and its facts, then a type tester, the sample at a size you pick. The size carries
 over to every font's page, and until it's moved it follows the text size.
 
-The full specimen needs the cask's full fonts, not the preview's few dozen glyphs, so it's opt-in, or there
-straight away for an installed cask. It adds every style, a variable font's named instances among them (read
-from its `fvar` table); passages at reading sizes, from the Universal Declaration of Human Rights; the
-OpenType features the face has; the character set by kind, with the one tapped shown large and its name; and
-the languages whose every letter the face has, by CLDR's exemplar characters (`Typecask/Languages.json`).
+The full specimen needs the cask's full fonts, not the preview's few dozen glyphs. It loads as the page opens
+for an installed cask, and for one this build carries whose fonts are 10 MB or less, unless Low Data Mode is
+on (`LowDataMode`); otherwise the page offers a Full Specimen button. It adds every style, a variable font's
+named instances among them (read from its `fvar` table); passages at reading sizes, from the Universal
+Declaration of Human Rights; the OpenType features the face has; the character set by kind, with the one tapped
+shown large and its name; and the languages whose every letter the face has, by CLDR's exemplar characters
+(`Typecask/Languages.json`).
 A feature is listed only where shaping its text with it on draws different glyphs, and not blanks, so a
 feature that does nothing to that text is left out (`SpecimenFeatures.swift`).
 

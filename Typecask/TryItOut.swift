@@ -1,15 +1,17 @@
 import CoreText
 import SwiftUI
 
-/// What Try It Out types in: a cask's fonts, or one of the families built into iOS.
+/// What Try It Out types in: a cask's fonts, one of the families built into iOS, or one added from a file.
 enum TryOutFonts {
     case cask(Cask)
     case apple(AppleFontFamily)
+    case personal(PersonalFamily)
 
     var name: String {
         switch self {
         case .cask(let cask): cask.name
         case .apple(let family): family.name
+        case .personal(let family): family.name
         }
     }
 }
@@ -121,6 +123,8 @@ struct TryItOutView: View {
                                   sample: cask.sample ?? Catalog.bundled.sampleText)
             case .apple(let family):
                 await loader.load(family, sample: family.sample ?? Catalog.bundled.sampleText)
+            case .personal(let family):
+                await loader.load(family, sample: family.sample)
             }
         }
         .task(id: loader.isLoaded) {

@@ -40,6 +40,26 @@ notices and shows the font as not installed again. Reinstalling it from the app 
 The system keeps its own copy, so fonts stay installed through app updates and reinstalls. To remove
 one, use Typecask or Settings before you delete the app.
 
+{{% since "1.2" %}}
+
+### Can I add fonts I bought elsewhere?
+
+Yes, in My Fonts, for any font the catalog doesn't have, like one you bought from a foundry. Add
+TrueType or OpenType files, or zip archives of them, with the + button, by dragging them in, or with
+Open With in Files. Each gets a page with its specimen and Try It Out, and Install there walks you
+through installing it for every app.
+
+### Why does a font I added install through Settings?
+
+iOS lets an app install fonts for every app only from its own catalog. A font you add installs the way
+iOS allows for anyone's: Safari downloads a configuration profile, and you install it in
+Settings&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;VPN&nbsp;&amp;&nbsp;Device&nbsp;Management,
+under Downloaded Profile. Settings says the profile isn't signed, which is expected for one an app
+makes. Delete the profile there to remove the font. Other apps get only a variable font's default
+style, since a profile can't install its other named styles as fonts of their own.
+
+{{% /since %}}
+
 ### What are Nerd Fonts?
 
 Fixed-width faces patched with an extra icon set, so a shell prompt, a status line or a file tree
