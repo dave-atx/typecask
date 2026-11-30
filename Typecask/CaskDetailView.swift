@@ -3,8 +3,9 @@ import SwiftUI
 
 /// A font's page, laid out as a type specimen: a masthead of its letters, name, Install and facts, then, from the
 /// full fonts, each style, passages at reading sizes, the character set and the languages it covers.
-/// The full fonts are the installed copies, or the cask's On-Demand Resources tag downloaded when asked, as Try It
-/// Out does; until then the page has only the preview's few dozen glyphs.
+/// The full fonts are the installed copies, or the cask's On-Demand Resources tag, as Try It Out downloads it:
+/// as the page opens for most casks, or when asked for a big one; until then the page has only the preview's few
+/// dozen glyphs.
 struct CaskDetailView: View {
     let cask: Cask
     let catalog: Catalog
@@ -18,10 +19,11 @@ struct CaskDetailView: View {
     @Namespace private var tryOutNamespace
     /// Whether the page's Install and Try It Out are on screen; once they aren't, the navigation bar has them.
     @State private var actionsVisible = true
-    /// Whether the full specimen was asked for, so VoiceOver hears when it's ready; an installed cask's loads unasked.
+    /// Whether the full specimen was asked for, so VoiceOver hears when it's ready and the page goes to it; most
+    /// load unasked.
     @State private var announcesSpecimen = false
-    /// Where each section starts, relative to the top of the scroll view, for the index to mark the one in view.
-    @State private var offsets: [PageSection: CGFloat] = [:]
+    /// The sections whose start has scrolled up to near the top, for the index to mark the one in view.
+    @State private var reached: Set<PageSection> = []
     /// The page's width, index included, which decides whether there's room for the index.
     @State private var width: CGFloat = 0
     private var size = SpecimenSize()
@@ -80,9 +82,8 @@ struct CaskDetailView: View {
                     .navigationTransition(.zoom(sourceID: start.source, in: tryOutNamespace))
             }
         }
-        // An installed cask's fonts are on the device already, so its full specimen needs no asking.
-        .task(id: installer.status(of: cask).isInstalled) {
-            if installer.status(of: cask).isInstalled, loader == nil {
+        .task(id: loadsSpecimenUnasked) {
+            if loadsSpecimenUnasked, loader == nil {
                 loadSpecimen()
             }
         }
@@ -152,11 +153,20 @@ struct CaskDetailView: View {
 
     /// Where a section starts, for the index to scroll to and to tell which section is in view. A view of its own
     /// rather than a modifier on the section, which would break the character grid's pinned header.
+    /// Its identity is its outermost modifier, which is where the lazy stack looks for it: under another, the
+    /// index's jumps found nothing. It reports only when the section crosses the top, not on every frame of a scroll,
+    /// which rebuilt the page as it moved and threw the scroll back from the character grid.
     private func anchor(_ section: PageSection) -> some View {
         Color.clear
             .frame(height: 0)
+            .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY <= 120 } action: { passed in
+                if passed {
+                    reached.insert(section)
+                } else {
+                    reached.remove(section)
+                }
+            }
             .id(section)
-            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .scrollView).minY } action: { offsets[section] = $0 }
     }
 
     /// The sections this page has, in order, for the index beside it.
@@ -183,11 +193,22 @@ struct CaskDetailView: View {
 
     /// The last section whose start has scrolled to near the top, or the first while none has.
     private var currentSection: PageSection? {
-        sections.last { (offsets[$0] ?? .infinity) <= 120 } ?? sections.first
+        sections.last { reached.contains($0) } ?? sections.first
     }
 
-    /// Whether the actions row offers the full specimen: for a cask this build carries, until it's asked for. An
-    /// installed cask's loads by itself.
+    /// Casks this size or smaller, nineteen in twenty, download their full specimen as their page opens.
+    static let unaskedSpecimenLimit: Int64 = 10_000_000
+
+    /// Whether the full specimen loads as the page opens: an installed cask's, whose fonts are on the device
+    /// already, or a small one's, unless Low Data Mode is on. A bigger one's waits for the actions row's button,
+    /// which says how much it downloads.
+    private var loadsSpecimenUnasked: Bool {
+        let status = installer.status(of: cask)
+        return status.isInstalled || cask.isBundled && status != .builtIn && cask.bytes <= Self.unaskedSpecimenLimit
+            && LowDataMode.shared.isOn == false
+    }
+
+    /// Whether the actions row offers the full specimen: for a cask this build carries, until it's loading.
     private var canShowFullSpecimen: Bool {
         cask.isBundled && loader == nil && installer.status(of: cask) != .builtIn
     }

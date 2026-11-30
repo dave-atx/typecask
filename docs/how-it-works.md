@@ -77,11 +77,13 @@ A font's page is laid out like a printed type specimen: a masthead of a few of t
 with its name, Install, and its facts, then a type tester, the sample at a size you pick. The size carries
 over to every font's page, and until it's moved it follows the text size.
 
-The full specimen needs the cask's full fonts, not the preview's few dozen glyphs, so it's opt-in, or there
-straight away for an installed cask. It adds every style, a variable font's named instances among them (read
-from its `fvar` table); passages at reading sizes, from the Universal Declaration of Human Rights; the
-OpenType features the face has; the character set by kind, with the one tapped shown large and its name; and
-the languages whose every letter the face has, by CLDR's exemplar characters (`Typecask/Languages.json`).
+The full specimen needs the cask's full fonts, not the preview's few dozen glyphs. It loads as the page opens
+for an installed cask, and for one this build carries whose fonts are 10 MB or less, unless Low Data Mode is
+on (`LowDataMode`); otherwise the page offers a Full Specimen button. It adds every style, a variable font's
+named instances among them (read from its `fvar` table); passages at reading sizes, from the Universal
+Declaration of Human Rights; the OpenType features the face has; the character set by kind, with the one tapped
+shown large and its name; and the languages whose every letter the face has, by CLDR's exemplar characters
+(`Typecask/Languages.json`).
 A feature is listed only where shaping its text with it on draws different glyphs, and not blanks, so a
 feature that does nothing to that text is left out (`SpecimenFeatures.swift`).
 

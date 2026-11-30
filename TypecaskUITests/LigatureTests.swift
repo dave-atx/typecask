@@ -14,9 +14,10 @@ final class LigatureTests: XCTestCase {
         chip.tap()
     }
 
+    /// Atkinson Hyperlegible Next has no ligatures. Not Roboto, which joins fi and fl, as Try It Out's text shows.
     @MainActor
     func testFaceWithoutLigaturesHasNoChip() {
-        let app = openTryItOut("font-roboto")
+        let app = openTryItOut("font-atkinson-hyperlegible-next")
         XCTAssertFalse(app.descendants(matching: .any)["tryItOutLigatures"].exists)
     }
 

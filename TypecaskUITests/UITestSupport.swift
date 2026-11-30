@@ -4,6 +4,8 @@ extension XCUIApplication {
     /// The app, with the App Store rating prompt held back: a debug build always shows it, over the next tap.
     @MainActor
     static func typecask() -> XCUIApplication {
+        // Upright, whichever way an earlier test, or anything else, left the simulator: the tests expect portrait.
+        XCUIDevice.shared.orientation = .portrait
         let app = XCUIApplication()
         app.launchEnvironment["TYPECASK_NO_REVIEW"] = "1"
         // All Fonts, where the tests begin, rather than Start Here or wherever the last test left the app.

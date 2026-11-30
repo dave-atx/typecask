@@ -190,7 +190,9 @@ private struct GalleryBrowser: View {
 }
 
 extension View {
-    /// The pages the gallery's stack pushes, whichever root it starts from.
+    /// The pages the gallery's stack pushes, whichever root it starts from. A font's page is identified by its font:
+    /// a link or shortcut that swaps the page for another font's, at the same place in the stack, otherwise kept its
+    /// state, so the new page showed the old one's specimen.
     func galleryDestinations(model: GalleryModel) -> some View {
         navigationDestination(for: GalleryPage.self) { page in
             switch page {
@@ -198,8 +200,10 @@ extension View {
                 ArticleView(article: article, model: model)
             case .item(.cask(let cask)):
                 CaskDetailView(cask: cask, catalog: model.catalog)
+                    .id(cask.token)
             case .item(.apple(let family)):
                 AppleFontDetailView(family: family, sampleText: model.catalog.sampleText)
+                    .id(family.id)
             case .maker(let maker):
                 MakerPage(maker: maker, model: model)
             }
