@@ -30,7 +30,9 @@
           {{- if .Params.glyphs }}<span class="tag-nerd">Nerd Font</span>{{ end }}
           <span class="spec-rank">#{{ lang.FormatNumber 0 .Params.popularity }}</span>
         </span>
-        <span class="spec-line" style="font-family:'tc-{{ .Params.slug }}',var(--ui)">{{ .Params.line }}</span>
+        {{- $colrv1 := partial "colrv1.html" .Params.preview }}
+        <span class="spec-line{{ if $colrv1 }} colrv1{{ end }}" style="font-family:'tc-{{ .Params.slug }}',var(--ui)">{{ .Params.line }}</span>
+        {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
       </a>
     {{- end }}
   </div>

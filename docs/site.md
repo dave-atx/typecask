@@ -100,6 +100,13 @@ search reads descriptions too, from `fonts/search.*.json`: each description's di
 it. Names that match come before descriptions that do. Without JavaScript the whole catalog is still there in the system
 face, and every font still has its own page.
 
+Ten fonts' only color is COLRv1, like Honk and Foldit, which Safari can't draw: it draws them as nothing,
+not as their plain outlines. `scripts/color-fonts.py` finds them among the previews, from each file's table
+directory, and `site-catalog.sh` writes the list to `data/colrv1.json`. Everything set in a preview checks
+it (`_partials/colrv1.html`) and puts a note beside the text (`_partials/colrv1-note.html`), and `site.css`
+shows the note in its place, and hides Try It Out, only under `@supports not font-tech(color-COLRv1)`. Chrome
+and Firefox draw the fonts and never see a note. The app draws them through Core Text, in color.
+
 Apple's fonts aren't on the site. The app lists them, but `apple-previews` subsets Apple's own font
 files, and publishing those on a website is a different kind of distribution from shipping them
 inside an iOS app.

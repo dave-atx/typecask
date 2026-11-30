@@ -45,8 +45,10 @@
           {{- /* The box opens the font's page, as it does in the app, with the font's name above its line. */}}
           <a class="art-spec-box" href="{{ (printf "/fonts/%s/" (partial "cask-slug.html" .token)) | relURL }}">
             <span class="art-spec-name">{{ $cask.name }} <span aria-hidden="true">→</span></span>
-            <span class="art-spec-line" dir="auto" style="font-family:'tc-a{{ $index }}',var(--ui)
+            {{- $colrv1 := partial "colrv1.html" $cask.previewFile }}
+            <span class="art-spec-line{{ if $colrv1 }} colrv1{{ end }}" dir="auto" style="font-family:'tc-a{{ $index }}',var(--ui)
               {{- with $features }};font-feature-settings:{{ delimit . ", " | safeCSS }}{{ end }}">{{ .text }}</span>
+            {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
             {{- with .gloss }}
               <span class="art-spec-gloss">{{ . }}</span>
             {{- end }}

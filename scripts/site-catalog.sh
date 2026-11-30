@@ -94,13 +94,16 @@ fi
 git archive "$tag" Typecask/Catalog.json Typecask/Previews Licenses "$icon" | tar -x -C "$tmp"
 
 rm -rf site/data/catalog.json site/data/release.json site/data/notes.json site/data/webfonts.json \
-    site/data/articles.json site/static/release.json \
+    site/data/articles.json site/data/colrv1.json site/static/release.json \
     site/static/p site/static/a site/licenses \
     site/assets/icon.png
 mkdir -p site/data site/static site/licenses site/assets
 
 mv "$tmp/Typecask/Catalog.json" site/data/catalog.json
 mv "$tmp/Typecask/Previews" site/static/p
+# The previews whose only color is COLRv1, which Safari draws blank: the site says so in their place
+# there (_partials/colrv1.html).
+python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json
 mv "$tmp/Licenses"/*.txt site/licenses/
 mv "$tmp/$icon" site/assets/icon.png
 

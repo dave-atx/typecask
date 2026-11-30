@@ -1376,3 +1376,46 @@ abbr.term {
     font-size: 0.85em;
     overflow-wrap: anywhere;
 }
+
+/* ---------- COLRv1 color fonts ---------- */
+
+/* Safari can't draw a font whose only color is COLRv1, and draws it as nothing, so there a note takes
+   the text's place (_partials/colrv1.html). A browser that can draws the font and never shows the note. */
+.colrv1-note {
+    display: none;
+    color: var(--ink-3);
+    font-family: var(--ui);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+@supports not font-tech(color-COLRv1) {
+    .colrv1 {
+        display: none !important;
+    }
+
+    .colrv1-note {
+        display: block;
+    }
+}
+
+.colrv1-page {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 24px;
+    margin-block: 8px 28px;
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    background: var(--ground-2);
+    font-size: 1rem;
+    color: var(--ink-2);
+    max-width: 62ch;
+}
+
+@supports not font-tech(color-COLRv1) {
+    .colrv1-page {
+        display: flex;
+    }
+}

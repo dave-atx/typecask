@@ -1,0 +1,7 @@
+{{- /*
+  Whether a preview's only color is COLRv1, from data/colrv1.json (scripts/color-fonts.py). Takes the
+  preview's file name. Safari can't draw COLRv1, and draws such a font as nothing at all, so a template
+  gives what it sets in one the class colrv1 and puts colrv1-note.html beside it: site.css swaps the
+  note in for the text only where the browser can't draw COLRv1.
+*/ -}}
+{{- return in (hugo.Data.colrv1 | default slice) . -}}

@@ -55,7 +55,9 @@
             <span>{{ .styleName }}</span>
             {{- if .glyphs }}<span class="tag-nerd">Nerd Font</span>{{ end }}
           </span>
-          <span class="spec-line" style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .line }}</span>
+          {{- $colrv1 := partial "colrv1.html" .previewFile }}
+        <span class="spec-line{{ if $colrv1 }} colrv1{{ end }}" style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .line }}</span>
+        {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
         </a>
       {{- end }}
     </div>
