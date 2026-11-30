@@ -105,17 +105,21 @@ inside an iOS app.
 
 ## Screenshots
 
-The home page's pictures of the app are real screenshots, in `site/assets/screens/`, and Hugo serves
-them as WebP at 1x and 2x through `layouts/_partials/screenshot.html`. They're checked in, since the
-site builds on Linux, where there's no simulator. To retake them:
+The home page's pictures of the app are real screenshots, in `site/assets/screens/VERSION/`, and Hugo
+serves them as WebP at 1x and 2x through `layouts/_partials/screenshot.html`. They're checked in, since
+the site builds on Linux, where there's no simulator. There's a set per app version, and the site shows
+the newest the App Store's version has reached, like anything else gated on the version, so new
+screenshots can merge before their release; a preview built against a `testflight-N` tag shows its
+version's. Delete a set once the App Store is past it. To retake them for the project's
+`MARKETING_VERSION`:
 
 ```sh
 scripts/screenshots.sh
 ```
 
 It runs `TypecaskUITests/SiteScreenshots` on an iPhone 18 Pro and an iPad Pro 13-inch (M5) at once,
-in dark appearance with the status bar at 9:41, from a copy of the project without
-`Fonts.xcassets`, and takes about five minutes. Each test drives the app to one screen and attaches
+in dark appearance with the status bar at 9:41, from a copy of the project whose debug fonts are the
+detail page's cask's alone, so its full specimen loads, and takes about five minutes. Each test drives the app to one screen and attaches
 it under the name the page uses:
 
 - `iphone-samples`: All Fonts by Trending, as sample lines, scrolled to start at the first
