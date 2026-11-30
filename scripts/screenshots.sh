@@ -171,10 +171,12 @@ rsync -a --exclude /.git --exclude /.cache --exclude /site --exclude /DerivedDat
     --exclude /Typecask/Fonts.xcassets ./ "$work/src/"
 
 # The font pages load their casks' full specimens from the casks' fonts, so the copy's debug fonts are
-# those casks', from the fonts asset or the archive debug-fonts.py keeps in .cache/.
+# those casks', from the fonts asset where it has them, or else from the pinned release's archive,
+# which debug-fonts.py downloads into .cache/ once. A fonts asset unpacked from an older release can
+# be missing a newer cask.
 detail=${TEST_RUNNER_TYPECASK_SCREENSHOT_CASK:-font-caveat}
-specimen=${TEST_RUNNER_TYPECASK_SCREENSHOT_SPECIMEN:-font-fraunces}
-if [ -d Typecask/Fonts.xcassets ]; then
+specimen=${TEST_RUNNER_TYPECASK_SCREENSHOT_SPECIMEN:-font-dinish}
+if [ -d "Typecask/Fonts.xcassets/$detail" ] && [ -d "Typecask/Fonts.xcassets/$specimen" ]; then
     ln -s "$PWD/Typecask/Fonts.xcassets" "$work/src/Typecask/Fonts.xcassets"
 fi
 mkdir -p .cache

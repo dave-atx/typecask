@@ -70,7 +70,8 @@ straight out of `catalog.json`. There are no per-font Markdown files to maintain
 changes the catalog and the pages follow.
 
 Designers and foundries are taxonomies too, from each cask's `designers` and `foundries`, with an index
-of each at `/designers/` and `/foundries/`. A catalog from before `scripts/makers.json` lists Google's credits,
+of each at `/designers/` and `/foundries/`, A to Z or, through `assets/js/makers.js`, most fonts first
+(`?sort=fonts`). A catalog from before `scripts/makers.json` lists Google's credits,
 people and foundries together, under `designers`, so the content adapter makes no maker pages for a catalog
 without `foundries` and lists the names on each font's page as before. Hugo would capitalize term titles
 (dtinth as "Dtinth"), so `capitalizeListTitles` is off and each taxonomy's index takes its title from
@@ -126,11 +127,10 @@ it under the name the page uses:
   handwriting font. The top of Trending is mostly monospaced fonts, which look alike; the test reads
   the catalog to find that font, so the shot keeps up as Trending changes.
 - `iphone-detail`: Caveat's page. A handwriting font, the style least like the rest.
-- `iphone-specimen`: Fraunces's character grid, from its full specimen. A variable serif with many
-  styles, OpenType features, and a wide character set.
-- `iphone-article`: the Workhorses guide in Start Here.
+- `iphone-specimen`: DINish's character grid, from its full specimen.
+- `iphone-article`: the Inspired by the classics guide in Start Here.
 - `ipad-gallery`: All Fonts by Trending, in landscape.
-- `ipad-specimen`: Fraunces's page in landscape at its styles, with On This Page beside it.
+- `ipad-specimen`: DINish's page in landscape at its styles, with On This Page beside it.
 
 The build carries the fonts of the two casks whose pages it shows, so their full specimens load.
 

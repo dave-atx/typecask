@@ -615,6 +615,15 @@ img {
 }
 
 /* Every foundry or designer, A to Z, in as many columns as fit. */
+/* The count of makers, and the menu that sorts them, on one line where there's room. */
+.maker-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
 .maker-list {
     list-style: none;
     margin: 0;

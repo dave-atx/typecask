@@ -8,8 +8,8 @@ final class SiteScreenshots: XCTestCase {
     /// shows everything it can.
     private let detailToken = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_CASK"] ?? "font-caveat"
 
-    /// A variable serif with many styles, OpenType features, and a wide character set, for the full specimen.
-    private let specimenToken = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SPECIMEN"] ?? "font-fraunces"
+    /// A DIN-style sans with a run of weights and a wide character set, for the full specimen.
+    private let specimenToken = ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SPECIMEN"] ?? "font-dinish"
 
     /// `outer` or `inner` on an iPhone Duo, which `scripts/screenshots.sh` runs folded and then unfolded: the phone
     /// shots are named for the display they came from, so the two runs don't overwrite each other.
@@ -68,8 +68,8 @@ final class SiteScreenshots: XCTestCase {
     func testPhoneArticle() throws {
         try requireIdiom(.phone)
         let app = launch()
-        app.open(URL(string: "typecask://start/workhorses")!)
-        XCTAssertTrue(app.descendants(matching: .any)["specimen-font-inter"].waitForExistence(timeout: 10))
+        app.open(URL(string: "typecask://start/inspired-by-the-classics")!)
+        XCTAssertTrue(app.descendants(matching: .any)["specimen-font-eb-garamond"].waitForExistence(timeout: 10))
         snap("iphone-article")
     }
 

@@ -16,11 +16,12 @@
   <section class="hero">
     <div class="bar hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{{ lang.FormatNumber 0 $count }} fonts · free · no account</p>
+        <p class="eyebrow">{{ lang.FormatNumber 0 $count }} free fonts · no account needed</p>
         <h1>{{ site.Params.tagline }}</h1>
-        <p class="lede">Typecask brings Homebrew's font casks and every family on Google Fonts to
-          iOS. Tap Install, approve the system prompt, and the font turns up in Pages, Keynote,
-          Procreate, and anything else that takes an installed font.</p>
+        <p class="lede">Typecask is a catalog of free fonts you can install on your iPhone or iPad:
+          the most popular fonts from Homebrew, plus every family on Google Fonts. Find one you like,
+          tap Install, and it shows up in Pages, Keynote, Word, Procreate, and most other apps with a
+          font picker.</p>
         <div class="hero-cta">
           {{ partial "download-button.html" (dict "page" . "small" false) }}
           <a class="btn btn-big btn-quiet" href="{{ "/fonts/" | relURL }}">Browse the catalog</a>
@@ -85,22 +86,21 @@
     <div class="bar privacy-grid">
       <div>
         <h2>Nothing is collected</h2>
-        <p>Typecask has no accounts and no analytics, and the app makes no network requests of its
-          own. Fonts come down from Apple's App&nbsp;Store servers when you install them, the same way
-          the rest of an app's content does.</p>
+        <p>Typecask doesn't have accounts or analytics, and the app doesn't make network requests of
+          its own. Fonts download from Apple's App&nbsp;Store servers when you install them, like any
+          other app content.</p>
         <p><a class="more" href="{{ "/privacy/" | relURL }}">Read the privacy policy →</a></p>
       </div>
       <div>
         <h2>Every font keeps its license</h2>
-        <p>A font without a license it can be redistributed under isn't in the catalog. The rest ship
-          with their license text, which you can read in the app and on every font's page here.</p>
+        <p>A font only makes it into the catalog if its license allows sharing it. Each font's license
+          is on its page, in the app and on this site.</p>
         <p><a class="more" href="{{ "/licenses/" | relURL }}">How licensing works →</a></p>
       </div>
       <div>
         <h2>Free and open source</h2>
-        <p>No ads, nothing to buy, no subscription. Typecask's code is public on GitHub, so anyone
-          can check what it does with your phone. It's also the place to ask for a font or report a
-          problem.</p>
+        <p>Typecask is free, with no ads or in-app purchases. The code is on GitHub, so you can see
+          exactly what the app does, and it's also where to ask for a font or report a problem.</p>
         <p><a class="more" href="{{ site.Params.repoURL }}">Typecask on GitHub →</a></p>
       </div>
     </div>
