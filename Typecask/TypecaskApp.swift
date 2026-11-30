@@ -36,6 +36,8 @@ struct TypecaskApp: App {
             model.show(cask)
         } else if let start = DeepLink.start(for: url, in: model.articles) {
             model.showStart(start)
+        } else if let page = model.sitePage(for: url) {
+            model.open(page)
         }
     }
 
@@ -57,7 +59,7 @@ struct TypecaskApp: App {
                 }
                 .task(priority: .background) { await FontSpotlight.update() }
                 .onOpenURL { open($0) }
-                // typecask.app's pages, should they become universal links.
+                // typecask.app's pages, as universal links (site/layouts/_partials/app-site-association.html).
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     activity.webpageURL.map(open)
                 }

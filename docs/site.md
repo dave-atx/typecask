@@ -206,8 +206,12 @@ typecask.app.
   with the rating as `aggregateRating`, on the home page, and `BreadcrumbList` on font and style
   pages. Google shows the app as a rich result only with a rating, and wants the rating visible on
   the page, which is why the home page shows it.
-- The Smart App Banner passes the page's URL as `app-argument`. The app doesn't read it yet; when it
-  does, a font page's banner can open that font.
+- `_partials/app-site-association.html` writes `/.well-known/apple-app-site-association`, which opens
+  the pages the app has in it as universal links (see [how it works](how-it-works.md#links)), with the team
+  from `HUGO_PARAMS_APPLETEAMID`, which `site.yml` sets from the `APPLE_TEAM_ID` variable. A build without
+  it, like a local one, writes no file. It needs no version gate: iOS reads it only for an app that claims
+  typecask.app in its entitlements, which 1.1 doesn't. `static/_headers` serves it as JSON. Within the
+  site, the Smart App Banner does the same job, with the page's URL as `app-argument`.
 - `cloudflareAnalyticsToken` is empty until the site is live. With it set, production builds load
   Cloudflare Web Analytics, which is cookieless and is what `/privacy/` describes. Local and preview
   builds load no script at all.

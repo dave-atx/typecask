@@ -22,3 +22,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /icon_hu_*
   Cache-Control: public, max-age=31536000, immutable
+
+# The app's association file has no extension, and Apple expects JSON.
+/.well-known/apple-app-site-association
+  Content-Type: application/json

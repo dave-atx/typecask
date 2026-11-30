@@ -49,3 +49,50 @@ nonisolated enum DeepLink {
         String(token.trimmingPrefix("font-")).replacing("+", with: "-plus")
     }
 }
+
+/// The rest of typecask.app's pages the app has, which Share sends and the site's apple-app-site-association opens
+/// in the app, besides a font's and the articles (`DeepLink`): All Fonts, a style's or Nerd Fonts' page, and the
+/// foundries and designers.
+enum SitePage: Equatable {
+    case collection(FontCollection)
+    case makers(Maker.Kind)
+    case maker(Maker)
+    /// A font's page for a font this copy of the app doesn't have, as the site lists a newer catalog's: a search
+    /// for its name.
+    case search(String)
+}
+
+extension GalleryModel {
+    /// The page a typecask.app link names, if the app has one, as `SiteLink` makes the links: nil for a font's or an
+    /// article's, which `DeepLink` finds, and for a page like the licenses, which only the site has.
+    func sitePage(for url: URL) -> SitePage? {
+        guard let host = url.host(), DeepLink.hosts.contains(host) else { return nil }
+        let path = url.pathComponents.filter { $0 != "/" }
+        let slug = path.dropFirst().first
+        switch path.first {
+        case "fonts":
+            return slug.map { .search($0.replacing("-", with: " ")) } ?? .collection(.allFonts)
+        case "styles":
+            guard let slug else { return .collection(.allFonts) }
+            if slug == "nerd-fonts" { return .collection(.nerdFonts) }
+            return DesignStyle.allCases.first { $0.siteSlug == slug }.map { .collection(.style($0)) }
+        case let first?:
+            guard let kind = Maker.Kind.allCases.first(where: { $0.sitePath == first }) else { return nil }
+            // A maker this catalog doesn't credit, as a newer one might, gets the index.
+            let maker = slug.flatMap { slug in makers(kind).first { Maker.slug(of: $0.maker.name) == slug } }
+            return maker.map { .maker($0.maker) } ?? .makers(kind)
+        case nil:
+            return nil
+        }
+    }
+
+    /// Shows the page over whatever was showing, as a font's link does.
+    func open(_ page: SitePage) {
+        switch page {
+        case .collection(let collection): browse(collection)
+        case .makers(let kind): show([], over: .makers(kind))
+        case .maker(let maker): show([.maker(maker)], over: .makers(maker.kind))
+        case .search(let term): search(term)
+        }
+    }
+}

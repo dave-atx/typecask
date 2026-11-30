@@ -80,11 +80,15 @@ jobs:
         working-directory: site
         env:
           HUGO_ENVIRONMENT: production
+          # For apple-app-site-association, which opens typecask.app's pages in the app.
+          HUGO_PARAMS_APPLETEAMID: ${{ vars.APPLE_TEAM_ID }}
         run: hugo --gc --minify --printPathWarnings
 
       # A page that didn't build is worth catching before Cloudflare serves it.
       - name: Check the build
         working-directory: site
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
           casks=$(python3 -c 'import json; print(len(json.load(open("data/catalog.json"))["casks"]))')
           pages=$(find public -name '*.html' | wc -l)
@@ -99,6 +103,9 @@ jobs:
           test -s public/index.html
           test -s public/fonts/index.html
           test -s public/sitemap.xml
+          if [ -n "$APPLE_TEAM_ID" ]; then
+            python3 -m json.tool public/.well-known/apple-app-site-association > /dev/null
+          fi
 
       # Which version the live site shows, to say so when this deploy moves it to another.
       - name: Read the version the site shows

@@ -28,6 +28,9 @@ capitalizeListTitles = false
   # With appStoreLive the download buttons link to the App Store listing; turn it off and they
   # fall back to TestFlight, or to "Coming to the App Store".
   appStoreID = "6826936046"
+  # The app's bundle ID, for the apple-app-site-association file. Its team comes from
+  # HUGO_PARAMS_APPLETEAMID, which site.yml sets from the APPLE_TEAM_ID variable.
+  appBundleID = "org.marquard.Typecask"
   appStoreLive = true
   # The first version that opens typecask:// links. Until the App Store has it (data/release.json, from
   # scripts/site-catalog.sh), font pages say to search the app instead of offering Open in Typecask.
