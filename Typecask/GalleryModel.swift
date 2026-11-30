@@ -54,12 +54,13 @@ final class GalleryModel {
         didSet { if searchText != oldValue { recompute() } }
     }
 
-    /// What the gallery's stack starts from: Start Here, a collection's fonts, or the index of foundries or
-    /// designers.
+    /// What the gallery's stack starts from: Start Here, a collection's fonts, the index of foundries or
+    /// designers, or the fonts added from someone's own files.
     enum Root: Hashable {
         case start
         case collection(FontCollection)
         case makers(Maker.Kind)
+        case myFonts
     }
 
     /// The fonts the gallery shows. Picking one, from the sidebar, a quick action or a search, shows it.
@@ -122,6 +123,8 @@ final class GalleryModel {
     var path: [GalleryPage] = [] {
         didSet { if path != oldValue { remember() } }
     }
+    /// Pages to push once a new root shows (see `show(_:over:)`).
+    @ObservationIgnored var pendingPages: [GalleryPage] = []
     var showsAbout = false
     /// Whether the search field is active, which a search from Siri or Shortcuts sets.
     var isSearchPresented = false
@@ -246,6 +249,32 @@ final class GalleryModel {
         }
     }
 
+    /// My Fonts, with the family's page over it where one is given, as opening a font from another app shows it.
+    func showMyFonts(_ id: String? = nil) {
+        show(id.map { [GalleryPage.personal($0)] } ?? [], over: .myFonts)
+    }
+
+    /// The pages over the root, as a link opens them. A new root resets the split view's stack once its view shows,
+    /// which dropped pages pushed with it, or a moment later, as a hop to the next main-actor turn sometimes was:
+    /// so they wait in `pendingPages` for the gallery to push them once the root's view has appeared.
+    func show(_ pages: [GalleryPage], over root: Root) {
+        showsAbout = false
+        guard root != self.root else {
+            path = pages
+            return
+        }
+        self.root = root
+        path = []
+        pendingPages = pages
+    }
+
+    /// Pushes the pages waiting for the root that has just shown.
+    func pushPendingPages() {
+        guard !pendingPages.isEmpty else { return }
+        path = pendingPages
+        pendingPages = []
+    }
+
     /// Searches every font for `term`, from the gallery itself, as a search from Siri or Shortcuts does.
     func search(_ term: String) {
         showsAbout = false
@@ -327,9 +356,10 @@ final class GalleryModel {
     }
 }
 
-/// A page pushed over the gallery: an article, a font's, or a foundry's or designer's.
+/// A page pushed over the gallery: an article, a font's, a foundry's or designer's, or a personal family's, by ID.
 enum GalleryPage: Hashable {
     case article(Article)
     case item(GalleryItem)
     case maker(Maker)
+    case personal(String)
 }

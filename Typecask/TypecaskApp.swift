@@ -6,6 +6,7 @@ struct TypecaskApp: App {
     @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var installer: FontInstaller
     @State private var model: GalleryModel
+    @State private var personalFonts = PersonalFonts()
     @Environment(\.scenePhase) private var scenePhase
 
     /// Registers the installer and the gallery for shortcuts here, the first code to run on every launch:
@@ -22,9 +23,16 @@ struct TypecaskApp: App {
         QuickActions.update()
     }
 
-    /// Shows the font or article a link names; any other link just brings the app up as it was.
+    /// Shows the font or article a link names; any other link just brings the app up as it was. A file is a font
+    /// or a zip archive of them, opened in Typecask from another app, which goes in My Fonts.
     private func open(_ url: URL) {
-        if let cask = DeepLink.cask(for: url, in: model.catalog) {
+        if url.isFileURL {
+            Task {
+                // Opened in place, so My Fonts copies it rather than moving it.
+                let report = await personalFonts.add([url])
+                model.showMyFonts(report.added.count == 1 ? report.added.first : nil)
+            }
+        } else if let cask = DeepLink.cask(for: url, in: model.catalog) {
             model.show(cask)
         } else if let start = DeepLink.start(for: url, in: model.articles) {
             model.showStart(start)
@@ -34,7 +42,19 @@ struct TypecaskApp: App {
     var body: some Scene {
         WindowGroup {
             GalleryView(model: model)
+                .importReport()
                 .environment(installer)
+                .environment(personalFonts)
+                .task {
+                    await personalFonts.refresh()
+                    #if DEBUG
+                    // Fonts to add at launch, for the UI tests, which can't drive the document picker: paths
+                    // separated by colons.
+                    if let paths = ProcessInfo.processInfo.environment["TYPECASK_ADD_FONTS"] {
+                        await personalFonts.add(paths.split(separator: ":").map { URL(filePath: String($0)) })
+                    }
+                    #endif
+                }
                 .task(priority: .background) { await FontSpotlight.update() }
                 .onOpenURL { open($0) }
                 // typecask.app's pages, should they become universal links.
@@ -50,6 +70,8 @@ struct TypecaskApp: App {
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 Task { await installer.refresh(Catalog.bundled.casks) }
+                // As after installing a family's profile in Settings.
+                personalFonts.refreshInstalled()
             }
         }
     }

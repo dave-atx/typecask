@@ -106,9 +106,24 @@ final class TryOutLoader {
                                hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
     }
 
+    /// A family added from someone's own files, drawn from those files.
+    func load(_ family: PersonalFamily, sample: String) async {
+        guard !started else { return }
+        started = true
+        guard let prepared = await Self.prepare(.urls(family.files), sample: sample, glyphs: false),
+              !prepared.faces.isEmpty else {
+            phase = .failed(String(localized: "This font's styles couldn't be read."))
+            return
+        }
+        phase = .loaded(Loaded(faces: prepared.faces, text: prepared.text.text,
+                               hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
+    }
+
     nonisolated private enum Source: @unchecked Sendable {
         /// The font files themselves.
         case files([Data])
+        /// Font files the app keeps, which Core Text reads as it draws.
+        case urls([URL])
         /// Installed fonts, which the system keeps where the app can't read the files, but can draw.
         case installed([CTFontDescriptor])
     }
@@ -135,6 +150,8 @@ final class TryOutLoader {
         let descriptors: [CTFontDescriptor] = switch source {
         case .files(let files):
             files.flatMap { CTFontManagerCreateFontDescriptorsFromData($0 as CFData) as? [CTFontDescriptor] ?? [] }
+        case .urls(let urls):
+            urls.flatMap { CTFontManagerCreateFontDescriptorsFromURL($0 as CFURL) as? [CTFontDescriptor] ?? [] }
         case .installed(let descriptors):
             descriptors
         }

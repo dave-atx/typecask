@@ -1,0 +1,5 @@
+{{- /*
+  What's between {{% since "1.2" %}} and {{% /since %}}, only once the App Store's version of the app is at
+  least that one: the site shows the released app, not main's.
+*/ -}}
+{{- if partial "released.html" (.Get 0) }}{{ .Inner }}{{ end -}}
