@@ -114,8 +114,8 @@ scripts/screenshots.sh
 ```
 
 It runs `TypecaskUITests/SiteScreenshots` on an iPhone 18 Pro and an iPad Pro 13-inch (M5) at once,
-in dark appearance with the status bar at 9:41, from a copy of the project without
-`Fonts.xcassets`, and takes about five minutes. Each test drives the app to one screen and attaches
+in dark appearance with the status bar at 9:41, from a copy of the project whose debug fonts are the
+detail page's cask's alone, so its full specimen loads, and takes about five minutes. Each test drives the app to one screen and attaches
 it under the name the page uses:
 
 - `iphone-samples`: All Fonts by Trending, as sample lines, scrolled to start at the first

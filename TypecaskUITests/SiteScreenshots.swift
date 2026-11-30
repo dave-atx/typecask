@@ -42,6 +42,10 @@ final class SiteScreenshots: XCTestCase {
         try requireIdiom(.phone)
         let app = launch()
         open(detailToken, in: app)
+        // The page loads the full specimen as it opens; wait for it rather than snap its download.
+        let style = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenStyle.'")).firstMatch
+        XCTAssertTrue(style.waitForExistence(timeout: 60), "the full specimen didn't load")
         snap("iphone-detail")
     }
 
