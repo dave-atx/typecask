@@ -67,3 +67,49 @@ struct SectionIndex: View {
         .accessibilityIdentifier("sectionIndex")
     }
 }
+
+/// Where a font's page has scrolled to, and where its sections start in it, for the index beside it. A plain class,
+/// not state SwiftUI watches: it changes on every frame of a scroll, and as state it rebuilt the page as it moved.
+final class PageGeometry {
+    struct Scroll: Equatable {
+        /// The scroll view's content offset.
+        var offset: CGFloat = 0
+        /// The height of what covers the top of the page, the navigation bar.
+        var top: CGFloat = 0
+        /// The furthest a scroll position goes, with the end of the page at the bottom.
+        var end: CGFloat = 0
+    }
+
+    /// The page's content, which section starts are measured in.
+    static let space = "page"
+    var scroll = Scroll()
+    /// Where each section starts, from the top of the page's content.
+    var starts: [PageSection: CGFloat] = [:]
+    /// The section the index last jumped to, which it marks until the page is scrolled by hand.
+    var jumpedTo: PageSection?
+
+    enum Target {
+        /// The section's start is at the top already.
+        case there
+        /// The scroll position that puts it there.
+        case offset(CGFloat)
+        /// It hasn't reported where it is yet.
+        case unknown
+    }
+
+    /// Where to scroll to put the section's start at the top, as far as the page goes for one near the end.
+    func target(for section: PageSection) -> Target {
+        guard let start = starts[section] else { return .unknown }
+        // A scroll position starts under the navigation bar; the content offset is the scroll view's own.
+        let target = min(start, scroll.end)
+        return abs(target - scroll.top - scroll.offset) < 1 ? .there : .offset(target)
+    }
+
+    /// The section to mark, or nil to leave the mark alone, as after a jump: the last whose start is above a line
+    /// near the top, or the first.
+    func current(in sections: [PageSection]) -> PageSection? {
+        guard jumpedTo == nil else { return nil }
+        let line = scroll.offset + scroll.top + 40
+        return sections.last { (starts[$0] ?? .infinity) <= line } ?? sections.first
+    }
+}

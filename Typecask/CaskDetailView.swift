@@ -22,8 +22,11 @@ struct CaskDetailView: View {
     /// Whether the full specimen was asked for, so VoiceOver hears when it's ready and the page goes to it; most
     /// load unasked.
     @State private var announcesSpecimen = false
-    /// The sections whose start has scrolled up to near the top, for the index to mark the one in view.
-    @State private var reached: Set<PageSection> = []
+    /// Where the page has scrolled to and where its sections start (see `PageGeometry`).
+    @State private var geometry = PageGeometry()
+    /// The section the index marks as in view, set only when it changes.
+    @State private var currentSection: PageSection?
+    @State private var position = ScrollPosition()
     /// The page's width, index included, which decides whether there's room for the index.
     @State private var width: CGFloat = 0
     private var size = SpecimenSize()
@@ -41,7 +44,7 @@ struct CaskDetailView: View {
                 // narrower page keeps its width, since the character grid and passages need it more.
                 if width >= 760 {
                     SectionIndex(sections: sections, current: currentSection) { section in
-                        withAnimation { proxy.scrollTo(section, anchor: .top) }
+                        jump(to: section, with: proxy)
                     }
                 }
             }
@@ -101,8 +104,9 @@ struct CaskDetailView: View {
 
     private var page: some View {
         ScrollView {
-            // Lazy for the character grid's pinned header (see SpecimenCharacters).
-            LazyVStack(alignment: .leading, spacing: 32, pinnedViews: .sectionHeaders) {
+            // No spacing of its own: the section markers carry the gaps. Not lazy, so On This Page knows where
+            // every section is (see SpecimenCharacters).
+            VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 20) {
                     SpecimenMasthead(cask: cask, catalog: catalog)
                     CaskActions(cask: cask, fullSpecimen: fullSpecimenAction)
@@ -118,17 +122,25 @@ struct CaskDetailView: View {
                 if let specimen {
                     anchor(.styles)
                     SpecimenStyles(specimen: specimen, sample: sample, ligatures: ligatures)
-                    anchor(.features)
-                    SpecimenFeatures(specimen: specimen)
-                    anchor(.setting)
-                    SpecimenSetting(specimen: specimen, ligatures: ligatures)
+                    // Each only where the face has it, or its marker's gaps would double up.
+                    if specimen.hasFeatures {
+                        anchor(.features)
+                        SpecimenFeatures(specimen: specimen)
+                    }
+                    if specimen.hasSetting {
+                        anchor(.setting)
+                        SpecimenSetting(specimen: specimen, ligatures: ligatures)
+                    }
                     anchor(.characters)
                     SpecimenCharacters(specimen: specimen)
-                    anchor(.languages)
-                    SpecimenLanguages(specimen: specimen)
+                    if specimen.hasLanguages {
+                        anchor(.languages)
+                        SpecimenLanguages(specimen: specimen)
+                    }
                 } else if loader != nil {
                     // Its download's progress, or why it failed, once asked for from the actions row.
                     FullSpecimenPrompt(cask: cask, loader: loader) { showFullSpecimen() }
+                        .padding(.top, SpecimenGap.height)
                 }
                 if let description = cask.description {
                     anchor(.about)
@@ -148,24 +160,63 @@ struct CaskDetailView: View {
                 }
             }
             .padding()
+            .coordinateSpace(.named(PageGeometry.space))
+        }
+        .scrollPosition($position)
+        .onScrollGeometryChange(for: PageGeometry.Scroll.self) { scroll in
+            PageGeometry.Scroll(offset: scroll.contentOffset.y, top: scroll.contentInsets.top,
+                                end: scroll.contentSize.height + scroll.contentInsets.bottom
+                                    - scroll.containerSize.height + scroll.contentInsets.top)
+        } action: { _, scroll in
+            geometry.scroll = scroll
+            markCurrentSection()
+        }
+        // Scrolling by hand ends the index's mark on the section jumped to.
+        .onScrollPhaseChange { _, phase in
+            if phase == .interacting {
+                geometry.jumpedTo = nil
+                markCurrentSection()
+            }
         }
     }
 
-    /// Where a section starts, for the index to scroll to and to tell which section is in view. A view of its own
-    /// rather than a modifier on the section, which would break the character grid's pinned header.
-    /// Its identity is its outermost modifier, which is where the lazy stack looks for it: under another, the
-    /// index's jumps found nothing. It reports only when the section crosses the top, not on every frame of a scroll,
-    /// which rebuilt the page as it moved and threw the scroll back from the character grid.
+    /// Scrolls to the section's start, at once, or not at all if it's there already, as far as the page goes for
+    /// one near the end. Not animated: the index is for getting about a long page quickly. The index marks the
+    /// section until the page is scrolled by hand, not whatever passes under its line on the way, nor an earlier
+    /// section for one near the end, which can't come up to the top.
+    private func jump(to section: PageSection, with proxy: ScrollViewProxy) {
+        geometry.jumpedTo = section
+        if currentSection != section {
+            currentSection = section
+        }
+        switch geometry.target(for: section) {
+        case .there:
+            break
+        case .offset(let target):
+            position.scrollTo(y: target)
+        case .unknown:
+            // Not measured yet: the page lays it out where it is, so it can find it.
+            proxy.scrollTo(section, anchor: .top)
+        }
+    }
+
+    private func markCurrentSection() {
+        guard let current = geometry.current(in: sections), current != currentSection else {
+            return
+        }
+        currentSection = current
+    }
+
+    /// Where a section starts, for the index to scroll to and to tell which section is in view, which it records in
+    /// `geometry`, with the gaps between sections either side of it.
     private func anchor(_ section: PageSection) -> some View {
         Color.clear
             .frame(height: 0)
-            .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).minY <= 120 } action: { passed in
-                if passed {
-                    reached.insert(section)
-                } else {
-                    reached.remove(section)
-                }
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(PageGeometry.space)).minY } action: { start in
+                geometry.starts[section] = start
+                markCurrentSection()
             }
+            .padding(.vertical, SpecimenGap.height)
             .id(section)
     }
 
@@ -174,14 +225,14 @@ struct CaskDetailView: View {
         var sections: [PageSection] = catalog.nerdVersions[cask.token] == nil ? [] : [.nerdFont]
         if let specimen {
             sections.append(.styles)
-            if !specimen.features.isEmpty {
+            if specimen.hasFeatures {
                 sections.append(.features)
             }
-            if TryOutText.draws(SpecimenSetting.paragraphs.joined(), specimen.covered) {
+            if specimen.hasSetting {
                 sections.append(.setting)
             }
             sections.append(.characters)
-            if !specimen.languages.isEmpty {
+            if specimen.hasLanguages {
                 sections.append(.languages)
             }
         }
@@ -189,11 +240,6 @@ struct CaskDetailView: View {
             sections.append(.about)
         }
         return sections + [.license]
-    }
-
-    /// The last section whose start has scrolled to near the top, or the first while none has.
-    private var currentSection: PageSection? {
-        sections.last { reached.contains($0) } ?? sections.first
     }
 
     /// Casks this size or smaller, nineteen in twenty, download their full specimen as their page opens.

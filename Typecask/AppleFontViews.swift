@@ -107,8 +107,8 @@ struct AppleFontDetailView: View {
 
     var body: some View {
         ScrollView {
-            // Lazy for the character grid's pinned header (see SpecimenCharacters).
-            LazyVStack(alignment: .leading, spacing: 32, pinnedViews: .sectionHeaders) {
+            // No spacing of its own: the gaps are views (see SpecimenGap).
+            VStack(alignment: .leading, spacing: 0) {
                 VStack(alignment: .leading, spacing: 24) {
                     AppleFontSpecimen(family: family, sampleText: sampleText, kind: .row, lineLimit: nil)
                         .opensTryOut(TryOutStart(source: "sample"),
@@ -131,11 +131,23 @@ struct AppleFontDetailView: View {
                 }
                 if case .loaded(let loaded) = loader.phase {
                     let specimen = loaded.specimen
+                    SpecimenGap()
                     SpecimenStyles(specimen: specimen, sample: sample, ligatures: true)
-                    SpecimenFeatures(specimen: specimen)
-                    SpecimenSetting(specimen: specimen, ligatures: true)
+                    // Each only where the face has it, or the gaps would double up.
+                    if specimen.hasFeatures {
+                        SpecimenGap()
+                        SpecimenFeatures(specimen: specimen)
+                    }
+                    if specimen.hasSetting {
+                        SpecimenGap()
+                        SpecimenSetting(specimen: specimen, ligatures: true)
+                    }
+                    SpecimenGap()
                     SpecimenCharacters(specimen: specimen)
-                    SpecimenLanguages(specimen: specimen)
+                    if specimen.hasLanguages {
+                        SpecimenGap()
+                        SpecimenLanguages(specimen: specimen)
+                    }
                 }
             }
             .padding()
