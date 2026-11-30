@@ -105,9 +105,13 @@ inside an iOS app.
 
 ## Screenshots
 
-The home page's pictures of the app are real screenshots, in `site/assets/screens/`, and Hugo serves
-them as WebP at 1x and 2x through `layouts/_partials/screenshot.html`. They're checked in, since the
-site builds on Linux, where there's no simulator. To retake them:
+The home page's pictures of the app are real screenshots, in `site/assets/screens/VERSION/`, and Hugo
+serves them as WebP at 1x and 2x through `layouts/_partials/screenshot.html`. They're checked in, since
+the site builds on Linux, where there's no simulator. There's a set per app version, and the site shows
+the newest the App Store's version has reached, like anything else gated on the version, so new
+screenshots can merge before their release; a preview built against a `testflight-N` tag shows its
+version's. Delete a set once the App Store is past it. To retake them for the project's
+`MARKETING_VERSION`:
 
 ```sh
 scripts/screenshots.sh

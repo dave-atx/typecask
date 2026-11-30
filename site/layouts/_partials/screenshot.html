@@ -1,9 +1,34 @@
 {{- /*
-  A screenshot of the app, from assets/screens/, which scripts/screenshots.sh writes. Takes the
-  screenshot's name, the width it's shown at in CSS pixels, its alt text, and eager to load it with
-  the page rather than as it nears the viewport. Served as WebP at 1x and 2x.
+  A screenshot of the app, from assets/screens/VERSION/, where scripts/screenshots.sh writes the app's
+  version's. Takes the screenshot's name, the width it's shown at in CSS pixels, its alt text, and eager
+  to load it with the page rather than as it nears the viewport. Served as WebP at 1x and 2x.
+
+  The set shown is the newest the App Store's version has reached (released.html), so a version's
+  screenshots wait for its release, as the rest of its content does; before any has, the oldest.
 */ -}}
-{{- $img := resources.Get (printf "screens/%s.png" .name) -}}
+{{- $sets := slice -}}
+{{- range resources.Match "screens/*/*.png" -}}
+  {{- $sets = $sets | append (path.Base (path.Dir .Name)) -}}
+{{- end -}}
+{{- /* Numerically, part by part, as released.html compares: 1.10 comes after 1.9. */ -}}
+{{- $keyed := slice -}}
+{{- range $version := uniq $sets -}}
+  {{- $key := "" -}}
+  {{- range split $version "." -}}
+    {{- $key = printf "%s%06d" $key (int .) -}}
+  {{- end -}}
+  {{- $keyed = $keyed | append (dict "key" $key "version" $version) -}}
+{{- end -}}
+{{- $set := "" -}}
+{{- range $index, $entry := sort $keyed "key" -}}
+  {{- if or (eq $index 0) (partial "released.html" $entry.version) -}}
+    {{- $set = $entry.version -}}
+  {{- end -}}
+{{- end -}}
+{{- $img := resources.Get (printf "screens/%s/%s.png" $set .name) -}}
+{{- if not $img -}}
+  {{- errorf "screenshot.html: no screens/%s/%s.png" $set .name -}}
+{{- end -}}
 {{- $one := $img.Resize (printf "%dx webp q85" .width) -}}
 {{- $two := $img.Resize (printf "%dx webp q85" (int (math.Min (mul .width 2) $img.Width))) -}}
 <img src="{{ $one.RelPermalink }}" srcset="{{ $one.RelPermalink }} 1x, {{ $two.RelPermalink }} 2x"

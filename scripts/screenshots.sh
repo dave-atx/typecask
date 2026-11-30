@@ -1,6 +1,6 @@
 #!/bin/sh
-# Takes the app screenshots typecask.app shows and writes them to site/assets/screens/, or, with
-# app-store, the images App Store Connect takes.
+# Takes the app screenshots typecask.app shows and writes them to site/assets/screens/VERSION/, for
+# the project's MARKETING_VERSION, or, with app-store, the images App Store Connect takes.
 #
 #   scripts/screenshots.sh                    the site's, scaled to fit 2000 pixels
 #   scripts/screenshots.sh app-store          full size from an iPhone, a 13-inch iPad and an iPhone
@@ -15,7 +15,8 @@
 # app.
 #
 # The site's screenshots are checked in, because the site builds on Linux, where there's no
-# simulator. Rerun this when the app's look changes, then check the result with hugo server. Set
+# simulator. Rerun this when the app's look changes, then check the result with hugo server; the
+# site shows a version's set once the App Store has that version. Set
 # TYPECASK_SCREENSHOT_PHONE or TYPECASK_SCREENSHOT_PAD to use other simulators.
 #
 # The store's are not: AppStoreScreenshots/ is gitignored and uploaded by hand, a folder per
@@ -33,7 +34,9 @@ case $mode in
 site)
     phone=${TYPECASK_SCREENSHOT_PHONE:-iPhone 18 Pro}
     duo=""
-    out=site/assets/screens
+    # A set per app version: the site shows the newest the App Store has (_partials/screenshot.html).
+    version=$(sed -n 's/.*"MARKETING_VERSION": "\([^"]*\)".*/\1/p' Typecask.xcodeproj/project.xcproj | head -1)
+    out=site/assets/screens/$version
     ;;
 app-store | app-store-render)
     # The shots sit inside a device frame in every iPhone image, so the Pro Max's serve both the
