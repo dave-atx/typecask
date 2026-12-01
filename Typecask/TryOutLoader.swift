@@ -89,14 +89,12 @@ final class TryOutLoader {
                                hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
     }
 
-    /// A family built into iOS, whose faces are on the device already. Never one from Settings' More Fonts: resolving
-    /// one of those through Core Text downloads it.
+    /// One of Apple's families whose faces are on the device: built in, or installed from Settings' More Fonts. One
+    /// from More Fonts that isn't installed loads nothing, since resolving it through Core Text would download it.
     func load(_ family: AppleFontFamily, sample: String) async {
-        guard !started, family.builtIn else { return }
+        let descriptors = family.facesOnDevice()
+        guard !started, !descriptors.isEmpty else { return }
         started = true
-        let query = CTFontDescriptorCreateWithAttributes([kCTFontFamilyNameAttribute: family.name] as CFDictionary)
-        let mandatory = Set([kCTFontFamilyNameAttribute as String]) as CFSet
-        let descriptors = CTFontDescriptorCreateMatchingFontDescriptors(query, mandatory) as? [CTFontDescriptor] ?? []
         guard let prepared = await Self.prepare(.installed(descriptors), sample: sample, glyphs: false),
               !prepared.faces.isEmpty else {
             phase = .failed(String(localized: "This font's styles couldn't be read."))

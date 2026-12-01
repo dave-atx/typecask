@@ -199,6 +199,21 @@ final class SpecimenTests: XCTestCase {
         keep(app.screenshot(), named: "baskerville-try-it-out")
     }
 
+    /// A family from Settings' More Fonts has a full specimen too once it's installed, and says so. It installs from
+    /// Settings, as someone would: a download through Core Text here is the test runner's alone, and the app never
+    /// sees it. Installed fonts outlive the app, so this leaves Apple Chancery installed.
+    @MainActor
+    func testInstalledAppleFamilyHasASpecimen() throws {
+        try installFromSettings("Apple Chancery")
+        let app = XCUIApplication.typecask()
+        app.launch()
+        app.openCask("Apple Chancery")
+        XCTAssertTrue(app.staticTexts["section.styles"].waitForExistence(timeout: 15), "no full specimen")
+        XCTAssertTrue(app.staticTexts["Installed"].exists, "doesn't say it's installed")
+        XCTAssertTrue(app.buttons["tryItOut"].firstMatch.exists, "no Try It Out")
+        keep(app.screenshot(), named: "apple-chancery")
+    }
+
     /// Opens the cask's page, asking for its full specimen if it doesn't load unasked, and waits for its styles.
     @MainActor
     private func openFullSpecimen(_ token: String) -> XCUIApplication {
@@ -255,5 +270,31 @@ final class SpecimenTests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+extension SpecimenTests {
+    /// Installs one of Settings' More Fonts from Settings › General › Fonts › More Fonts, unless it's there already.
+    @MainActor
+    func installFromSettings(_ family: String) throws {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.terminate()
+        settings.launch()
+        // Settings opens where it was left, so each step is skipped once the list it leads to is showing.
+        let row = settings.cells.containing(.staticText, identifier: family).firstMatch
+        for step in ["General", "Fonts", "More Fonts"] where !row.waitForExistence(timeout: 2) {
+            let item = settings.staticTexts[step].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 10), "no \(step) in Settings")
+            item.tap()
+        }
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "\(family) isn't in More Fonts")
+        let download = row.buttons["Download"]
+        if download.exists {
+            download.tap()
+            // An installed family's row has a disclosure arrow in place of its download button.
+            let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: download)
+            wait(for: [gone], timeout: 120)
+        }
+        settings.terminate()
     }
 }

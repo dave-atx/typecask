@@ -94,16 +94,26 @@ private struct AppleFontSource: View {
     }
 }
 
-/// An Apple family's page. A built-in family's faces are on the device, so its page has the full specimen a cask's
-/// has, its styles, features, setting, characters and languages, and opens Try It Out from any of them. A
-/// downloadable family's has only its preview, since resolving one through Core Text would download it.
+/// An Apple family's page. Where the family's faces are on the device, built in or installed from Settings, its page
+/// has the full specimen a cask's has, its styles, features, setting, characters and languages, and opens Try It
+/// Out from any of them. A downloadable family that isn't installed has only its preview, since resolving it through
+/// Core Text would download it.
 struct AppleFontDetailView: View {
     let family: AppleFontFamily
     let sampleText: String
     @State private var loader = TryOutLoader()
     /// Try It Out, while it's open, and what it opened to.
     @State private var tryOut: TryOutStart?
+    /// Whether the family's faces are on the device: always for a built-in family, and for a downloadable one once
+    /// it's installed from Settings, which can happen while the page is closed.
+    @State private var onDevice: Bool
     @Namespace private var tryOutNamespace
+
+    init(family: AppleFontFamily, sampleText: String) {
+        self.family = family
+        self.sampleText = sampleText
+        _onDevice = State(initialValue: family.builtIn)
+    }
 
     var body: some View {
         ScrollView {
@@ -113,8 +123,8 @@ struct AppleFontDetailView: View {
                     AppleFontSpecimen(family: family, sampleText: sampleText, kind: .row, lineLimit: nil)
                         .opensTryOut(TryOutStart(source: "sample"),
                                      hint: Text("Opens Try It Out, to type in this font."))
-                    AppleFontStatus(builtIn: family.builtIn)
-                    if family.builtIn {
+                    AppleFontStatus(builtIn: family.builtIn, installed: onDevice)
+                    if onDevice {
                         Button("Try It Out", systemImage: "character.cursor.ibeam") {
                             tryOut = TryOutStart(source: "button")
                         }
@@ -154,7 +164,7 @@ struct AppleFontDetailView: View {
         }
         .navigationTitle(family.name)
         .navigationBarTitleDisplayMode(.inline)
-        .environment(\.tryOut, family.builtIn ? TryOutOpener(token: "apple/\(family.name)", namespace: tryOutNamespace,
+        .environment(\.tryOut, onDevice ? TryOutOpener(token: "apple/\(family.name)", namespace: tryOutNamespace,
                                                              open: { tryOut = $0 }) : nil)
         .sheet(item: $tryOut) { start in
             TryItOutView(fonts: .apple(family), loader: loader, start: start)
@@ -163,19 +173,20 @@ struct AppleFontDetailView: View {
                 .navigationTransition(.zoom(sourceID: start.source, in: tryOutNamespace))
         }
         .task {
-            if family.builtIn {
-                await loader.load(family, sample: sample)
-            }
+            onDevice = family.builtIn || !family.facesOnDevice().isEmpty
+            await loader.load(family, sample: sample)
         }
     }
 
     private var sample: String { family.sample ?? sampleText }
 }
 
-/// What someone can do with an Apple family: nothing for a built-in one, which every app already has,
-/// and install a downloadable one from Settings, the only place that installs these for every app.
+/// What someone can do with an Apple family: nothing for a built-in one, which every app already has, or one
+/// installed from Settings, and install a downloadable one from Settings, the only place that installs these for
+/// every app.
 private struct AppleFontStatus: View {
     let builtIn: Bool
+    let installed: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -189,6 +200,17 @@ private struct AppleFontStatus: View {
                 }
                 .font(.headline)
                 Text("Every app can already use this font.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } else if installed {
+                Label {
+                    Text("Installed")
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Color(.installedBadge))
+                }
+                .font(.headline)
+                Text("Installed from Settings, so every app can use this font.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } else {

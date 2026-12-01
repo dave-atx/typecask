@@ -44,6 +44,52 @@ struct AppleFontFamily: Decodable, Identifiable, Hashable {
         case card
         case row
     }
+
+    /// The family's faces this device has, which Core Text draws without downloading anything: all of a built-in
+    /// family's, and a downloadable family's once it's installed from Settings › General › Fonts › More Fonts.
+    /// Listing the faces and reading whether each is downloaded downloads nothing; drawing one that isn't would.
+    func facesOnDevice() -> [CTFontDescriptor] {
+        let query = CTFontDescriptorCreateWithAttributes([kCTFontFamilyNameAttribute: name] as CFDictionary)
+        let mandatory = Set([kCTFontFamilyNameAttribute as String]) as CFSet
+        let faces = CTFontDescriptorCreateMatchingFontDescriptors(query, mandatory) as? [CTFontDescriptor] ?? []
+        // PROBE
+        for face in faces {
+            NSLog("PROBE %@ %@ downloaded=%@ downloadable=%@ url=%@", name,
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontNameAttribute)),
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontDownloadedAttribute)),
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontDownloadableAttribute)),
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontURLAttribute)))
+        }
+        let dq = CTFontDescriptorCreateWithAttributes([kCTFontFamilyNameAttribute: name, kCTFontDownloadableAttribute: true] as CFDictionary)
+        let dfaces = CTFontDescriptorCreateMatchingFontDescriptors(dq, Set([kCTFontFamilyNameAttribute as String]) as CFSet) as? [CTFontDescriptor] ?? []
+        for face in dfaces {
+            NSLog("PROBE downloadable-query %@ %@ downloaded=%@ url=%@", name,
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontNameAttribute)),
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontDownloadedAttribute)),
+                  String(describing: CTFontDescriptorCopyAttribute(face, kCTFontURLAttribute)))
+        }
+        NSLog("PROBE downloadable-query %@ count=%d", name, dfaces.count)
+        let registered = CTFontManagerCopyRegisteredFontDescriptors(.persistent, true) as? [CTFontDescriptor] ?? []
+        NSLog("PROBE registered persistent count=%d chancery=%d", registered.count, registered.filter { (CTFontDescriptorCopyAttribute($0, kCTFontFamilyNameAttribute) as? String) == name }.count)
+        let want = [CTFontDescriptorCreateWithAttributes([kCTFontFamilyNameAttribute: name] as CFDictionary)] as CFArray
+        CTFontManagerRequestFonts(want) { unresolved in
+            let after = CTFontCreateWithName(previewFace as CFString, 12, nil)
+            NSLog("PROBE request unresolved=%d after=%@", CFArrayGetCount(unresolved), CTFontCopyPostScriptName(after) as String)
+        }
+        for probe in ["Apple-Chancery", "AndaleMono"] {
+            let ds = [CTFontDescriptorCreateWithAttributes([kCTFontNameAttribute: probe] as CFDictionary)] as CFArray
+            let started = CTFontDescriptorMatchFontDescriptorsWithProgressHandler(ds, nil) { @Sendable state, _ in
+                NSLog("PROBE match %@ state=%d", probe, state.rawValue)
+                return state != .willBeginDownloading
+            }
+            NSLog("PROBE match %@ started=%d", probe, started ? 1 : 0)
+        }
+        let byName = CTFontCreateWithName(previewFace as CFString, 12, nil)
+        NSLog("PROBE %@ count=%d byName=%@ url=%@", name, faces.count, CTFontCopyPostScriptName(byName) as String,
+              String(describing: CTFontCopyAttribute(byName, kCTFontURLAttribute)))
+        guard !builtIn else { return faces }
+        return faces.filter { (CTFontDescriptorCopyAttribute($0, kCTFontDownloadedAttribute) as? Bool) == true }
+    }
 }
 
 /// An entry in the gallery: a cask, or one of Apple's families, which sort and filter alongside the casks.
