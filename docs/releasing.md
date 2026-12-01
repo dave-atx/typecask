@@ -118,7 +118,9 @@ plus `header.png` (3840 x 1646) and `search-results.png` (3840 x 2560) for the p
 search results. App Store Connect refuses an image in a slot that wants other dimensions.
 
 The Duo runs twice: folded, onto the outer display, then unfolded with `idb hinge 180`, since neither
-`simctl` nor XCTest can set the hinge. So `app-store` needs idb. Unfolded, the app lays out like an iPad,
+`simctl` nor XCTest can set the hinge. So `app-store` needs idb. Where there's no Duo simulator and the
+runtime can't make one, as iOS 27.2's can't, it says so and draws the Duo's images from the shots already in
+`raw/`. Unfolded, the app lays out like an iPad,
 sidebar and gallery, in landscape.
 
 Each image is a page in `scripts/app-store/`, drawn by headless Google Chrome at its CSS size times a scale,

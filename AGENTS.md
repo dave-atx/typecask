@@ -149,4 +149,4 @@ scripts/descriptions.py check
   test run, and folding it back leaves the outer display black until a reboot. Unfolded, `XCUIScreen.main`
   is still the outer display and synthesized drags don't reach the inner one.
 - The iOS 27.2 simulator runtime (24B8117) lists the iPhone Duo as unsupported, so `simctl create` fails
-  for it and `screenshots.sh app-store` can't retake the Duo's shots until a runtime supports it again.
+  for it. `screenshots.sh app-store` then reuses the Duo's old shots until a runtime supports it again.

@@ -80,8 +80,8 @@ render_store() {
         echo "screenshots.sh: the App Store images need Google Chrome in /Applications." >&2
         exit 1
     fi
-    for shot in iphone-samples iphone-detail ipad-gallery duo-outer-samples duo-outer-detail \
-        duo-inner-samples duo-inner-detail; do
+    for shot in iphone-samples iphone-detail iphone-specimen iphone-article ipad-gallery ipad-specimen \
+        duo-outer-samples duo-outer-detail duo-inner-samples duo-inner-detail; do
         if [ ! -f "$out/$shot.png" ]; then
             echo "screenshots.sh: no $out/$shot.png; run scripts/screenshots.sh app-store." >&2
             exit 1
@@ -108,15 +108,22 @@ render_store() {
         echo "screenshots.sh: wrote $png"
     done << 'EOF'
 iphone-large/1-free iphone-1-free 440 956 3 1
-iphone-large/2-preview iphone-2-preview 440 956 3 1
-iphone-large/3-any-app iphone-3-any-app 440 956 3 1
-iphone-large/4-styles iphone-4-styles 440 956 3 1
+iphone-large/2-specimen iphone-2-specimen 440 956 3 1
+iphone-large/3-start-here iphone-3-start-here 440 956 3 1
+iphone-large/4-preview iphone-4-preview 440 956 3 1
+iphone-large/5-any-app iphone-5-any-app 440 956 3 1
+iphone-large/6-styles iphone-6-styles 440 956 3 1
+iphone-large/7-more iphone-7-more 440 956 3 1
 iphone-medium/1-free iphone-1-free 402 874 3 0.913636
-iphone-medium/2-preview iphone-2-preview 402 874 3 0.913636
-iphone-medium/3-any-app iphone-3-any-app 402 874 3 0.913636
-iphone-medium/4-styles iphone-4-styles 402 874 3 0.913636
+iphone-medium/2-specimen iphone-2-specimen 402 874 3 0.913636
+iphone-medium/3-start-here iphone-3-start-here 402 874 3 0.913636
+iphone-medium/4-preview iphone-4-preview 402 874 3 0.913636
+iphone-medium/5-any-app iphone-5-any-app 402 874 3 0.913636
+iphone-medium/6-styles iphone-6-styles 402 874 3 0.913636
+iphone-medium/7-more iphone-7-more 402 874 3 0.913636
 ipad/1-gallery ipad-1-gallery 1376 1032 2 1.50055
-ipad/2-any-app ipad-2-any-app 1376 1032 2 1.50055
+ipad/2-specimen ipad-2-specimen 1376 1032 2 1.50055
+ipad/3-any-app ipad-3-any-app 1376 1032 2 1.50055
 duo-outer/1-free duo-outer-1-free 466 678 3 1
 duo-outer/2-preview duo-outer-2-preview 466 678 3 1
 duo-inner/1-free duo-inner-1-free 951 669 3 1
@@ -151,6 +158,12 @@ prepare "$phone"
 phone_id=$device
 prepare "$pad"
 pad_id=$device
+# A runtime that can't run the Duo, as iOS 27.2's can't, leaves no simulator to take its shots on;
+# the store's Duo images are then drawn from the shots taken before.
+if [ -n "$duo" ] && [ -z "$(udid "$duo")" ] && ! xcrun simctl create "$duo" "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo" > /dev/null 2>&1; then
+    echo "screenshots.sh: no '$duo' simulator, and this runtime can't make one; the Duo's images keep its shots from before." >&2
+    duo=""
+fi
 if [ -n "$duo" ]; then
     if ! command -v idb > /dev/null; then
         echo "screenshots.sh: the iPhone Duo's inner display needs idb, to unfold it." >&2
