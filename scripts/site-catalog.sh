@@ -123,11 +123,12 @@ fi
 
 # release.json is what the footer cites, so a visitor can tell which version of the app the catalog
 # belongs to, and what pages gated on a version (deep links) compare with. The build is the
-# testflight-N tag on the same commit, where there is one. fontsTag names the web fonts on R2 that
-# match these fonts, for Try It Out.
+# testflight-N tag on the same commit, where there is one: a signed tag is listed by its tag object, so
+# match the commit it peels to, its ^{} line. fontsTag names the web fonts on R2 that match these fonts,
+# for Try It Out.
 commit=$(git rev-parse "$tag^{commit}")
 version=$(git show "$tag:Typecask.xcodeproj/project.xcproj" | sed -n 's/.*"MARKETING_VERSION": "\([^"]*\)".*/\1/p' | head -1)
-build=$(git ls-remote --tags --refs origin 'testflight-*' | awk -v commit="$commit" '$1 == commit { sub(".*testflight-", ""); print }' | sort -n | tail -1)
+build=$(git ls-remote --tags origin 'testflight-*' | awk -v commit="$commit" '$1 == commit { sub(".*testflight-", ""); sub("\\^\\{\\}$", ""); print }' | sort -n | tail -1)
 fonts_tag=$(git show "$tag:Typecask/FontsAsset.json" 2> /dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag"])' 2> /dev/null || true)
 cat > site/data/release.json << JSON
 {
