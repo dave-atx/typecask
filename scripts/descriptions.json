@@ -291,6 +291,13 @@
       "https://unifoundry.com/unifont.html"
     ]
   },
+  "font-go": {
+    "description": "Go is a sans-serif typeface family created for the Go Programming Language project and used across its documentation and websites. The fonts were designed to be legible at small sizes and to include a wide range of glyphs, including those needed for Chinese, Japanese, Korean, and other scripts. The source does not name a specific designer or foundry in the provided text.",
+    "sources": [
+      "https://github.com/golang/image",
+      "https://go.dev/blog/go-fonts"
+    ]
+  },
   "font-go-mono": {
     "description": "Go Mono is the fixed-width face of the Go fonts, which the Bigelow & Holmes foundry made for the Go programming language. Where the proportional Go faces are a humanist sans serif, Go Mono is a slab serif, drawn so punctuation is easy to tell apart and operators line up in code. It covers the WGL4 character set in Regular, Italic, Bold, and Bold Italic.",
     "sources": [
@@ -513,6 +520,13 @@
     "description": "Linux Libertine is a libre multilingual font family covering Western Latin, Greek, Cyrillic, Hebrew, and IPA, among many other character sets. Its design includes true small capitals, ligatures such as historic ſi and tz forms, several numeral sets, and marked zeros, along with a short-necked f that avoids collisions with following characters. It also provides optimized superior and inferior glyphs, which are adjusted to match the optical weight of the regular letterforms.",
     "sources": [
       "https://libertine-fonts.org/"
+    ]
+  },
+  "font-lucide": {
+    "description": "Lucide is an icon typeface built from more than 1,600 vector icons intended for digital and non-digital projects, with the aim of helping designers and developers add icons to their work. Its icons follow a strict set of design rules for consistency in style and readability, and they can be customized in color, size, and stroke width. The project is created and maintained by Eric Fennis, with Karsa Rigó and Jakob Guddas also on the team.",
+    "sources": [
+      "https://github.com/lucide-icons/lucide",
+      "https://lucide.dev/"
     ]
   },
   "font-luciole": {
