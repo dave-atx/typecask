@@ -13,7 +13,7 @@ scripts/descriptions.json for review. build-catalog.py reads that file when it a
 
 Without tokens, both work on every cask the catalog ships that the file has no entry for and no other
 step covers: not one built from google/fonts, whose description comes from there, and not a Nerd Font
-cask, which describe_patched() describes from its original. The Monday fonts run drafts this
+cask, which describe_patched() describes from its original. The Sunday fonts run drafts this
 way after its build, and builds again when it drafted any, so a new cask's draft is in the pull request
 that adds it. The file is reviewed by hand, so draft never
 replaces an entry already in it; delete one to redraft it. An entry whose description is null had no

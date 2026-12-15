@@ -23,8 +23,10 @@ on:
         type: boolean
         default: true
   schedule:
-    # Mondays, after Homebrew's weekly analytics and most google/fonts merges have landed.
-    - cron: "0 9 * * 1"
+    # Sundays at 1:17 am Pacific (2:17 in summer; cron is in UTC), when runners should be easier to get: on
+    # Mondays, runs started 7 to 21 hours late, and one never got a macOS runner. Off the hour, when GitHub's
+    # schedule is busiest.
+    - cron: "17 9 * * 0"
 
 permissions:
   contents: read

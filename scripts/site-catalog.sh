@@ -3,7 +3,7 @@
 # reads them, with that version's release notes.
 #
 # The site has to describe the app people can install, not main, nor the newest TestFlight build. A
-# fonts release merges into main every Monday and TestFlight builds go out whenever a testflight-N tag
+# fonts release merges into main most weeks and TestFlight builds go out whenever a testflight-N tag
 # is pushed, but the App Store serves the version Apple last released. So each version submitted for
 # review gets a release-VERSION tag on the commit its build came from, and this asks Apple's lookup API
 # which version is live and builds from that version's tag: new fonts, What's New and anything gated on

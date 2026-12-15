@@ -126,7 +126,7 @@ cask's GitHub README and homepage into `.cache/descriptions/`, minus code, badge
 sections, and `draft` has Claude Haiku summarize, through `claude -p` and Claude Code's sign-in, each into `scripts/descriptions.json`, which is reviewed by
 hand before it's committed. `draft` never replaces an entry already there, and a null description marks a
 cask with no usable English source. The catalog takes a drafted description only where google/fonts has
-none, so it costs no rebuild. The Monday fonts run drafts for any new cask after its build and builds
+none, so it costs no rebuild. The Sunday fonts run drafts for any new cask after its build and builds
 again when it did, so the draft arrives in the fonts pull request for review; it needs the
 `CLAUDE_CODE_OAUTH_TOKEN` secret, from `claude setup-token`, and skips drafting without it. Either way the Checks workflow runs `scripts/descriptions.py check`, which fails
 while a shipped cask has neither a description nor an entry in `scripts/descriptions.json`, and the fonts
@@ -249,7 +249,7 @@ without Xcode hosting them.
 
 Every app build needs the font files in the archive, since On-Demand Resources only hosts what was
 uploaded. They're built once, attached to a GitHub release, and pinned in `Typecask/FontsAsset.json`
-by the **Fonts** workflow (`.github/workflows/fonts.yml`), which runs on Mondays or from the Actions
+by the **Fonts** workflow (`.github/workflows/fonts.yml`), which runs early on Sundays or from the Actions
 tab:
 
 1. **build** (Ubuntu) runs `lock` unless told not to, then `scripts/publish-fonts.sh build` and
