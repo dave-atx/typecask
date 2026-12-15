@@ -291,6 +291,13 @@
       "https://unifoundry.com/unifont.html"
     ]
   },
+  "font-go": {
+    "description": null,
+    "sources": [
+      "https://github.com/golang/image",
+      "https://go.dev/blog/go-fonts"
+    ]
+  },
   "font-go-mono": {
     "description": "Go Mono is the fixed-width face of the Go fonts, which the Bigelow & Holmes foundry made for the Go programming language. Where the proportional Go faces are a humanist sans serif, Go Mono is a slab serif, drawn so punctuation is easy to tell apart and operators line up in code. It covers the WGL4 character set in Regular, Italic, Bold, and Bold Italic.",
     "sources": [
@@ -513,6 +520,13 @@
     "description": "Linux Libertine is a libre multilingual font family covering Western Latin, Greek, Cyrillic, Hebrew, and IPA, among many other character sets. Its design includes true small capitals, ligatures such as historic ſi and tz forms, several numeral sets, and marked zeros, along with a short-necked f that avoids collisions with following characters. It also provides optimized superior and inferior glyphs, which are adjusted to match the optical weight of the regular letterforms.",
     "sources": [
       "https://libertine-fonts.org/"
+    ]
+  },
+  "font-lucide": {
+    "description": "Lucide is an open-source icon library offering over 1600 vector (SVG) icons for use in digital and non-digital projects. It is made by the community, with Eric Fennis as creator and maintainer, and its icons follow a strict set of design rules for consistent style and readability. The icons are lightweight, customizable in color, size, and stroke width, and tree shakable so only the icons used are imported.",
+    "sources": [
+      "https://github.com/lucide-icons/lucide",
+      "https://lucide.dev/"
     ]
   },
   "font-luciole": {
