@@ -20,6 +20,7 @@ final class GalleryModel {
         case popularity
         case trending
         case updated
+        case added
 
         var title: LocalizedStringResource {
             switch self {
@@ -27,6 +28,7 @@ final class GalleryModel {
             case .popularity: "Popularity"
             case .trending: "Trending"
             case .updated: "Recently Updated"
+            case .added: "Recently Added"
             }
         }
     }
@@ -183,12 +185,14 @@ final class GalleryModel {
         }
         scriptSets = sortedItems.map { Set($0.scripts) }
         var orders: [SortOrder: [Int]] = [.name: Array(sortedItems.indices)]
-        for order in [SortOrder.popularity, .trending, .updated] {
-            // A paired card ranks as the better of its two casks, or the more recently updated.
+        for order in [SortOrder.popularity, .trending, .updated, .added] {
+            // A paired card ranks as the better of its two casks, or the more recently updated. It was added when
+            // its plain cask was: a Nerd Font version that came later doesn't make it a new font.
             let ranks = sortedItems.map { item -> Int in
                 guard case .cask(let cask) = item else { return .max }
-                return ([cask] + [catalog.nerdVersions[cask.token]].compactMap(\.self))
-                    .compactMap { Self.rank($0, by: order) }.min() ?? .max
+                let nerdVersion = order == .added ? nil : catalog.nerdVersions[cask.token]
+                return ([cask] + [nerdVersion].compactMap(\.self))
+                    .compactMap { $0.rank(by: order) }.min() ?? .max
             }
             // Stable on the name order, so ties and unranked items stay alphabetical.
             orders[order] = sortedItems.indices.sorted { ranks[$0] < ranks[$1] || (ranks[$0] == ranks[$1] && $0 < $1) }
@@ -206,17 +210,6 @@ final class GalleryModel {
             if !searchText.isEmpty {
                 recompute()
             }
-        }
-    }
-
-    /// Where the cask comes in `order`, lowest first; nil leaves it after those that have one. An update ranks by
-    /// its date, newest first, as the negated number 20261106 reads.
-    private static func rank(_ cask: Cask, by order: SortOrder) -> Int? {
-        switch order {
-        case .popularity: cask.popularity
-        case .trending: cask.trending
-        case .updated: cask.updated.flatMap { Int($0.filter(\.isNumber)) }.map { -$0 }
-        case .name: nil
         }
     }
 
@@ -362,4 +355,22 @@ enum GalleryPage: Hashable {
     case item(GalleryItem)
     case maker(Maker)
     case personal(String)
+}
+
+private extension Cask {
+    /// Where the cask comes in `order`, lowest first; nil leaves it after those that have one. A date ranks
+    /// newest first, as the negated number 20261106 reads.
+    func rank(by order: GalleryModel.SortOrder) -> Int? {
+        switch order {
+        case .popularity: popularity
+        case .trending: trending
+        case .updated: newestFirst(updated)
+        case .added: newestFirst(added)
+        case .name: nil
+        }
+    }
+
+    private func newestFirst(_ date: String?) -> Int? {
+        date.flatMap { Int($0.filter(\.isNumber)) }.map { -$0 }
+    }
 }

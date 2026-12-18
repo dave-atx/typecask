@@ -126,6 +126,8 @@ struct Cask: Decodable, Identifiable, Hashable {
     /// When the cask's source was last published, as an ISO date (2026-11-06): Google's last change to the family,
     /// the GitHub release's date, or the download's. Absent where the source doesn't say.
     let updated: String?
+    /// When the cask joined the catalog, as an ISO date: 1.0's release for the fonts it came with.
+    let added: String?
 
     var id: String { token }
 

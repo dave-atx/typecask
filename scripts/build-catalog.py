@@ -144,6 +144,7 @@ LEFT_OUT_FILES = {
 # or removing one rebuilds that cask alone.
 COMPLETE_FAMILIES = {
     "font-agane",
+    "font-agane-s",
     "font-alegreya",
     "font-alegreya-sans",
     "font-almarai",
@@ -267,8 +268,9 @@ ALWAYS_INCLUDED = [
     "font-raleway",
     "font-sniglet",
     "font-sorts-mill-goudy",
-    # A wayfinding sans in the spirit of Frutiger, which Homebrew has no cask for.
+    # A wayfinding sans in the spirit of Frutiger, and its cut for signs, which Homebrew has no casks for.
     "font-agane",
+    "font-agane-s",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -461,7 +463,7 @@ EXTRA_CASKS = [
     {
         # Never cut as a release, so pinned to the repository's last commit. The zip doesn't say its names are
         # UTF-8, so zipfile reads the accent on Aganè as "╠Ç", on macOS and Linux alike. It carries no license,
-        # so scripts/licenses/casks has the repository's. The zip's other family, Aganè S, is left out.
+        # so scripts/licenses/casks has the repository's. Aganè S, the zip's other family, is the next entry.
         "token": "font-agane",
         "name": ["Aganè"],
         "homepage": "https://github.com/dema89/aganefont",
@@ -471,6 +473,18 @@ EXTRA_CASKS = [
         "artifacts": [
             {"font": [f"OTF/Normal/Agane\u2560\u00c7 {style}.otf"]}
             for style in ("45  light", "55 roman", "65 Bold", "75 Extra Bold")
+        ],
+    },
+    {
+        "token": "font-agane-s",
+        "name": ["Aganè S"],
+        "homepage": "https://github.com/dema89/aganefont",
+        "url": "https://github.com/dema89/aganefont/raw/777d82ed53b3e4a4f63e2b6d0675cbd9fe293549/Agane%20OTF.zip",
+        "version": "1.000",
+        "sha256": "bed240ffd452fbe675a12e3904d5f5c84908f9b0ab2e53f51dac3420f20fae3f",
+        "artifacts": [
+            {"font": [f"OTF/S/Agane\u2560\u00c7 {style} sign.otf"]}
+            for style in ("55 roman", "65 Bold", "75 Extra Bold")
         ],
     },
 ]
@@ -1454,6 +1468,7 @@ def lock(count, google_top):
     }
     report("kept at their locked version: the new download can't be had or doesn't match its hash", held)
     date_entries(entries, previous, google_by_token)
+    date_additions(entries)
     # The rank is the line-up's order, which build keeps when two casks carry the same face. The file is
     # in token order, so a week's new install counts change a line in each entry rather than moving most
     # of them, which made a fonts pull request's diff of the lock tens of thousands of lines.
@@ -1556,6 +1571,18 @@ def date_entries(entries, previous, google_by_token):
         else:
             entry["updated"] = today if "updated" in kept else None
     print(f"dated {len(stale)} casks whose source changed; {dates.count(None)} don't say when")
+
+
+def date_additions(entries):
+    """Gives each entry the catalog ships the `added` date its record has, for the app's Recently Added sort.
+
+    A cask the catalog doesn't have gets none, and build dates it by the lock it's built from. So a cask that's
+    locked for months before its fonts can ship is dated when they do, and one that comes back counts as new.
+    """
+    added = {record["token"]: record.get("added") for record in json.loads(CATALOG.read_text())["casks"]}
+    for entry in entries:
+        if day := added.get(entry["token"]):
+            entry["added"] = day
 
 
 def departure(token, casks_by_token, installs, cutoff, symbols):
@@ -3011,6 +3038,8 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         }
         if entry.get("updated"):
             record["updated"] = entry["updated"]
+        # A cask new to the catalog has no date of its own until the next lock (see date_additions).
+        record["added"] = entry.get("added") or locked["generated"]
         if "sample" in built:
             record["sample"] = built["sample"]
         record |= {"script": built["script"], "scripts": filtered_scripts(built["script"], built["scripts"], token)}

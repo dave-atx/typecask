@@ -56,6 +56,10 @@ Recently Updated sorts by the date each cask's source was published, which `lock
 ([the font pipeline](font-pipeline.md#lock) says where it comes from); the page shows it as Updated. A
 paired card sorts by the newer of its two casks, and casks without a date come last.
 
+Recently Added sorts by the date each cask joined the catalog. The fonts 1.0 came with share its release date,
+so they follow the newer ones by name. A paired card goes by its plain cask's date, since a Nerd Font version
+that came later doesn't make the font new.
+
 ## Links
 
 `typecask://font/TOKEN` opens a font's page, and so does its typecask.app page's URL (`DeepLink`). The token

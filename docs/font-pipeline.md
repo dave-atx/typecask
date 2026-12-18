@@ -65,6 +65,10 @@ looked up only when the source changes and kept otherwise. A source that doesn't
 (about 25 casks), rather than every one of them reading as updated the day the dates began; when one of those
 changes later, the lock that sees it dates it that day.
 
+Each is also dated `added`, for the Recently Added sort, by when it joined the catalog: 1.0's release for the
+fonts that came with it, and otherwise the date of the lock it was first built from. `lock` copies the date from
+`Catalog.json`, so a cask that's locked but can't ship yet has none until it does.
+
 The lock lists casks by token, each with its `rank` in the line-up: Homebrew's casks by installs (ties by token), then
 the Google families by Google's popularity. `build` goes through them by rank, and when two casks carry
 the same face, the higher-ranked one keeps it (Red Hat Display's faces go to `font-red-hat-display`,
@@ -231,7 +235,7 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   files beside it. A download with no license file `build` can find takes one kept by hand in
   `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
   google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  Droid Sans Mono, Luciole, and Aganè.
+  Droid Sans Mono, Luciole, Aganè, and Aganè S.
   `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
   conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
   redistributed.
