@@ -35,6 +35,12 @@
       "https://github.com/dema89/aganefont"
     ]
   },
+  "font-agane-s": {
+    "description": "Aganè S is a version of Danilo De Marco's Aganè made for signs that people read on the move. Its capitals are shorter, and the strokes that rise above and drop below its lowercase letters are drawn to different heights. Like Aganè, it was inspired by Adrian Frutiger's Frutiger and Avenir, and by Bob Noorda's lettering for the Milan Metro.",
+    "sources": [
+      "https://github.com/dema89/aganefont"
+    ]
+  },
   "font-agave": {
     "description": "Agave is a fixed-width outline typeface family designed by type agaric, begun as an educational and experimental project. It aims to bring a geometrically regular and simple style to development environments and terminals. Its variants include a slashed zero and bulged parentheses, available in Regular and Bold weights.",
     "sources": [

@@ -4,5 +4,6 @@
 # since testflight-25
 • Complete families: more than 50 popular families, including IBM Plex Sans, Poppins, Lato, and Fira Sans, now install every style instead of only Regular, Italic, Bold, and Bold Italic.
 • If a font you've installed has gained styles, Typecask offers an update that adds them.
+• Sort by Recently Added to see the newest fonts in the catalog first.
 • Caesar Dressing now shows as installed once you've installed it.
 • {fonts}
