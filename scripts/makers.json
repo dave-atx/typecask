@@ -1,5 +1,5 @@
 {
-  "about": "Who makes the catalog's fonts, for the app's and the site's Foundries and Designers. Google Fonts lists a family's people and foundries together as its designers; a name in foundries is an organization, and any other is a person. aliases folds one maker's spellings into one. casks gives the makers of a cask Google doesn't list, read from its fonts' name tables and checked by hand; scripts/build-catalog.py drafts one for a cask that has neither, and the fonts pull request lists the names it hasn't seen before, for review here.",
+  "about": "Who makes the catalog's fonts, for the app's and the site's Foundries and Designers. Google Fonts lists a family's people and foundries together as its designers; a name in foundries is an organization, and any other is a person. aliases folds one maker's spellings into one. casks gives the makers of a cask Google doesn't list, read from its fonts' name tables and checked by hand; scripts/build-catalog.py drafts one for a cask that has neither, and the fonts pull request lists the names it hasn't seen before, for review here. noto is the rule for the Noto fonts, which Google credits only to itself: every one has its foundries, and one of its designers: whichever the font names, nobody when it names someone else, and otherwise the one whose scripts include the font's, or the first. A Noto cask's own entry under casks comes before the rule.",
   "foundries": [
     "42dot",
     "Accademia di Belle Arti di Urbino",
@@ -200,6 +200,58 @@
     "Universidad Nacional de Colombia (UNAL)": "Universidad Nacional de Colombia",
     "Woowahan brothers": "Woowahan Brothers",
     "YoonDesign Inc": "Yoon Design"
+  },
+  "noto": {
+    "foundries": [
+      "Monotype",
+      "Google"
+    ],
+    "designers": [
+      "Steve Matteson",
+      "Jelle Bosma",
+      "Patrick Giasson"
+    ],
+    "scripts": {
+      "Jelle Bosma": [
+        "Ahom",
+        "Beng",
+        "Bhks",
+        "Brah",
+        "Cakm",
+        "Deva",
+        "Diak",
+        "Dogr",
+        "Gong",
+        "Gonm",
+        "Gran",
+        "Gujr",
+        "Guru",
+        "Khar",
+        "Khoj",
+        "Knda",
+        "Kthi",
+        "Lepc",
+        "Limb",
+        "Mahj",
+        "Mlym",
+        "Modi",
+        "Mtei",
+        "Mult",
+        "Nand",
+        "Newa",
+        "Orya",
+        "Saur",
+        "Shrd",
+        "Sidd",
+        "Sind",
+        "Sinh",
+        "Sylo",
+        "Takr",
+        "Taml",
+        "Telu",
+        "Tirh"
+      ]
+    }
   },
   "casks": {
     "font-0xproto": {
@@ -1073,88 +1125,22 @@
         "Tanguy Vivier"
       ]
     },
-    "font-noto-naskh-arabic-ui": {
+    "font-noto-sans-mongolian": {
       "foundries": [
+        "Monotype",
         "Google"
       ]
     },
-    "font-noto-nerd-font": {
+    "font-noto-sans-vithkuqi": {
       "foundries": [
+        "Monotype",
         "Google"
       ]
     },
-    "font-noto-sans-arabic-ui": {
+    "font-noto-serif-vithkuqi": {
       "foundries": [
+        "Monotype",
         "Google"
-      ]
-    },
-    "font-noto-sans-bengali-ui": {
-      "foundries": [
-        "Google"
-      ]
-    },
-    "font-noto-sans-cjk-jp": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-cjk-kr": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-cjk-sc": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-cjk-tc": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-gujarati-ui": {
-      "foundries": [
-        "Google"
-      ]
-    },
-    "font-noto-sans-mono-cjk-jp": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-mono-cjk-kr": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-mono-cjk-sc": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-sans-thai-ui": {
-      "foundries": [
-        "Google"
-      ]
-    },
-    "font-noto-serif-cjk-jp": {
-      "foundries": [
-        "Google",
-        "Adobe"
-      ]
-    },
-    "font-noto-serif-cjk-sc": {
-      "foundries": [
-        "Google",
-        "Adobe"
       ]
     },
     "font-open-sans-hebrew": {
