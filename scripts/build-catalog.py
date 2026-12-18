@@ -143,6 +143,7 @@ LEFT_OUT_FILES = {
 # families that stay small; the whole catalog this way would outgrow the fonts release's one archive. Adding
 # or removing one rebuilds that cask alone.
 COMPLETE_FAMILIES = {
+    "font-agane",
     "font-almarai",
     "font-barlow",
     "font-barlow-condensed",
