@@ -114,6 +114,8 @@ EXCLUDED = {
     "font-fontawesome",
     # Maps a-z to glyphs of a single point, for typing an icon's name that a ligature replaces.
     "font-material-icons",
+    # Maps a-z and 0-9 to empty glyphs, all but x, with its icons in the Private Use Area.
+    "font-lucide",
     "font-sketchybar-app-font",
     "font-noto-color-emoji",
     "font-noto-color-emoji-compat-test",
@@ -406,6 +408,12 @@ REPACKAGED = {
     "font-iosevka-slab": iosevka_package("IosevkaSlab"),
     "font-iosevka-aile": iosevka_package("IosevkaAile"),
     "font-iosevka-etoile": iosevka_package("IosevkaEtoile"),
+    # Its 2.002 zip dropped the Luciole folder that Homebrew's cask still names. Remove this once the cask
+    # names the files as they are.
+    "font-luciole": {
+        "url": "https://luciole-vision.com/fonts/Luciole.zip",
+        "artifacts": ["Luciole-Bold.ttf", "Luciole-BoldItalic.ttf", "Luciole-Italic.ttf", "Luciole-Regular.ttf"],
+    },
 }
 # A cask ships one family, the primary face's, so a cask that installs several leaves the rest out. Each of
 # these is another family as a cask of its own, by token, made at lock time from the Homebrew cask it comes
@@ -488,8 +496,8 @@ HOLIDAY_CASKS = {
 # The app's Legibility collection: fonts their designers made to be easy to read. Atkinson Hyperlegible
 # for the Braille Institute's low-vision readers, Lexend and its Arabic sibling Readex Pro for reading
 # fluency, OpenDyslexic for dyslexia, Andika for beginning readers, B612 for Airbus's cockpit displays,
-# Intel One Mono for low-vision developers, and Inclusive Sans and Lexica Ultralegible for accessibility
-# generally. Picked by hand; the catalog marks each `legible`.
+# Intel One Mono for low-vision developers, Luciole for visually impaired readers, and Inclusive Sans and
+# Lexica Ultralegible for accessibility generally. Picked by hand; the catalog marks each `legible`.
 LEGIBLE_CASKS = {
     "font-andika",
     "font-atkinson-hyperlegible",
@@ -509,6 +517,7 @@ LEGIBLE_CASKS = {
     "font-lexend-tera",
     "font-lexend-zetta",
     "font-lexica-ultralegible",
+    "font-luciole",
     "font-opendyslexic",
     "font-opendyslexic-nerd-font",
     "font-readex-pro",
@@ -728,6 +737,8 @@ CASK_STYLES = {
     "font-chunk": "serif",
     # PANOSE says sans serif; it's Iosevka's quasi-proportional slab.
     "font-iosevka-etoile": "serif",
+    # PANOSE says serif, as of 2.001.
+    "font-luciole": "sansSerif",
 }
 # Apple's fonts, from AppleFonts.json, whose style the generator's PANOSE reading gets wrong: older
 # script and decorative faces leave PANOSE empty, and CJK faces often claim fixed pitch. Families

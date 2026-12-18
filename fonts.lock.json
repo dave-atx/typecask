@@ -36373,16 +36373,16 @@
       "recentInstalls": 22,
       "exempt": false,
       "artifacts": [
-        "Luciole/Luciole-Bold.ttf",
-        "Luciole/Luciole-BoldItalic.ttf",
-        "Luciole/Luciole-Italic.ttf",
-        "Luciole/Luciole-Regular.ttf"
+        "Luciole-Bold.ttf",
+        "Luciole-BoldItalic.ttf",
+        "Luciole-Italic.ttf",
+        "Luciole-Regular.ttf"
       ],
       "source": {
         "url": "https://luciole-vision.com/fonts/Luciole.zip",
-        "sha256": "dacb3db3756eff6ff4d049a3fd3ea07a4b2fecc268417a99d61807304b6b153a"
+        "sha256": "b0ece2ff3597e3bc07fb317da91d554cb98248b94056110fbada2cdc1e5f7a99"
       },
-      "updated": "2026-12-02",
+      "updated": "2026-12-15",
       "rank": 686
     },
     {
