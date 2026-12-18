@@ -1215,6 +1215,17 @@
         "Aditya Bayu"
       ]
     },
+    "font-noto-sans-bengali": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma",
+        "Joana Ranito"
+      ]
+    },
     "font-noto-sans-canadian-aboriginal": {
       "foundries": [
         "Monotype",
@@ -1322,6 +1333,26 @@
       ],
       "designers": [
         "Akaki Razmadze"
+      ]
+    },
+    "font-noto-sans-gujarati": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
+      ]
+    },
+    "font-noto-sans-gujarati-ui": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ]
     },
     "font-noto-sans-gunjala-gondi": {
@@ -1781,6 +1812,16 @@
       ],
       "designers": [
         "Sérgio Martins"
+      ]
+    },
+    "font-noto-serif-malayalam": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ]
     },
     "font-noto-serif-np-hmong": {

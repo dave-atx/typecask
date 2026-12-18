@@ -42086,10 +42086,12 @@
       "googleFamily": "Noto Sans Bengali",
       "foundries": [
         "Monotype",
-        "Google"
+        "Google",
+        "Universal Thirst"
       ],
       "designers": [
-        "Jelle Bosma"
+        "Jelle Bosma",
+        "Joana Ranito"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bengali is an unmodulated (“sans serif”) design for texts in the Indic *Bangla (Bengali)* script. It has multiple weights and widths, and 695 glyphs.",
       "descriptionBy": [
@@ -43332,7 +43334,8 @@
       "googleFamily": "Noto Sans Gujarati",
       "foundries": [
         "Monotype",
-        "Google"
+        "Google",
+        "Universal Thirst"
       ],
       "designers": [
         "Jelle Bosma"
@@ -43369,7 +43372,8 @@
       ],
       "foundries": [
         "Monotype",
-        "Google"
+        "Google",
+        "Universal Thirst"
       ],
       "designers": [
         "Jelle Bosma"
@@ -48804,7 +48808,8 @@
       "googleFamily": "Noto Serif Malayalam",
       "foundries": [
         "Monotype",
-        "Google"
+        "Google",
+        "Indian Type Foundry"
       ],
       "designers": [
         "Jelle Bosma"
