@@ -2518,7 +2518,9 @@ def makers(token, google, credits, script):
         found = [name for name in credited + manufacturers if name in foundries or name not in people]
     if token.startswith("font-noto-"):
         rule = curation["noto"]
-        found = rule["foundries"] + [name for name in manufacturers if name in foundries]
+        # Monotype drew most of Noto but not all of it, so it's credited only where the font names it.
+        monotype = any("Monotype" in credits.get(key, "") for key in ("manufacturer", "designer"))
+        found = ["Monotype"] * monotype + rule["foundries"] + [name for name in manufacturers if name in foundries]
         people = noto_designers(rule, credits.get("designer", ""), script)
     return list(dict.fromkeys(found)), list(dict.fromkeys(people))
 
