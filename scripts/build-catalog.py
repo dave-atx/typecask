@@ -114,6 +114,8 @@ EXCLUDED = {
     "font-fontawesome",
     # Maps a-z to glyphs of a single point, for typing an icon's name that a ligature replaces.
     "font-material-icons",
+    # Maps a-z and 0-9 to empty glyphs, all but x, with its icons in the Private Use Area.
+    "font-lucide",
     "font-sketchybar-app-font",
     "font-noto-color-emoji",
     "font-noto-color-emoji-compat-test",

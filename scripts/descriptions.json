@@ -522,13 +522,6 @@
       "https://libertine-fonts.org/"
     ]
   },
-  "font-lucide": {
-    "description": "Lucide is an open-source icon library offering over 1600 vector (SVG) icons for use in digital and non-digital projects. It is made by the community, with Eric Fennis as creator and maintainer, and its icons follow a strict set of design rules for consistent style and readability. The icons are lightweight, customizable in color, size, and stroke width, and tree shakable so only the icons used are imported.",
-    "sources": [
-      "https://github.com/lucide-icons/lucide",
-      "https://lucide.dev/"
-    ]
-  },
   "font-luciole": {
     "description": "Luciole is a typeface developed explicitly for visually impaired readers through a two-year collaboration between the Regional Technical Center for Visual Impairment and the type-design studio typographies.fr. Its letterforms, word spacing, and figures, mathematical signs, and punctuation were drawn with a dozen specific design criteria to support reading for people with visual impairment. Each style contains over seven hundred characters and covers almost all European languages, along with Greek and mathematical symbols; the typeface was designed by Laurent Bourcellier and Daniel Flipo.",
     "sources": [
