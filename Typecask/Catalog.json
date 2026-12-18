@@ -22661,12 +22661,11 @@
       ],
       "download": "https://github.com/golang/image/archive/refs/tags/v0.49.0.tar.gz",
       "foundries": [
-        "Bigelow",
-        "Holmes"
+        "Bigelow & Holmes"
       ],
       "designers": [
-        "Kris Holmes",
-        "Charles Bigelow"
+        "Charles Bigelow",
+        "Kris Holmes"
       ],
       "popularity": 623,
       "trending": 9,
@@ -41454,7 +41453,11 @@
       ],
       "googleFamily": "Noto Kufi Arabic",
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "David Williams"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Kufi Arabic is a simplified, unmodulated (“sans serif”) Kufi design mainly for texts in larger font sizes in the Middle Eastern *Arabic* script. It has multiple weights and 733 glyphs.",
       "descriptionBy": [
@@ -41488,8 +41491,13 @@
       ],
       "googleFamily": "Noto Naskh Arabic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams",
+        "Mohamad Dakak",
+        "Nizar Qandah"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Naskh Arabic is a modulated (“serif”) Naskh design, suitable for texts in the Middle Eastern *Arabic* script and for use together with serif fonts. It has multiple weights and 1,598 glyphs.",
       "descriptionBy": [
@@ -41521,7 +41529,12 @@
         "Arab"
       ],
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "David Williams",
+        "Mohamad Dakak"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Naskh Arabic UI is a modulated (“serif”) Naskh design for app and website user interfaces in the Middle Eastern *Arabic* script. It has multiple weights and 1,597 glyphs.",
       "popularity": 898,
@@ -41556,8 +41569,11 @@
       ],
       "download": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Noto.tar.xz",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "popularity": 106,
       "trending": 480,
@@ -41593,6 +41609,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Borys Kosmynka"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Rashi Hebrew is modulated (“serif”) design for the Middle Eastern * Hebrew * script with a semi-cursive skeleton based on 15th-century Sephardic writing. It can be used for emphasis, complementing Noto Serif Hebrew. Similar designs were used for religious commentary. It has multiple weights and 92 glyphs.",
       "descriptionBy": [
         "Google"
@@ -41627,8 +41646,11 @@
       "googleFamily": "Noto Sans",
       "download": "https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSans-v2.015/NotoSans-v2.015.zip",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans is an unmodulated (“sans serif”) design for texts in the *Latin, Cyrillic* and *Greek* scripts, which is also suitable as the complementary choice for other script-specific Noto Sans fonts. It has italic styles, multiple weights and widths, and 3,741 glyphs.\n\nTo contribute, see [fonts.google.com/noto/contribute](https://fonts.google.com/noto/contribute)",
       "descriptionBy": [
@@ -41662,7 +41684,12 @@
       ],
       "googleFamily": "Noto Sans Adlam",
       "foundries": [
-        "Google"
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Adlam is a joining (cursive) unmodulated (“sans serif”) design for texts in the African *Adlam* script. It has multiple weights and 362 glyphs.",
       "descriptionBy": [
@@ -41694,7 +41721,12 @@
       ],
       "googleFamily": "Noto Sans Adlam Unjoined",
       "foundries": [
-        "Google"
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Adlam Unjoined is an unjoined unmodulated (“sans serif”) design suitable for headlines and for educational content in the African *Adlam* script. It has multiple weights and 155 glyphs.",
       "descriptionBy": [
@@ -41726,8 +41758,11 @@
       ],
       "googleFamily": "Noto Sans Anatolian Hieroglyphs",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Anatolian Hieroglyphs is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Anatolian hieroglyphs* script. It has 589 glyphs.",
       "descriptionBy": [
@@ -41760,8 +41795,12 @@
       ],
       "googleFamily": "Noto Sans Arabic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Nadine Chahine",
+        "Nizar Qandah"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Arabic is an unmodulated (“sans serif”) design for texts in the Middle Eastern *Arabic* script. It has multiple weights and widths, and 1,642 glyphs.",
       "descriptionBy": [
@@ -41793,7 +41832,12 @@
         "Arab"
       ],
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Nadine Chahine",
+        "Nizar Qandah"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Arabic UI is an unmodulated (“sans serif”) design for app and website user interfaces in the Middle Eastern *Arabic* script. It has multiple weights and widths, and 1,563 glyphs.",
       "popularity": 718,
@@ -41824,8 +41868,11 @@
       ],
       "googleFamily": "Noto Sans Armenian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Armenian is an unmodulated (“sans serif”) design for texts in the European *Armenian* script. It has multiple weights and widths, and 107 glyphs.",
       "descriptionBy": [
@@ -41857,8 +41904,11 @@
       ],
       "googleFamily": "Noto Sans Avestan",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Avestan is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Avestan* script. It has 76 glyphs.",
       "descriptionBy": [
@@ -41892,6 +41942,10 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Williams",
+        "Aditya Bayu"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Balinese is an unmodulated (“sans serif”) design for texts in the Southeast Asian * Balinese * script. It has multiple weights and 361 glyphs.",
       "descriptionBy": [
         "Google"
@@ -41922,8 +41976,11 @@
       ],
       "googleFamily": "Noto Sans Bamum",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bamum is an unmodulated (“sans serif”) design for texts in the African *Bamum* script. It has multiple weights and 662 glyphs.",
       "descriptionBy": [
@@ -41955,8 +42012,11 @@
       ],
       "googleFamily": "Noto Sans Bassa Vah",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bassa Vah is an unmodulated (“sans serif”) design for texts in the African *Bassa Vah* script. It has 45 glyphs.",
       "descriptionBy": [
@@ -41988,8 +42048,11 @@
       ],
       "googleFamily": "Noto Sans Batak",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Batak is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Batak* script. It has 66 glyphs.",
       "descriptionBy": [
@@ -42022,7 +42085,13 @@
       ],
       "googleFamily": "Noto Sans Bengali",
       "foundries": [
-        "Google"
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma",
+        "Joana Ranito"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bengali is an unmodulated (“sans serif”) design for texts in the Indic *Bangla (Bengali)* script. It has multiple weights and widths, and 695 glyphs.",
       "descriptionBy": [
@@ -42054,7 +42123,11 @@
         "Beng"
       ],
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bengali UI is an unmodulated (“sans serif”) design for app and website user interfaces in the Indic *Bangla (Bengali)* script. It has multiple weights and widths, and 695 glyphs.",
       "popularity": 991,
@@ -42083,8 +42156,11 @@
       ],
       "googleFamily": "Noto Sans Bhaiksuki",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Bhaiksuki is an unmodulated (“sans serif”) design for texts in the historical Indic *Bhaiksuki* script. It has 863 glyphs.",
       "descriptionBy": [
@@ -42116,8 +42192,11 @@
       ],
       "googleFamily": "Noto Sans Brahmi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Brahmi is an unmodulated (“sans serif”) design for texts in the historical Indic *Brahmi* script. It has 257 glyphs.",
       "descriptionBy": [
@@ -42149,8 +42228,11 @@
       ],
       "googleFamily": "Noto Sans Buginese",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Buginese is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Buginese* script. It has 41 glyphs.",
       "descriptionBy": [
@@ -42182,8 +42264,11 @@
       ],
       "googleFamily": "Noto Sans Buhid",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Buhid is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Buhid* script. It has 44 glyphs.",
       "descriptionBy": [
@@ -42216,8 +42301,12 @@
       ],
       "googleFamily": "Noto Sans Canadian Aboriginal",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Typotheque"
+      ],
+      "designers": [
+        "Kevin King"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Canadian Aboriginal is an unmodulated (“sans serif”) design for texts in the American *Canadian Aboriginal syllabics* script. It has multiple weights and 746 glyphs.",
       "descriptionBy": [
@@ -42249,8 +42338,11 @@
       ],
       "googleFamily": "Noto Sans Carian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Carian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Carian* script. It has 54 glyphs.",
       "descriptionBy": [
@@ -42282,8 +42374,11 @@
       ],
       "googleFamily": "Noto Sans Caucasian Albanian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Caucasian Albanian is an unmodulated (“sans serif”) design for texts in the historical European *Caucasian Albanian* script. It has 181 glyphs.",
       "descriptionBy": [
@@ -42315,8 +42410,11 @@
       ],
       "googleFamily": "Noto Sans Chakma",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Zachary Quinn Scheuren"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Chakma is an unmodulated (“sans serif”) design for texts in the Indic *Chakma* script. It has 212 glyphs.",
       "descriptionBy": [
@@ -42348,8 +42446,11 @@
       ],
       "googleFamily": "Noto Sans Cham",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Cham is an unmodulated (“sans serif”) design for texts in the Southeast Asian * Cham * script. It has multiple weights and 131 glyphs.",
       "descriptionBy": [
@@ -42382,8 +42483,11 @@
       ],
       "googleFamily": "Noto Sans Cherokee",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Cherokee is an unmodulated (“sans serif”) design for texts in the American *Cherokee* script. It has multiple weights and 273 glyphs.",
       "descriptionBy": [
@@ -42416,6 +42520,9 @@
       "googleFamily": "Noto Sans Chorasmian",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Federico Parra Barrios"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Chorasmian is a design for the historical Middle Eastern *Chorasmian* script. It has 122 glyphs.",
       "descriptionBy": [
@@ -42455,6 +42562,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans JP is an unmodulated (“sans serif”) design for the *Japanese* language and other languages used in Japan. It covers *Hiragana*, *Katakana* and *Kanji*. It also supports *Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "popularity": 93,
       "trending": 362,
@@ -42490,6 +42601,10 @@
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans KR is an unmodulated (“sans serif”) design for the *Korean* language using *Hangul* and the *Korean Hanja* scripts. It also supports *Hiragana, Katakana, Latin, Cyrillic* and *Greek*. It has multiple weights.",
       "popularity": 112,
@@ -42527,6 +42642,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans SC is an unmodulated (“sans serif”) design for languages in mainland China that use the *Simplified Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "popularity": 57,
       "trending": 322,
@@ -42563,6 +42682,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans TC is an unmodulated (“sans serif”) design for languages in Taiwan and Macau that use the *Traditional Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "popularity": 228,
       "trending": 363,
@@ -42591,8 +42714,11 @@
       ],
       "googleFamily": "Noto Sans Coptic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Denis Jacquerye"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Coptic is an unmodulated (“sans serif”) design for texts in the European *Coptic* script. It has 224 glyphs.",
       "descriptionBy": [
@@ -42624,8 +42750,11 @@
       ],
       "googleFamily": "Noto Sans Cuneiform",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Cuneiform is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Sumero-Akkadian cuneiform* script. It has 1,239 glyphs.",
       "descriptionBy": [
@@ -42657,8 +42786,11 @@
       ],
       "googleFamily": "Noto Sans Cypriot",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Cypriot is an unmodulated (“sans serif”) design for texts in the historical European *Cypriot* script. It has 60 glyphs.",
       "descriptionBy": [
@@ -42692,6 +42824,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Williams"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Cypro Minoan is a design for the historical European *Cypro-Minoan* script. It has 104 glyphs.",
       "descriptionBy": [
         "Google"
@@ -42722,8 +42857,11 @@
       ],
       "googleFamily": "Noto Sans Deseret",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Deseret is an unmodulated (“sans serif”) design for texts in the historical American *Deseret* script. It has 85 glyphs.",
       "descriptionBy": [
@@ -42756,8 +42894,11 @@
       ],
       "googleFamily": "Noto Sans Devanagari",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Devanagari is an unmodulated (“sans serif”) design for texts in the Indic *Devanagari* script. It has 954 glyphs.",
       "descriptionBy": [
@@ -42790,10 +42931,11 @@
         "Deva"
       ],
       "foundries": [
-        "Monotype"
+        "Monotype",
+        "Google"
       ],
       "designers": [
-        "Jelle Bosma - Monotype Design Team"
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Devanagari UI is an unmodulated (“sans serif”) design for app and website user interfaces in the Indic *Devanagari* script. It has 922 glyphs.",
       "popularity": 1159,
@@ -42825,8 +42967,11 @@
       ],
       "googleFamily": "Noto Sans Display",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Display is an unmodulated (“sans serif”) design for texts in larger font sizes in the European *Latin* script and in *Cyrillic*, *Greek*. It has italic styles, multiple weights and widths, and 3,316 glyphs.",
       "descriptionBy": [
@@ -42862,6 +43007,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Corbett"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Duployan is a design for the * Duployan shorthand * script. It has 10,255 glyphs.",
       "descriptionBy": [
         "Google"
@@ -42892,8 +43040,11 @@
       ],
       "googleFamily": "Noto Sans Egyptian Hieroglyphs",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Egyptian Hieroglyphs is an unmodulated (“sans serif”) design for texts in the historical African *Egyptian hieroglyphs* script. It has 1,079 glyphs.",
       "descriptionBy": [
@@ -42926,8 +43077,11 @@
       ],
       "googleFamily": "Noto Sans Elbasan",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Elbasan is an unmodulated (“sans serif”) design for texts in the historical European *Elbasan* script and in *Greek*. It has 79 glyphs.",
       "descriptionBy": [
@@ -42961,6 +43115,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Morgane Pierson"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Elymaic is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Elymaic* script. It has 46 glyphs.",
       "descriptionBy": [
         "Google"
@@ -42992,8 +43149,11 @@
       ],
       "googleFamily": "Noto Sans Ethiopic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Ethiopic is an unmodulated (“sans serif”) design for texts in the African *Ethiopic* script. It has multiple weights and widths, and 566 glyphs.",
       "descriptionBy": [
@@ -43027,7 +43187,11 @@
       ],
       "googleFamily": "Noto Sans Georgian",
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Akaki Razmadze"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Georgian is an unmodulated (“sans serif”) design for texts in the European *Georgian* script. It has multiple weights and widths, and 225 glyphs.",
       "descriptionBy": [
@@ -43060,8 +43224,11 @@
       ],
       "googleFamily": "Noto Sans Glagolitic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Glagolitic is an unmodulated (“sans serif”) design for texts in the historical European *Glagolitic* script. It has 142 glyphs.",
       "descriptionBy": [
@@ -43093,8 +43260,11 @@
       ],
       "googleFamily": "Noto Sans Gothic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Gothic is an unmodulated (“sans serif”) design for texts in the historical European *Gothic* script. It has 40 glyphs.",
       "descriptionBy": [
@@ -43126,8 +43296,11 @@
       ],
       "googleFamily": "Noto Sans Grantha",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Grantha is an unmodulated (“sans serif”) design for texts in the Indic * Grantha * script. It has 478 glyphs.",
       "descriptionBy": [
@@ -43160,8 +43333,12 @@
       ],
       "googleFamily": "Noto Sans Gujarati",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Gujarati is an unmodulated (“sans serif”) design for texts in the Indic *Gujarati* script. It has 798 glyphs.",
       "descriptionBy": [
@@ -43194,7 +43371,12 @@
         "Gujr"
       ],
       "foundries": [
-        "Google"
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Gujarati UI is an unmodulated (“sans serif”) design for app and website user interfaces in the Indic *Gujarati* script. It has 816 glyphs.",
       "popularity": 937,
@@ -43257,8 +43439,11 @@
       ],
       "googleFamily": "Noto Sans Gurmukhi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Gurmukhi is an unmodulated (“sans serif”) design for texts in the Indic *Gurmukhi* script. It has multiple weights and widths, and 344 glyphs.",
       "descriptionBy": [
@@ -43291,7 +43476,9 @@
       ],
       "googleFamily": "Noto Sans Hanifi Rohingya",
       "foundries": [
-        "Google"
+        "Monotype",
+        "Google",
+        "Dalton Maag"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Hanifi Rohingya is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Hanifi Rohingya* script. It has multiple weights and 179 glyphs.",
       "descriptionBy": [
@@ -43323,8 +43510,11 @@
       ],
       "googleFamily": "Noto Sans Hanunoo",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Hanunoo is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Hanunoo* script. It has 48 glyphs.",
       "descriptionBy": [
@@ -43356,8 +43546,11 @@
       ],
       "googleFamily": "Noto Sans Hatran",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Hatran is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Hatran* script. It has 32 glyphs.",
       "descriptionBy": [
@@ -43391,6 +43584,9 @@
       "googleFamily": "Noto Sans Hebrew",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Ben Nathan"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Hebrew is an unmodulated (“sans serif”) design for texts in the Middle Eastern *Hebrew* script. It has multiple weights and widths, and 149 glyphs.",
       "descriptionBy": [
@@ -43429,6 +43625,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans HK is an unmodulated (“sans serif”) design for languages in Hong Kong that use the *Traditional Chinese* variant of the Han ideograms. It also supports *Latin, Cyrillic, Greek, Katakana, Hiragana* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -43460,8 +43660,11 @@
       ],
       "googleFamily": "Noto Sans Imperial Aramaic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Imperial Aramaic is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern * Imperial Aramaic * script. It has 36 glyphs.",
       "descriptionBy": [
@@ -43493,8 +43696,11 @@
       ],
       "googleFamily": "Noto Sans Indic Siyaq Numbers",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Indic Siyaq Numbers is a modulated design that contains Arabic-script numerals that were used for accounting in India in the 17th–20th centuries. It has 95 glyphs.",
       "descriptionBy": [
@@ -43526,8 +43732,11 @@
       ],
       "googleFamily": "Noto Sans Inscriptional Pahlavi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Inscriptional Pahlavi is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern * Inscriptional Pahlavi * script. It has 35 glyphs.",
       "descriptionBy": [
@@ -43559,8 +43768,11 @@
       ],
       "googleFamily": "Noto Sans Inscriptional Parthian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Inscriptional Parthian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern * Inscriptional Parthian * script. It has 46 glyphs.",
       "descriptionBy": [
@@ -43592,8 +43804,11 @@
       ],
       "googleFamily": "Noto Sans Javanese",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Javanese is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Javanese* script. It has 405 glyphs.",
       "descriptionBy": [
@@ -43631,6 +43846,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans JP is an unmodulated (“sans serif”) design for the *Japanese* language and other languages used in Japan. It covers *Hiragana*, *Katakana* and *Kanji*. It also supports *Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -43662,8 +43881,11 @@
       ],
       "googleFamily": "Noto Sans Kaithi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Kaithi is an unmodulated (“sans serif”) design for texts in the Indic *Kaithi* script. It has 322 glyphs.",
       "descriptionBy": [
@@ -43697,6 +43919,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Fadhl Haqq"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Kawi is a design for the historical Southeast Asian *Kawi* script. It has multiple weights, and has 110 glyphs.",
       "descriptionBy": [
         "Google"
@@ -43727,8 +43952,11 @@
       ],
       "googleFamily": "Noto Sans Kayah Li",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Kayah Li is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Kayah Li* script. It has multiple weights and 60 glyphs.",
       "descriptionBy": [
@@ -43760,8 +43988,11 @@
       ],
       "googleFamily": "Noto Sans Kharoshthi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Kharoshthi is an unmodulated (“sans serif”) design for texts in the historical Indic *Kharoshthi* script. It has 154 glyphs.",
       "descriptionBy": [
@@ -43794,8 +44025,11 @@
       ],
       "googleFamily": "Noto Sans Khmer",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Danh Hong"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Khmer is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Khmer* script. It has multiple weights and widths, and 363 glyphs.",
       "descriptionBy": [
@@ -43828,8 +44062,11 @@
       ],
       "googleFamily": "Noto Sans Khojki",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Khojki is an unmodulated (“sans serif”) design for texts in the Indic *Khojki* script. It has 177 glyphs.",
       "descriptionBy": [
@@ -43861,8 +44098,11 @@
       ],
       "googleFamily": "Noto Sans Khudawadi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto Sans Khudawadi is an unmodulated (“sans serif”) design for texts in the historical Indic * Khudawadi * script.\n\nNoto Sans Khudawadi contains 110 glyphs, 5 OpenType features, and supports 90 characters from 2 Unicode blocks: Khudawadi, Common Indic Number Forms.\n\nSupported writing systems\n\nKhudawadi\n\nKhudawadi (Sindhi, 𑊻𑋩𑋣𑋏𑋠𑋔𑋠𑋏𑋢 ) is a historical Indic abugida, written left-to-right. Was used in the Sindh province of Pakistan and in India for the Sindhi language (20 million speakers). Now replaced by Nastaliq in Pakistan, and by Devanagari in India. Needs software support for complex text layout (shaping). Read more on [ ScriptSource ](https://scriptsource.org/scr/Sind) , [ Unicode ](https://www.unicode.org/versions/Unicode13.0.0/ch15.pdf#G80879) , [ Wikipedia ](https://en.wikipedia.org/wiki/ISO_15924:Sind) , [ Wiktionary ](https://en.wiktionary.org/wiki/Category:Khudawadi_script) , [ r12a ](https://r12a.github.io/scripts/links?iso=Sind) .",
       "descriptionBy": [
@@ -43901,6 +44141,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans KR is an unmodulated (“sans serif”) design for the *Korean* language using *Hangul* and the *Korean Hanja* scripts. It also supports *Hiragana, Katakana, Latin, Cyrillic* and *Greek*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -43933,8 +44177,11 @@
       ],
       "googleFamily": "Noto Sans Lao",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lao is an unmodulated (“sans serif”) design in the more modern, loopless variant of the Southeast Asian *Lao* script, mainly suitable for headlines, packaging and advertising. It has multiple weights and widths, and 116 glyphs.",
       "descriptionBy": [
@@ -43967,7 +44214,12 @@
       ],
       "googleFamily": "Noto Sans Lao Looped",
       "foundries": [
-        "Google"
+        "Google",
+        "The Fontpad"
+      ],
+      "designers": [
+        "Mark Frömberg",
+        "Ben Mitchell"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lao Looped is an unmodulated design in the more traditional, looped variant of the Southeast Asian *Lao* script, suitable for all texts. It has multiple weights and widths, and has 181 glyphs.",
       "descriptionBy": [
@@ -43998,10 +44250,11 @@
         "Laoo"
       ],
       "foundries": [
-        "Monotype"
+        "Monotype",
+        "Google"
       ],
       "designers": [
-        "Monotype Design Team"
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lao UI is an unmodulated (“sans serif”) design in the more modern, loopless variant of the Southeast Asian *Lao* script, suitable for app and website user interfaces in the Lao script. It has multiple weights and widths, and 118 glyphs.",
       "popularity": 1166,
@@ -44030,8 +44283,11 @@
       ],
       "googleFamily": "Noto Sans Lepcha",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lepcha is an unmodulated (“sans serif”) design for texts in the Central Asian *Lepcha* script. It has 141 glyphs.",
       "descriptionBy": [
@@ -44063,8 +44319,11 @@
       ],
       "googleFamily": "Noto Sans Limbu",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Limbu is an unmodulated (“sans serif”) design for texts in the Indic *Limbu* script. It has 79 glyphs.",
       "descriptionBy": [
@@ -44096,8 +44355,11 @@
       ],
       "googleFamily": "Noto Sans Linear A",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Linear A is an unmodulated (“sans serif”) design for texts in the historical European *Linear A* script. It has 346 glyphs.",
       "descriptionBy": [
@@ -44130,8 +44392,11 @@
       ],
       "googleFamily": "Noto Sans Linear B",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Linear B is an unmodulated (“sans serif”) design for texts in the historical European *Linear B* script. It has 273 glyphs.",
       "descriptionBy": [
@@ -44163,8 +44428,11 @@
       ],
       "googleFamily": "Noto Sans Lisu",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lisu is an unmodulated (“sans serif”) design for texts in the East Asian *Fraser* script. It has multiple weights and 59 glyphs.",
       "descriptionBy": [
@@ -44196,8 +44464,11 @@
       ],
       "googleFamily": "Noto Sans Lycian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lycian is an unmodulated (“sans serif”) design for texts in the historical European *Lycian* script. It has 34 glyphs.",
       "descriptionBy": [
@@ -44229,8 +44500,11 @@
       ],
       "googleFamily": "Noto Sans Lydian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Lydian is an unmodulated (“sans serif”) design for texts in the historical European *Lydian* script. It has 32 glyphs.",
       "descriptionBy": [
@@ -44262,8 +44536,11 @@
       ],
       "googleFamily": "Noto Sans Mahajani",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mahajani is an unmodulated (“sans serif”) design for texts in the historical Indic *Mahajani* script. It has 69 glyphs.",
       "descriptionBy": [
@@ -44296,8 +44573,11 @@
       ],
       "googleFamily": "Noto Sans Malayalam",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Malayalam is an unmodulated (“sans serif”) design for texts in the Indic *Malayalam* script. It has multiple weights and widths, and 364 glyphs.",
       "descriptionBy": [
@@ -44330,8 +44610,11 @@
       ],
       "googleFamily": "Noto Sans Mandaic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mandaic is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Mandaean (Mandaic)* script. It has 132 glyphs.",
       "descriptionBy": [
@@ -44363,8 +44646,11 @@
       ],
       "googleFamily": "Noto Sans Manichaean",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Manichaean is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Manichaean* script. It has 153 glyphs.",
       "descriptionBy": [
@@ -44396,8 +44682,11 @@
       ],
       "googleFamily": "Noto Sans Marchen",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto Sans Marchen is an unmodulated (“sans serif”) design for texts in the historical Indic *Marchen* script.\n\nNoto Sans Marchen contains 748 glyphs, 6 OpenType features, and supports 73 characters from the Unicode block Marchen.\n\nSupported writing systems\n\nMarchen\n\nMarchen is a historical Indic abugida, written left-to-right. Marchen (Greater Mar) was used by followers of the Tibetan Bön religion for writing the Zhang-zhung language. Needs software support for complex text layout (shaping). Read more on [ScriptSource](https://scriptsource.org/scr/Marc), [Unicode](https://www.unicode.org/versions/Unicode13.0.0/ch14.pdf#G38187), [Wikipedia](https://en.wikipedia.org/wiki/ISO_15924:Marc), [Wiktionary](https://en.wiktionary.org/wiki/Category:Marchen_script), [r12a](https://r12a.github.io/scripts/links?iso=Marc).",
       "descriptionBy": [
@@ -44432,6 +44721,9 @@
         "Google",
         "Ek Type"
       ],
+      "designers": [
+        "Mukund Gokhale"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Masaram Gondi is an unmodulated (“sans serif”) design for texts in the Indic *Masaram Gondi* script. It has 187 glyphs.",
       "descriptionBy": [
         "Google"
@@ -44464,8 +44756,13 @@
       ],
       "googleFamily": "Noto Sans Math",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Delve Fonts"
+      ],
+      "designers": [
+        "Delve Withrington",
+        "Jeff Kellem"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Math is a font that contains symbols for *mathematical notation*. It has 2,655 glyphs.",
       "descriptionBy": [
@@ -44498,8 +44795,11 @@
       ],
       "googleFamily": "Noto Sans Mayan Numerals",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mayan Numerals is an unmodulated (“sans serif”) that contains numerals that were used by the ancient *Maya* civilization. It has 25 glyphs.",
       "descriptionBy": [
@@ -44565,8 +44865,11 @@
       ],
       "googleFamily": "Noto Sans Meetei Mayek",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Neelakash Kshetrimayum"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans MeeteiMayek is an unmodulated (“sans serif”) design for texts in the Indic *Meetei Mayek (Meitei)* script. It has multiple weights and 92 glyphs.",
       "descriptionBy": [
@@ -44598,8 +44901,11 @@
       ],
       "googleFamily": "Noto Sans Mende Kikakui",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mende Kikakui is an unmodulated (“sans serif”) design for texts in the African *Mende* script. It has 228 glyphs.",
       "descriptionBy": [
@@ -44631,8 +44937,11 @@
       ],
       "googleFamily": "Noto Sans Meroitic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Meroitic is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Meroitic Hieroglyphs* and *Cursive* scripts. It has 133 glyphs.",
       "descriptionBy": [
@@ -44664,8 +44973,11 @@
       ],
       "googleFamily": "Noto Sans Miao",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Miao is an unmodulated (“sans serif”) design for texts in the East Asian *Pollard Phonetic* script. It has 365 glyphs.",
       "descriptionBy": [
@@ -44697,8 +45009,11 @@
       ],
       "googleFamily": "Noto Sans Modi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Modi is an unmodulated (“sans serif”) design for texts in the Indic *Modi* script. It has 209 glyphs.",
       "descriptionBy": [
@@ -44731,8 +45046,11 @@
       ],
       "googleFamily": "Noto Sans Mongolian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Toshi Omagari"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mongolian is an unmodulated (“sans serif”) design for texts in the Central Asian *Mongolian* script. It has 1,563 glyphs.",
       "descriptionBy": [
@@ -44768,8 +45086,11 @@
       "googleFamily": "Noto Sans Mono",
       "download": "https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSansMono-v2.014/NotoSansMono-v2.014.zip",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mono is a monospaced, unmodulated (“sans serif”) design suitable for programming code and other uses where a fixed-width font is needed. It supports the *Latin*, *Cyrillic* and *Greek* scripts, and various symbols. It has multiple weights and widths, and 3,787 glyphs.",
       "descriptionBy": [
@@ -44810,6 +45131,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "popularity": 329,
       "trending": 579,
       "pack": "font-noto-sans-mono-cjk-jp"
@@ -44844,6 +45169,10 @@
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ],
       "popularity": 289,
       "trending": 561,
@@ -44880,6 +45209,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "popularity": 279,
       "trending": 475,
       "pack": "font-noto-sans-mono-cjk-sc"
@@ -44907,8 +45240,11 @@
       ],
       "googleFamily": "Noto Sans Mro",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Mro is an unmodulated (“sans serif”) design for texts in the Indic *Mro* script. It has 48 glyphs.",
       "descriptionBy": [
@@ -44940,8 +45276,11 @@
       ],
       "googleFamily": "Noto Sans Multani",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Multani is an unmodulated (“sans serif”) design for texts in the historical Indic *Multani* script. It has 53 glyphs.",
       "descriptionBy": [
@@ -44974,8 +45313,11 @@
       ],
       "googleFamily": "Noto Sans Myanmar",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Myanmar is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Myanmar* script. It has 610 glyphs.",
       "descriptionBy": [
@@ -45008,8 +45350,11 @@
       ],
       "googleFamily": "Noto Sans Nabataean",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Nabataean is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Nabataean* script. It has 45 glyphs.",
       "descriptionBy": [
@@ -45042,6 +45387,9 @@
       "googleFamily": "Noto Sans Nag Mundari",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Muthu Nedumaran"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Nag Mundari is a design for the Indic *Nag Mundari* script. It has multiple weights, and has 66 glyphs.",
       "descriptionBy": [
@@ -45106,8 +45454,11 @@
       ],
       "googleFamily": "Noto Sans New Tai Lue",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans New Tai Lue is an unmodulated (“sans serif”) design for texts in the Southeast Asian *New Tai Lue* script. It has 95 glyphs.",
       "descriptionBy": [
@@ -45139,8 +45490,11 @@
       ],
       "googleFamily": "Noto Sans Newa",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Newa is an unmodulated (“sans serif”) design for texts in the Indic *Newa (Newari)* script. It has 614 glyphs.",
       "descriptionBy": [
@@ -45172,8 +45526,11 @@
       ],
       "googleFamily": "Noto Sans NKo",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans N’Ko is an unmodulated (“sans serif”) design for texts in the African *N’Ko* script. It has 184 glyphs.",
       "descriptionBy": [
@@ -45205,8 +45562,11 @@
       ],
       "googleFamily": "Noto Sans NKo Unjoined",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans N’Ko Unjoined is an unmodulated (“sans serif”) design for display texts in the African *N’Ko* script. It has 184 glyphs.",
       "descriptionBy": [
@@ -45240,6 +45600,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Lisa Huang"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Nushu is an unmodulated (“sans serif”) design for the East Asian *Nüshu* script with a simplified skeleton and large counters. It is suitable for shorter texts, especially in smaller font sizes and user interface contexts. It has 402 glyphs.",
       "descriptionBy": [
         "Google"
@@ -45270,8 +45633,11 @@
       ],
       "googleFamily": "Noto Sans Ogham",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Ogham is an unmodulated (“sans serif”) design for texts in the historical European *Ogham* script. It has 34 glyphs.",
       "descriptionBy": [
@@ -45304,8 +45670,11 @@
       ],
       "googleFamily": "Noto Sans Ol Chiki",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Ol Chiki is an unmodulated (“sans serif”) design for texts in the Indic *Ol Chiki* script. It has multiple weights and 55 glyphs.",
       "descriptionBy": [
@@ -45337,8 +45706,11 @@
       ],
       "googleFamily": "Noto Sans Old Hungarian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Hungarian is an unmodulated (“sans serif”) design for texts in the historical European *Old Hungarian (Hungarian runic)* script. It has 360 glyphs.",
       "descriptionBy": [
@@ -45370,8 +45742,11 @@
       ],
       "googleFamily": "Noto Sans Old Italic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Italic is an unmodulated (“sans serif”) design for texts in the historical European *Old Italic* script. It has 65 glyphs.",
       "descriptionBy": [
@@ -45403,8 +45778,11 @@
       ],
       "googleFamily": "Noto Sans Old North Arabian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old North Arabian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Old North Arabian* script. It has 37 glyphs.",
       "descriptionBy": [
@@ -45436,8 +45814,11 @@
       ],
       "googleFamily": "Noto Sans Old Permic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Permic is an unmodulated (“sans serif”) design for texts in the historical European *Old Permic* script. It has 56 glyphs.",
       "descriptionBy": [
@@ -45469,8 +45850,11 @@
       ],
       "googleFamily": "Noto Sans Old Persian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Persian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Old Persian* script. It has 55 glyphs.",
       "descriptionBy": [
@@ -45502,8 +45886,11 @@
       ],
       "googleFamily": "Noto Sans Old Sogdian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Sogdian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Old Sogdian* script. It has 60 glyphs.",
       "descriptionBy": [
@@ -45535,8 +45922,11 @@
       ],
       "googleFamily": "Noto Sans Old South Arabian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old South Arabian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Old South Arabian* script. It has 37 glyphs.",
       "descriptionBy": [
@@ -45568,8 +45958,11 @@
       ],
       "googleFamily": "Noto Sans Old Turkic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Old Turkic is an unmodulated (“sans serif”) design for texts in the historical Central Asian *Orkhon runic (Old Turkic)* script. It has 78 glyphs.",
       "descriptionBy": [
@@ -45634,8 +46027,11 @@
       ],
       "googleFamily": "Noto Sans Osage",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Osage is an unmodulated (“sans serif”) design for texts in the American *Osage* script. It has 82 glyphs.",
       "descriptionBy": [
@@ -45667,8 +46063,11 @@
       ],
       "googleFamily": "Noto Sans Osmanya",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Osmanya is an unmodulated (“sans serif”) design for texts in the historical African *Osmanya* script. It has 45 glyphs.",
       "descriptionBy": [
@@ -45700,8 +46099,11 @@
       ],
       "googleFamily": "Noto Sans Pahawh Hmong",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Pahawh Hmong is an unmodulated (“sans serif”) design for texts in the East Asian *Pahawh Hmong* script. It has 135 glyphs.",
       "descriptionBy": [
@@ -45733,8 +46135,11 @@
       ],
       "googleFamily": "Noto Sans Palmyrene",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Palmyrene is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Palmyrene* script. It has 57 glyphs.",
       "descriptionBy": [
@@ -45766,8 +46171,11 @@
       ],
       "googleFamily": "Noto Sans Pau Cin Hau",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Pau Cin Hau is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Pau Cin Hau* script. It has 62 glyphs.",
       "descriptionBy": [
@@ -45799,8 +46207,11 @@
       ],
       "googleFamily": "Noto Sans PhagsPa",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans PhagsPa is an unmodulated (“sans serif”) design for texts in the historical Central Asian *Phags-pa* script. It has 379 glyphs.",
       "descriptionBy": [
@@ -45832,8 +46243,11 @@
       ],
       "googleFamily": "Noto Sans Phoenician",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Phoenician is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Phoenician* script. It has 34 glyphs.",
       "descriptionBy": [
@@ -45865,8 +46279,11 @@
       ],
       "googleFamily": "Noto Sans Psalter Pahlavi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Psalter Pahlavi is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Psalter Pahlavi* script. It has 98 glyphs.",
       "descriptionBy": [
@@ -45898,8 +46315,11 @@
       ],
       "googleFamily": "Noto Sans Rejang",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Rejang is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Rejang* script. It has 46 glyphs.",
       "descriptionBy": [
@@ -45931,8 +46351,11 @@
       ],
       "googleFamily": "Noto Sans Runic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Runic is an unmodulated (“sans serif”) design for texts in the historical European *Runic* script. It has 94 glyphs.",
       "descriptionBy": [
@@ -45964,8 +46387,11 @@
       ],
       "googleFamily": "Noto Sans Samaritan",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Samaritan is an unmodulated (“sans serif”) design for texts in the Middle Eastern *Samaritan* script. It has 68 glyphs.",
       "descriptionBy": [
@@ -45997,8 +46423,11 @@
       ],
       "googleFamily": "Noto Sans Saurashtra",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Saurashtra is an unmodulated (“sans serif”) design for texts in the Indic *Saurashtra* script. It has 96 glyphs.",
       "descriptionBy": [
@@ -46036,6 +46465,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans SC is an unmodulated (“sans serif”) design for languages in mainland China that use the *Simplified Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -46067,8 +46500,11 @@
       ],
       "googleFamily": "Noto Sans Sharada",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sharada is an unmodulated (“sans serif”) design for texts in the Indic *Sharada* script. It has 239 glyphs.",
       "descriptionBy": [
@@ -46100,8 +46536,11 @@
       ],
       "googleFamily": "Noto Sans Shavian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Shavian is an unmodulated (“sans serif”) design for texts in the historical artificial *Shavian* script. It has 53 glyphs.",
       "descriptionBy": [
@@ -46133,8 +46572,11 @@
       ],
       "googleFamily": "Noto Sans Siddham",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Siddham is an unmodulated (“sans serif”) design for texts in the historical Indic *Siddham* script. It has 505 glyphs.",
       "descriptionBy": [
@@ -46166,8 +46608,11 @@
       ],
       "googleFamily": "Noto Sans SignWriting",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans SignWriting is a design for the Sign-Language *SignWriting* script. It has 37,886 glyphs.",
       "descriptionBy": [
@@ -46200,8 +46645,11 @@
       ],
       "googleFamily": "Noto Sans Sinhala",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sinhala is an unmodulated (“sans serif”) design for texts in the Indic *Sinhala* script. It has multiple weights and widths, and 645 glyphs.",
       "descriptionBy": [
@@ -46233,10 +46681,11 @@
         "Sinh"
       ],
       "foundries": [
-        "Monotype"
+        "Monotype",
+        "Google"
       ],
       "designers": [
-        "Jelle Bosma - Monotype Design Team"
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sinhala UI is an unmodulated (“sans serif”) design for app and website user interfaces in the Indic *Sinhala* script. It has multiple weights and widths, and 645 glyphs.",
       "popularity": 1217,
@@ -46265,8 +46714,11 @@
       ],
       "googleFamily": "Noto Sans Sogdian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sogdian is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Sogdian* script. It has 345 glyphs.",
       "descriptionBy": [
@@ -46298,8 +46750,11 @@
       ],
       "googleFamily": "Noto Sans Sora Sompeng",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sora Sompeng is an unmodulated (“sans serif”) design for texts in the Indic *Sora Sompeng* script. It has multiple weights and 42 glyphs.",
       "descriptionBy": [
@@ -46331,8 +46786,11 @@
       ],
       "googleFamily": "Noto Sans Soyombo",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Soyombo is an unmodulated (“sans serif”) design for texts in the Indic *Soyombo* script. It has 323 glyphs.",
       "descriptionBy": [
@@ -46364,8 +46822,11 @@
       ],
       "googleFamily": "Noto Sans Sundanese",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Sundanese is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Sundanese* script. It has multiple weights and 89 glyphs.",
       "descriptionBy": [
@@ -46397,8 +46858,11 @@
       ],
       "googleFamily": "Noto Sans Syloti Nagri",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Syloti Nagri is an unmodulated (“sans serif”) design for texts in the Indic *Syloti Nagri* script. It has 87 glyphs.",
       "descriptionBy": [
@@ -46431,8 +46895,11 @@
       ],
       "googleFamily": "Noto Sans Syriac Eastern",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Patrick Giasson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Syriac Eastern is an unmodulated (“sans serif”) Eastern (Maḏnḥāyā) design for texts in the Middle Eastern *Syriac* script. It has 233 glyphs.",
       "descriptionBy": [
@@ -46465,8 +46932,11 @@
       ],
       "googleFamily": "Noto Sans Syriac Western",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Patrick Giasson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Syriac Western is an unmodulated (“sans serif”) Western (Serṭā) design for texts in the Middle Eastern *Syriac* script. It has 296 glyphs.",
       "descriptionBy": [
@@ -46498,8 +46968,11 @@
       ],
       "googleFamily": "Noto Sans Tagalog",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tagalog is an unmodulated (“sans serif”) design for texts in the historical Southeast Asian *Tagalog* script. It has 31 glyphs.",
       "descriptionBy": [
@@ -46531,8 +47004,11 @@
       ],
       "googleFamily": "Noto Sans Tagbanwa",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tagbanwa is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Tagbanwa* script. It has 29 glyphs.",
       "descriptionBy": [
@@ -46564,8 +47040,11 @@
       ],
       "googleFamily": "Noto Sans Tai Le",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tai Le is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Tai Le* script. It has 71 glyphs.",
       "descriptionBy": [
@@ -46597,8 +47076,8 @@
       ],
       "googleFamily": "Noto Sans Tai Tham",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tai Tham is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Lanna (Tai Tham)* script. It has multiple weights and 799 glyphs.",
       "descriptionBy": [
@@ -46630,8 +47109,11 @@
       ],
       "googleFamily": "Noto Sans Tai Viet",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tai Viet is an unmodulated (“sans serif”) design for texts in the Southeast Asian *Tai Viet* script. It has 83 glyphs.",
       "descriptionBy": [
@@ -46663,8 +47145,11 @@
       ],
       "googleFamily": "Noto Sans Takri",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Takri is an unmodulated (“sans serif”) design for texts in the historical Indic *Takri* script. It has 95 glyphs.",
       "descriptionBy": [
@@ -46697,8 +47182,11 @@
       ],
       "googleFamily": "Noto Sans Tamil",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tamil is an unmodulated (“sans serif”) design for texts in the Indic *Tamil* script. It has multiple weights and widths, and 244 glyphs.",
       "descriptionBy": [
@@ -46766,6 +47254,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Williams"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tangsa is a design for the Indic *Tangsa* script. It has multiple weights, and has 94 glyphs.",
       "descriptionBy": [
         "Google"
@@ -46802,6 +47293,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans TC is an unmodulated (“sans serif”) design for languages in Taiwan and Macau that use the *Traditional Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -46834,8 +47329,11 @@
       ],
       "googleFamily": "Noto Sans Telugu",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Telugu is an unmodulated (“sans serif”) design for texts in the Indic *Telugu* script. It has multiple weights and widths, and 958 glyphs.",
       "descriptionBy": [
@@ -46870,6 +47368,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Williams"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Thaana is an unmodulated (“sans serif”) design for texts in the Indic *Thaana* script. It has multiple weights and 90 glyphs.\n\nNoto Sans Thaana 3 is a redesigned version of Noto Sans Thaana in response to community feedback.",
       "descriptionBy": [
         "Google"
@@ -46901,8 +47402,11 @@
       ],
       "googleFamily": "Noto Sans Thai",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Thai is an unmodulated (“sans serif”) design in the more modern, loopless variant of the Southeast Asian *Thai* script, mainly suitable for headlines, packaging and advertising. It has multiple weights and widths, and 140 glyphs.",
       "descriptionBy": [
@@ -46969,7 +47473,11 @@
         "Thai"
       ],
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Thai UI is an unmodulated (“sans serif”) design in the more modern, loopless variant of the Southeast Asian *Thai* script, suitable for app and website user interfaces in the Thai script. It has multiple weights and widths, and 140 glyphs.",
       "popularity": 830,
@@ -46998,7 +47506,12 @@
       ],
       "googleFamily": "Noto Sans Tifinagh",
       "foundries": [
-        "Google"
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tifinagh is an unmodulated (“sans serif”) design for texts in the African *Tifinagh* script. It has 164 glyphs.",
       "descriptionBy": [
@@ -47030,8 +47543,11 @@
       ],
       "googleFamily": "Noto Sans Tirhuta",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Tirhuta is an unmodulated (“sans serif”) design for texts in the Indic *Tirhuta* script. It has 262 glyphs.",
       "descriptionBy": [
@@ -47063,8 +47579,11 @@
       ],
       "googleFamily": "Noto Sans Ugaritic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Ugaritic is an unmodulated (“sans serif”) design for texts in the historical Middle Eastern *Ugaritic* script. It has 36 glyphs.",
       "descriptionBy": [
@@ -47096,8 +47615,11 @@
       ],
       "googleFamily": "Noto Sans Vai",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Vai is an unmodulated (“sans serif”) design for texts in the African *Vai* script. It has 305 glyphs.",
       "descriptionBy": [
@@ -47131,6 +47653,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Lewis McGuffie"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Vithkuqi is a design for the historical European *Vithkuqi* script. It has multiple weights, and has 103 glyphs.",
       "descriptionBy": [
         "Google"
@@ -47161,8 +47686,11 @@
       ],
       "googleFamily": "Noto Sans Wancho",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Wancho is an unmodulated (“sans serif”) design for texts in the Indic *Wancho* script. It has 95 glyphs.",
       "descriptionBy": [
@@ -47196,6 +47724,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Mangu Purty"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Warang Citi is an unmodulated (“sans serif”) design for texts in the Indic *Varang Kshiti (Warang Citi)* script. It has 181 glyphs.",
       "descriptionBy": [
         "Google"
@@ -47226,8 +47757,11 @@
       ],
       "googleFamily": "Noto Sans Yi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Yi is an unmodulated (“sans serif”) design for texts in the East Asian *Yi* script. It has 1,251 glyphs.",
       "descriptionBy": [
@@ -47259,8 +47793,11 @@
       ],
       "googleFamily": "Noto Sans Zanabazar Square",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Sans Zanabazar Square is an unmodulated (“sans serif”) design for texts in the historical Central Asian *Zanabazar Square* script. It has 154 glyphs.",
       "descriptionBy": [
@@ -47296,8 +47833,11 @@
       "googleFamily": "Noto Serif",
       "download": "https://github.com/notofonts/latin-greek-cyrillic/releases/download/NotoSerif-v2.015/NotoSerif-v2.015.zip",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif is a modulated (“serif”) design for texts in the *Latin, Cyrillic* and *Greek* scripts, also suitable as the complementary font for other script-specific Noto Serif fonts. It has italic styles, multiple weights and widths, and 3,256 glyphs.",
       "descriptionBy": [
@@ -47330,8 +47870,11 @@
       ],
       "googleFamily": "Noto Serif Ahom",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Ahom is a modulated (“serif”) design for texts in the Southeast Asian *Ahom* script. It has 76 glyphs.",
       "descriptionBy": [
@@ -47364,8 +47907,11 @@
       ],
       "googleFamily": "Noto Serif Armenian",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Armenian is a modulated (“serif”) design for texts in the European *Armenian* script. It has multiple weights and widths, and 107 glyphs.",
       "descriptionBy": [
@@ -47397,8 +47943,11 @@
       ],
       "googleFamily": "Noto Serif Balinese",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Balinese is a modulated (“serif”) design for texts in the Southeast Asian * Balinese * script. It has 217 glyphs.",
       "descriptionBy": [
@@ -47431,7 +47980,13 @@
       ],
       "googleFamily": "Noto Serif Bengali",
       "foundries": [
-        "Google"
+        "Monotype",
+        "Google",
+        "Universal Thirst",
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Juan Bruce"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Bengali is a modulated (“serif”) design for texts in the Indic *Bangla (Bengali)* script. It has multiple weights and widths, and 640 glyphs.",
       "descriptionBy": [
@@ -47472,6 +48027,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif JP is a modulated (“serif”) design for the *Japanese* language and other languages used in Japan. It supports *Hiragana*, *Katakana*, *Kanji*, *Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "popularity": 270,
       "trending": 370,
@@ -47508,6 +48067,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif SC is a modulated (“serif”) design for languages in mainland China that use the *Simplified Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "popularity": 158,
       "trending": 297,
@@ -47537,8 +48100,10 @@
       ],
       "googleFamily": "Noto Serif Devanagari",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Universal Thirst",
+        "Indian Type Foundry"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Devanagari is a modulated (“serif”) design for texts in the Indic * Devanagari * script. It has multiple weights and widths, and 871 glyphs.",
       "descriptionBy": [
@@ -47574,8 +48139,11 @@
       ],
       "googleFamily": "Noto Serif Display",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Display is a modulated (“serif”) design for texts in larger font sizes in the European *Latin* script and in *Cyrillic*, *Greek*. It has italic styles, multiple weights and widths, and 3,256 glyphs.",
       "descriptionBy": [
@@ -47609,6 +48177,9 @@
       "googleFamily": "Noto Serif Dives Akuru",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Fernando Caro"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Dives Akuru is a design for the historical Indic *Dives Akuru* script. It has 812 glyphs.",
       "descriptionBy": [
@@ -47677,8 +48248,11 @@
       ],
       "googleFamily": "Noto Serif Ethiopic",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Ethiopic is a modulated (“serif”) design for texts in the African *Ethiopic* script. It has multiple weights and widths, and 566 glyphs.",
       "descriptionBy": [
@@ -47711,7 +48285,11 @@
       ],
       "googleFamily": "Noto Serif Georgian",
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Akaki Razmadze"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Georgian is a modulated (“serif”) design for texts in the European *Georgian* script. It has multiple weights and widths, and 225 glyphs.",
       "descriptionBy": [
@@ -47743,8 +48321,11 @@
       ],
       "googleFamily": "Noto Serif Grantha",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Grantha is a modulated (“serif”) design for texts in the Indic * Grantha * script. It has 479 glyphs.",
       "descriptionBy": [
@@ -47777,8 +48358,10 @@
       ],
       "googleFamily": "Noto Serif Gujarati",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Universal Thirst",
+        "Indian Type Foundry"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Gujarati is a modulated (“serif”) design for texts in the Indic *Gujarati* script. It has multiple weights and 456 glyphs.",
       "descriptionBy": [
@@ -47811,8 +48394,11 @@
       ],
       "googleFamily": "Noto Serif Gurmukhi",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Vaibhav Singh"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Gurmukhi is a modulated (“serif”) design for texts in the Indic *Gurmukhi* script. It has multiple weights and 294 glyphs.",
       "descriptionBy": [
@@ -47845,8 +48431,11 @@
       ],
       "googleFamily": "Noto Serif Hebrew",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Hebrew is a modulated (“serif”) design for texts in the Middle Eastern * Hebrew * script. It has multiple weights and widths, and 150 glyphs.",
       "descriptionBy": [
@@ -47880,6 +48469,9 @@
       "googleFamily": "Noto Serif Hentaigana",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Kazuhiro Yamada"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Hentaigana is a font that contains symbols for the Kana Supplement Unicode block. It has 478 glyphs.",
       "descriptionBy": [
@@ -47917,6 +48509,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif HK is an modulated (“serif”) design for languages in Hong Kong that use the *Traditional Chinese* variant of the Han ideograms. It also supports *Latin, Cyrillic, Greek, Katakana, Hiragana* and *Hangul*. It is a variable font with a weight axis ranging from ExtraLight to ExtraBlack.",
       "descriptionBy": [
         "Google"
@@ -47953,6 +48549,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif JP is a modulated (“serif”) design for the *Japanese* language and other languages used in Japan. It supports *Hiragana*, *Katakana*, *Kanji*, *Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -47986,6 +48586,10 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Liu Zhao",
+        "Zhang Congyu"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Khitan Small Script is a design for the historical East Asian *Khitan small script* script. It has 11,365 glyphs.",
       "descriptionBy": [
         "Google"
@@ -48017,8 +48621,11 @@
       ],
       "googleFamily": "Noto Serif Khmer",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Danh Hong"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Khmer is a modulated (“serif”) design for texts in the Southeast Asian *Khmer* script. It has multiple weights and widths, and 361 glyphs.",
       "descriptionBy": [
@@ -48051,6 +48658,9 @@
       "googleFamily": "Noto Serif Khojki",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Juan Bruce"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Khojki is an modulated (“serif”) design for texts in the Indic *Khojki* script. It has 423 glyphs.",
       "descriptionBy": [
@@ -48089,6 +48699,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif KR is a modulated (“serif”) design for the *Korean* language using *Hangul* and the *Korean Hanja* scripts. It also supports *Hiragana, Katakana, Latin, Cyrillic* and *Greek*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -48121,8 +48735,11 @@
       ],
       "googleFamily": "Noto Serif Lao",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Lao is a modulated (“serif”) design for texts in the Southeast Asian *Lao* script. It has multiple weights and widths, and 117 glyphs.",
       "descriptionBy": [
@@ -48156,6 +48773,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Sérgio Martins"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Makasar is a design for the historical Southeast Asian *Makasar* script. It has 30 glyphs.",
       "descriptionBy": [
         "Google"
@@ -48187,8 +48807,12 @@
       ],
       "googleFamily": "Noto Serif Malayalam",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Malayalam is a modulated (“serif”) design for texts in the Indic *Malayalam* script. It has multiple weights and 354 glyphs.",
       "descriptionBy": [
@@ -48258,6 +48882,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Lewis McGuffie"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Old Uyghur is a design for the historical Central Asian *Old Uyghur* script. It has 132 glyphs.",
       "descriptionBy": [
         "Google"
@@ -48291,6 +48918,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "David Williams"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Oriya is a modulated (“serif”) design for texts in the Indic *Odia (Oriya)* script. It has multiple weights and 690 glyphs.",
       "descriptionBy": [
         "Google"
@@ -48322,6 +48952,9 @@
       "googleFamily": "Noto Serif Ottoman Siyaq",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Ottoman Siyaq Numbers is a modulated (“serif”) design for the Arabic form of the Siyaq numeral system, used in Iran, Turkey, the Arabian Peninsula, and South Asia for accounting and finance. It has 63 glyphs.",
       "descriptionBy": [
@@ -48359,6 +48992,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif SC is a modulated (“serif”) design for languages in mainland China that use the *Simplified Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -48391,8 +49028,11 @@
       ],
       "googleFamily": "Noto Serif Sinhala",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Sinhala is a modulated (“serif”) design for texts in the Indic *Sinhala* script. It has multiple weights and widths, and 645 glyphs.",
       "descriptionBy": [
@@ -48426,8 +49066,12 @@
       ],
       "googleFamily": "Noto Serif Tamil",
       "foundries": [
+        "Monotype",
         "Google",
-        "Monotype"
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Tom Grace"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Tamil is a modulated (“serif”) design for texts in the Indic *Tamil* script. It has italic styles, multiple weights and widths, and 222 glyphs.",
       "descriptionBy": [
@@ -48461,6 +49105,9 @@
       "googleFamily": "Noto Serif Tangut",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Yang Xicheng"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Tangut is a modulated (“serif”) design for texts in the historical East Asian *Tangut* script. It has 6,897 glyphs.",
       "descriptionBy": [
@@ -48498,6 +49145,10 @@
         "Google",
         "Adobe"
       ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif TC is a modulated (“serif”) design for languages in Taiwan, Hong Kong and Macau that use the *Traditional Chinese* variant of the Han ideograms. It also supports *Hiragana, Katakana, Latin, Cyrillic, Greek* and *Hangul*. It has multiple weights.",
       "descriptionBy": [
         "Google"
@@ -48530,8 +49181,11 @@
       ],
       "googleFamily": "Noto Serif Telugu",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Telugu is a modulated (“serif”) design for texts in the Indic *Telugu* script. It has multiple weights and 728 glyphs.",
       "descriptionBy": [
@@ -48564,8 +49218,11 @@
       ],
       "googleFamily": "Noto Serif Thai",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Thai is a modulated (“serif”) design for texts in the Southeast Asian *Thai* script. It has multiple weights and widths, and 140 glyphs.",
       "descriptionBy": [
@@ -48599,8 +49256,11 @@
       ],
       "googleFamily": "Noto Serif Tibetan",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Tibetan is a modulated (“serif”) design for texts in the Central Asian *Tibetan* script. It has multiple weights and 1,891 glyphs.",
       "descriptionBy": [
@@ -48635,6 +49295,9 @@
       "foundries": [
         "Google"
       ],
+      "designers": [
+        "Mikhail Merkuryev"
+      ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Todhri is an unmodulated (“sans-serif”) design for texts in the *Todhri* script. It has 76 glyphs.",
       "descriptionBy": [
         "Google"
@@ -48665,8 +49328,11 @@
       ],
       "googleFamily": "Noto Serif Toto",
       "foundries": [
-        "Google",
-        "Monotype"
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Steve Matteson"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif is a modulated (“serif”) design for texts in the *Latin, Cyrillic* and *Greek* scripts, also suitable as the complementary font for other script-specific Noto Serif fonts. It has multiple weights, and has 40 glyphs.",
       "descriptionBy": [
@@ -48699,6 +49365,9 @@
       "googleFamily": "Noto Serif Vithkuqi",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Serif Vithkuqi is a design for the historical European *Vithkuqi* script. It has multiple weights, and has 103 glyphs.",
       "descriptionBy": [
@@ -48764,6 +49433,9 @@
       "googleFamily": "Noto Traditional Nushu",
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Liu Zhao"
       ],
       "description": "Noto is a global font collection for writing in all modern and ancient languages. Noto Traditional Nushu is an unmodulated (“sans serif”) design in multiple weights for the East Asian *Nüshu* script, with a calligraphic skeleton and a compact appearance. It is suitable for texts in medium font sizes, and for headlines. It has 870 glyphs.",
       "descriptionBy": [

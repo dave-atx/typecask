@@ -151,6 +151,12 @@ face's name table, which each build records as `credits`, and the
 fonts pull request lists it under Makers to review (`scripts/makers.py list`) until it has one. A Nerd Font
 version takes the makers of the cask it patches.
 
+Google credits its Noto fonts only to itself, so `noto` in `makers.json` is a rule for them all. Each has
+Google as a foundry, Monotype where its name table names it, and any other given as manufacturer. Its designer is whichever
+of Steve Matteson, Jelle Bosma, and Patrick Giasson the name table names; where it names only Monotype's team, that's
+Bosma for the Indic scripts listed there and Matteson for the rest. One whose name table names someone else gets
+no designer, and the pull request lists it until it has an entry under `casks`.
+
 A full build loads thousands of fonts and has used over 20 GB of memory. Run it under the memory cap:
 
 ```sh

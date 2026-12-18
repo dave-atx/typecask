@@ -2480,14 +2480,26 @@ def credit_names(text):
     return [name for name in CREDIT_SEPARATORS.split(text) if name and len(name) <= 40 and not NOT_A_MAKER.search(name)]
 
 
-def makers(token, google, credits):
+def noto_designers(rule, credited, script):
+    """A Noto font's designer, as a list. One of the rule's designers when the font names them. Nobody when it
+    names anyone else, for makers.py to list for review. When it names only Monotype's team, the designer
+    with its script, or the rule's first."""
+    if named := [name for name in rule["designers"] if name in credited]:
+        return named
+    if credited.strip(" .") not in ("", "Monotype Design Team"):
+        return []
+    return [next((name for name, scripts in rule["scripts"].items() if script in scripts), rule["designers"][0])]
+
+
+def makers(token, google, credits, script):
     """The cask's foundries and designers, each in the order given and without repeats.
 
     makers.json's own entry for the cask comes first. Otherwise Google's list, which mixes people and
     foundries: a name makers.json lists under foundries is one, any other a person. The manufacturer a
     font names adds a foundry where makers.json knows it, which credits Roboto to Google. A cask Google
     doesn't list takes its designer and manufacturer from the name table, a manufacturer that isn't one
-    of its designers as a foundry, to be checked by hand from the fonts pull request's new makers.
+    of its designers as a foundry, to be checked by hand from the fonts pull request's new makers. A Noto
+    font follows makers.json's rule for them instead, beside a manufacturer makers.json knows as a foundry.
     """
     curation = maker_curation()
     foundries = set(curation["foundries"])
@@ -2515,6 +2527,12 @@ def makers(token, google, credits):
         credited = [canonical(name) for name in credit_names(credits.get("designer", ""))]
         people = [name for name in credited if name not in foundries]
         found = [name for name in credited + manufacturers if name in foundries or name not in people]
+    if token.startswith("font-noto-"):
+        rule = curation["noto"]
+        # Monotype drew most of Noto but not all of it, so it's credited only where the font names it.
+        monotype = any("Monotype" in credits.get(key, "") for key in ("manufacturer", "designer"))
+        found = ["Monotype"] * monotype + rule["foundries"] + [name for name in manufacturers if name in foundries]
+        people = noto_designers(rule, credits.get("designer", ""), script)
     return list(dict.fromkeys(found)), list(dict.fromkeys(people))
 
 
@@ -2906,7 +2924,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         # without help: not an installer, a disk image or a 7-Zip archive. A Google family has Google Fonts.
         if (url := (entry.get("source") or {}).get("url")) and url.lower().endswith(DOWNLOADABLE):
             record["download"] = url
-        foundries, designers = makers(token, google, built.get("credits") or {})
+        foundries, designers = makers(token, google, built.get("credits") or {}, built["script"])
         if foundries:
             record["foundries"] = foundries
         if designers:

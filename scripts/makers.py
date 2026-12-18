@@ -9,6 +9,9 @@ the name table of its primary face, which is as often a URL, a tool, or a team's
 fonts pull request lists those casks with what was drafted for each: copy a draft into makers.json as it is,
 correct it, or give the cask {} for no credit at all.
 
+A Noto font follows the noto rule in makers.json, and is listed only when the rule gives it no designer, because
+the font names someone else.
+
 A Nerd Font version takes the makers of the cask it patches, where the catalog has that cask: one
 paired with it, or one whose Google description, credited in descriptionBy, it carries. It isn't listed.
 """
@@ -35,8 +38,12 @@ def drafted():
             for record in casks
             if record["token"] not in reviewed
             and record["token"] not in paired
-            and not record.get("descriptionBy")
-            and not (locked.get(record["token"], {}).get("google") or {}).get("designers")
+            and (not record.get("descriptionBy") or record["token"].startswith("font-noto-"))
+            and (
+                not record.get("designers")
+                if record["token"].startswith("font-noto-")
+                else not (locked.get(record["token"], {}).get("google") or {}).get("designers")
+            )
         ),
         key=lambda record: (record["name"].casefold(), record["token"]),
     )
