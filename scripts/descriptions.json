@@ -29,6 +29,12 @@
       "https://gitlab.gnome.org/GNOME/adwaita-fonts"
     ]
   },
+  "font-agane": {
+    "description": "Aganè is a sans-serif typeface designed by Danilo De Marco in 2017 for wayfinding signs. It is a tribute to Adrian Frutiger, inspired by his typefaces Frutiger and Avenir, and it also draws on the lettering Bob Noorda made for the Milan Metro, which opened in 1964.",
+    "sources": [
+      "https://github.com/dema89/aganefont"
+    ]
+  },
   "font-agave": {
     "description": "Agave is a fixed-width outline typeface family designed by type agaric, begun as an educational and experimental project. It aims to bring a geometrically regular and simple style to development environments and terminals. Its variants include a slashed zero and bulged parentheses, available in Regular and Bold weights.",
     "sources": [
