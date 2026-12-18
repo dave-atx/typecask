@@ -7,7 +7,7 @@ listing points at, and publishes the whole font catalog, each family set in its 
 ## The catalog it shows
 
 The site shows the version of the app the App Store has, not main's catalog, nor the newest TestFlight
-build's. A fonts release merges into main on Mondays and TestFlight builds go out whenever a
+build's. A fonts release merges into main most weeks and TestFlight builds go out whenever a
 `testflight-N` tag is pushed, so either would offer fonts people can't install yet, and say what a
 version people don't have yet does.
 
