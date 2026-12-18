@@ -159,6 +159,8 @@ jobs:
       # One of each kind: a google/fonts family, a Nerd Font from a GitHub release, a CJK family, and
       # a coding font. The uninstall and update tests take the last two.
       INSTALL: font-roboto font-jetbrains-mono-nerd-font font-noto-sans-cjk-sc font-fira-code
+      # A family that ships every style, for the test that adds the ones an earlier build left out.
+      COMPLETE: font-ibm-plex-sans
     steps:
       - uses: actions/checkout@v7
 
@@ -181,7 +183,7 @@ jobs:
       - name: Unpack the casks under test
         run: |
           # shellcheck disable=SC2086 # a deliberately word-split list of tokens
-          scripts/debug-fonts.py --archive ".cache/$TAG.tar.zst" $INSTALL
+          scripts/debug-fonts.py --archive ".cache/$TAG.tar.zst" $INSTALL "$COMPLETE"
 
       # A simulator's first boot spends minutes setting itself up. Left to the first test, that ran past
       # XCTest's patience and the runner died "never finished bootstrapping", so it boots here, while
@@ -252,6 +254,7 @@ jobs:
           done
           run_test testUninstalledCaskStaysUninstalledAfterRelaunch font-fira-code || status=1
           run_test testOutdatedCaskUpdates font-noto-sans-cjk-sc || status=1
+          run_test testCaskMissingStylesUpdates "$COMPLETE" || status=1
           run_test testCaskBuiltIntoIOSOffersNoInstall font-noto-sans-armenian || status=1
           run_test testLicenseShows font-roboto || status=1
           exit $status
