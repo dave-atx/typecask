@@ -177,6 +177,12 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   is locked from its PkgTTF zip rather than Homebrew's SuperTTC. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono, and
   Iosevka Term and Term Slab.
+- **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
+  face's typographic family instead of the core four, its widths too where they share the family name, as
+  Monaspace's do. A document made with the whole family asks for its Light or Medium by PostScript name, and a
+  variable version often names them differently, as IBM Plex Sans's do. The list is kept by hand: popular
+  families that stay small. An entry changes that cask's build key alone, so try it with `try` first, and
+  compare the files with the cask's.
 - **The primary face** is the one the gallery previews and the app checks to see whether a cask is
   installed: a text face rather than a math one, upright, Regular, nearest 400 in weight, normal
   width, not a family named Mono beside others (Liberation Mono), then the shortest family name.
