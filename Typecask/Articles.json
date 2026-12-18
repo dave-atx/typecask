@@ -50,7 +50,7 @@
           "kind": "specimen",
           "token": "font-eb-garamond",
           "text": "A wedding invitation, set as if it were 1592",
-          "font": "TypecaskArticle-9cdb7cb9ab7d.otf"
+          "font": "TypecaskArticle-9cdb7cb9ab7d.ttf"
         },
         {
           "kind": "paragraph",
@@ -352,7 +352,7 @@
           "kind": "specimen",
           "token": "font-eb-garamond",
           "text": "Set from a specimen printed in 1592",
-          "font": "TypecaskArticle-8c0d19b1684c.otf"
+          "font": "TypecaskArticle-8c0d19b1684c.ttf"
         },
         {
           "kind": "paragraph",

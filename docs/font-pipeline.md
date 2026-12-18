@@ -151,6 +151,12 @@ face's name table, which each build records as `credits`, and the
 fonts pull request lists it under Makers to review (`scripts/makers.py list`) until it has one. A Nerd Font
 version takes the makers of the cask it patches.
 
+Google credits its Noto fonts only to itself, so `noto` in `makers.json` is a rule for them all. Each has
+Google as a foundry, Monotype where its name table names it, and any other given as manufacturer. Its designer is whichever
+of Steve Matteson, Jelle Bosma, and Patrick Giasson the name table names; where it names only Monotype's team, that's
+Bosma for the Indic scripts listed there and Matteson for the rest. One whose name table names someone else gets
+no designer, and the pull request lists it until it has an entry under `casks`.
+
 A full build loads thousands of fonts and has used over 20 GB of memory. Run it under the memory cap:
 
 ```sh
@@ -174,9 +180,16 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Propo spacing variants are left out, and so is any file over 100 MB (CJK collections and Iosevka
   SuperTTCs), so a cask made only of those is left out of the catalog. `REPACKAGED` locks such a cask
   from an upstream package of the same release with each style in a file of its own, as plain Iosevka
-  is locked from its PkgTTF zip rather than Homebrew's SuperTTC. A cask's other families ship only as
+  is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and one whose files have moved since
+  Homebrew's cask named them, as Luciole's have. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono, and
   Iosevka Term and Term Slab.
+- **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
+  face's typographic family instead of the core four, its widths too where they share the family name, as
+  Monaspace's do. A document made with the whole family asks for its Light or Medium by PostScript name, and a
+  variable version often names them differently, as IBM Plex Sans's do. The list is kept by hand: popular
+  families that stay small. An entry changes that cask's build key alone, so try it with `try` first, and
+  compare the files with the cask's.
 - **The primary face** is the one the gallery previews and the app checks to see whether a cask is
   installed: a text face rather than a math one, upright, Regular, nearest 400 in weight, normal
   width, not a family named Mono beside others (Liberation Mono), then the shortest family name.
@@ -218,7 +231,7 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   files beside it. A download with no license file `build` can find takes one kept by hand in
   `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
   google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  and Droid Sans Mono.
+  Droid Sans Mono, Luciole, and Aganè.
   `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
   conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
   redistributed.

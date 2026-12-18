@@ -1,5 +1,5 @@
 {
-  "about": "Who makes the catalog's fonts, for the app's and the site's Foundries and Designers. Google Fonts lists a family's people and foundries together as its designers; a name in foundries is an organization, and any other is a person. aliases folds one maker's spellings into one. casks gives the makers of a cask Google doesn't list, read from its fonts' name tables and checked by hand; scripts/build-catalog.py drafts one for a cask that has neither, and the fonts pull request lists the names it hasn't seen before, for review here.",
+  "about": "Who makes the catalog's fonts, for the app's and the site's Foundries and Designers. Google Fonts lists a family's people and foundries together as its designers; a name in foundries is an organization, and any other is a person. aliases folds one maker's spellings into one. casks gives the makers of a cask Google doesn't list, read from its fonts' name tables and checked by hand; scripts/build-catalog.py drafts one for a cask that has neither, and the fonts pull request lists the names it hasn't seen before, for review here. noto is the rule for the Noto fonts, which Google credits only to itself: every one has its foundries, with Monotype where the font names it, and one of its designers: whichever the font names, nobody when it names someone else, and otherwise the one whose scripts include the font's, or the first. A Noto cask's own entry under casks comes before the rule.",
   "foundries": [
     "42dot",
     "Accademia di Belle Arti di Urbino",
@@ -13,6 +13,7 @@
     "Astigmatic",
     "Bakken & Bæck",
     "Baltdev",
+    "Bigelow & Holmes",
     "Black Foundry",
     "Bloom Type Foundry",
     "Bold Monday",
@@ -32,6 +33,7 @@
     "Cyreal",
     "Dalton Maag",
     "Degarism Studio",
+    "Delve Fonts",
     "Designtown",
     "Dicotype",
     "Displaay",
@@ -71,6 +73,7 @@
     "Intel",
     "ISIA Urbino",
     "JAMO",
+    "JamraPatel",
     "JetBrains",
     "JIKJI SOFT",
     "justfont",
@@ -131,6 +134,7 @@
     "Tart Workshop",
     "Telefónica",
     "The DocRepair Project",
+    "The Fontpad",
     "The Graphic Ant",
     "The Mozilla Foundation",
     "The Northern Block",
@@ -175,6 +179,7 @@
     "Botio Nikoltchev": "Botjo Nikoltchev",
     "Cal.com Inc.": "Cal.com",
     "Constanza Artigas Preller": "Constanza Artigas",
+    "Denis Moyogo Jacquerye": "Denis Jacquerye",
     "DXKorea Inc": "DXKorea",
     "Eduardo Rodriguez Tunni": "Eduardo Tunni",
     "ETC": "Etcetera Type Co",
@@ -199,6 +204,57 @@
     "Universidad Nacional de Colombia (UNAL)": "Universidad Nacional de Colombia",
     "Woowahan brothers": "Woowahan Brothers",
     "YoonDesign Inc": "Yoon Design"
+  },
+  "noto": {
+    "foundries": [
+      "Google"
+    ],
+    "designers": [
+      "Steve Matteson",
+      "Jelle Bosma",
+      "Patrick Giasson"
+    ],
+    "scripts": {
+      "Jelle Bosma": [
+        "Ahom",
+        "Beng",
+        "Bhks",
+        "Brah",
+        "Cakm",
+        "Deva",
+        "Diak",
+        "Dogr",
+        "Gong",
+        "Gonm",
+        "Gran",
+        "Gujr",
+        "Guru",
+        "Khar",
+        "Khoj",
+        "Knda",
+        "Kthi",
+        "Lepc",
+        "Limb",
+        "Mahj",
+        "Mlym",
+        "Modi",
+        "Mtei",
+        "Mult",
+        "Nand",
+        "Newa",
+        "Orya",
+        "Saur",
+        "Shrd",
+        "Sidd",
+        "Sind",
+        "Sinh",
+        "Sylo",
+        "Takr",
+        "Taml",
+        "Telu",
+        "Tirh"
+      ]
+    }
   },
   "casks": {
     "font-0xproto": {
@@ -232,6 +288,11 @@
     "font-adwaita-mono-nerd-font": {
       "foundries": [
         "GNOME"
+      ]
+    },
+    "font-agane": {
+      "designers": [
+        "Danilo De Marco"
       ]
     },
     "font-agave": {
@@ -582,6 +643,15 @@
       "designers": [
         "Roman Czyborra",
         "Paul Hardy"
+      ]
+    },
+    "font-go": {
+      "foundries": [
+        "Bigelow & Holmes"
+      ],
+      "designers": [
+        "Charles Bigelow",
+        "Kris Holmes"
       ]
     },
     "font-go-mono": {
@@ -1063,88 +1133,798 @@
         "Tanguy Vivier"
       ]
     },
-    "font-noto-naskh-arabic-ui": {
+    "font-noto-kufi-arabic": {
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "David Williams"
       ]
     },
-    "font-noto-nerd-font": {
+    "font-noto-naskh-arabic": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams",
+        "Mohamad Dakak",
+        "Nizar Qandah"
+      ]
+    },
+    "font-noto-naskh-arabic-ui": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams",
+        "Mohamad Dakak"
+      ]
+    },
+    "font-noto-rashi-hebrew": {
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Borys Kosmynka"
+      ]
+    },
+    "font-noto-sans-adlam": {
+      "foundries": [
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
+      ]
+    },
+    "font-noto-sans-adlam-unjoined": {
+      "foundries": [
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
+      ]
+    },
+    "font-noto-sans-arabic": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Nadine Chahine",
+        "Nizar Qandah"
       ]
     },
     "font-noto-sans-arabic-ui": {
       "foundries": [
+        "Monotype",
         "Google"
+      ],
+      "designers": [
+        "Nadine Chahine",
+        "Nizar Qandah"
       ]
     },
-    "font-noto-sans-bengali-ui": {
+    "font-noto-sans-balinese": {
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "David Williams",
+        "Aditya Bayu"
+      ]
+    },
+    "font-noto-sans-bengali": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma",
+        "Joana Ranito"
+      ]
+    },
+    "font-noto-sans-canadian-aboriginal": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Typotheque"
+      ],
+      "designers": [
+        "Kevin King"
+      ]
+    },
+    "font-noto-sans-chakma": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Zachary Quinn Scheuren"
+      ]
+    },
+    "font-noto-sans-chorasmian": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Federico Parra Barrios"
       ]
     },
     "font-noto-sans-cjk-jp": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
     "font-noto-sans-cjk-kr": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
     "font-noto-sans-cjk-sc": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
     "font-noto-sans-cjk-tc": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-coptic": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Denis Jacquerye"
+      ]
+    },
+    "font-noto-sans-cypro-minoan": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-sans-duployan": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "David Corbett"
+      ]
+    },
+    "font-noto-sans-elymaic": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Morgane Pierson"
+      ]
+    },
+    "font-noto-sans-georgian": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Akaki Razmadze"
+      ]
+    },
+    "font-noto-sans-gujarati": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
       ]
     },
     "font-noto-sans-gujarati-ui": {
       "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst"
+      ],
+      "designers": [
+        "Jelle Bosma"
+      ]
+    },
+    "font-noto-sans-gunjala-gondi": {
+      "foundries": [
+        "Google",
+        "Ek Type"
+      ]
+    },
+    "font-noto-sans-hanifi-rohingya": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Dalton Maag"
+      ]
+    },
+    "font-noto-sans-hebrew": {
+      "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Ben Nathan"
+      ]
+    },
+    "font-noto-sans-hk": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-jp": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-kawi": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Fadhl Haqq"
+      ]
+    },
+    "font-noto-sans-kayah-li": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
+      ]
+    },
+    "font-noto-sans-khmer": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Danh Hong"
+      ]
+    },
+    "font-noto-sans-kr": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-lao-looped": {
+      "foundries": [
+        "Google",
+        "The Fontpad"
+      ],
+      "designers": [
+        "Mark Frömberg",
+        "Ben Mitchell"
+      ]
+    },
+    "font-noto-sans-lisu": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-sans-masaram-gondi": {
+      "foundries": [
+        "Google",
+        "Ek Type"
+      ],
+      "designers": [
+        "Mukund Gokhale"
+      ]
+    },
+    "font-noto-sans-math": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Delve Fonts"
+      ],
+      "designers": [
+        "Delve Withrington",
+        "Jeff Kellem"
+      ]
+    },
+    "font-noto-sans-medefaidrin": {
+      "foundries": [
+        "Google",
+        "Dalton Maag"
+      ]
+    },
+    "font-noto-sans-meetei-mayek": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Neelakash Kshetrimayum"
+      ]
+    },
+    "font-noto-sans-mongolian": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Toshi Omagari"
       ]
     },
     "font-noto-sans-mono-cjk-jp": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
     "font-noto-sans-mono-cjk-kr": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
     "font-noto-sans-mono-cjk-sc": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
       ]
     },
-    "font-noto-sans-thai-ui": {
+    "font-noto-sans-nag-mundari": {
       "foundries": [
         "Google"
+      ],
+      "designers": [
+        "Muthu Nedumaran"
+      ]
+    },
+    "font-noto-sans-nandinagari": {
+      "foundries": [
+        "Google",
+        "Ek Type"
+      ]
+    },
+    "font-noto-sans-nushu": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Lisa Huang"
+      ]
+    },
+    "font-noto-sans-ol-chiki": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
+      ]
+    },
+    "font-noto-sans-oriya-ui": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Amélie Bonet",
+        "Sol Matas"
+      ]
+    },
+    "font-noto-sans-sc": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-sora-sompeng": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-sans-sundanese": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
+      ]
+    },
+    "font-noto-sans-tai-tham": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ]
+    },
+    "font-noto-sans-tamil-supplement": {
+      "foundries": [
+        "Google",
+        "Ek Type"
+      ]
+    },
+    "font-noto-sans-tangsa": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-sans-tc": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Paul D. Hunt"
+      ]
+    },
+    "font-noto-sans-thaana": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-sans-thai-looped": {
+      "foundries": [
+        "Google",
+        "Cadson Demak"
+      ]
+    },
+    "font-noto-sans-tifinagh": {
+      "foundries": [
+        "Google",
+        "JamraPatel"
+      ],
+      "designers": [
+        "Mark Jamra",
+        "Neil Patel"
+      ]
+    },
+    "font-noto-sans-vithkuqi": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
+      ]
+    },
+    "font-noto-sans-warang-citi": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Mangu Purty"
+      ]
+    },
+    "font-noto-serif-bengali": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst",
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Juan Bruce"
       ]
     },
     "font-noto-serif-cjk-jp": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
       ]
     },
     "font-noto-serif-cjk-sc": {
       "foundries": [
         "Google",
         "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-devanagari": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst",
+        "Indian Type Foundry"
+      ]
+    },
+    "font-noto-serif-dives-akuru": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Fernando Caro"
+      ]
+    },
+    "font-noto-serif-dogra": {
+      "foundries": [
+        "Google",
+        "Ek Type"
+      ]
+    },
+    "font-noto-serif-georgian": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Akaki Razmadze"
+      ]
+    },
+    "font-noto-serif-gujarati": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Universal Thirst",
+        "Indian Type Foundry"
+      ]
+    },
+    "font-noto-serif-gurmukhi": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Vaibhav Singh"
+      ]
+    },
+    "font-noto-serif-hentaigana": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Kazuhiro Yamada"
+      ]
+    },
+    "font-noto-serif-hk": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-jp": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-khitan-small-script": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Liu Zhao",
+        "Zhang Congyu"
+      ]
+    },
+    "font-noto-serif-khmer": {
+      "foundries": [
+        "Monotype",
+        "Google"
+      ],
+      "designers": [
+        "Danh Hong"
+      ]
+    },
+    "font-noto-serif-khojki": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Juan Bruce"
+      ]
+    },
+    "font-noto-serif-kr": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-makasar": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
+      ]
+    },
+    "font-noto-serif-malayalam": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Jelle Bosma"
+      ]
+    },
+    "font-noto-serif-np-hmong": {
+      "foundries": [
+        "Google",
+        "Dalton Maag"
+      ]
+    },
+    "font-noto-serif-old-uyghur": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
+      ]
+    },
+    "font-noto-serif-oriya": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "David Williams"
+      ]
+    },
+    "font-noto-serif-ottoman-siyaq": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Sérgio Martins"
+      ]
+    },
+    "font-noto-serif-sc": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-tamil": {
+      "foundries": [
+        "Monotype",
+        "Google",
+        "Indian Type Foundry"
+      ],
+      "designers": [
+        "Tom Grace"
+      ]
+    },
+    "font-noto-serif-tangut": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Yang Xicheng"
+      ]
+    },
+    "font-noto-serif-tc": {
+      "foundries": [
+        "Google",
+        "Adobe"
+      ],
+      "designers": [
+        "Ryoko Nishizuka",
+        "Frank Grießhammer"
+      ]
+    },
+    "font-noto-serif-todhri": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Mikhail Merkuryev"
+      ]
+    },
+    "font-noto-serif-vithkuqi": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Lewis McGuffie"
+      ]
+    },
+    "font-noto-serif-yezidi": {
+      "foundries": [
+        "Google",
+        "Dalton Maag"
+      ]
+    },
+    "font-noto-traditional-nushu": {
+      "foundries": [
+        "Google"
+      ],
+      "designers": [
+        "Liu Zhao"
       ]
     },
     "font-open-sans-hebrew": {

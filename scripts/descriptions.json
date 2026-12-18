@@ -29,6 +29,12 @@
       "https://gitlab.gnome.org/GNOME/adwaita-fonts"
     ]
   },
+  "font-agane": {
+    "description": "Aganè is a sans-serif typeface designed by Danilo De Marco in 2017 for wayfinding signs. It is a tribute to Adrian Frutiger, inspired by his typefaces Frutiger and Avenir, and it also draws on the lettering Bob Noorda made for the Milan Metro, which opened in 1964.",
+    "sources": [
+      "https://github.com/dema89/aganefont"
+    ]
+  },
   "font-agave": {
     "description": "Agave is a fixed-width outline typeface family designed by type agaric, begun as an educational and experimental project. It aims to bring a geometrically regular and simple style to development environments and terminals. Its variants include a slashed zero and bulged parentheses, available in Regular and Bold weights.",
     "sources": [
@@ -289,6 +295,13 @@
     "description": "GNU Unifont is a Unicode-based, dual-width monochrome font with glyphs on a grid of 8 or 16 pixels wide by 16 pixels tall. It was designed to render a meaningful glyph for every printable code point in the Unicode Basic Multilingual Plane rather than a blank box for missing characters, and it also covers parts of the Supplementary Multilingual Plane, including ConScript Unicode Registry and Under-CSUR symbols. The font is part of the GNU Project and was built through contributions from many volunteers.",
     "sources": [
       "https://unifoundry.com/unifont.html"
+    ]
+  },
+  "font-go": {
+    "description": null,
+    "sources": [
+      "https://github.com/golang/image",
+      "https://go.dev/blog/go-fonts"
     ]
   },
   "font-go-mono": {

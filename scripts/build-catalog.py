@@ -46,7 +46,7 @@ import zipfile
 import zlib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -114,6 +114,8 @@ EXCLUDED = {
     "font-fontawesome",
     # Maps a-z to glyphs of a single point, for typing an icon's name that a ligature replaces.
     "font-material-icons",
+    # Maps a-z and 0-9 to empty glyphs, all but x, with its icons in the Private Use Area.
+    "font-lucide",
     "font-sketchybar-app-font",
     "font-noto-color-emoji",
     "font-noto-color-emoji-compat-test",
@@ -135,6 +137,75 @@ LEFT_OUT_FILES = {
     # structure"). Its uni11 sibling is the same 11 px design covering more of Unicode, and leaving
     # out the 14 px files too makes it the primary face rather than GohuFont 14.
     "font-gohufont-nerd-font": ["GohuFont11", "GohuFont14"],
+}
+# Casks with no variable font that ship every style of their family rather than the core four, so a document
+# made with the whole family finds its Light or Medium by name (#65). Picked by hand from the most popular
+# families that stay small; the whole catalog this way would outgrow the fonts release's one archive. Adding
+# or removing one rebuilds that cask alone.
+COMPLETE_FAMILIES = {
+    "font-agane",
+    "font-alegreya",
+    "font-alegreya-sans",
+    "font-almarai",
+    "font-asap-condensed",
+    "font-barlow",
+    "font-barlow-condensed",
+    "font-barlow-semi-condensed",
+    "font-be-vietnam-pro",
+    "font-comic-neue",
+    "font-cormorant",
+    "font-crimson-text",
+    "font-dejavu",
+    "font-dm-mono",
+    "font-encode-sans-condensed",
+    "font-fira-mono",
+    "font-fira-sans",
+    "font-fira-sans-condensed",
+    "font-fira-sans-extra-condensed",
+    "font-hasklig",
+    "font-hind",
+    "font-hind-colombo",
+    "font-hind-siliguri",
+    "font-ibm-plex-mono",
+    "font-ibm-plex-sans",
+    "font-ibm-plex-sans-condensed",
+    "font-ibm-plex-serif",
+    "font-intel-one-mono",
+    "font-iosevka-charon",
+    "font-iosevka-charon-mono",
+    "font-kanit",
+    "font-lato",
+    "font-libertinus-serif",
+    "font-libre-franklin",
+    "font-m-plus-1p",
+    "font-martian-mono",
+    "font-mona-sans",
+    "font-monaspace",
+    "font-monoid",
+    "font-montserrat-alternates",
+    "font-nordwand-mono",
+    "font-overpass",
+    "font-oxygen",
+    "font-passion-one",
+    "font-poppins",
+    "font-pretendard",
+    "font-prompt",
+    "font-rajdhani",
+    "font-rowdies",
+    "font-saira-condensed",
+    "font-space-grotesk",
+    "font-spectral",
+    "font-tajawal",
+    "font-titillium-web",
+    "font-ubuntu",
+    "font-victor-mono",
+    "font-zilla-slab",
+}
+# PostScript names, by cask, that Core Text reads differently: where a font's Macintosh and Windows name records
+# disagree, fontTools gives the Windows one and Core Text goes by the Macintosh one. The app finds an installed
+# font by Core Text's name, so under the other it never showed as installed.
+CORE_TEXT_NAMES = {
+    "font-caesar-dressing": {"CaesarDressing": "CaesarDressing-Regular"},
 }
 # Hosts whose fonts don't allow redistribution, so no cask that downloads from one ships.
 EXCLUDED_HOSTS = {"fontshare.com"}
@@ -196,6 +267,8 @@ ALWAYS_INCLUDED = [
     "font-raleway",
     "font-sniglet",
     "font-sorts-mill-goudy",
+    # A wayfinding sans in the spirit of Frutiger, which Homebrew has no cask for.
+    "font-agane",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -385,6 +458,21 @@ EXTRA_CASKS = [
             for name in ("ChunkFive-Regular", "Chunk Five Print")
         ],
     },
+    {
+        # Never cut as a release, so pinned to the repository's last commit. The zip doesn't say its names are
+        # UTF-8, so zipfile reads the accent on Aganè as "╠Ç", on macOS and Linux alike. It carries no license,
+        # so scripts/licenses/casks has the repository's. The zip's other family, Aganè S, is left out.
+        "token": "font-agane",
+        "name": ["Aganè"],
+        "homepage": "https://github.com/dema89/aganefont",
+        "url": "https://github.com/dema89/aganefont/raw/777d82ed53b3e4a4f63e2b6d0675cbd9fe293549/Agane%20OTF.zip",
+        "version": "1.000",
+        "sha256": "bed240ffd452fbe675a12e3904d5f5c84908f9b0ab2e53f51dac3420f20fae3f",
+        "artifacts": [
+            {"font": [f"OTF/Normal/Agane\u2560\u00c7 {style}.otf"]}
+            for style in ("45  light", "55 roman", "65 Bold", "75 Extra Bold")
+        ],
+    },
 ]
 
 
@@ -406,6 +494,12 @@ REPACKAGED = {
     "font-iosevka-slab": iosevka_package("IosevkaSlab"),
     "font-iosevka-aile": iosevka_package("IosevkaAile"),
     "font-iosevka-etoile": iosevka_package("IosevkaEtoile"),
+    # Its 2.002 zip dropped the Luciole folder that Homebrew's cask still names. Remove this once the cask
+    # names the files as they are.
+    "font-luciole": {
+        "url": "https://luciole-vision.com/fonts/Luciole.zip",
+        "artifacts": ["Luciole-Bold.ttf", "Luciole-BoldItalic.ttf", "Luciole-Italic.ttf", "Luciole-Regular.ttf"],
+    },
 }
 # A cask ships one family, the primary face's, so a cask that installs several leaves the rest out. Each of
 # these is another family as a cask of its own, by token, made at lock time from the Homebrew cask it comes
@@ -488,8 +582,8 @@ HOLIDAY_CASKS = {
 # The app's Legibility collection: fonts their designers made to be easy to read. Atkinson Hyperlegible
 # for the Braille Institute's low-vision readers, Lexend and its Arabic sibling Readex Pro for reading
 # fluency, OpenDyslexic for dyslexia, Andika for beginning readers, B612 for Airbus's cockpit displays,
-# Intel One Mono for low-vision developers, and Inclusive Sans and Lexica Ultralegible for accessibility
-# generally. Picked by hand; the catalog marks each `legible`.
+# Intel One Mono for low-vision developers, Luciole for visually impaired readers, and Inclusive Sans and
+# Lexica Ultralegible for accessibility generally. Picked by hand; the catalog marks each `legible`.
 LEGIBLE_CASKS = {
     "font-andika",
     "font-atkinson-hyperlegible",
@@ -509,6 +603,7 @@ LEGIBLE_CASKS = {
     "font-lexend-tera",
     "font-lexend-zetta",
     "font-lexica-ultralegible",
+    "font-luciole",
     "font-opendyslexic",
     "font-opendyslexic-nerd-font",
     "font-readex-pro",
@@ -728,6 +823,8 @@ CASK_STYLES = {
     "font-chunk": "serif",
     # PANOSE says sans serif; it's Iosevka's quasi-proportional slab.
     "font-iosevka-etoile": "serif",
+    # PANOSE says serif, as of 2.001.
+    "font-luciole": "sansSerif",
 }
 # Apple's fonts, from AppleFonts.json, whose style the generator's PANOSE reading gets wrong: older
 # script and decorative faces leave PANOSE empty, and CJK faces often claim fixed pitch. Families
@@ -1499,6 +1596,8 @@ class Face:
     # Typographic family and subfamily (name IDs 16 and 17), or the legacy ones (1 and 2) where only
     # those name a core style, the subfamily as one of CORE_STYLES or None for any other style.
     family: str
+    # The typographic family whatever the style: Poppins for Poppins Light, whose `family` is its legacy one.
+    whole_family: str
     style: str | None
     weight: int
     width: int  # OS/2 width class, 5 for normal
@@ -1525,6 +1624,7 @@ def read_faces(path):
     def face(number, font):
         names = font["name"]
         family = names.getDebugName(16) or names.getDebugName(1) or ""
+        whole_family = family
         subfamily = names.getDebugName(17) or names.getDebugName(2) or ""
         # EB Garamond's typographic subfamilies carry the optical size, "08 Regular" and "12 Italic",
         # which left no face Regular and made the capitals-only Initials its primary face. Its legacy
@@ -1554,7 +1654,9 @@ def read_faces(path):
         postscript_name = names.getDebugName(6) or ""
         mono = "mono" in family.lower()  # FreeMono and JetBrainsMonoNL too
         math = bool(re.search(r"\bmath\b", family, re.IGNORECASE))
-        return Face(path, number, postscript_name, family, style, weight, width, italic, variable, mono, math)
+        return Face(
+            path, number, postscript_name, family, whole_family, style, weight, width, italic, variable, mono, math
+        )
 
     if path.suffix.lower() in COLLECTION_SUFFIXES:
         with TTCollection(path, lazy=True) as collection:
@@ -1563,7 +1665,7 @@ def read_faces(path):
         return [face(0, font)]
 
 
-def select_files(faces):
+def select_files(faces, complete=False):
     """The files worth shipping out of a cask, which often carries far more than anyone installs.
 
     Chosen by what each face says about itself, not by its filename: Cascadia Code, Charter and
@@ -1573,7 +1675,7 @@ def select_files(faces):
     A variable font covers the whole weight axis in one file, so where a cask has one it is the whole
     answer rather than a reduced set. Failing that, the four core styles of a single family are kept:
     Nerd Fonts ship Mono and Propo spacing variants of every weight, so Noto alone is 399 files, and
-    the family is the primary face's.
+    the family is the primary face's. `complete`, for a COMPLETE_FAMILIES cask, keeps that family's every style.
 
     Where none of that matches, the primary face's file is kept rather than all of them. Shipping
     everything on an unrecognised naming scheme is how Iosevka Comfy's 126 files, a gigabyte,
@@ -1586,8 +1688,11 @@ def select_files(faces):
     primary = primary_face(faces)
     # The primary face's own file too, whatever it's called: Terminus and Scientifica name their
     # Regular "Medium", and shipped only Bold and the italics.
-    core = {face.path for face in faces if face.style and face.family == primary.family} | {primary.path}
-    return [path for path in paths if path in core]
+    if complete:
+        kept = {face.path for face in faces if face.whole_family == primary.whole_family}
+    else:
+        kept = {face.path for face in faces if face.style and face.family == primary.family} | {primary.path}
+    return [path for path in paths if path in kept]
 
 
 def primary_face(faces):
@@ -2074,6 +2179,10 @@ def cache_key(entry):
     # Only where there is one, so adding one rebuilds that cask alone.
     if left_out := LEFT_OUT_FILES.get(entry["token"]):
         material["leftOut"] = left_out
+    if entry["token"] in COMPLETE_FAMILIES:
+        material["complete"] = True
+    if core_text_names := CORE_TEXT_NAMES.get(entry["token"]):
+        material["coreTextNames"] = core_text_names
     if description_directory := DESCRIPTION_DIRECTORIES.get(entry["token"]):
         material["descriptionDirectory"] = description_directory
     # A license kept by hand can rescue a cask skipped for want of one, which a cached skip would hide.
@@ -2173,15 +2282,19 @@ def build_cask(entry, destination, mirrored=frozenset()):
             and (root / artifact).is_file()
             and not Path(artifact).name.startswith(left_out)
         ]
+        core_text_names = CORE_TEXT_NAMES.get(token, {})
         faces_by_path = {}
         for path in paths:
             try:
-                faces_by_path[path] = read_faces(path)
+                faces_by_path[path] = [
+                    replace(face, postscript_name=core_text_names.get(face.postscript_name, face.postscript_name))
+                    for face in read_faces(path)
+                ]
             except Exception as error:  # noqa: BLE001 - one unreadable file shouldn't cost the cask
                 print(f"{token}: can't read {path.name} ({type(error).__name__}: {error}); leaving it out")
         if not (candidates := [face for faces in faces_by_path.values() for face in faces]):
             raise Skip("no usable font files")
-        selected = select_files(candidates)
+        selected = select_files(candidates, complete=token in COMPLETE_FAMILIES)
         (destination / "fonts").mkdir(parents=True)
         files, shipped_faces, all_faces = [], [], []
         for path in selected:
@@ -2469,14 +2582,26 @@ def credit_names(text):
     return [name for name in CREDIT_SEPARATORS.split(text) if name and len(name) <= 40 and not NOT_A_MAKER.search(name)]
 
 
-def makers(token, google, credits):
+def noto_designers(rule, credited, script):
+    """A Noto font's designer, as a list. One of the rule's designers when the font names them. Nobody when it
+    names anyone else, for makers.py to list for review. When it names only Monotype's team, the designer
+    with its script, or the rule's first."""
+    if named := [name for name in rule["designers"] if name in credited]:
+        return named
+    if credited.strip(" .") not in ("", "Monotype Design Team"):
+        return []
+    return [next((name for name, scripts in rule["scripts"].items() if script in scripts), rule["designers"][0])]
+
+
+def makers(token, google, credits, script):
     """The cask's foundries and designers, each in the order given and without repeats.
 
     makers.json's own entry for the cask comes first. Otherwise Google's list, which mixes people and
     foundries: a name makers.json lists under foundries is one, any other a person. The manufacturer a
     font names adds a foundry where makers.json knows it, which credits Roboto to Google. A cask Google
     doesn't list takes its designer and manufacturer from the name table, a manufacturer that isn't one
-    of its designers as a foundry, to be checked by hand from the fonts pull request's new makers.
+    of its designers as a foundry, to be checked by hand from the fonts pull request's new makers. A Noto
+    font follows makers.json's rule for them instead, beside a manufacturer makers.json knows as a foundry.
     """
     curation = maker_curation()
     foundries = set(curation["foundries"])
@@ -2504,6 +2629,12 @@ def makers(token, google, credits):
         credited = [canonical(name) for name in credit_names(credits.get("designer", ""))]
         people = [name for name in credited if name not in foundries]
         found = [name for name in credited + manufacturers if name in foundries or name not in people]
+    if token.startswith("font-noto-"):
+        rule = curation["noto"]
+        # Monotype drew most of Noto but not all of it, so it's credited only where the font names it.
+        monotype = any("Monotype" in credits.get(key, "") for key in ("manufacturer", "designer"))
+        found = ["Monotype"] * monotype + rule["foundries"] + [name for name in manufacturers if name in foundries]
+        people = noto_designers(rule, credits.get("designer", ""), script)
     return list(dict.fromkeys(found)), list(dict.fromkeys(people))
 
 
@@ -2895,7 +3026,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         # without help: not an installer, a disk image or a 7-Zip archive. A Google family has Google Fonts.
         if (url := (entry.get("source") or {}).get("url")) and url.lower().endswith(DOWNLOADABLE):
             record["download"] = url
-        foundries, designers = makers(token, google, built.get("credits") or {})
+        foundries, designers = makers(token, google, built.get("credits") or {}, built["script"])
         if foundries:
             record["foundries"] = foundries
         if designers:
