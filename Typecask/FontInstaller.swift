@@ -11,7 +11,7 @@ final class FontInstaller {
         case downloading
         case installing
         case installed
-        /// Installed, but the copy installed declares a different version from the one this build ships.
+        /// Installed, but as a different version from the one this build ships, or without some of its styles.
         case updateAvailable
         case updating
         case uninstalling
@@ -72,8 +72,10 @@ final class FontInstaller {
     /// vanish after a reboot while still registered.
     ///
     /// An installed cask whose face declares a different version (name ID 5) from the one this build
-    /// ships is offered as an update. Runs each time the app comes to the foreground, since fonts can be
-    /// removed in Settings › General › Fonts meanwhile: a cask whose fonts are gone reads as available.
+    /// ships is offered as an update, and so is one missing any of this build's fonts: a family that gains its
+    /// Light and Medium keeps its Regular's version. Runs each time the app comes to the foreground, since
+    /// fonts can be removed in Settings › General › Fonts meanwhile: a cask whose fonts are gone reads as
+    /// available.
     ///
     /// A refresh already under way is waited for rather than repeated, so a shortcut run as the app launches
     /// sees the launch's scan instead of statuses that haven't been read yet.
@@ -89,8 +91,8 @@ final class FontInstaller {
 
     private func apply(_ casks: [Cask]) async {
         let before = statuses
-        let (installed, builtIn) = await Self.scan(casks.map(\.primaryFont), builtIn: self.builtIn)
-        self.builtIn = builtIn
+        let scan = await Self.scan(casks.map(\.primaryFont), builtIn: self.builtIn)
+        builtIn = scan.builtIn
         #if DEBUG
         // Lets the UI tests exercise an update without two releases of a font to hand.
         let outdated = Set((ProcessInfo.processInfo.environment["TYPECASK_OUTDATED"] ?? "").split(separator: ","))
@@ -102,10 +104,11 @@ final class FontInstaller {
             // An install, update or uninstall under way, or one that finished while the scan ran, knows
             // better than the scan does.
             guard status == before[cask.id], !(status?.isBusy ?? false) else { continue }
-            if let version = installed[cask.primaryFont] {
-                let current = cask.fontVersion.map { $0 == version } ?? true
+            if let version = scan.installed[cask.primaryFont] {
+                let current = (cask.fontVersion.map { $0 == version } ?? true)
+                    && cask.assets.allSatisfy(scan.registered.contains)
                 statuses[cask.id] = current && !outdated.contains(Substring(cask.token)) ? .installed : .updateAvailable
-            } else if builtIn.contains(cask.primaryFont) {
+            } else if scan.builtIn.contains(cask.primaryFont) {
                 statuses[cask.id] = .builtIn
             } else if status?.isInstalled ?? false {
                 statuses[cask.id] = .available
@@ -148,10 +151,18 @@ final class FontInstaller {
             return
         }
         statuses[cask.id] = .installing
-        var errors = await Self.register(cask.assets)
+        var assets = cask.assets
+        #if DEBUG
+        // Lets the UI tests install a cask as a build that shipped only its primary face did.
+        let partial = (ProcessInfo.processInfo.environment["TYPECASK_PARTIAL"] ?? "").split(separator: ",")
+        if partial.contains(Substring(cask.token)) {
+            assets = [cask.primaryFont]
+        }
+        #endif
+        var errors = await Self.register(assets)
         if !errors.isEmpty, errors.allSatisfy({ $0.code == CTFontManagerError.alreadyRegistered.rawValue }) {
-            _ = await Self.unregister(cask.assets)
-            errors = await Self.register(cask.assets)
+            _ = await Self.unregister(assets)
+            errors = await Self.register(assets)
         }
         if !errors.isEmpty {
             // Some of the cask's files may have registered before one failed. Left in place, they'd
@@ -181,12 +192,20 @@ final class FontInstaller {
         }
     }
 
-    /// Which of `postScriptNames` this app has installed, with the version each declares, and which iOS
-    /// has built in. Given the built-in names from an earlier scan, it resolves only registered names.
+    /// What a scan finds: the names of every face this app has registered, which primary faces are installed,
+    /// with the version each declares, and which iOS has built in.
+    private struct Scan {
+        let registered: Set<String>
+        let installed: [String: String]
+        let builtIn: Set<String>
+    }
+
+    /// Looks for `postScriptNames` among the installed fonts. Given the built-in names from an earlier scan, it
+    /// resolves only registered names.
     @concurrent
     nonisolated private static func scan(
         _ postScriptNames: [String], builtIn known: Set<String>?
-    ) async -> (installed: [String: String], builtIn: Set<String>) {
+    ) async -> Scan {
         let registered = CTFontManagerCopyRegisteredFontDescriptors(.persistent, true) as? [CTFontDescriptor] ?? []
         let names = Set(registered.compactMap { CTFontDescriptorCopyAttribute($0, kCTFontNameAttribute) as? String })
         var installed: [String: String] = [:], builtIn: Set<String> = []
@@ -201,7 +220,7 @@ final class FontInstaller {
                 builtIn.insert(name)
             }
         }
-        return (installed, known ?? builtIn)
+        return Scan(registered: names, installed: installed, builtIn: known ?? builtIn)
     }
 
     nonisolated private static func resolves(_ postScriptName: String) -> Bool {

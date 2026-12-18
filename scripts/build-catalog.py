@@ -138,6 +138,45 @@ LEFT_OUT_FILES = {
     # out the 14 px files too makes it the primary face rather than GohuFont 14.
     "font-gohufont-nerd-font": ["GohuFont11", "GohuFont14"],
 }
+# Casks with no variable font that ship every style of their family rather than the core four, so a document
+# made with the whole family finds its Light or Medium by name (#65). Picked by hand from the most popular
+# families that stay small; the whole catalog this way would outgrow the fonts release's one archive. Adding
+# or removing one rebuilds that cask alone.
+COMPLETE_FAMILIES = {
+    "font-almarai",
+    "font-barlow",
+    "font-barlow-condensed",
+    "font-barlow-semi-condensed",
+    "font-crimson-text",
+    "font-dejavu",
+    "font-dm-mono",
+    "font-fira-mono",
+    "font-fira-sans",
+    "font-hind",
+    "font-hind-colombo",
+    "font-hind-siliguri",
+    "font-ibm-plex-mono",
+    "font-ibm-plex-sans",
+    "font-ibm-plex-sans-condensed",
+    "font-ibm-plex-serif",
+    "font-intel-one-mono",
+    "font-kanit",
+    "font-lato",
+    "font-libre-franklin",
+    "font-m-plus-1p",
+    "font-monaspace",
+    "font-overpass",
+    "font-oxygen",
+    "font-poppins",
+    "font-pretendard",
+    "font-prompt",
+    "font-rajdhani",
+    "font-space-grotesk",
+    "font-tajawal",
+    "font-titillium-web",
+    "font-ubuntu",
+    "font-victor-mono",
+}
 # Hosts whose fonts don't allow redistribution, so no cask that downloads from one ships.
 EXCLUDED_HOSTS = {"fontshare.com"}
 # Fonts with the Powerline symbols patched in, including Microsoft's own Cascadia PL. Nerd Fonts took over that
@@ -1527,6 +1566,8 @@ class Face:
     # Typographic family and subfamily (name IDs 16 and 17), or the legacy ones (1 and 2) where only
     # those name a core style, the subfamily as one of CORE_STYLES or None for any other style.
     family: str
+    # The typographic family whatever the style: Poppins for Poppins Light, whose `family` is its legacy one.
+    whole_family: str
     style: str | None
     weight: int
     width: int  # OS/2 width class, 5 for normal
@@ -1553,6 +1594,7 @@ def read_faces(path):
     def face(number, font):
         names = font["name"]
         family = names.getDebugName(16) or names.getDebugName(1) or ""
+        whole_family = family
         subfamily = names.getDebugName(17) or names.getDebugName(2) or ""
         # EB Garamond's typographic subfamilies carry the optical size, "08 Regular" and "12 Italic",
         # which left no face Regular and made the capitals-only Initials its primary face. Its legacy
@@ -1582,7 +1624,9 @@ def read_faces(path):
         postscript_name = names.getDebugName(6) or ""
         mono = "mono" in family.lower()  # FreeMono and JetBrainsMonoNL too
         math = bool(re.search(r"\bmath\b", family, re.IGNORECASE))
-        return Face(path, number, postscript_name, family, style, weight, width, italic, variable, mono, math)
+        return Face(
+            path, number, postscript_name, family, whole_family, style, weight, width, italic, variable, mono, math
+        )
 
     if path.suffix.lower() in COLLECTION_SUFFIXES:
         with TTCollection(path, lazy=True) as collection:
@@ -1591,7 +1635,7 @@ def read_faces(path):
         return [face(0, font)]
 
 
-def select_files(faces):
+def select_files(faces, complete=False):
     """The files worth shipping out of a cask, which often carries far more than anyone installs.
 
     Chosen by what each face says about itself, not by its filename: Cascadia Code, Charter and
@@ -1601,7 +1645,7 @@ def select_files(faces):
     A variable font covers the whole weight axis in one file, so where a cask has one it is the whole
     answer rather than a reduced set. Failing that, the four core styles of a single family are kept:
     Nerd Fonts ship Mono and Propo spacing variants of every weight, so Noto alone is 399 files, and
-    the family is the primary face's.
+    the family is the primary face's. `complete`, for a COMPLETE_FAMILIES cask, keeps that family's every style.
 
     Where none of that matches, the primary face's file is kept rather than all of them. Shipping
     everything on an unrecognised naming scheme is how Iosevka Comfy's 126 files, a gigabyte,
@@ -1614,8 +1658,11 @@ def select_files(faces):
     primary = primary_face(faces)
     # The primary face's own file too, whatever it's called: Terminus and Scientifica name their
     # Regular "Medium", and shipped only Bold and the italics.
-    core = {face.path for face in faces if face.style and face.family == primary.family} | {primary.path}
-    return [path for path in paths if path in core]
+    if complete:
+        kept = {face.path for face in faces if face.whole_family == primary.whole_family}
+    else:
+        kept = {face.path for face in faces if face.style and face.family == primary.family} | {primary.path}
+    return [path for path in paths if path in kept]
 
 
 def primary_face(faces):
@@ -2102,6 +2149,8 @@ def cache_key(entry):
     # Only where there is one, so adding one rebuilds that cask alone.
     if left_out := LEFT_OUT_FILES.get(entry["token"]):
         material["leftOut"] = left_out
+    if entry["token"] in COMPLETE_FAMILIES:
+        material["complete"] = True
     if description_directory := DESCRIPTION_DIRECTORIES.get(entry["token"]):
         material["descriptionDirectory"] = description_directory
     # A license kept by hand can rescue a cask skipped for want of one, which a cached skip would hide.
@@ -2209,7 +2258,7 @@ def build_cask(entry, destination, mirrored=frozenset()):
                 print(f"{token}: can't read {path.name} ({type(error).__name__}: {error}); leaving it out")
         if not (candidates := [face for faces in faces_by_path.values() for face in faces]):
             raise Skip("no usable font files")
-        selected = select_files(candidates)
+        selected = select_files(candidates, complete=token in COMPLETE_FAMILIES)
         (destination / "fonts").mkdir(parents=True)
         files, shipped_faces, all_faces = [], [], []
         for path in selected:

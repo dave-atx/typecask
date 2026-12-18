@@ -18,6 +18,8 @@ final class InstallTests: XCTestCase {
         app.launch()
         app.openCask(token)
         XCTAssertTrue(app.controls(for: token).buttons["uninstall"].waitForExistence(timeout: 10))
+        // Nor does a fresh install read as missing any of its fonts.
+        XCTAssertFalse(app.controls(for: token).buttons["update"].exists)
     }
 
     /// Installs the cask, uninstalls it, and checks it stays uninstalled after a relaunch. Run it on its own
@@ -59,6 +61,38 @@ final class InstallTests: XCTestCase {
         XCTAssertTrue(app.controls(for: token).buttons["update"].waitForExistence(timeout: 10))
         app.controls(for: token).buttons["update"].tap()
         waitForInstall(of: token, in: app)
+        XCTAssertFalse(app.controls(for: token).buttons["update"].exists)
+    }
+
+    /// Installs only the cask's primary face, as an earlier build that shipped fewer of its styles would have, then
+    /// relaunches, which offers the rest as an update though the version is the same, and updates. Needs a cask
+    /// of more than one file.
+    @MainActor
+    func testCaskMissingStylesUpdates() {
+        let app = XCUIApplication.typecask()
+        app.launchEnvironment["TYPECASK_PARTIAL"] = token
+        app.launch()
+        app.openCask(token)
+        if app.controls(for: token).buttons["uninstall"].waitForExistence(timeout: 10) {
+            app.controls(for: token).buttons["uninstall"].tap()
+            XCTAssertTrue(app.controls(for: token).buttons["install"].waitForExistence(timeout: 30))
+        }
+        app.controls(for: token).buttons["install"].tap()
+        waitForInstall(of: token, in: app)
+
+        app.terminate()
+        app.launchEnvironment["TYPECASK_PARTIAL"] = nil
+        app.launch()
+        app.openCask(token)
+        XCTAssertTrue(app.controls(for: token).buttons["update"].waitForExistence(timeout: 10))
+        app.controls(for: token).buttons["update"].tap()
+        XCTAssertTrue(app.controls(for: token).buttons["update"].waitForNonExistence(timeout: 30))
+        waitForInstall(of: token, in: app)
+
+        app.terminate()
+        app.launch()
+        app.openCask(token)
+        XCTAssertTrue(app.controls(for: token).buttons["uninstall"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.controls(for: token).buttons["update"].exists)
     }
 
