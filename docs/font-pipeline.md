@@ -174,7 +174,8 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Propo spacing variants are left out, and so is any file over 100 MB (CJK collections and Iosevka
   SuperTTCs), so a cask made only of those is left out of the catalog. `REPACKAGED` locks such a cask
   from an upstream package of the same release with each style in a file of its own, as plain Iosevka
-  is locked from its PkgTTF zip rather than Homebrew's SuperTTC. A cask's other families ship only as
+  is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and one whose files have moved since
+  Homebrew's cask named them, as Luciole's have. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono, and
   Iosevka Term and Term Slab.
 - **The primary face** is the one the gallery previews and the app checks to see whether a cask is
@@ -218,7 +219,7 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   files beside it. A download with no license file `build` can find takes one kept by hand in
   `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
   google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  and Droid Sans Mono.
+  Droid Sans Mono, and Luciole.
   `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
   conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
   redistributed.
