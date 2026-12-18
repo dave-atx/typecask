@@ -198,6 +198,8 @@ ALWAYS_INCLUDED = [
     "font-raleway",
     "font-sniglet",
     "font-sorts-mill-goudy",
+    # A wayfinding sans in the spirit of Frutiger, which Homebrew has no cask for.
+    "font-agane",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -385,6 +387,21 @@ EXTRA_CASKS = [
         "artifacts": [
             {"font": [f"chunk-12a243f3fb7c7a68844901023f7d95d6eaf14104/{name}.otf"]}
             for name in ("ChunkFive-Regular", "Chunk Five Print")
+        ],
+    },
+    {
+        # Never cut as a release, so pinned to the repository's last commit. The zip doesn't say its names are
+        # UTF-8, so zipfile reads the accent on Aganè as "╠Ç", on macOS and Linux alike. It carries no license,
+        # so scripts/licenses/casks has the repository's. The zip's other family, Aganè S, is left out.
+        "token": "font-agane",
+        "name": ["Aganè"],
+        "homepage": "https://github.com/dema89/aganefont",
+        "url": "https://github.com/dema89/aganefont/raw/777d82ed53b3e4a4f63e2b6d0675cbd9fe293549/Agane%20OTF.zip",
+        "version": "1.000",
+        "sha256": "bed240ffd452fbe675a12e3904d5f5c84908f9b0ab2e53f51dac3420f20fae3f",
+        "artifacts": [
+            {"font": [f"OTF/Normal/Agane\u2560\u00c7 {style}.otf"]}
+            for style in ("45  light", "55 roman", "65 Bold", "75 Extra Bold")
         ],
     },
 ]
