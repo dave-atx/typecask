@@ -7,7 +7,14 @@ in Settings › General › Fonts and in any app that supports installed fonts. 
 for On-Demand Resources; installing a cask downloads its tag and registers its fonts.
 
 Apple's replacement for On-Demand Resources, deprecated as of iOS 27, is Background Assets. Fonts
-delivered that way can't be installed system-wide, which is why Typecask still uses On-Demand Resources.
+delivered that way can't be installed system-wide, which is why Typecask still uses On-Demand Resources:
+registering one with the `.persistent` scope fails with `CTFontManagerErrorDomain` 306, "The file is not
+in an allowed location", as of iOS 27.3. Copying the file out of the pack first doesn't help. We've asked
+Apple to allow it (FB26039729), and an Apple engineer discusses the limit in
+[this forum thread](https://developer.apple.com/forums/thread/861645). Before moving to Background Assets,
+check that this works, and regroup the fonts: an app can have
+[200 asset packs](https://developer.apple.com/help/app-store-connect/reference/app-uploads/apple-hosted-asset-pack-size-limits/)
+there, far fewer than Typecask has now.
 
 Each cask ships its variable font where it has one, which covers every weight in a file or two, and
 otherwise the Regular, Italic, Bold, and Bold Italic of a single family, or every style for a few dozen
