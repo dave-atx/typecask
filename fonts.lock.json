@@ -3604,6 +3604,27 @@
       "rank": 1218
     },
     {
+      "token": "font-agane",
+      "name": "Aganè",
+      "homepage": "https://github.com/dema89/aganefont",
+      "version": "1.000",
+      "installs": 0,
+      "recentInstalls": 0,
+      "exempt": true,
+      "artifacts": [
+        "OTF/Normal/Agane╠Ç 45  light.otf",
+        "OTF/Normal/Agane╠Ç 55 roman.otf",
+        "OTF/Normal/Agane╠Ç 65 Bold.otf",
+        "OTF/Normal/Agane╠Ç 75 Extra Bold.otf"
+      ],
+      "source": {
+        "url": "https://github.com/dema89/aganefont/raw/777d82ed53b3e4a4f63e2b6d0675cbd9fe293549/Agane%20OTF.zip",
+        "sha256": "bed240ffd452fbe675a12e3904d5f5c84908f9b0ab2e53f51dac3420f20fae3f"
+      },
+      "updated": "2019-11-05",
+      "rank": 2336
+    },
+    {
       "token": "font-agave",
       "name": "Agave",
       "homepage": "https://b.agaric.net/page/agave",
