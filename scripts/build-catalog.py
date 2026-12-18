@@ -46,7 +46,7 @@ import zipfile
 import zlib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -144,15 +144,25 @@ LEFT_OUT_FILES = {
 # or removing one rebuilds that cask alone.
 COMPLETE_FAMILIES = {
     "font-agane",
+    "font-alegreya",
+    "font-alegreya-sans",
     "font-almarai",
+    "font-asap-condensed",
     "font-barlow",
     "font-barlow-condensed",
     "font-barlow-semi-condensed",
+    "font-be-vietnam-pro",
+    "font-comic-neue",
+    "font-cormorant",
     "font-crimson-text",
     "font-dejavu",
     "font-dm-mono",
+    "font-encode-sans-condensed",
     "font-fira-mono",
     "font-fira-sans",
+    "font-fira-sans-condensed",
+    "font-fira-sans-extra-condensed",
+    "font-hasklig",
     "font-hind",
     "font-hind-colombo",
     "font-hind-siliguri",
@@ -161,22 +171,41 @@ COMPLETE_FAMILIES = {
     "font-ibm-plex-sans-condensed",
     "font-ibm-plex-serif",
     "font-intel-one-mono",
+    "font-iosevka-charon",
+    "font-iosevka-charon-mono",
     "font-kanit",
     "font-lato",
+    "font-libertinus-serif",
     "font-libre-franklin",
     "font-m-plus-1p",
+    "font-martian-mono",
+    "font-mona-sans",
     "font-monaspace",
+    "font-monoid",
+    "font-montserrat-alternates",
+    "font-nordwand-mono",
     "font-overpass",
     "font-oxygen",
+    "font-passion-one",
     "font-poppins",
     "font-pretendard",
     "font-prompt",
     "font-rajdhani",
+    "font-rowdies",
+    "font-saira-condensed",
     "font-space-grotesk",
+    "font-spectral",
     "font-tajawal",
     "font-titillium-web",
     "font-ubuntu",
     "font-victor-mono",
+    "font-zilla-slab",
+}
+# PostScript names, by cask, that Core Text reads differently: where a font's Macintosh and Windows name records
+# disagree, fontTools gives the Windows one and Core Text goes by the Macintosh one. The app finds an installed
+# font by Core Text's name, so under the other it never showed as installed.
+CORE_TEXT_NAMES = {
+    "font-caesar-dressing": {"CaesarDressing": "CaesarDressing-Regular"},
 }
 # Hosts whose fonts don't allow redistribution, so no cask that downloads from one ships.
 EXCLUDED_HOSTS = {"fontshare.com"}
@@ -2152,6 +2181,8 @@ def cache_key(entry):
         material["leftOut"] = left_out
     if entry["token"] in COMPLETE_FAMILIES:
         material["complete"] = True
+    if core_text_names := CORE_TEXT_NAMES.get(entry["token"]):
+        material["coreTextNames"] = core_text_names
     if description_directory := DESCRIPTION_DIRECTORIES.get(entry["token"]):
         material["descriptionDirectory"] = description_directory
     # A license kept by hand can rescue a cask skipped for want of one, which a cached skip would hide.
@@ -2251,10 +2282,14 @@ def build_cask(entry, destination, mirrored=frozenset()):
             and (root / artifact).is_file()
             and not Path(artifact).name.startswith(left_out)
         ]
+        core_text_names = CORE_TEXT_NAMES.get(token, {})
         faces_by_path = {}
         for path in paths:
             try:
-                faces_by_path[path] = read_faces(path)
+                faces_by_path[path] = [
+                    replace(face, postscript_name=core_text_names.get(face.postscript_name, face.postscript_name))
+                    for face in read_faces(path)
+                ]
             except Exception as error:  # noqa: BLE001 - one unreadable file shouldn't cost the cask
                 print(f"{token}: can't read {path.name} ({type(error).__name__}: {error}); leaving it out")
         if not (candidates := [face for faces in faces_by_path.values() for face in faces]):
