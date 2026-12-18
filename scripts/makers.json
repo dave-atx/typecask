@@ -13,6 +13,7 @@
     "Astigmatic",
     "Bakken & Bæck",
     "Baltdev",
+    "Bigelow & Holmes",
     "Black Foundry",
     "Bloom Type Foundry",
     "Bold Monday",
@@ -582,6 +583,15 @@
       "designers": [
         "Roman Czyborra",
         "Paul Hardy"
+      ]
+    },
+    "font-go": {
+      "foundries": [
+        "Bigelow & Holmes"
+      ],
+      "designers": [
+        "Charles Bigelow",
+        "Kris Holmes"
       ]
     },
     "font-go-mono": {
