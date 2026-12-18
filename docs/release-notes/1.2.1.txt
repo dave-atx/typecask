@@ -1,0 +1,8 @@
+# What's New in Typecask 1.2.1, as the App Store and TestFlight show it. Lines starting with # are notes for
+# us; {fonts} becomes the count of fonts added and updated since the build named on the "since" line, the
+# last build of 1.2. Print it with scripts/release-notes.py 1.2.1.
+# since testflight-25
+• Complete families: more than 50 popular families, including IBM Plex Sans, Poppins, Lato, and Fira Sans, now install every style instead of only Regular, Italic, Bold, and Bold Italic.
+• If a font you've installed has gained styles, Typecask offers an update that adds them.
+• Caesar Dressing now shows as installed once you've installed it.
+• {fonts}
