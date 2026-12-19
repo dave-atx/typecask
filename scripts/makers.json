@@ -1069,13 +1069,37 @@
         "Lettermatic"
       ]
     },
+    "font-monaspace-argon": {
+      "foundries": [
+        "GitHub",
+        "Lettermatic"
+      ]
+    },
     "font-monaspace-frozen": {
       "foundries": [
         "GitHub",
         "Lettermatic"
       ]
     },
+    "font-monaspace-krypton": {
+      "foundries": [
+        "GitHub",
+        "Lettermatic"
+      ]
+    },
+    "font-monaspace-radon": {
+      "foundries": [
+        "GitHub",
+        "Lettermatic"
+      ]
+    },
     "font-monaspace-var": {
+      "foundries": [
+        "GitHub",
+        "Lettermatic"
+      ]
+    },
+    "font-monaspace-xenon": {
       "foundries": [
         "GitHub",
         "Lettermatic"
