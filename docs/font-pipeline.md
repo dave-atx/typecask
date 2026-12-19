@@ -186,8 +186,9 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   from an upstream package of the same release with each style in a file of its own, as plain Iosevka
   is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and one whose files have moved since
   Homebrew's cask named them, as Luciole's have. A cask's other families ship only as
-  casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono, and
-  Iosevka Term and Term Slab.
+  casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono,
+  Iosevka Term and Term Slab, and Monaspace's Argon, Krypton, Radon, and Xenon. A cask Homebrew names after the
+  whole, like Monaspace, which ships Neon, gets its family's name from `CASK_NAMES`.
 - **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
   face's typographic family instead of the core four, its widths too where they share the family name, as
   Monaspace's do. A document made with the whole family asks for its Light or Medium by PostScript name, and a

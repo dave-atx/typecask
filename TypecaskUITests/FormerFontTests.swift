@@ -5,7 +5,7 @@ import XCTest
 final class FormerFontTests: XCTestCase {
     private let token = ProcessInfo.processInfo.environment["TYPECASK_CASK"] ?? "font-departure-mono"
 
-    /// The cask offers an update, which installs its fonts and removes the old ones.
+    /// The cask's page shows the old fonts and offers an update, which installs its fonts and removes the old ones.
     @MainActor
     func testRenamedFontsUpdate() {
         let app = XCUIApplication.typecask()
@@ -27,6 +27,7 @@ final class FormerFontTests: XCTestCase {
         app.openCask(token)
         let update = app.controls(for: token).buttons["update"]
         XCTAssertTrue(update.waitForExistence(timeout: 10), "no update for the font's old name")
+        XCTAssertTrue(app.staticTexts["section.styles"].waitForExistence(timeout: 15), "no specimen of the old font")
         update.tap()
         InstallTests().waitForInstall(of: token, in: app) {
             app.controls(for: self.token).buttons["uninstall"].exists && !update.exists

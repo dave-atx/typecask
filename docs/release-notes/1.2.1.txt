@@ -4,6 +4,7 @@
 # since testflight-25
 • Complete families: more than 50 popular families, including IBM Plex Sans, Poppins, Lato, and Fira Sans, now install every style instead of only Regular, Italic, Bold, and Bold Italic.
 • If a font you've installed has gained styles, Typecask offers an update that adds them.
+• Monaspace now comes as all five of its typefaces, each with every style: Neon, Argon, Xenon, Radon, and Krypton. Each one's Nerd Font version is on its page. Monaspace Var still has all five in one install.
 • Sort by Recently Added to see the newest fonts in the catalog first.
 • On iPad, keyboard shortcuts and menu items for searching (⌘F), going back (⌘[), adding your own fonts (⌘O), Try It Out (⌘T), and getting around. Hold ⌘ to see them all.
 • Open Recent is gone from the File menu: it listed files that weren't fonts.

@@ -182,6 +182,10 @@ COMPLETE_FAMILIES = {
     "font-martian-mono",
     "font-mona-sans",
     "font-monaspace",
+    "font-monaspace-argon",
+    "font-monaspace-krypton",
+    "font-monaspace-radon",
+    "font-monaspace-xenon",
     "font-monoid",
     "font-montserrat-alternates",
     "font-nordwand-mono",
@@ -241,6 +245,14 @@ ALWAYS_INCLUDED = [
     # Siblings that the descriptions of Meslo LG and Zed Mono mention, below the cutoff.
     "font-meslo-lg-dz",
     "font-zed-sans",
+    # The rest of Monaspace, from FAMILY_CASKS, and GitHub's Nerd Font builds of them.
+    "font-monaspace-argon",
+    "font-monaspace-krypton",
+    "font-monaspace-krypton-nf",
+    "font-monaspace-radon",
+    "font-monaspace-radon-nf",
+    "font-monaspace-xenon",
+    "font-monaspace-xenon-nf",
     # An Iosevka build a Typecask article covers, below the cutoff since Homebrew has no cask for it, and its
     # Nerd Font build.
     "font-pragmasevka",
@@ -533,6 +545,33 @@ FAMILY_CASKS = {
         "name": "Iosevka Term Slab",
         **iosevka_package("IosevkaTermSlab"),
     },
+    # Monaspace's other four: its own cask ships Neon. Argon's Nerd Font is Monaspice (see NERD_FONT_PAIRS).
+    "font-monaspace-argon": {"from": "font-monaspace", "name": "Monaspace Argon", "files": "MonaspaceArgon-"},
+    "font-monaspace-krypton": {"from": "font-monaspace", "name": "Monaspace Krypton", "files": "MonaspaceKrypton-"},
+    "font-monaspace-krypton-nf": {
+        "from": "font-monaspace-nf",
+        "name": "Monaspace Krypton NF",
+        "files": "MonaspaceKryptonNF-",
+    },
+    "font-monaspace-radon": {"from": "font-monaspace", "name": "Monaspace Radon", "files": "MonaspaceRadon-"},
+    "font-monaspace-radon-nf": {
+        "from": "font-monaspace-nf",
+        "name": "Monaspace Radon NF",
+        "files": "MonaspaceRadonNF-",
+    },
+    "font-monaspace-xenon": {"from": "font-monaspace", "name": "Monaspace Xenon", "files": "MonaspaceXenon-"},
+    "font-monaspace-xenon-nf": {
+        "from": "font-monaspace-nf",
+        "name": "Monaspace Xenon NF",
+        "files": "MonaspaceXenonNF-",
+    },
+}
+# Names for casks Homebrew names after a whole superfamily, of which each ships one family, by token.
+CASK_NAMES = {
+    "font-monaspace": "Monaspace Neon",
+    "font-monaspace-frozen": "Monaspace Neon Frozen",
+    "font-monaspace-nf": "Monaspace Neon NF",
+    "font-monaspice-nerd-font": "Monaspice Argon Nerd Font",
 }
 # Casks `brew install` can't install: the site offers a download instead.
 NOT_IN_HOMEBREW = frozenset(cask["token"] for cask in EXTRA_CASKS) | FAMILY_CASKS.keys()
@@ -627,11 +666,12 @@ LEGIBLE_CASKS = {
 NERD_FONT_PAIRS = {
     # Nerd Fonts renamed Terminus, and its cask names it after the bitmap original's TTF.
     "font-terminess-ttf-nerd-font": "font-terminus",
-    # Microsoft and GitHub publish their own Nerd Font builds, from the same release as the plain font and
+    # Microsoft publishes its own Nerd Font builds, from the same release as the plain font and
     # under its name, so those are the ones paired; Nerd Fonts' renamed patches stay cards of their own.
     "font-caskaydia-cove-nerd-font": None,
     "font-caskaydia-mono-nerd-font": None,
-    "font-monaspice-nerd-font": None,
+    # Monaspice, Nerd Fonts' Monaspace, ships Argon, so it's that one's, and GitHub's builds are the other four's.
+    "font-monaspice-nerd-font": "font-monaspace-argon",
     # Nerd Fonts patches one member of a superfamily and names the cask after the whole: iA Writer's Duo,
     # M+'s M+ 1, Noto's Noto Sans, and Recursive's Rec Mono Casual, which the catalog ships as Recursive Code.
     "font-im-writing-nerd-font": "font-ia-writer-duo",
@@ -668,6 +708,7 @@ PATCHED_ORIGINALS = {
     "font-ioskeley-mono-term-nerd-font": "Ioskeley Mono",
     "font-m+-nerd-font": "M+",
     "font-martian-mono-nerd-font": "Martian Mono",
+    "font-monaspice-nerd-font": "Monaspace Argon",
     "font-monocraft-nerd-font": "Monocraft",
 }
 # The app's Symbols collection: fonts typed on an ordinary keyboard that draw something other than
@@ -3023,7 +3064,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         style = CASK_STYLES.get(token, style)
         record = {
             "token": token,
-            "name": entry["name"],
+            "name": CASK_NAMES.get(token, entry["name"]),
             "homepage": entry["homepage"],
             "installs": entry["installs"],
             "bytes": sum(file["bytes"] for file in files),

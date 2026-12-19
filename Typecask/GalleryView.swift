@@ -217,22 +217,32 @@ extension View {
     }
 }
 
+/// Grid or samples. Two buttons drawn as a segmented control, rather than the segmented picker itself, whose glass
+/// flashed dark for a frame or two, as if pressed, when a page over the gallery was popped.
 private struct ViewModePicker: View {
-    @Bindable var model: GalleryModel
+    let model: GalleryModel
 
     var body: some View {
-        Picker("View", selection: $model.viewMode) {
-            Label("Grid", systemImage: "square.grid.2x2")
-                .tag(GalleryModel.ViewMode.grid)
-            Label("Sample", systemImage: "text.alignleft")
-                .tag(GalleryModel.ViewMode.sample)
+        HStack(spacing: 0) {
+            button("Grid", systemImage: "square.grid.2x2", mode: .grid)
+            button("Sample", systemImage: "text.alignleft", mode: .sample)
         }
-        .pickerStyle(.segmented)
-        .labelStyle(.iconOnly)
-        // Its natural width. Otherwise it stretches to fill the toolbar at first, then shrinks inside
-        // its glass capsule after a detail page is popped, leaving a dead gap on iPhone.
-        .fixedSize()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text("View"))
         .accessibilityIdentifier("viewMode")
+    }
+
+    private func button(_ title: LocalizedStringKey, systemImage: String, mode: GalleryModel.ViewMode) -> some View {
+        Button { model.viewMode = mode } label: {
+            Label(title, systemImage: systemImage)
+                .labelStyle(.iconOnly)
+                .font(.footnote)
+                .frame(minWidth: 38, minHeight: 36)
+                .background(.fill.tertiary.opacity(model.viewMode == mode ? 1 : 0), in: .capsule)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(model.viewMode == mode ? .isSelected : [])
     }
 }
 

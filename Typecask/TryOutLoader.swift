@@ -60,7 +60,7 @@ final class TryOutLoader {
         readsInstalled = installed
         let prepared: Prepared?
         if installed {
-            prepared = await Self.prepare(Self.installed(cask.assets), sample: sample, glyphs: cask.glyphs)
+            prepared = await Self.prepare(Self.installed(cask), sample: sample, glyphs: cask.glyphs)
         } else {
             let request: NSBundleResourceRequest
             do {
@@ -145,17 +145,22 @@ final class TryOutLoader {
     }
 
     /// The installed faces that share a file with any of the cask's assets, which are named after a file's first
-    /// face, as FontInstaller's uninstall finds them.
-    private static func installed(_ assets: [String]) -> Source {
-        let names = Set(assets)
+    /// face, as FontInstaller's uninstall finds them. Until it's updated, a cask whose source has since renamed its
+    /// fonts has only the old ones (`Cask.formerFonts`).
+    private static func installed(_ cask: Cask) -> Source {
         let registered = CTFontManagerCopyRegisteredFontDescriptors(.persistent, true) as? [CTFontDescriptor] ?? []
         func url(_ descriptor: CTFontDescriptor) -> URL? {
             CTFontDescriptorCopyAttribute(descriptor, kCTFontURLAttribute) as? URL
         }
-        let files = Set(registered.filter { descriptor in
-            (CTFontDescriptorCopyAttribute(descriptor, kCTFontNameAttribute) as? String).map(names.contains) ?? false
-        }.compactMap(url))
-        return .installed(registered.filter { url($0).map(files.contains) ?? false })
+        func faces(_ names: [String]) -> [CTFontDescriptor] {
+            let files = Set(registered.filter { descriptor in
+                (CTFontDescriptorCopyAttribute(descriptor, kCTFontNameAttribute) as? String)
+                    .map(names.contains) ?? false
+            }.compactMap(url))
+            return registered.filter { url($0).map(files.contains) ?? false }
+        }
+        let current = faces(cask.assets)
+        return .installed(current.isEmpty ? faces(cask.formerFonts) : current)
     }
 
     /// The faces in reading order, regular before bold and upright before italic, the editor's text, made from the
