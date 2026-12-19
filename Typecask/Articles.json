@@ -924,7 +924,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "**[Monaspace](font:font-monaspace)**, from [GitHub Next](https://monaspace.githubnext.com/), is five coding fonts that share the same metrics, so you can mix them in one editor (comments in one, code in another) and everything still lines up. They're named after noble gases: Neon, Argon, Xenon, Radon, and Krypton. Monaspace also pioneered \"texture healing\": a wide letter like m borrows a little room from a narrow neighbor like i, so a line looks even while every character stays in its column."
+          "text": "**Monaspace**, from [GitHub Next](https://monaspace.githubnext.com/), is five coding fonts that share the same metrics, so you can mix them in one editor (comments in one, code in another) and everything still lines up. They're named after noble gases: [Neon](font:font-monaspace), [Argon](font:font-monaspace-argon), [Xenon](font:font-monaspace-xenon), [Radon](font:font-monaspace-radon), and [Krypton](font:font-monaspace-krypton). Monaspace also pioneered \"texture healing\": a wide letter like m borrows a little room from a narrow neighbor like i, so a line looks even while every character stays in its column."
         },
         {
           "kind": "specimen",
