@@ -1,6 +1,7 @@
 import CoreText
 import Foundation
 import Observation
+import OSLog
 
 /// Downloads a cask's On-Demand Resources tag and installs its fonts system-wide, and removes them again.
 @Observable
@@ -51,6 +52,9 @@ final class FontInstaller {
 
     /// The casks installed now, which the Installed collection lists.
     private(set) var installed: Set<Cask.ID> = []
+
+    /// Whether the first scan is done, so a status says what's on the device. Until then every font reads as available.
+    private(set) var hasScanned = false
 
     /// The primary faces iOS has built in, found by the first refresh. They change only with iOS itself,
     /// and finding them means resolving every cask's name, so later refreshes reuse them.
@@ -112,9 +116,20 @@ final class FontInstaller {
                 statuses[cask.id] = .builtIn
             } else if status?.isInstalled ?? false {
                 statuses[cask.id] = .available
+                // Readable from a Mac's Console with the device connected, TestFlight builds included.
+                Self.log.notice("""
+                    \(cask.token, privacy: .public) no longer reads as installed: \
+                    \(cask.assets.count { scan.registered.contains($0) }) of \(cask.assets.count) fonts registered, \
+                    primary \(scan.registered.contains(cask.primaryFont) ? "registered" : "missing", privacy: .public)
+                    """)
+            } else if scan.registered.contains(cask.primaryFont) {
+                Self.log.notice("\(cask.token, privacy: .public) is registered, but its primary font doesn't resolve")
             }
         }
+        hasScanned = true
     }
+
+    private static let log = Logger(subsystem: "org.marquard.Typecask", category: "installer")
 
     /// Replaces the installed fonts with this build's: removes them, then installs as new.
     func update(_ cask: Cask) async {
@@ -275,6 +290,7 @@ extension FontInstaller {
     convenience init(previewing status: Status, for cask: Cask) {
         self.init()
         statuses[cask.id] = status
+        hasScanned = true
     }
 }
 #endif

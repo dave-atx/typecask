@@ -62,14 +62,9 @@ final class TryOutLoader {
         if installed {
             prepared = await Self.prepare(Self.installed(cask.assets), sample: sample, glyphs: cask.glyphs)
         } else {
-            let request = NSBundleResourceRequest(tags: [cask.pack ?? cask.token])
-            let observation = request.progress.observe(\.fractionCompleted) { @Sendable [weak self] progress, _ in
-                let fraction = progress.fractionCompleted
-                Task { @MainActor in self?.progress = fraction }
-            }
-            defer { observation.invalidate() }
+            let request: NSBundleResourceRequest
             do {
-                try await request.beginAccessingResources()
+                request = try await access(cask.pack ?? cask.token)
             } catch {
                 phase = .failed(error.localizedDescription)
                 return
@@ -90,6 +85,24 @@ final class TryOutLoader {
         }
         phase = .loaded(Loaded(faces: prepared.faces, text: prepared.text.text,
                                hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
+    }
+
+    /// Downloads the tag, trying once more if iOS loses its own download: just after an update of the app, it can fail
+    /// to move the pack into place, saying it doesn't exist, and the next try works.
+    private func access(_ tag: String, retries: Int = 1) async throws -> NSBundleResourceRequest {
+        let request = NSBundleResourceRequest(tags: [tag])
+        let observation = request.progress.observe(\.fractionCompleted) { @Sendable [weak self] progress, _ in
+            let fraction = progress.fractionCompleted
+            Task { @MainActor in self?.progress = fraction }
+        }
+        defer { observation.invalidate() }
+        do {
+            try await request.beginAccessingResources()
+            return request
+        } catch CocoaError.fileNoSuchFile where retries > 0 {
+            try await Task.sleep(for: .seconds(1))
+            return try await access(tag, retries: retries - 1)
+        }
     }
 
     /// A family built into iOS, whose faces are on the device already. Never one from Settings' More Fonts: resolving

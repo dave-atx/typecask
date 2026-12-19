@@ -10,6 +10,7 @@ enum SiteLink {
     }
 
     static let startHere = page("start")
+    static let support = page("support")
 
     static func article(_ article: Article) -> URL {
         page("start", article.slug)

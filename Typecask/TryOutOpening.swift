@@ -25,7 +25,18 @@ extension EnvironmentValues {
     @Entry var tryOut: TryOutOpener?
 }
 
+extension FocusedValues {
+    /// The showing page's Try It Out, for the File menu.
+    @Entry var tryOut: TryOutOpener?
+}
+
 extension View {
+    /// Hands the page's Try It Out to its specimen and to the File menu; nil where the page has none.
+    func offersTryOut(_ opener: TryOutOpener?) -> some View {
+        environment(\.tryOut, opener)
+            .focusedSceneValue(\.tryOut, opener)
+    }
+
     /// Makes this part of the specimen open Try It Out, which zooms from it. To VoiceOver it's one element, read as a
     /// button since a double-tap opens the editor, with a hint saying what it opens to and "Try It Out" in the
     /// actions rotor.

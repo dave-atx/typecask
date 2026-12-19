@@ -154,8 +154,8 @@ struct AppleFontDetailView: View {
         }
         .navigationTitle(family.name)
         .navigationBarTitleDisplayMode(.inline)
-        .environment(\.tryOut, family.builtIn ? TryOutOpener(token: "apple/\(family.name)", namespace: tryOutNamespace,
-                                                             open: { tryOut = $0 }) : nil)
+        .offersTryOut(family.builtIn ? TryOutOpener(token: "apple/\(family.name)", namespace: tryOutNamespace,
+                                                    open: { tryOut = $0 }) : nil)
         .sheet(item: $tryOut) { start in
             TryItOutView(fonts: .apple(family), loader: loader, start: start)
                 // A page on iPad, not a form sheet: an editor wants the room.

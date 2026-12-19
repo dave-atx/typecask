@@ -77,8 +77,7 @@ struct CaskDetailView: View {
         .toolbarMinimizationBehavior(.never, for: .navigationBar)
         // The sample, each style and feature, the character shown large and the Try It Out button all open the
         // editor, set up for what was tapped, zooming from it.
-        .environment(\.tryOut, canTryOut ? TryOutOpener(token: cask.token, namespace: tryOutNamespace,
-                                                        open: openTryOut) : nil)
+        .offersTryOut(canTryOut ? TryOutOpener(token: cask.token, namespace: tryOutNamespace, open: openTryOut) : nil)
         .sheet(item: $tryOut) { start in
             if let loader {
                 TryItOutView(fonts: .cask(cask), loader: loader, start: start)
@@ -260,8 +259,10 @@ struct CaskDetailView: View {
 
     /// Whether the full specimen loads as the page opens: an installed cask's, whose fonts are on the device
     /// already, or a small one's, unless Low Data Mode is on. A bigger one's waits for the actions row's button,
-    /// which says how much it downloads.
+    /// which says how much it downloads. Not before the installer knows what's installed: a page put back at launch
+    /// otherwise downloaded fonts that were on the device.
     private var loadsSpecimenUnasked: Bool {
+        guard installer.hasScanned else { return false }
         let status = installer.status(of: cask)
         return status.isInstalled || cask.isBundled && status != .builtIn && cask.bytes <= Self.unaskedSpecimenLimit
             && LowDataMode.shared.isOn == false

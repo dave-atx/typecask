@@ -48,6 +48,8 @@ final class PersonalFonts {
     /// downloaded profile for about eight minutes, waiting to be installed.
     private(set) var waiting: Set<String> = []
     private(set) var isImporting = false
+    /// Whether the file picker for adding fonts is open, from My Fonts' buttons or the File menu.
+    var isPicking = false
     /// Whether the families have been read, at launch, so a page restored then can tell a family gone from one not
     /// read yet.
     private(set) var hasRead = false
