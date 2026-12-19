@@ -15,11 +15,11 @@ enum SearchField {
         return search.searchBar.searchTextField.becomeFirstResponder()
     }
 
-    /// Opens it after the page over the gallery has gone and the gallery is showing, for as long as that may take.
+    /// Opens it as soon as the gallery is showing, for as long as that may take.
     static func openOnceShown() {
         Task {
-            for _ in 0..<10 {
-                try? await Task.sleep(for: .milliseconds(400))
+            for _ in 0..<80 {
+                try? await Task.sleep(for: .milliseconds(50))
                 if open() { return }
             }
         }
