@@ -197,7 +197,7 @@ struct SpecimenFeatures: View {
 
     var body: some View {
         if !specimen.features.isEmpty {
-            SpecimenSection("Features", detail: Text("\(specimen.features.count) features"),
+            SpecimenSection("Features", detail: specimen.detail(Text("\(specimen.features.count) features")),
                             identifier: "section.features") {
                 VStack(alignment: .leading, spacing: 18) {
                     ForEach(specimen.features) { feature in

@@ -147,7 +147,7 @@ private struct PersonalFontDetail: View {
                     facts
                 }
                 if case .loaded(let loaded) = loader.phase {
-                    let specimen = loaded.specimen
+                    let specimen = loaded.primary.specimen
                     SpecimenGap()
                     SpecimenStyles(specimen: specimen, sample: family.sample, ligatures: true)
                     // Each only where the face has it, or the gaps would double up.

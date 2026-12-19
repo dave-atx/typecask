@@ -4,6 +4,8 @@ import Foundation
 /// What a font page's full specimen shows, made from the cask's full fonts once they're on hand: every style,
 /// the faces the setting is set in, the character set by kind, and the languages the face can set.
 nonisolated struct Specimen: @unchecked Sendable {
+    /// The typeface's name, where the cask has more than one (see `Typeface`), for the sections to say whose they are.
+    let typeface: String?
     let styles: [SpecimenStyle]
     /// Indices into `styles` of the upright, normal-width faces nearest regular, light, medium and heaviest, which
     /// the setting's passages are set in. A family of one face uses it for all four.
@@ -19,7 +21,7 @@ nonisolated struct Specimen: @unchecked Sendable {
     /// The OpenType features the face nearest regular has that change what the specimen's text looks like.
     let features: [SpecimenFeature]
 
-    init(faces: [TryOutLoader.Face]) {
+    init(faces: [TryOutLoader.Face], typeface: String? = nil) {
         // Every face gives at least one style, and the loader never makes a specimen of no faces.
         let styles = Self.orderedStyles(of: faces)
         let weights = styles.map(\.weight)
@@ -30,6 +32,7 @@ nonisolated struct Specimen: @unchecked Sendable {
         }
         let regular = nearest(400)
         let lightest = candidates.min { weights[$0] < weights[$1] } ?? regular
+        self.typeface = typeface
         self.styles = styles
         self.regular = regular
         light = weights[lightest] < weights[regular] ? lightest : regular
@@ -46,6 +49,10 @@ nonisolated struct Specimen: @unchecked Sendable {
     /// Each face's named instances, or the face itself where it has none, widest-normal first, then upright before
     /// italic and light before heavy, as a printed specimen lists them.
     private static func orderedStyles(of faces: [TryOutLoader.Face]) -> [SpecimenStyle] {
+        // Tuffy's Regular and Italic both call themselves MagerKursiv, so faces that share a name go by the end of
+        // their PostScript ones.
+        let named = Dictionary(grouping: faces.filter(\.instances.isEmpty), by: \.name)
+        // An installed variable font is a face for each of its named instances, every one of which has them all.
         var seen = Set<String>()
         var styles = faces.flatMap { face -> [SpecimenStyle] in
             let font = CTFontCreateWithFontDescriptor(face.descriptor, 24, nil)
@@ -53,12 +60,13 @@ nonisolated struct Specimen: @unchecked Sendable {
             let weight = cssWeight(traits[kCTFontWeightTrait] as? Double ?? 0)
             let width = traits[kCTFontWidthTrait] as? Double ?? 0
             let italic = CTFontGetSymbolicTraits(font).contains(.traitItalic)
-            let instances = FontTables.namedInstances(of: font)
-            guard !instances.isEmpty else {
-                return [SpecimenStyle(name: face.name, face: face, variation: [:], weight: weight,
+            guard !face.instances.isEmpty else {
+                let shared = (named[face.name]?.count ?? 0) > 1
+                let name = shared ? face.postScriptName.split(separator: "-").last.map(String.init) : nil
+                return [SpecimenStyle(name: name ?? face.name, face: face, variation: [:], weight: weight,
                                       width: width * 100, isItalic: italic)]
             }
-            return instances.map { instance in
+            return face.instances.map { instance in
                 let variation = instance.variation
                 // A face with an ital or slnt axis says by it; otherwise, as a separate italic file does, by traits.
                 let slants = variation.keys.contains(FontTables.ital) || variation.keys.contains(FontTables.slnt)
@@ -90,6 +98,33 @@ nonisolated struct Specimen: @unchecked Sendable {
         guard let upper = stops.firstIndex(where: { $0.trait >= trait }), upper > 0 else { return 100 }
         let low = stops[upper - 1], high = stops[upper]
         return low.weight + (trait - low.trait) / (high.trait - low.trait) * (high.weight - low.weight)
+    }
+}
+
+/// One of the typefaces a cask has, with its own specimen. Nearly every cask is one, whatever its files call
+/// themselves; Monaspace Var is five, and Sudo is two.
+nonisolated struct Typeface: Identifiable, Sendable {
+    let name: String
+    let specimen: Specimen
+    /// What Try It Out starts with in this typeface.
+    let text: String
+    let hasLigatures: Bool
+
+    var id: String { name }
+
+    /// The faces by typeface: by family, but only where two families have a style of the same name, as Monaspace
+    /// Argon and Neon each have a Bold. Other casks' families, like DejaVu Sans and its Condensed, are one typeface's.
+    static func split(_ faces: [TryOutLoader.Face]) -> [(name: String, faces: [TryOutLoader.Face])] {
+        let families = Dictionary(grouping: faces, by: \.family)
+        let styles = families.values.map { faces in
+            Set(faces.flatMap { $0.instances.isEmpty ? [$0.name] : $0.instances.map(\.name) })
+        }
+        let distinct = styles.reduce(into: Set<String>()) { $0.formUnion($1) }
+        guard distinct.count < styles.reduce(0, { $0 + $1.count }) else {
+            return [(faces.first?.family ?? "", faces)]
+        }
+        return families.map { (name: $0.key, faces: $0.value) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 }
 
@@ -213,7 +248,7 @@ nonisolated enum FontTables {
     static let slnt = tag("slnt")
     static let ital = tag("ital")
 
-    struct Instance {
+    struct Instance: Sendable {
         let name: String
         let variation: [Int: Double]
     }

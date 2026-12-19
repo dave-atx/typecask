@@ -2,13 +2,14 @@ import SwiftUI
 
 /// A part of a font's page that the index beside it on a wide iPad jumps to.
 enum PageSection: Hashable, CaseIterable, Identifiable {
-    case nerdFont, styles, features, setting, characters, languages, about, license
+    case nerdFont, typefaces, styles, features, setting, characters, languages, about, license
 
     var id: Self { self }
 
     var title: LocalizedStringKey {
         switch self {
         case .nerdFont: "Nerd Font"
+        case .typefaces: "Typefaces"
         case .styles: "Styles"
         case .features: "Features"
         case .setting: "Setting"

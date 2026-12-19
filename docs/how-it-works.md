@@ -134,6 +134,11 @@ installing them, so they're the app's alone. A family built into iOS gets the sa
 the device. One from Settings' More Fonts keeps its preview alone, since resolving it through Core Text
 downloads it.
 
+A cask can hold several typefaces whose styles have the same names, as Monaspace Var's five and Sudo's two do.
+Its page lists them under Typefaces, starting with the one it's previewed in, and the rest of the specimen
+and Try It Out follow the one picked. `Typeface.split` goes by family, but only where two families share a
+style's name, so a cask like DejaVu, whose Condensed is a family of its own, stays one list of styles.
+
 ## Try It Out
 
 Try It Out is an editor set in the cask's full fonts. It opens from the page's Try It Out button, or from

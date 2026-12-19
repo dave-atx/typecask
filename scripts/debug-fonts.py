@@ -38,6 +38,9 @@ DEFAULT_CASKS = [
     "font-roboto",  # variable
     "font-shantell-sans",  # variable, with more axes than Try It Out's Adjust shows at once on iPhone
     "font-d2coding",  # a collection
+    "font-monaspace-var",  # five typefaces
+    "font-sudo",  # two
+    "font-tuffy",  # two faces with one style name
     "font-fira-code",  # in a shared pack
     "font-atkinson-hyperlegible-next",
     "font-lexend",

@@ -7,13 +7,13 @@ final class SpecimenTests: XCTestCase {
     /// The full specimen adds its sections, and the actions row stops offering it.
     @MainActor
     func testFullSpecimenAddsItsSections() {
-        let app = openFullSpecimen("font-roboto")
+        let app = XCUIApplication.openFullSpecimen("font-roboto")
         XCTAssertFalse(app.buttons["fullSpecimen"].exists, "the actions row still offers the full specimen")
         let styles = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenStyle.'"))
         XCTAssertGreaterThan(styles.count, 1, "a variable font lists its named instances")
         for section in ["section.setting", "section.characters", "section.languages"] {
-            XCTAssertTrue(scroll(to: app.staticTexts[section], in: app), "no \(section)")
+            XCTAssertTrue(app.scroll(to: app.staticTexts[section]), "no \(section)")
         }
         keep(app.screenshot(), named: "roboto-full-specimen")
     }
@@ -21,10 +21,10 @@ final class SpecimenTests: XCTestCase {
     /// Tapping a style opens Try It Out in that style.
     @MainActor
     func testStyleOpensTryItOutInThatStyle() {
-        let app = openFullSpecimen("font-roboto")
+        let app = XCUIApplication.openFullSpecimen("font-roboto")
         // Not the first, which may be the regular Try It Out starts in anyway.
         let row = app.descendants(matching: .any)["specimenStyle.3"]
-        XCTAssertTrue(scroll(to: row, in: app))
+        XCTAssertTrue(app.scroll(to: row))
         let name = row.label
         row.tap()
         XCTAssertTrue(app.textViews["tryItOutText"].waitForExistence(timeout: 10))
@@ -36,10 +36,10 @@ final class SpecimenTests: XCTestCase {
     /// Tapping a feature opens Try It Out with it on, and its line at the top of the text.
     @MainActor
     func testFeatureOpensTryItOutWithItOn() {
-        let app = openFullSpecimen("font-fira-code")
+        let app = XCUIApplication.openFullSpecimen("font-fira-code")
         let row = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenFeature.'")).firstMatch
-        XCTAssertTrue(scroll(to: row, in: app), "Fira Code shows no features")
+        XCTAssertTrue(app.scroll(to: row), "Fira Code shows no features")
         let tag = String(row.identifier.dropFirst("specimenFeature.".count))
         let line = row.label
         row.tap()
@@ -53,7 +53,7 @@ final class SpecimenTests: XCTestCase {
     /// A feature's chip turns it on and off.
     @MainActor
     func testFeatureChipTurnsOn() {
-        let app = openFullSpecimen("font-fira-code")
+        let app = XCUIApplication.openFullSpecimen("font-fira-code")
         app.controls(for: "font-fira-code").buttons["tryItOut"].tap()
         XCTAssertTrue(app.textViews["tryItOutText"].waitForExistence(timeout: 10))
         let chip = app.descendants(matching: .any)
@@ -69,11 +69,11 @@ final class SpecimenTests: XCTestCase {
     /// The character tapped shows in the detail above the grid, which stays in sight as the grid scrolls by.
     @MainActor
     func testCharacterDetailFollowsTheGrid() {
-        let app = openFullSpecimen("font-roboto")
+        let app = XCUIApplication.openFullSpecimen("font-roboto")
         let detail = app.descendants(matching: .any)["characterDetail"]
-        XCTAssertTrue(scroll(to: detail, in: app))
+        XCTAssertTrue(app.scroll(to: detail))
         let letter = app.buttons["Latin Capital Letter B"]
-        XCTAssertTrue(scroll(to: letter, in: app))
+        XCTAssertTrue(app.scroll(to: letter))
         letter.tap()
         XCTAssertTrue(detail.wait(for: \.label, toEqual: "Latin Capital Letter B, U+0042", timeout: 5),
                       "the detail reads \(detail.label)")
@@ -85,7 +85,7 @@ final class SpecimenTests: XCTestCase {
     /// Once the page's Install and Try It Out scroll away, the navigation bar has them; scrolled back, it doesn't.
     @MainActor
     func testNavigationBarKeepsTryItOutOnceScrolled() {
-        let app = openFullSpecimen("font-roboto")
+        let app = XCUIApplication.openFullSpecimen("font-roboto")
         let pageButton = app.controls(for: "font-roboto").buttons["tryItOut"]
         let barButton = app.buttons["toolbarTryItOut"]
         for _ in 0..<10 where pageButton.isHittable {
@@ -191,46 +191,12 @@ final class SpecimenTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["section.styles"].waitForExistence(timeout: 15), "no full specimen")
         XCTAssertGreaterThan(app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenStyle.'")).count, 1)
-        XCTAssertTrue(scroll(to: app.staticTexts["section.characters"], in: app), "no characters")
+        XCTAssertTrue(app.scroll(to: app.staticTexts["section.characters"]), "no characters")
         let button = app.buttons["tryItOut"].firstMatch
-        XCTAssertTrue(scroll(to: button, in: app, upward: true))
+        XCTAssertTrue(app.scroll(to: button, upward: true))
         button.tap()
         XCTAssertTrue(app.textViews["tryItOutText"].waitForExistence(timeout: 10))
         keep(app.screenshot(), named: "baskerville-try-it-out")
-    }
-
-    /// Opens the cask's page, asking for its full specimen if it doesn't load unasked, and waits for its styles.
-    @MainActor
-    private func openFullSpecimen(_ token: String) -> XCUIApplication {
-        let app = XCUIApplication.typecask()
-        app.launch()
-        app.openCask(token)
-        let styles = app.staticTexts["section.styles"]
-        // A small or installed cask's page loads it unasked, as all of these do unless Low Data Mode is on.
-        let button = app.buttons["fullSpecimen"]
-        if !styles.waitForExistence(timeout: 10), button.exists {
-            XCTAssertTrue(scroll(to: button, in: app), "no Show Full Specimen")
-            button.tap()
-        }
-        XCTAssertTrue(styles.waitForExistence(timeout: 60), "the full specimen didn't load")
-        return app
-    }
-
-    /// Swipes until the element is on screen, in a lazy stack that builds it only as it nears.
-    @MainActor
-    private func scroll(to element: XCUIElement, in app: XCUIApplication, swipes: Int = 30,
-                        upward: Bool = false) -> Bool {
-        for _ in 0..<swipes {
-            if element.exists, element.isHittable {
-                return true
-            }
-            if upward {
-                app.swipeDown(velocity: .slow)
-            } else {
-                app.swipeUp(velocity: .slow)
-            }
-        }
-        return element.exists && element.isHittable
     }
 
     /// A toggle's value is 1 or "1" depending on how it's drawn.

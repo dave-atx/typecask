@@ -44,8 +44,11 @@ struct SpecimenCharacters: View {
 
     private var header: some View {
         let total = specimen.characters.reduce(0) { $0 + $1.scalars.count }
-        return SpecimenSection("Characters", detail: Text("\(total) characters"), identifier: "section.characters") {
-            if let scalar = selected ?? specimen.characters.first?.scalars.first {
+        return SpecimenSection("Characters", detail: specimen.detail(Text("\(total) characters")),
+                               identifier: "section.characters") {
+            // The one tapped, unless the page has switched to a typeface without it.
+            let picked = selected.flatMap { specimen.covered.contains($0) ? $0 : nil }
+            if let scalar = picked ?? specimen.characters.first?.scalars.first {
                 inspector(scalar)
                     .opensTryOut(TryOutStart(source: "character", insert: String(scalar)),
                                  hint: Text("Opens Try It Out with this character."))

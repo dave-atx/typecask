@@ -260,34 +260,6 @@ final class InstallTests: XCTestCase {
         XCTAssertGreaterThan(license.label.count, 100)
     }
 
-    /// Waits for `installed`, by default the Uninstall button, which only an installed cask's page has; with an
-    /// Installed collection in the sidebar, the word alone proves nothing. Accepts the system's font consent
-    /// sheet if it appears. The system asks only once per app, remembering the answer even across reinstalls,
-    /// and the sheet ignores taps while animating in. Fails the test at the caller's line if the install doesn't
-    /// finish, with a message the fonts workflow looks for to retry the test on an erased simulator.
-    @MainActor
-    func waitForInstall(of token: String, in app: XCUIApplication, file: StaticString = #filePath,
-                        line: UInt = #line, until installed: (() -> Bool)? = nil) {
-        let installed = installed ?? { app.controls(for: token).buttons["uninstall"].exists }
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        // Excludes the app's own Install button, which can linger for a moment after being tapped.
-        let consent = NSPredicate(format: "label == 'Install' AND identifier != 'install'")
-        // The sheet isn't consistently in either the app's or SpringBoard's hierarchy.
-        let buttons = [app, springboard].map { $0.buttons.matching(consent).firstMatch }
-        // Long enough for a CJK cask on a slow CI runner.
-        let deadline = Date.now.addingTimeInterval(240)
-        while Date.now < deadline {
-            if installed() {
-                return
-            }
-            if let button = buttons.first(where: { $0.exists && $0.isHittable }) {
-                button.tap()
-                _ = button.waitForNonExistence(timeout: 3)
-            }
-        }
-        XCTFail("Timed out waiting for \(token) to install", file: file, line: line)
-    }
-
     /// Waits for a card's status, which VoiceOver reads as its value: nil, or empty, for an available cask.
     @MainActor
     private func waitForValue(_ value: String?, of card: XCUIElement, timeout: TimeInterval = 30) -> Bool {
