@@ -27,6 +27,7 @@ struct PageToolbarActions: View {
                     Task { await installer.run(.install, on: cask) }
                 }
                 .buttonStyle(.glassProminent)
+                .disabled(!installer.hasScanned)
                 .accessibilityIdentifier("toolbarInstall")
             }
         case .updateAvailable:

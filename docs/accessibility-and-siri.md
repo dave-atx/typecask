@@ -75,17 +75,36 @@ picked by hand, in `LEGIBLE_CASKS` in `scripts/build-catalog.py`, which marks ea
 
 ### Keyboard
 
-On iPad the File menu has Install (or Update, when there is one), on ⌘D, and Uninstall, for the font
-whose page is showing (`TypecaskCommands.swift`). The page publishes its font with
-`focusedSceneValue`, and SwiftUI enables the items from it and the font's status.
+Every shortcut is a menu bar item on iPad, and holding ⌘ lists them:
+
+| Menu | Item | Shortcut |
+| --- | --- | --- |
+| File | Add Fonts… | ⌘O |
+| File | Install, or Update when there is one | ⌘D |
+| File | Uninstall | |
+| File | Try It Out | ⌘T |
+| Edit | Search Fonts | ⌘F |
+| View | as Grid, as Samples, and Sort By | |
+| Go | Back | ⌘[ |
+| Go | Start Here, All Fonts, Installed, and My Fonts | ⌘1 to ⌘4 |
+| Go | Foundries and Designers | |
+| Help | Typecask Support | |
+
+Most are SwiftUI commands, in `TypecaskCommands.swift`. A font's page publishes its font and its Try It Out with
+`focusedSceneValue`, and SwiftUI enables the File menu's items from them and the font's status. The
+menu bar stays live over a sheet, so the items that would change the page under one do nothing while it's open.
 
 iPadOS gets in the way of the obvious shortcuts:
 
 - It swallows ⌘I (Italic) and ⌘⌫ without a word, which is why Install is ⌘D and Uninstall has none.
-- Its Find holds ⌘F. A command of the app's own on ⌘F clashes with it, which leaves both undefined,
-  and SwiftUI's search field doesn't answer Find, so there's no shortcut to search. In a SwiftUI app
-  the app delegate's `buildMenu(with:)` isn't called, so Find can't be removed either.
+- It gives every app Open…, Open Recent, and Find, which hold ⌘O and ⌘F. SwiftUI drops a command of the app's own
+  on either. So `AppMenus.swift` takes the system's items out and adds Add Fonts and Search Fonts through the app
+  delegate's `buildMenu(with:)`, which is called only because `AppDelegate` is a `UIResponder`.
 - Clashes show up in the app's log as "Conflicting keyboard shortcut". Check for them after adding one.
+- SwiftUI's `isPresented` and `searchFocused` don't open a search field the toolbar has shrunk to a button, as on
+  an iPad held upright. `SearchField` opens it through UIKit.
+- iOS learns an app's shortcuts when a keyboard is attached. In a UI test that's the first key press, and a ⌘F
+  before then goes to SpringBoard, so `KeyboardTests` presses something else first.
 
 ### The accessibility audit
 

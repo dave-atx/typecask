@@ -159,6 +159,8 @@ private struct InstallControl: View {
             Task { await installer.run(.install, on: cask) }
         }
         .buttonStyle(.glassProminent)
+        // Until the launch's scan says whether the font is installed already.
+        .disabled(!installer.hasScanned)
         // The visible title, or which version it installs on a paired page. Try Again stays as it is.
         .accessibilityLabel(isNerdVersion && title == "Install" ? "Install Nerd Font" : title)
         .accessibilityFocused($focus, equals: .install)

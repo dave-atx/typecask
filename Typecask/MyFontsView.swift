@@ -7,7 +7,6 @@ import UniformTypeIdentifiers
 /// like a cask's, set from its files.
 struct MyFontsView: View {
     @Environment(PersonalFonts.self) private var fonts
-    @State private var picking = false
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -22,7 +21,7 @@ struct MyFontsView: View {
                         as a specimen, try it out, and install it for every app.
                         """)
                 } actions: {
-                    Button("Add Fonts", systemImage: "plus") { picking = true }
+                    Button("Add Fonts", systemImage: "plus") { fonts.isPicking = true }
                         .buttonStyle(.glassProminent)
                         .accessibilityIdentifier("addFontsEmpty")
                 }
@@ -59,14 +58,8 @@ struct MyFontsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button("Add Fonts", systemImage: "plus") { picking = true }
+                Button("Add Fonts", systemImage: "plus") { fonts.isPicking = true }
                     .accessibilityIdentifier("addFonts")
-            }
-        }
-        .fileImporter(isPresented: $picking, allowedContentTypes: PersonalFontFile.contentTypes,
-                      allowsMultipleSelection: true) { result in
-            if case .success(let urls) = result {
-                Task { await fonts.add(urls) }
             }
         }
         .dropDestination(for: PersonalFontFile.self) { files, _ in
@@ -191,8 +184,7 @@ private struct PersonalFontDetail: View {
         }
         .navigationTitle(family.name)
         .navigationBarTitleDisplayMode(.inline)
-        .environment(\.tryOut, TryOutOpener(token: "personal/\(family.id)", namespace: tryOutNamespace,
-                                            open: { tryOut = $0 }))
+        .offersTryOut(TryOutOpener(token: "personal/\(family.id)", namespace: tryOutNamespace, open: { tryOut = $0 }))
         .sheet(item: $tryOut) { start in
             TryItOutView(fonts: .personal(family), loader: loader, start: start)
                 // A page on iPad, not a form sheet: an editor wants the room.

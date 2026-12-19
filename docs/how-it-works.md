@@ -33,7 +33,8 @@ Each cask records its Homebrew version and its primary face's own version string
 name ID 5). Each time the app comes to the foreground it compares that with the installed copy's and offers
 Update when they differ, which removes the old fonts and installs the current build's. It offers Update too
 when any of the cask's fonts isn't registered, since a family that gains its Light and Medium in a later build
-keeps its Regular's version. A cask whose fonts were removed in Settings meanwhile reads as not installed again.
+keeps its Regular's version. And it offers Update for fonts installed under a name their source has since
+changed, listed in `FormerFonts.swift`, so the update can remove them. A cask whose fonts were removed in Settings meanwhile reads as not installed again.
 
 The system keeps its own copy of an installed font, so fonts survive app updates and reinstalls. A font
 installed by an earlier build stays installed when a later one stops shipping it, and can still be

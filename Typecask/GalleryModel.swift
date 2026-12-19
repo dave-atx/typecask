@@ -130,9 +130,6 @@ final class GalleryModel {
     var showsAbout = false
     /// Whether the search field is active, which a search from Siri or Shortcuts sets.
     var isSearchPresented = false
-    /// Bumped to put the keyboard in the search field: presenting search again when it's already presented
-    /// changes nothing, so Search Fonts from the Home Screen found the field there but not focused.
-    private(set) var searchFocusRequests = 0
 
     var sortOrder: SortOrder = .name {
         didSet { if sortOrder != oldValue { recompute() } }
@@ -276,7 +273,16 @@ final class GalleryModel {
         selectedScripts = []
         isSearchPresented = true
         searchText = term
-        searchFocusRequests += 1
+        SearchField.openOnceShown()
+    }
+
+    /// Puts the keyboard in the showing page's search field, as ⌘F does, or from a page with none, the collection's
+    /// it's over, or All Fonts'.
+    func beginSearch() {
+        guard !SearchField.open() else { return }
+        path = []
+        if case .collection = root {} else { collection = .allFonts }
+        SearchField.openOnceShown()
     }
 
     func count(of collection: FontCollection) -> Int {

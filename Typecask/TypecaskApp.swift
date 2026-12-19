@@ -6,7 +6,7 @@ struct TypecaskApp: App {
     @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var installer: FontInstaller
     @State private var model: GalleryModel
-    @State private var personalFonts = PersonalFonts()
+    @State private var personalFonts: PersonalFonts
     @Environment(\.scenePhase) private var scenePhase
 
     /// Registers the installer and the gallery for shortcuts here, the first code to run on every launch:
@@ -16,10 +16,13 @@ struct TypecaskApp: App {
         let model = GalleryModel(catalog: .bundled)
         _installer = State(initialValue: installer)
         _model = State(initialValue: model)
+        let personalFonts = PersonalFonts()
+        _personalFonts = State(initialValue: personalFonts)
         AppDependencyManager.shared.add(dependency: installer)
         AppDependencyManager.shared.add(dependency: model)
         TypecaskShortcuts.updateAppShortcutParameters()
         QuickActions.gallery = model
+        QuickActions.personalFonts = personalFonts
         QuickActions.update()
     }
 
@@ -45,6 +48,13 @@ struct TypecaskApp: App {
         WindowGroup {
             GalleryView(model: model)
                 .importReport()
+                // Here rather than in My Fonts, so the File menu's Add Fonts works from any page.
+                .fileImporter(isPresented: $personalFonts.isPicking, allowedContentTypes: PersonalFontFile.contentTypes,
+                              allowsMultipleSelection: true) { result in
+                    if case .success(let urls) = result {
+                        Task { await personalFonts.add(urls) }
+                    }
+                }
                 .environment(installer)
                 .environment(personalFonts)
                 .task {
@@ -65,7 +75,7 @@ struct TypecaskApp: App {
                 }
         }
         .commands {
-            TypecaskCommands(installer: installer)
+            TypecaskCommands(installer: installer, model: model)
         }
         // On every return to the foreground, not just at launch: fonts can be removed in Settings ›
         // General › Fonts while the app is in the background.

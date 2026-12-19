@@ -16,6 +16,8 @@ enum QuickActions {
 
     /// The gallery the actions open, set as the app launches, before a scene connects with an action.
     static var gallery: GalleryModel?
+    /// The fonts the File menu's Add Fonts adds to.
+    static var personalFonts: PersonalFonts?
 
     /// Sets the actions, keeping the last font's from an earlier launch.
     static func update() {
@@ -70,7 +72,8 @@ enum QuickActions {
 }
 
 /// Hands each scene a `QuickActionSceneDelegate`: SwiftUI has no way of its own to receive a quick action.
-final class AppDelegate: NSObject, UIApplicationDelegate {
+/// A `UIResponder`, as UIKit's template has it, for the menu bar to be built through it (see AppMenus.swift).
+final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let configuration = UISceneConfiguration(name: nil, sessionRole: connectingSceneSession.role)
