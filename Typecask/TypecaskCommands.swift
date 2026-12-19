@@ -84,7 +84,7 @@ private struct FontCommands: View {
 
     var body: some View {
         let status = cask.map(installer.status(of:))
-        let isBundled = cask?.isBundled ?? false
+        let isBundled = installer.hasScanned && cask?.isBundled ?? false
         // ⌘D, as in download. iPadOS swallows ⌘I, Italic's, though the app has nothing to italicize, and
         // ⌘⌫ too, so Uninstall has no shortcut.
         if status == .updateAvailable {

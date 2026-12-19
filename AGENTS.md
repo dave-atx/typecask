@@ -48,6 +48,8 @@ scripts/descriptions.py check
 - Every asset catalog group needs its own `Contents.json`, or `actool` silently ships an empty pack.
 - Ship a cask only with a license. Never ship Apple's fonts; `apple-previews` subsets only what fsType
   permits (least restrictive bit wins).
+- A rename of a cask's fonts strands the installed ones: the app knows them only by PostScript name. When an
+  update changes a `primaryFont` or drops a name from `assets`, add the old names to `FormerFonts.swift`.
 - Never ship a GPL or AGPL font: Apple's App Store terms conflict with GPL section 6, and a font
   exception doesn't cover it. Add it to `EXCLUDED`.
 - Never ship a Fontshare font: ITF's Free Font License doesn't allow redistributing it through an app.

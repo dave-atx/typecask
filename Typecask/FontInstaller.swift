@@ -77,7 +77,8 @@ final class FontInstaller {
     ///
     /// An installed cask whose face declares a different version (name ID 5) from the one this build
     /// ships is offered as an update, and so is one missing any of this build's fonts: a family that gains its
-    /// Light and Medium keeps its Regular's version. Runs each time the app comes to the foreground, since
+    /// Light and Medium keeps its Regular's version. So is one installed under a name its source has since changed
+    /// (`Cask.formerFonts`). Runs each time the app comes to the foreground, since
     /// fonts can be removed in Settings › General › Fonts meanwhile: a cask whose fonts are gone reads as
     /// available.
     ///
@@ -94,8 +95,15 @@ final class FontInstaller {
     }
 
     private func apply(_ casks: [Cask]) async {
+        #if DEBUG
+        // Holds back the launch's scan, for the UI tests to see a page before it.
+        if ProcessInfo.processInfo.environment["TYPECASK_SLOW_SCAN"] != nil, !hasScanned {
+            try? await Task.sleep(for: .seconds(5))
+        }
+        #endif
         let before = statuses
-        let scan = await Self.scan(casks.map(\.primaryFont), builtIn: self.builtIn)
+        let began = ContinuousClock.now
+        let scan = await Self.scan(casks.map(\.primaryFont), builtIn: builtIn)
         builtIn = scan.builtIn
         #if DEBUG
         // Lets the UI tests exercise an update without two releases of a font to hand.
@@ -108,10 +116,13 @@ final class FontInstaller {
             // An install, update or uninstall under way, or one that finished while the scan ran, knows
             // better than the scan does.
             guard status == before[cask.id], !(status?.isBusy ?? false) else { continue }
+            let hasFormer = cask.formerFonts.contains(where: scan.registered.contains)
             if let version = scan.installed[cask.primaryFont] {
                 let current = (cask.fontVersion.map { $0 == version } ?? true)
-                    && cask.assets.allSatisfy(scan.registered.contains)
+                    && cask.assets.allSatisfy(scan.registered.contains) && !hasFormer
                 statuses[cask.id] = current && !outdated.contains(Substring(cask.token)) ? .installed : .updateAvailable
+            } else if hasFormer {
+                statuses[cask.id] = .updateAvailable
             } else if scan.builtIn.contains(cask.primaryFont) {
                 statuses[cask.id] = .builtIn
             } else if status?.isInstalled ?? false {
@@ -126,7 +137,10 @@ final class FontInstaller {
                 Self.log.notice("\(cask.token, privacy: .public) is registered, but its primary font doesn't resolve")
             }
         }
-        hasScanned = true
+        if !hasScanned {
+            Self.log.notice("The first scan took \(String(describing: ContinuousClock.now - began), privacy: .public)")
+            hasScanned = true
+        }
     }
 
     private static let log = Logger(subsystem: "org.marquard.Typecask", category: "installer")
@@ -134,7 +148,7 @@ final class FontInstaller {
     /// Replaces the installed fonts with this build's: removes them, then installs as new.
     func update(_ cask: Cask) async {
         statuses[cask.id] = .updating
-        let errors = await Self.unregister(cask.assets + [cask.primaryFont])
+        let errors = await Self.unregister(cask.assets + [cask.primaryFont] + cask.formerFonts)
         guard errors.isEmpty else {
             statuses[cask.id] = .failed(errors[0].localizedDescription)
             return
@@ -199,7 +213,7 @@ final class FontInstaller {
         statuses[cask.id] = .uninstalling
         // The primary face too, so a cask a later build stopped shipping, with no assets left to name,
         // can still be removed.
-        let errors = await Self.unregister(cask.assets + [cask.primaryFont])
+        let errors = await Self.unregister(cask.assets + [cask.primaryFont] + cask.formerFonts)
         if errors.isEmpty || !Self.resolves(cask.primaryFont) {
             statuses[cask.id] = .available
         } else {

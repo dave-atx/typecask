@@ -27,7 +27,7 @@ extension FontInstaller {
     /// shortcuts, whose dialog says how it went. High priority, so VoiceOver restoring focus after the
     /// consent sheet doesn't cut it off.
     func run(_ action: Action, on cask: Cask) async {
-        guard !status(of: cask).isBusy else { return }
+        guard hasScanned, !status(of: cask).isBusy else { return }
         switch action {
         case .install: await install(cask)
         case .update: await update(cask)

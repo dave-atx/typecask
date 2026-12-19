@@ -8,5 +8,6 @@
 • On iPad, keyboard shortcuts and menu items for searching (⌘F), going back (⌘[), adding your own fonts (⌘O), Try It Out (⌘T), and getting around. Hold ⌘ to see them all.
 • Open Recent is gone from the File menu: it listed files that weren't fonts.
 • A font's page no longer shows an error when it's the first thing open after an update.
+• EB Garamond and Cardo have newer fonts under new names. If you've installed either, Typecask offers the update and removes the old ones.
 • Caesar Dressing now shows as installed once you've installed it.
 • {fonts}

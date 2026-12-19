@@ -266,8 +266,8 @@ final class InstallTests: XCTestCase {
     /// and the sheet ignores taps while animating in. Fails the test at the caller's line if the install doesn't
     /// finish, with a message the fonts workflow looks for to retry the test on an erased simulator.
     @MainActor
-    private func waitForInstall(of token: String, in app: XCUIApplication, file: StaticString = #filePath,
-                                line: UInt = #line, until installed: (() -> Bool)? = nil) {
+    func waitForInstall(of token: String, in app: XCUIApplication, file: StaticString = #filePath,
+                        line: UInt = #line, until installed: (() -> Bool)? = nil) {
         let installed = installed ?? { app.controls(for: token).buttons["uninstall"].exists }
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         // Excludes the app's own Install button, which can linger for a moment after being tapped.
@@ -300,5 +300,30 @@ final class InstallTests: XCTestCase {
             _ = card.waitForNonExistence(timeout: 1)
         }
         return false
+    }
+}
+
+extension InstallTests {
+    /// Reopening an installed cask's page doesn't offer to install it again while the app is still finding out.
+    @MainActor
+    func testInstalledCaskNeverOffersInstallAtLaunch() {
+        let token = ProcessInfo.processInfo.environment["TYPECASK_CASK"] ?? "font-departure-mono"
+        let app = XCUIApplication.typecask()
+        app.launch()
+        app.openCask(token)
+        let controls = app.controls(for: token)
+        if controls.buttons["install"].waitForExistence(timeout: 5) {
+            controls.buttons["install"].tap()
+            waitForInstall(of: token, in: app)
+        }
+
+        app.terminate()
+        app.launchEnvironment["TYPECASK_SLOW_SCAN"] = "1"
+        app.launchArguments += ["-lastPage", "collection:allFonts|font:\(token)"]
+        app.launch()
+        let install = controls.buttons["install"]
+        XCTAssertTrue(install.waitForExistence(timeout: 10), "the scan finished before the page was seen")
+        XCTAssertFalse(install.isEnabled, "offers to install an installed font")
+        XCTAssertTrue(controls.buttons["uninstall"].waitForExistence(timeout: 15))
     }
 }
