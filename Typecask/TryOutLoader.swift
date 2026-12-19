@@ -16,18 +16,26 @@ final class TryOutLoader {
     nonisolated struct Face: Identifiable, @unchecked Sendable {
         var id = 0
         let name: String
+        let family: String
+        let postScriptName: String
         let descriptor: CTFontDescriptor
+        /// A variable face's named instances.
+        let instances: [FontTables.Instance]
         let axes: [Axis]
         /// Width from normal, width, italic and weight, which faces are listed by.
         let order: [Double]
     }
 
-    struct Loaded {
-        let faces: [Face]
-        let text: String
-        let hasLigatures: Bool
-        /// What a font page's full specimen shows, from the same faces.
-        let specimen: Specimen
+    nonisolated struct Loaded: Sendable {
+        /// Never empty, and for nearly every cask just one.
+        let typefaces: [Typeface]
+        /// The one the cask is previewed in.
+        let primary: Typeface
+
+        /// The typeface of that name, else the primary one.
+        func typeface(named name: String?) -> Typeface {
+            typefaces.first { $0.name == name } ?? primary
+        }
     }
 
     enum Phase {
@@ -47,20 +55,14 @@ final class TryOutLoader {
         if case .loaded = phase { true } else { false }
     }
 
-    /// Core Text's descriptors are immutable, so they can cross to the main actor.
-    nonisolated private struct Prepared: Sendable {
-        let faces: [Face]
-        let text: TryOutText.Result
-        let specimen: Specimen
-    }
-
     func load(_ cask: Cask, installed: Bool, sample: String) async {
         guard !started else { return }
         started = true
         readsInstalled = installed
-        let prepared: Prepared?
+        let prepared: Loaded?
         if installed {
-            prepared = await Self.prepare(Self.installed(cask), sample: sample, glyphs: cask.glyphs)
+            prepared = await Self.prepare(Self.installed(cask), sample: sample, glyphs: cask.glyphs,
+                                          primaryFont: cask.primaryFont)
         } else {
             let request: NSBundleResourceRequest
             do {
@@ -77,14 +79,14 @@ final class TryOutLoader {
                 NSDataAsset(name: name)?.data.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) }
             }
             request.endAccessingResources()
-            prepared = await Self.prepare(.files(data), sample: sample, glyphs: cask.glyphs)
+            prepared = await Self.prepare(.files(data), sample: sample, glyphs: cask.glyphs,
+                                          primaryFont: cask.primaryFont)
         }
-        guard let prepared, !prepared.faces.isEmpty else {
+        guard let prepared else {
             phase = .failed(String(localized: "This build's copy of the fonts couldn't be read."))
             return
         }
-        phase = .loaded(Loaded(faces: prepared.faces, text: prepared.text.text,
-                               hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
+        phase = .loaded(prepared)
     }
 
     /// Downloads the tag, trying once more if iOS loses its own download: just after an update of the app, it can fail
@@ -113,26 +115,22 @@ final class TryOutLoader {
         let query = CTFontDescriptorCreateWithAttributes([kCTFontFamilyNameAttribute: family.name] as CFDictionary)
         let mandatory = Set([kCTFontFamilyNameAttribute as String]) as CFSet
         let descriptors = CTFontDescriptorCreateMatchingFontDescriptors(query, mandatory) as? [CTFontDescriptor] ?? []
-        guard let prepared = await Self.prepare(.installed(descriptors), sample: sample, glyphs: false),
-              !prepared.faces.isEmpty else {
+        guard let prepared = await Self.prepare(.installed(descriptors), sample: sample, glyphs: false) else {
             phase = .failed(String(localized: "This font's styles couldn't be read."))
             return
         }
-        phase = .loaded(Loaded(faces: prepared.faces, text: prepared.text.text,
-                               hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
+        phase = .loaded(prepared)
     }
 
     /// A family added from someone's own files, drawn from those files.
     func load(_ family: PersonalFamily, sample: String) async {
         guard !started else { return }
         started = true
-        guard let prepared = await Self.prepare(.urls(family.files), sample: sample, glyphs: false),
-              !prepared.faces.isEmpty else {
+        guard let prepared = await Self.prepare(.urls(family.files), sample: sample, glyphs: false) else {
             phase = .failed(String(localized: "This font's styles couldn't be read."))
             return
         }
-        phase = .loaded(Loaded(faces: prepared.faces, text: prepared.text.text,
-                               hasLigatures: prepared.text.hasLigatures, specimen: prepared.specimen))
+        phase = .loaded(prepared)
     }
 
     nonisolated private enum Source: @unchecked Sendable {
@@ -164,10 +162,11 @@ final class TryOutLoader {
     }
 
     /// The faces in reading order, regular before bold and upright before italic, the editor's text, made from the
-    /// face nearest regular, and the page's specimen. Off the main actor: a CJK face's character set, the ligature
-    /// checks and the language checks take a moment.
+    /// face nearest regular, and the page's specimen, for each typeface the fonts make. Off the main actor: a CJK
+    /// face's character set, the ligature checks and the language checks take a moment.
     @concurrent
-    nonisolated private static func prepare(_ source: Source, sample: String, glyphs: Bool) async -> Prepared? {
+    nonisolated private static func prepare(_ source: Source, sample: String, glyphs: Bool,
+                                            primaryFont: String? = nil) async -> Loaded? {
         let descriptors: [CTFontDescriptor] = switch source {
         case .files(let files):
             files.flatMap { CTFontManagerCreateFontDescriptorsFromData($0 as CFData) as? [CTFontDescriptor] ?? [] }
@@ -186,26 +185,38 @@ final class TryOutLoader {
             let width = traits[kCTFontWidthTrait] as? Double ?? 0
             let italic = CTFontGetSymbolicTraits(font).contains(.traitItalic) ? 1.0 : 0
             let name = CTFontCopyName(font, kCTFontStyleNameKey) as String? ?? postScriptName
-            return Face(name: name, descriptor: descriptor, axes: axes(of: font),
+            return Face(name: name, family: CTFontCopyFamilyName(font) as String, postScriptName: postScriptName,
+                        descriptor: descriptor, instances: FontTables.namedInstances(of: font), axes: axes(of: font),
                         order: [abs(width), width, italic, weight])
         }
         .sorted { $0.order.lexicographicallyPrecedes($1.order) }
         for index in faces.indices {
             faces[index].id = index
         }
+        let split = Typeface.split(faces)
+        let typefaces = split.compactMap { name, faces in
+            typeface(of: faces, named: name, among: split.count, sample: sample, glyphs: glyphs)
+        }
+        let primary = split.first { $0.faces.contains { $0.postScriptName == primaryFont } }?.name
+        guard let first = typefaces.first(where: { $0.name == primary }) ?? typefaces.first else { return nil }
+        return Loaded(typefaces: typefaces, primary: first)
+    }
+
+    /// The typeface these faces make, one of `count` the cask has.
+    nonisolated private static func typeface(of faces: [Face], named name: String, among count: Int, sample: String,
+                                             glyphs: Bool) -> Typeface? {
         // Regular is nearest zero weight and width, upright.
         func distance(_ order: [Double]) -> Double { order[0] + order[2] + abs(order[3]) }
         guard let regular = faces.min(by: { distance($0.order) < distance($1.order) }) else {
             return nil
         }
         let font = CTFontCreateWithFontDescriptor(regular.descriptor, 24, nil)
-        let specimen = Specimen(faces: faces)
+        let specimen = Specimen(faces: faces, typeface: count > 1 ? name : nil)
         let made = TryOutText.make(font: font, sample: sample, glyphs: glyphs)
         // A line for each feature the face has, to see it change when its switch is turned on.
         let lines = specimen.features.map(\.sampleLine)
         let text = lines.isEmpty ? made.text : made.text + "\n\n" + lines.joined(separator: "\n")
-        return Prepared(faces: faces, text: TryOutText.Result(text: text, hasLigatures: made.hasLigatures),
-                        specimen: specimen)
+        return Typeface(name: name, specimen: specimen, text: text, hasLigatures: made.hasLigatures)
     }
 
     /// A variable face's axes that it doesn't hide, each with its name and range.

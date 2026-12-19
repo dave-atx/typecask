@@ -35,6 +35,26 @@ final class AccessibilityAuditTests: XCTestCase {
         }
     }
 
+    /// A font with several typefaces: its page's list of them, and Try It Out, which has a picker for them.
+    @MainActor
+    func testTypefaces() throws {
+        for size in ["UICTContentSizeCategoryL", "UICTContentSizeCategoryAccessibilityXXXL"] {
+            let app = XCUIApplication.typecask()
+            app.launchArguments += ["-lastPage", "collection:allFonts|font:font-monaspace-var",
+                                    "-UIPreferredContentSizeCategoryName", size]
+            app.launch()
+            let typeface = app.buttons["typeface.Monaspace Neon Var"]
+            XCTAssertTrue(typeface.waitForExistence(timeout: 60), "no typefaces at \(size)")
+            XCTAssertTrue(app.scroll(to: typeface))
+            try audit(app)
+            let barButton = app.buttons["toolbarTryItOut"]
+            (barButton.exists ? barButton : app.controls(for: "font-monaspace-var").buttons["tryItOut"]).tap()
+            XCTAssertTrue(app.buttons["tryItOutTypeface"].waitForExistence(timeout: 10))
+            try audit(app)
+            app.terminate()
+        }
+    }
+
     /// The sort button looks the same whatever the order, so VoiceOver reads the order in its label.
     @MainActor
     func testSortButtonSaysTheOrder() {
@@ -109,6 +129,10 @@ final class AccessibilityAuditTests: XCTestCase {
             .map { app.descendants(matching: .any).matching(identifier: $0).firstMatch }
             .filter(\.exists)
             .map(\.frame)
+        // Try It Out's feature chips are glass buttons too, which the audit measures against the glass itself, and
+        // reports by the chip or by the text in it.
+        let chips = NSPredicate(format: "identifier BEGINSWITH 'tryItOutFeature.' OR identifier == 'tryItOutLigatures'")
+        let chipFrames = app.descendants(matching: .any).matching(chips).allElementsBoundByIndex.map(\.frame)
         let window = app.windows.firstMatch.frame
         // The navigation bar: its title, which iOS shortens to fit beside its buttons and VoiceOver reads in full, and
         // whatever has scrolled under its glass, which the audit measures contrast against.
@@ -123,8 +147,7 @@ final class AccessibilityAuditTests: XCTestCase {
             if sidebarColumn?.contains(center.x) ?? false || buttonFrames.contains(where: { $0.contains(center) }) {
                 return true
             }
-            // Try It Out's feature chips are glass buttons too, which the audit measures against the glass itself.
-            if element.identifier.hasPrefix("tryItOutFeature.") || element.identifier == "tryItOutLigatures" {
+            if chipFrames.contains(where: { $0.contains(center) }) {
                 return true
             }
             if center.y < barBottom {

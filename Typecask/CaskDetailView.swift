@@ -14,6 +14,8 @@ struct CaskDetailView: View {
     private let ligatures = true
     /// The full fonts, once installed or asked for, which Try It Out shares.
     @State private var loader: TryOutLoader?
+    /// The typeface picked, by name, of a cask that has several; nil for the one it's previewed in.
+    @State private var typeface: String?
     /// Try It Out, while it's open, and what it opened to.
     @State private var tryOut: TryOutStart?
     @Namespace private var tryOutNamespace
@@ -54,7 +56,7 @@ struct CaskDetailView: View {
             // The full specimen asked for from the actions row arrives below the fold, so the page goes to it.
             .onChange(of: specimen != nil) { _, loaded in
                 if loaded, announcesSpecimen {
-                    withAnimation { proxy.scrollTo(PageSection.styles, anchor: .top) }
+                    withAnimation { proxy.scrollTo(hasTypefaces ? PageSection.typefaces : .styles, anchor: .top) }
                 }
             }
         }
@@ -131,7 +133,13 @@ struct CaskDetailView: View {
                     anchor(.nerdFont)
                     NerdFontVersion(cask: nerdVersion, catalog: catalog)
                 }
-                if let specimen {
+                if let loaded, let specimen {
+                    if hasTypefaces {
+                        anchor(.typefaces)
+                        SpecimenTypefaces(typefaces: loaded.typefaces, selected: loaded.typeface(named: typeface)) {
+                            typeface = $0.name
+                        }
+                    }
                     anchor(.styles)
                     SpecimenStyles(specimen: specimen, sample: sample, ligatures: ligatures)
                     // Each only where the face has it, or its marker's gaps would double up.
@@ -236,7 +244,7 @@ struct CaskDetailView: View {
     private var sections: [PageSection] {
         var sections: [PageSection] = catalog.nerdVersions[cask.token] == nil ? [] : [.nerdFont]
         if let specimen {
-            sections.append(.styles)
+            sections += hasTypefaces ? [.typefaces, .styles] : [.styles]
             if specimen.hasFeatures {
                 sections.append(.features)
             }
@@ -285,10 +293,15 @@ struct CaskDetailView: View {
 
     private var sample: String { cask.sample ?? catalog.sampleText }
 
-    private var specimen: Specimen? {
+    private var loaded: TryOutLoader.Loaded? {
         guard case .loaded(let loaded) = loader?.phase else { return nil }
-        return loaded.specimen
+        return loaded
     }
+
+    /// The full specimen, of the typeface picked where the cask has several.
+    private var specimen: Specimen? { loaded?.typeface(named: typeface).specimen }
+
+    private var hasTypefaces: Bool { (loaded?.typefaces.count ?? 0) > 1 }
 
     /// Whether Try It Out can open: as for its button, a cask this build carries or that's installed, and not one iOS
     /// has built in.
@@ -304,6 +317,7 @@ struct CaskDetailView: View {
         }
         var start = start
         start.size = start.size ?? size.wrappedValue
+        start.typeface = typeface
         tryOut = start
     }
 }

@@ -1,6 +1,55 @@
 import CoreText
 import SwiftUI
 
+/// The typefaces of a cask that has several, each named in itself, which switch the rest of the page between them.
+struct SpecimenTypefaces: View {
+    let typefaces: [Typeface]
+    let selected: Typeface
+    let select: (Typeface) -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title) private var size: CGFloat = 28
+
+    var body: some View {
+        SpecimenSection("Typefaces", detail: Text("\(typefaces.count) typefaces"), identifier: "section.typefaces") {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(typefaces) { typeface in
+                    let isSelected = typeface.id == selected.id
+                    Button { select(typeface) } label: {
+                        HStack {
+                            Text(typeface.name)
+                                .font(font(typeface))
+                                .multilineTextAlignment(.leading)
+                                // A line each, shrunk to fit, but at the sizes where that cut names off, wrapped.
+                                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                                .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.5)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 8)
+                            Image(systemName: "checkmark")
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(.tint)
+                                .opacity(isSelected ? 1 : 0)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(verbatim: typeface.name))
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    .accessibilityHint(Text("Shows this typeface on the page."))
+                    .accessibilityIdentifier("typeface.\(typeface.name)")
+                }
+            }
+        }
+    }
+
+    private func font(_ typeface: Typeface) -> Font {
+        let specimen = typeface.specimen
+        guard TryOutText.draws(typeface.name, specimen.covered) else { return .title }
+        return Font(CTFontCreateWithFontDescriptor(specimen.styles[specimen.regular].descriptor, size, nil))
+    }
+}
+
 /// Each style the cask has, its name set in itself, as a specimen shows a family's weights.
 struct SpecimenStyles: View {
     let specimen: Specimen
@@ -12,7 +61,8 @@ struct SpecimenStyles: View {
 
     var body: some View {
         let styles = specimen.styles
-        SpecimenSection("Styles", detail: Text("\(styles.count) styles"), identifier: "section.styles") {
+        SpecimenSection("Styles", detail: specimen.detail(Text("\(styles.count) styles")),
+                        identifier: "section.styles") {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(showsAll ? styles : Array(styles.prefix(Self.shown))) { style in
                     HStack {
@@ -79,7 +129,7 @@ struct SpecimenSetting: View {
                 VStack(alignment: .leading, spacing: 24) {
                     ForEach(passages) { passage in
                         VStack(alignment: .leading, spacing: 6) {
-                            let style = specimen.styles[passage.style].name
+                            let style = specimen.fullName(specimen.styles[passage.style])
                             Text("\(Text(passage.role)) · \(style) · \(Int(passage.size)) pt")
                                 .font(.caption)
                                 .foregroundStyle(Color(.captionText))
@@ -159,6 +209,16 @@ struct SpecimenSetting: View {
 }
 
 extension Specimen {
+    /// A section's count, after the typeface's name where the cask has several.
+    func detail(_ count: Text) -> Text {
+        typeface.map { Text("\($0) · \(count)") } ?? count
+    }
+
+    /// The style's name, after the typeface's where the cask has several.
+    func fullName(_ style: SpecimenStyle) -> String {
+        typeface.map { "\($0) \(style.name)" } ?? style.name
+    }
+
     /// Whether the face has a section of OpenType features to show, a setting of the passages, and languages.
     var hasFeatures: Bool { !features.isEmpty }
     var hasSetting: Bool { TryOutText.draws(SpecimenSetting.paragraphs.joined(), covered) }

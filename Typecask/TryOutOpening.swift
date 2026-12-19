@@ -7,6 +7,8 @@ struct TryOutStart: Identifiable {
     /// The view the editor zooms from, by its matched transition identifier.
     let source: String
     var size: Double?
+    /// The typeface, by name, of a cask that has several; `style` is one of its.
+    var typeface: String?
     var style: Int?
     var feature: SpecimenFeature?
     /// A character or line put at the top of the editor's text.

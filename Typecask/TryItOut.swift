@@ -66,6 +66,8 @@ struct TryItOutView: View {
     @State private var text = ""
     /// What the text starts with: the line of the feature or the character the editor was opened from.
     private let insert: String?
+    /// The typeface picked, by name, of a cask that has several; nil for the one it's previewed in.
+    @State private var typeface: String?
     /// The style picked, by index into the specimen's; nil for its regular.
     @State private var style: Int?
     @State private var size: Double
@@ -83,6 +85,7 @@ struct TryItOutView: View {
         self.fonts = fonts
         self.loader = loader
         insert = start?.insert ?? start?.feature?.sampleLine
+        _typeface = State(initialValue: start?.typeface)
         _style = State(initialValue: start?.style)
         _size = State(initialValue: min(max(start?.size ?? 24, 10), 96))
         _features = State(initialValue: Set([start?.feature?.tag].compactMap { $0 }))
@@ -110,7 +113,7 @@ struct TryItOutView: View {
                         }
                         ToolbarItem(placement: .secondaryAction) {
                             Button("Restore Sample Text", systemImage: "arrow.counterclockwise") {
-                                text = loaded.text
+                                text = loaded.typeface(named: typeface).text
                             }
                         }
                     }
@@ -129,7 +132,8 @@ struct TryItOutView: View {
         }
         .task(id: loader.isLoaded) {
             if case .loaded(let loaded) = loader.phase, text.isEmpty {
-                text = insert.map { $0 + "\n\n" + loaded.text } ?? loaded.text
+                let sample = loaded.typeface(named: typeface).text
+                text = insert.map { $0 + "\n\n" + sample } ?? sample
                 // Beside the text where there's room for it, as Pages and Keynote keep theirs.
                 adjusting = sizeClass == .regular
             }
@@ -160,7 +164,7 @@ struct TryItOutView: View {
                 editor(loaded)
                 if adjusting, besideText {
                     Divider()
-                    adjustments(loaded.specimen)
+                    adjustments(loaded.typeface(named: typeface).specimen)
                         .frame(width: 320)
                 }
             }
@@ -171,7 +175,7 @@ struct TryItOutView: View {
                     adjusting = isPresented
                 }
             }) {
-                adjustments(loaded.specimen)
+                adjustments(loaded.typeface(named: typeface).specimen)
                     // Never taller than half: a face with more axes than fit, like Shantell Sans's four, scrolls
                     // them in the half sheet rather than growing it over the text they change.
                     .presentationDetents([.medium])
@@ -191,9 +195,14 @@ struct TryItOutView: View {
     private func editor(_ loaded: TryOutLoader.Loaded) -> some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 10) {
-                styleAndSize(loaded.specimen)
+                let current = loaded.typeface(named: typeface)
+                if loaded.typefaces.count > 1 {
+                    typefacePicker(loaded)
+                        .padding(.horizontal)
+                }
+                styleAndSize(current.specimen)
                     .padding(.horizontal)
-                chips(loaded)
+                chips(current)
             }
             .padding(.vertical, 10)
             Divider()
@@ -235,15 +244,15 @@ struct TryItOutView: View {
     }
 
     /// Ligatures and each feature as a chip, in a row that scrolls sideways, so they're in sight however many.
-    @ViewBuilder private func chips(_ loaded: TryOutLoader.Loaded) -> some View {
-        if loaded.hasLigatures || !loaded.specimen.features.isEmpty {
+    @ViewBuilder private func chips(_ typeface: Typeface) -> some View {
+        if typeface.hasLigatures || !typeface.specimen.features.isEmpty {
             ScrollView(.horizontal) {
                 HStack(spacing: 8) {
-                    if loaded.hasLigatures {
+                    if typeface.hasLigatures {
                         chip("Ligatures", isOn: $ligatures)
                             .accessibilityIdentifier("tryItOutLigatures")
                     }
-                    ForEach(loaded.specimen.features) { feature in
+                    ForEach(typeface.specimen.features) { feature in
                         chip(feature.name, isOn: Binding { features.contains(feature.tag) } set: { isOn in
                             if isOn { features.insert(feature.tag) } else { features.remove(feature.tag) }
                         })
@@ -330,9 +339,40 @@ struct TryItOutView: View {
     /// The picked style at the size picked, its axes where they've been moved, its features on and its ligatures off
     /// as asked.
     private func font(_ loaded: TryOutLoader.Loaded) -> CTFont {
-        let specimen = loaded.specimen
+        let specimen = loaded.typeface(named: typeface).specimen
         let descriptor = specimen.styles[style ?? specimen.regular].descriptor(moving: moved)
         let font = CTFontCreateWithFontDescriptor(descriptor, size, nil)
         return SpecimenFeature.font(font, features: features, ligatures: ligatures)
+    }
+}
+
+private extension TryItOutView {
+    func typefacePicker(_ loaded: TryOutLoader.Loaded) -> some View {
+        let current = loaded.typeface(named: typeface)
+        return Picker("Typeface", selection: Binding { current.name } set: { name in
+            change(from: current, to: loaded.typeface(named: name))
+        }) {
+            ForEach(loaded.typefaces) { typeface in
+                Text(typeface.name).tag(typeface.name)
+            }
+        }
+        .pickerStyle(.menu)
+        .fixedSize()
+        .accessibilityIdentifier("tryItOutTypeface")
+    }
+
+    /// Switches typeface, keeping what the new one has too, so the two can be compared: the style by name, the axes
+    /// moved and the features on. Text that's been edited stays.
+    func change(from old: Typeface, to new: Typeface) {
+        if let picked = style {
+            style = new.specimen.styles.firstIndex { $0.name == old.specimen.styles[picked].name }
+        }
+        let axes = new.specimen.styles[style ?? new.specimen.regular].face.axes.map(\.id)
+        moved = moved.filter { axes.contains($0.key) }
+        features.formIntersection(new.specimen.features.map(\.tag))
+        if text == old.text {
+            text = new.text
+        }
+        typeface = new.name
     }
 }
