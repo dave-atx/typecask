@@ -637,6 +637,13 @@
       "https://monaspace.githubnext.com/"
     ]
   },
+  "font-monaspace-argon": {
+    "description": "Monaspace Argon is the humanist sans serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
+    "sources": [
+      "https://github.com/githubnext/monaspace",
+      "https://monaspace.githubnext.com/"
+    ]
+  },
   "font-monaspace-frozen": {
     "description": "Monaspace Neon Frozen is Monaspace Neon, the neo-grotesque sans serif in GitHub Next and Lettermatic's superfamily of five coding typefaces, with its coding ligatures and other stylistic sets always on. It suits editors such as Xcode and IntelliJ that can't turn them on themselves.",
     "sources": [
@@ -644,8 +651,29 @@
       "https://monaspace.githubnext.com/"
     ]
   },
+  "font-monaspace-krypton": {
+    "description": "Monaspace Krypton is the mechanical sans serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
+    "sources": [
+      "https://github.com/githubnext/monaspace",
+      "https://monaspace.githubnext.com/"
+    ]
+  },
+  "font-monaspace-radon": {
+    "description": "Monaspace Radon is the handwriting face in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
+    "sources": [
+      "https://github.com/githubnext/monaspace",
+      "https://monaspace.githubnext.com/"
+    ]
+  },
   "font-monaspace-var": {
     "description": "Monaspace Var is all five Monaspace typefaces in one install: Neon, a neo-grotesque sans serif; Argon, a humanist one; Xenon, a slab serif; Radon, a handwriting face; and Krypton, a mechanical sans. Each is a single variable font with every weight from ExtraLight to ExtraBold, three widths, and a slant. GitHub Next developed them and Lettermatic designed them, with shared metrics so they can be mixed in one editor.\n\nTheir default weight is ExtraLight, which is all you get in an app that doesn't let you choose a variable font's weight, as many terminals don't. For those, install Monaspace Neon, Argon, Xenon, Radon, or Krypton instead, which have a Regular.",
+    "sources": [
+      "https://github.com/githubnext/monaspace",
+      "https://monaspace.githubnext.com/"
+    ]
+  },
+  "font-monaspace-xenon": {
+    "description": "Monaspace Xenon is the slab serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
     "sources": [
       "https://github.com/githubnext/monaspace",
       "https://monaspace.githubnext.com/"
@@ -1038,34 +1066,6 @@
     "description": "Zx Gamut is a variable sans-serif typeface, described as designed with the precision of software engineering. It combines fluid, rounded forms with sharp, calculated edges.",
     "sources": [
       "https://github.com/0xType/Gamut"
-    ]
-  },
-  "font-monaspace-argon": {
-    "description": "Monaspace Argon is the humanist sans serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
-    "sources": [
-      "https://github.com/githubnext/monaspace",
-      "https://monaspace.githubnext.com/"
-    ]
-  },
-  "font-monaspace-xenon": {
-    "description": "Monaspace Xenon is the slab serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
-    "sources": [
-      "https://github.com/githubnext/monaspace",
-      "https://monaspace.githubnext.com/"
-    ]
-  },
-  "font-monaspace-radon": {
-    "description": "Monaspace Radon is the handwriting face in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
-    "sources": [
-      "https://github.com/githubnext/monaspace",
-      "https://monaspace.githubnext.com/"
-    ]
-  },
-  "font-monaspace-krypton": {
-    "description": "Monaspace Krypton is the mechanical sans serif in Monaspace, a superfamily of five coding typefaces that GitHub Next developed and Lettermatic designed. The five share their metrics, so they can be mixed in one editor and still line up. They have \"texture healing\", which lets a wide letter like m borrow room from a narrow neighbor, along with coding ligatures and alternate characters that an editor can turn on. Each style is a font file of its own, which works in every app. Monaspace Var has all five as variable fonts.",
-    "sources": [
-      "https://github.com/githubnext/monaspace",
-      "https://monaspace.githubnext.com/"
     ]
   }
 }
