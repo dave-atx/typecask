@@ -22,6 +22,8 @@ struct CaskDetailView: View {
     /// Whether the full specimen was asked for, so VoiceOver hears when it's ready and the page goes to it; most
     /// load unasked.
     @State private var announcesSpecimen = false
+    /// Whether the installed fonts the full specimen was read from have since been updated.
+    @State private var specimenIsStale = false
     /// Where the page has scrolled to and where its sections start (see `PageGeometry`).
     @State private var geometry = PageGeometry()
     /// The section the index marks as in view, set only when it changes.
@@ -88,6 +90,17 @@ struct CaskDetailView: View {
         .task(id: loadsSpecimenUnasked) {
             if loadsSpecimenUnasked, loader == nil {
                 loadSpecimen()
+            }
+        }
+        .onChange(of: installer.status(of: cask)) { old, new in
+            if old.isBusy, new == .installed, loader?.readsInstalled ?? false {
+                specimenIsStale = true
+            }
+        }
+        // Not under Try It Out, which shares the fonts and keeps the style picked by its place among them.
+        .onChange(of: specimenIsStale && tryOut == nil) { _, refreshes in
+            if refreshes {
+                refreshSpecimen()
             }
         }
         .onChange(of: specimen != nil) { _, loaded in
@@ -292,12 +305,27 @@ struct CaskDetailView: View {
         start.size = start.size ?? size.wrappedValue
         tryOut = start
     }
+}
 
-    private func loadSpecimen() {
+private extension CaskDetailView {
+    func loadSpecimen() {
         let loader = TryOutLoader()
         self.loader = loader
         let installed = installer.status(of: cask).isInstalled
         Task { await loader.load(cask, installed: installed, sample: sample) }
+    }
+
+    /// Reads the installed fonts again after an update, which can bring new styles. The page keeps the old specimen
+    /// until the new one is ready, so it doesn't collapse and lose its place.
+    func refreshSpecimen() {
+        specimenIsStale = false
+        let fresh = TryOutLoader()
+        Task {
+            await fresh.load(cask, installed: true, sample: sample)
+            if fresh.isLoaded {
+                loader = fresh
+            }
+        }
     }
 }
 

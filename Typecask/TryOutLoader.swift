@@ -40,6 +40,8 @@ final class TryOutLoader {
     private(set) var progress = 0.0
     /// Whether a load has begun, so the page and its editor, which share a loader, load once.
     private var started = false
+    /// Whether the faces are the installed copies, which an update replaces.
+    private(set) var readsInstalled = false
 
     var isLoaded: Bool {
         if case .loaded = phase { true } else { false }
@@ -55,6 +57,7 @@ final class TryOutLoader {
     func load(_ cask: Cask, installed: Bool, sample: String) async {
         guard !started else { return }
         started = true
+        readsInstalled = installed
         let prepared: Prepared?
         if installed {
             prepared = await Self.prepare(Self.installed(cask.assets), sample: sample, glyphs: cask.glyphs)

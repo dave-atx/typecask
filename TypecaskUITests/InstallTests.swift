@@ -65,8 +65,8 @@ final class InstallTests: XCTestCase {
     }
 
     /// Installs only the cask's primary face, as an earlier build that shipped fewer of its styles would have, then
-    /// relaunches, which offers the rest as an update though the version is the same, and updates. Needs a cask
-    /// of more than one file.
+    /// relaunches, which offers the rest as an update though the version is the same, and updates, which the page's
+    /// list of styles then shows. Needs a cask of more than one file.
     @MainActor
     func testCaskMissingStylesUpdates() {
         let app = XCUIApplication.typecask()
@@ -85,9 +85,18 @@ final class InstallTests: XCTestCase {
         app.launch()
         app.openCask(token)
         XCTAssertTrue(app.controls(for: token).buttons["update"].waitForExistence(timeout: 10))
+        let styles = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'specimenStyle.'"))
+        XCTAssertTrue(styles.firstMatch.waitForExistence(timeout: 30))
+        let stylesBefore = styles.count
         app.controls(for: token).buttons["update"].tap()
         XCTAssertTrue(app.controls(for: token).buttons["update"].waitForNonExistence(timeout: 30))
         waitForInstall(of: token, in: app)
+        // The page lists the new styles without being left and reopened.
+        let listed = NSPredicate { _, _ in styles.count > stylesBefore }
+        let grew = XCTNSPredicateExpectation(predicate: listed, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [grew], timeout: 30), .completed,
+                       "the page still lists \(stylesBefore) styles after the update")
 
         app.terminate()
         app.launch()
