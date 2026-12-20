@@ -6,10 +6,13 @@
 • If a font you've installed has gained styles, Typecask offers an update that adds them.
 • Monaspace now comes as all five of its typefaces, each with every style: Neon, Argon, Xenon, Radon, and Krypton. Each one's Nerd Font version is on its page. Monaspace Var still has all five in one install.
 • A font with several typefaces, like Monaspace Var or Sudo, now lists them all on its page and in Try It Out. Pick one to see its styles, features, and characters.
+• A new Start Here guide, What kind of sans defines me?, on typefaces made for companies, and one country, then given away.
 • Sort by Recently Added to see the newest fonts in the catalog first.
 • On iPad, keyboard shortcuts and menu items for searching (⌘F), going back (⌘[), adding your own fonts (⌘O), Try It Out (⌘T), and getting around. Hold ⌘ to see them all.
 • Open Recent is gone from the File menu: it listed files that weren't fonts.
 • A font's page no longer shows an error when it's the first thing open after an update.
 • EB Garamond and Cardo have newer fonts under new names. If you've installed either, Typecask offers the update and removes the old ones.
+• Newer versions of 45 fonts, including Lora, Balsamiq Sans, and Kode Mono, straight from the people who make them. Bellota, Bellota Text, Brawler, Sirin Stencil, and Wittgenstein have been redrawn, so text set in them can look different once you update.
+• Homepage now opens the original project's page for nearly 1,000 more fonts, rather than Google Fonts.
 • Caesar Dressing now shows as installed once you've installed it.
 • {fonts}
