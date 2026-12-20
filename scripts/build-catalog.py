@@ -997,6 +997,9 @@ DRAFTED_DESCRIPTIONS = ROOT / "scripts" / "descriptions.json"
 MAKERS = ROOT / "scripts" / "makers.json"
 # The original projects' home pages for Google families, by token, reviewed by hand: see scripts/homepages.py.
 HOMEPAGES = ROOT / "scripts" / "homepages.json"
+# The releases that Google families build from instead of google/fonts, by token, each compared with Google's copy
+# and pinned by hand: see scripts/upstreams.py.
+UPSTREAMS = ROOT / "scripts" / "upstreams.json"
 # Standard license texts, for google/fonts families that record theirs only in METADATA.pb.
 LICENSE_TEXTS = ROOT / "scripts" / "licenses"
 # Licenses kept by hand, by token, for casks whose download carries none find_license() can find, each read from
@@ -1295,6 +1298,24 @@ def repackaged(cask, package=None):
     }
 
 
+@functools.cache
+def reviewed_upstreams():
+    return json.loads(UPSTREAMS.read_text())
+
+
+def upstream_release(cask):
+    """The cask as it installs from its release in UPSTREAMS, or the cask itself. Its version stays Homebrew's, which
+    for these is `latest`, so the catalog shows the one the font declares."""
+    if not (release := reviewed_upstreams().get(cask["token"])):
+        return cask
+    return cask | {
+        "url": release["url"],
+        "sha256": release["sha256"],
+        "url_specs": {},
+        "artifacts": [{"font": [name]} for name in release["artifacts"]],
+    }
+
+
 def family_cask(token, cask):
     """FAMILY_CASKS' `token` as a cask of its own, from `cask`, the Homebrew cask it comes from."""
     family = FAMILY_CASKS[token]
@@ -1435,6 +1456,9 @@ def lock(count, google_top):
         cask = repackaged(casks_by_token[token])
         family = google_by_token.get(token)
         directory = family and google_directory_of(family, cask, family_directories)
+        # After the directory, which the cask names only while it's google/fonts': it still has the family's
+        # description, and its fonts, should the release go missing.
+        cask = upstream_release(cask)
         planned.append((token, cask, family, directory, lock_source(cask, trees, commit)))
     # A Google family is the same family in google/fonts, which serves when its upstream download can't
     # be had (paratype.com refuses PT Sans and PT Serif to anything but a browser) or no longer matches
@@ -2858,6 +2882,13 @@ def try_casks(tokens, apply=False):
                 "artifacts": [artifact["font"][0] for artifact in cask["artifacts"]],
                 "source": lock_source(cask, {}, None),
             }
+    # And one whose release in UPSTREAMS the lock doesn't have yet.
+    for token in set(tokens) & reviewed_upstreams().keys() & by_token.keys():
+        cask = upstream_release({"token": token})
+        by_token[token] |= {
+            "artifacts": [artifact["font"][0] for artifact in cask["artifacts"]],
+            "source": lock_source(cask, {}, None),
+        }
     if unknown := [token for token in tokens if token not in by_token]:
         sys.exit(f"not in {LOCK.name} or EXTRA_CASKS: {', '.join(unknown)}")
     entries = [by_token[token] for token in tokens]

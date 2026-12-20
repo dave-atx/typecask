@@ -366,6 +366,17 @@ jobs:
               printf '\n%s\n' "$unlinked"
             } >> .cache/pr-body.md
           fi
+          # Families pinned to their own project's release, where it or Google has moved on since.
+          overtaken=$(python3 scripts/upstreams.py list --markdown)
+          if [ -n "$overtaken" ]; then
+            {
+              printf '\n## Upstream releases to review\n\n'
+              cat <<'NOTE'
+          Compare each with what's pinned in scripts/upstreams.json, as scripts/upstreams.py describes, then update the pin.
+          NOTE
+              printf '\n%s\n' "$overtaken"
+            } >> .cache/pr-body.md
+          fi
           # A draft, so fonts lost to a failed build aren't merged away without someone deciding to.
           flags=()
           if [ -s ".cache/$TAG.lost.txt" ]; then
