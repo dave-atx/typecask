@@ -128,7 +128,7 @@ and Spotlight with nothing set up, and as actions in the Shortcuts app:
 
 | Intent | Phrases | Does |
 |---|---|---|
-| `InstallFontIntent` | "Install Lexend with Typecask", "Install a font with Typecask", "Install this font with Typecask" | Opens the font's page and installs it; with no font named, the one on screen |
+| `InstallFontIntent` | "Install Lexend with Typecask", "Install a font with Typecask", "Install this font with Typecask", "Install this with Typecask" | Opens the font's page and installs it; with no font named, the one on screen |
 | `OpenFontIntent` | "Show Lexend in Typecask", "Open Lexend in Typecask", "Show a font in Typecask" | Opens the font's page |
 | `SearchFontsIntent` | "Search Typecask", "Search for fonts in Typecask" | Searches the whole gallery |
 

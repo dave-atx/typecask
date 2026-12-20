@@ -72,11 +72,15 @@ Builds. A build that never appears has failed processing, and Apple reports that
 ## Submitting a version
 
 Submit the build for review in App Store Connect, paste the notes (below) into What's New, and tag the
-commit the build came from, which is its `testflight-N` tag's:
+commit the build came from, which is its `testflight-N` tag's, with the notes as the tag's message:
 
 ```sh
-git tag release-1.1 testflight-16 && git push origin release-1.1
+(echo "Release notes:"; scripts/release-notes.py 1.2.1 | sed 's/^• /- /') |
+    git tag -s release-1.2.1 -F - 'testflight-32^{}'
+git push origin release-1.2.1
 ```
+
+The `^{}` tags the commit rather than the `testflight-N` tag, which is signed too.
 
 The site builds from the `release-*` tag of whatever version the App Store has (see
 [the site](site.md#the-catalog-it-shows)), so the new fonts, What's New, and anything else gated on the

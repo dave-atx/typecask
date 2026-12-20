@@ -17,9 +17,9 @@ check that this works, and regroup the fonts: an app can have
 there, far fewer than Typecask has now.
 
 Each cask ships its variable font where it has one, which covers every weight in a file or two, and
-otherwise the Regular, Italic, Bold, and Bold Italic of a single family, or every style for a few dozen
-popular families. Some casks are left out of a release;
-[the font pipeline](font-pipeline.md#what-a-release-ships) explains which and why.
+otherwise the Regular, Italic, Bold, and Bold Italic of a single family, or every style for about 60
+popular families. Some casks are left out of a release; [the font
+pipeline](font-pipeline.md#what-a-release-ships) explains which and why.
 
 ## Fonts iOS already has
 
