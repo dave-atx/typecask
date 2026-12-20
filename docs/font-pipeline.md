@@ -137,6 +137,17 @@ while a shipped cask has neither a description nor an entry in `scripts/descript
 pull request lists any such casks under Missing descriptions. Google's metadata still lists six old Edu names, like Edu VIC WA NT Hand, with no
 files behind them; those families are in the catalog under their current names.
 
+### Home pages
+
+Homebrew gives a Google family its page on fonts.google.com as its homepage. `scripts/homepages.json` has the
+original project's instead, for the app's and the site's Homepage links: the font's own site, or else the
+repository it's made in. `scripts/homepages.py draft` adds an entry for each family without one, from the family's
+`METADATA.pb` and GitHub, following Google's forks to the repository they came from, and the file is reviewed by
+hand: a site can change hands, and a copyright line can name the font a design began as. `null` keeps Google's page. The
+build reads the file as it assembles the catalog, so it costs no rebuild; `build-catalog.py homepages` puts it into
+`Catalog.json` alone. The fonts pull request lists new families under Home pages to review. The site links
+Google Fonts through `googleFamily`, whatever the home page.
+
 ### Foundries and designers
 
 Each cask's `foundries` and `designers`, which the app and the site browse by, come from `scripts/makers.json`

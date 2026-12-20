@@ -354,6 +354,18 @@ jobs:
               printf '\n%s\n' "$drafted"
             } >> .cache/pr-body.md
           fi
+          # Google families new to the catalog, which link Google Fonts until someone finds the original.
+          unlinked=$(python3 scripts/homepages.py list --markdown)
+          if [ -n "$unlinked" ]; then
+            {
+              printf '\n## Home pages to review\n\n'
+              cat <<'NOTE'
+          These link their pages on Google Fonts. Run `scripts/homepages.py draft` on this branch, review what it adds
+          to scripts/homepages.json, and run `scripts/build-catalog.py homepages`.
+          NOTE
+              printf '\n%s\n' "$unlinked"
+            } >> .cache/pr-body.md
+          fi
           # A draft, so fonts lost to a failed build aren't merged away without someone deciding to.
           flags=()
           if [ -s ".cache/$TAG.lost.txt" ]; then
