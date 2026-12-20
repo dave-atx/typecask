@@ -52,8 +52,9 @@ ligature or alternate the cut lost. Run it under the memory cap, as the other fo
 
     python3 scripts/memcap.py 14 scripts/articles.py fonts
 
-Each cut carries its source's version string, and `check` warns when the catalog's has moved on, since
-a fonts release can change a face; rerun `fonts` against that release to bring them up to date.
+Each cut carries its source's version string, and `check` fails when the catalog's has moved on, since
+a fonts release can change a face. The Fonts workflow recuts them all from the fonts it builds, and a face
+that hasn't changed cuts to the same bytes; by hand, rerun `fonts` against the release the catalog pins.
 """
 
 import argparse
@@ -487,8 +488,8 @@ def cut_fonts(xcassets):
 
 
 def check(articles, catalog):
-    """Fails where a line's font is missing, stray, or lacks one of its characters; warns where the face it
-    was cut from is older than the catalog's."""
+    """Fails where a line's font is missing, stray, lacks one of its characters, or was cut from another
+    version of its face than the catalog's. The catalog has no version for a face other than the primary one."""
     from fontTools.ttLib import TTFont
 
     problems = []
@@ -502,8 +503,9 @@ def check(articles, catalog):
                 problems.append(f"{path.name} lacks {''.join(absent)!r} for {item['token']}: {item['text']!r}")
             version = font["name"].getDebugName(5)
         if not item.get("face") and version != catalog[item["token"]].get("fontVersion"):
-            print(
-                f"warning: {item['token']} was cut from {version!r}, and the catalog has a newer face", file=sys.stderr
+            problems.append(
+                f"{path.name} was cut from {item['token']} {version!r}, and the catalog has "
+                f"{catalog[item['token']].get('fontVersion')!r}: run scripts/articles.py fonts on the pinned fonts"
             )
     problems += [f"{path.name} isn't any line's font" for path in sorted(FONTS.glob("*")) if path.name not in wanted]
     if problems:

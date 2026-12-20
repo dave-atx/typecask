@@ -105,6 +105,18 @@ jobs:
             scripts/publish-fonts.sh build "${{ steps.tag.outputs.tag }}"
           fi
 
+      # The articles' specimen lines are cut from the full faces, so they move with them. A line that can't be
+      # cut keeps every old cut and goes in the pull request, rather than holding back the fonts.
+      - name: Recut the articles' specimen fonts
+        run: |
+          if ! scripts/articles.py fonts > .cache/article-fonts.log 2>&1; then
+            git checkout -q -- Typecask/ArticleFonts Typecask/Articles.json
+            git clean -fdq Typecask/ArticleFonts
+            tail -20 .cache/article-fonts.log > .cache/article-fonts-failed.txt
+            echo "::warning::The articles' specimen fonts couldn't be recut"
+          fi
+          cat .cache/article-fonts.log
+
       # Even when a later step fails, so the next run doesn't redo the casks this one built.
       - name: Save built casks
         if: always() && steps.cache.outputs.cache-hit != 'true'
@@ -145,6 +157,8 @@ jobs:
             Typecask/Licenses.deflate
             Licenses/
             scripts/descriptions.json
+            Typecask/ArticleFonts/
+            .cache/article-fonts-failed.txt
             .cache/${{ steps.tag.outputs.tag }}.tar.zst
             .cache/${{ steps.tag.outputs.tag }}.assets.json
             .cache/build-report.json
@@ -315,6 +329,8 @@ jobs:
           # -A, so the files of casks that are gone are deleted rather than kept.
           git add -A fonts.lock.json Typecask/Catalog.json Typecask/AppleFonts.json Typecask/Previews \
             Typecask/Licenses.deflate Licenses Typecask/FontsAsset.json scripts/descriptions.json
+          # Only the recut ones: a line added to or dropped from the base during the build keeps its own.
+          git diff -z --name-only --diff-filter=M -- Typecask/ArticleFonts | xargs -0 -r git add --
           # The message carries the list of what changed, links dropped, so `git log` shows it.
           {
             printf 'Update fonts to %s\n\n' "$TAG"
@@ -340,6 +356,16 @@ jobs:
           description to null when there is nothing to draft from.
           NOTE
               printf '\n%s\n' "$missing"
+            } >> .cache/pr-body.md
+          fi
+          if [ -s .cache/article-fonts-failed.txt ]; then
+            {
+              printf '\n## Article samples to recut\n\n'
+              cat <<'NOTE'
+          The articles' specimen lines couldn't all be cut from these fonts, so they still show the old ones. Fix the
+          line, then run `scripts/articles.py fonts` against this release's Fonts.xcassets on this branch.
+          NOTE
+              printf '\n~~~\n%s\n~~~\n' "$(cat .cache/article-fonts-failed.txt)"
             } >> .cache/pr-body.md
           fi
           # Makers read from name tables, for a look before they show in the app and on the site.

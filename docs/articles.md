@@ -94,7 +94,12 @@ in `Typecask/ArticleFonts/`, a few KB each, and are checked in.
 checkout's from a worktree. It needs the faces of the fonts release the catalog pins: an older
 `Fonts.xcassets` lacks the casks added since. It shapes each line with HarfBuzz in both the full face and the cut and fails
 where they differ, which is a ligature or alternate the cut lost. Each cut keeps its source's version
-string, and `check` warns when the catalog's has moved on: rerun `fonts` against that fonts release.
+string, and `check` fails when the catalog's has moved on.
+
+The Fonts workflow recuts every line from the fonts it has just built, so its pull request brings the cuts
+whose faces changed along with the new fonts. A face that hasn't changed cuts to the same bytes. When a line
+can't be cut, because the cask is gone or the new face draws it differently, the pull request says so and
+keeps the old cuts: fix the line, rerun `fonts` against that release, and push to the fonts branch.
 
 ## In the app
 
