@@ -1,3 +1,5 @@
+License of github.com/google/fonts/ofl/bytesized:
+
 Copyright 2024 The Bytesized Project Authors (https://github.com/balt-dev/bytesized-gf)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

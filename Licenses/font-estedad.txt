@@ -1,3 +1,5 @@
+License of github.com/google/fonts/ofl/estedad:
+
 Copyright 2022 The Estedad Project Authors (https://github.com/aminabedi68/Estedad)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
