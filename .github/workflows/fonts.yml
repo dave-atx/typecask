@@ -8,7 +8,8 @@
 # publish  attaches the archive to a GitHub release, writes the pin to Typecask/FontsAsset.json, and
 #          opens a pull request with everything the build regenerated. Merging it is the release.
 #          The pull request is against the branch the run started from: main on the schedule, or a
-#          branch whose pipeline changes need their fonts rebuilt before it merges.
+#          branch whose pipeline changes need their fonts rebuilt before it merges. A scheduled run
+#          that changed nothing skips this.
 name: Fonts
 
 on:
@@ -45,6 +46,7 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
 
@@ -128,6 +130,16 @@ jobs:
               sys.exit(f"archive and Catalog.json disagree: {sorted(expected ^ found)[:20]}")
           print(f"{len(found)} casks of fonts, matching Catalog.json")
           PY
+
+      # A scheduled run with nothing new publishes nothing.
+      - name: See whether anything changed
+        id: changes
+        run: |
+          changed=$(scripts/fonts-changed.py)
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" = false ]; then
+            echo "::notice::Nothing changed since the last fonts update, so a scheduled run won't publish."
+          fi
 
       - uses: actions/upload-artifact@v7
         with:
@@ -271,7 +283,9 @@ jobs:
 
   publish:
     needs: [build, verify]
-    if: github.event_name == 'schedule' || inputs.publish
+    # A run started by hand publishes even when scripts/fonts-changed.py finds nothing: a pipeline change can
+    # alter the fonts without changing what the catalog says of them.
+    if: (github.event_name == 'schedule' && needs.build.outputs.changed == 'true') || inputs.publish
     runs-on: ubuntu-26.04
     permissions:
       contents: write
