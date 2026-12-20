@@ -19,13 +19,13 @@ scripts/debug-fonts.py font-inter font-lexend   # or the ones named
 ```
 
 It copies them out of `Typecask/Fonts.xcassets` if you have it, or else downloads the pinned fonts
-release once (1.4 GB) into `.cache/`. A cask in a shared On-Demand Resources pack brings the rest of
+release once (1.6 GB) into `.cache/`. A cask in a shared On-Demand Resources pack brings the rest of
 its pack. Rerun it after pulling a fonts update. The debug app offers Install only for the casks it
 carries, and says "Fonts not included in this build" for the rest; without the script, that's every
 cask, and the rest of the app works.
 
 A release build, an archive, carries every cask instead, from `Typecask/Fonts.xcassets`:
-`scripts/fetch-fonts-asset.sh` unpacks the pinned release. That's a 1.4 GB download and a 3 - 4 GB
+`scripts/fetch-fonts-asset.sh` unpacks the pinned release. That's a 1.6 GB download and a 3 - 4 GB
 app, with a slow `actool` step. To build a cask's fonts yourself instead,
 `./scripts/build-catalog.py build --fonts TOKEN` writes them there (and rebuilds the catalog and
 previews for every cask, which downloads all of them the first time); `scripts/debug-fonts.py TOKEN`

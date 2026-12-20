@@ -6,7 +6,7 @@ installed fonts.
 [Download on the App Store](https://apps.apple.com/app/id6826936046) ·
 [typecask.app](https://typecask.app)
 
-Typecask brings the most popular fonts from [Homebrew](https://brew.sh)'s font casks, and every
+Typecask brings the most popular fonts from [Homebrew](https://brew.sh)'s font casks, and nearly every
 family on [Google Fonts](https://fonts.google.com), to iOS and iPadOS. Tap Install, approve the
 system prompt, and the font appears in Settings › General › Fonts and in apps like Pages and Keynote.
 
@@ -14,8 +14,8 @@ system prompt, and the font appears in Settings › General › Fonts and in app
   Latin, each font set in its own face.
 - **Browse** by design style (Serif, Sans Serif, Fixed Width, Display, and Handwriting), by foundry or
   designer, or open the Nerd Fonts, Ligatures, Symbols, Legibility, Apple Fonts, and holiday collections.
-  Sort by name, popularity, what's trending, or what's recently updated, and search by name, maker, or
-  description.
+  Sort by name, popularity, what's trending, or what's recently updated or added, and search by name, maker,
+  or description.
 - **Preview** every font in the gallery before you download anything. Each font's page is a type
   specimen: its styles, passages at reading sizes, its character set, its OpenType features, and the
   languages it can write.
@@ -31,6 +31,7 @@ system prompt, and the font appears in Settings › General › Fonts and in app
   installed, it offers an update.
 - **See Apple's own fonts**, both the ones built into iOS and the extra ones Settings can download.
 - **Siri, Shortcuts, and Spotlight** find, open, and install fonts by name.
+- **Keyboard shortcuts** on iPad for searching, installing, and getting around, all in the menu bar.
 
 ## Requirements
 

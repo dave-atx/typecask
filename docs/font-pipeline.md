@@ -50,11 +50,12 @@ family's directory at one google/fonts commit, and builds read them from a singl
 are pinned by URL and SHA-256: Homebrew's own hash where it has one, and for a `:no_check` cask the
 hash of what was there when the lock was written, with the file kept in `.cache/downloads/`.
 
-A few Google families are ahead of google/fonts in their own project's releases. `scripts/upstreams.json` pins each
-of those to a release, by URL and SHA-256, after comparing it with Google's copy by hand: characters, letter widths,
-line height, names, and license. `lock` builds them from there, and from google/fonts if the release can't be had. A
-newer release isn't taken by itself; the fonts pull request lists it, and any of these that google/fonts has changed
-since, under Upstream releases to review (`scripts/upstreams.py list`).
+Some Google families, 45 so far, are ahead of google/fonts in their own project's releases.
+`scripts/upstreams.json` pins each of those to a release, by URL and SHA-256, after comparing it with
+Google's copy by hand: characters, letter widths, line height, names, and license. `lock` builds them from
+there, and from google/fonts if the release can't be had. A newer release isn't taken by itself; the fonts
+pull request lists it, and any of these that google/fonts has changed since, under Upstream releases to
+review (`scripts/upstreams.py list`).
 
 Everything that depends on the network is decided here. `lock` downloads each Google family's upstream
 release fresh, and falls back to google/fonts when it no longer matches Homebrew's hash or can't be
@@ -204,7 +205,8 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and one whose files have moved since
   Homebrew's cask named them, as Luciole's have. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono,
-  Iosevka Term and Term Slab, and Monaspace's Argon, Krypton, Radon, and Xenon. A cask Homebrew names after the
+  Iosevka Term and Term Slab, Monaspace's Argon, Krypton, Radon, and Xenon, and the Nerd Font versions of its
+  Krypton, Radon, and Xenon. A cask Homebrew names after the
   whole, like Monaspace, which ships Neon, gets its family's name from `CASK_NAMES`.
 - **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
   face's typographic family instead of the core four, its widths too where they share the family name, as
@@ -253,17 +255,19 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   files beside it. A download with no license file `build` can find takes one kept by hand in
   `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
   google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  Droid Sans Mono, Luciole, Aganè, and Aganè S.
+  Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka and its Nerd Font.
   `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
   conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
   redistributed.
 - **Powerline versions.** `POWERLINE` keeps out every cask with the Powerline symbols patched in, Microsoft's
   Cascadia Code PL and Cascadia Mono PL among them: Nerd Fonts took over that patching, so each original's
   Nerd Font, or Cascadia's NF, has the same symbols and more.
-- **Fonts the App Store rejects.** `LEFT_OUT_FILES` leaves out a cask's files by name prefix where
-  the App Store's font validation fails them and re-saving doesn't help, which moves the primary face
-  to one that passes: GohuFont Nerd Font ships its uni11 face, since its GohuFont 11's bitmap strike
-  is malformed. An entry changes that cask's build key alone. See [checking fonts](releasing.md#check-the-fonts).
+- **Fonts the App Store rejects.** `LEFT_OUT_FILES` leaves out a cask's files by name prefix where the App
+  Store's font validation fails them and re-saving doesn't help, which moves the primary face to one that
+  passes: GohuFont Nerd Font ships its uni11 face, since its GohuFont 11's bitmap strike is malformed. EB
+  Garamond has an entry for another reason: its 8-point size draws its fraction slash as an empty glyph, so
+  the 12-point size ships. An entry changes that cask's build key alone. See [checking
+  fonts](releasing.md#check-the-fonts).
 
 ### Asset packs
 
@@ -290,9 +294,10 @@ tab:
 1. **build** (Ubuntu) runs `lock` unless told not to, then `scripts/publish-fonts.sh build` and
    `archive`. Built casks are kept in the Actions cache, so only casks whose source changed are
    downloaded and subset.
-2. **verify** (macOS) checks every font in the archive and the previews with `scripts/check-fonts.sh`,
-   as App Store Connect will, then unpacks a spread of casks and runs the UI tests on them in the
-   simulator: installs, an uninstall, an update and a font iOS already has.
+2. **verify** (macOS) checks every font in the archive and the previews with `scripts/check-fonts.sh`, as
+   App Store Connect will, then unpacks a spread of casks and runs the UI tests on them in the simulator:
+   installs, an uninstall, an update, an update that adds missing styles, a license, and a font iOS already
+   has.
 3. **publish** attaches the archive to a `fonts-YYYYMMDD-N` release, writes the pin, and opens a pull
    request with the lock, catalog, previews, licenses and pin, against the branch the run started
    from. Merging it into main is the release; the next app build ships it. Started from another

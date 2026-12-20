@@ -1,9 +1,8 @@
 # Builds typecask.app and deploys it to Cloudflare Workers.
 #
-# The site shows the catalog the shipping app carries, not main's, so it rebuilds when a TestFlight
-# build succeeds. Cloudflare Workers Builds only triggers on branch pushes, and this has to trigger
-# on a testflight-N tag, which is why the build lives here instead. It also rebuilds daily to pick
-# up the app's App Store rating.
+# The site shows the catalog of the version the App Store has, not main's, so it rebuilds every three hours
+# to pick up a new version, and the app's rating. Cloudflare Workers Builds only triggers on branch pushes,
+# which is why the build lives here instead.
 #
 # Needs these in the repository's Actions settings:
 #   secrets.CLOUDFLARE_API_TOKEN    a token with Workers Scripts:Edit on the account below
@@ -25,7 +24,7 @@ on:
       - site/**
       - scripts/site-catalog.sh
       - .github/workflows/site.yml
-  # Daily, so the App Store rating the home page shows doesn't wait for the next TestFlight build.
+  # The App Store rating the home page shows comes along too.
   schedule:
     # Every three hours, so a version Apple releases reaches the site the same day: site-catalog.sh
     # builds from the version the App Store has.
@@ -46,6 +45,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  CF_SEND_TELEMETRY: "false"
   # Cloudflare Workers Builds reads the same variable, if the build ever moves there.
   HUGO_VERSION: 0.170.0
 
@@ -107,6 +107,21 @@ jobs:
             python3 -m json.tool public/.well-known/apple-app-site-association > /dev/null
           fi
 
+      # cf, the Cloudflare CLI, at the version site/package-lock.json pins.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install cf
+        working-directory: site
+        run: npm ci --ignore-scripts --no-fund --no-audit
+
+      # Reads cloudflare.config.ts and the built site as a deploy would, without credentials, so a pull
+      # request checks them too.
+      - name: Check the deploy
+        working-directory: site
+        run: npx --no-install cf deploy ./public --dry-run
+
       # Which version the live site shows, to say so when this deploy moves it to another.
       - name: Read the version the site shows
         if: github.event_name != 'pull_request'
@@ -118,11 +133,11 @@ jobs:
 
       - name: Deploy
         if: github.event_name != 'pull_request'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: site
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install cf deploy ./public
 
       # A discussion in Announcements with the version's release notes, which GitHub tells everyone watching
       # the repository about, its owner included: the fonts, What's New and anything gated on the version
