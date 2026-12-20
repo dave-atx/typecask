@@ -25,5 +25,8 @@ site/static/a/
 site/licenses/
 site/assets/icon.png
 site/.hugo_build.lock
+# The Cloudflare CLI, from site/package.json, and what it writes.
+site/node_modules/
+site/.cloudflare/
 # Written by scripts/screenshots.sh app-store, for uploading to App Store Connect.
 AppStoreScreenshots/

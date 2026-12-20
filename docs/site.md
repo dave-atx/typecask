@@ -90,15 +90,15 @@ sample line and nothing else. A font's own name can't be set in its own face, an
 anything a visitor might type. Serving wider subsets would mean a new `build-catalog.py`
 subcommand and something like 60 - 120 MB of woff2.
 
-The catalog page carries all 2,193 rows. The first 24 get a `@font-face` rule in the page's head;
-the rest load as they come near the viewport, in `assets/js/catalog.js`, so a visit downloads the
-dozen faces it actually shows instead of 34 MB. Rows use `content-visibility: auto` so the browser
-doesn't lay out what nobody has scrolled to. Search, filtering and sorting are over the DOM, with
-the state in the query string. Words in a search are alternatives, so `rubik gidole` lists both, and
-search reads descriptions too, from `fonts/search.*.json`: each description's distinct words, about
-1 MB (180 KB compressed), which the page fetches the first time someone searches rather than carrying
-it. Names that match come before descriptions that do. Without JavaScript the whole catalog is still there in the system
-face, and every font still has its own page.
+The catalog page carries a row for every cask, over 2,100. The first 24 get a `@font-face` rule in the
+page's head; the rest load as they come near the viewport, in `assets/js/catalog.js`, so a visit
+downloads the dozen faces it actually shows instead of 40 MB. Rows use `content-visibility: auto` so the
+browser doesn't lay out what nobody has scrolled to. Search, filtering and sorting are over the DOM,
+with the state in the query string. Words in a search are alternatives, so `rubik gidole` lists both,
+and search reads descriptions too, from `fonts/search.*.json`: each description's distinct words, about
+1.3 MB (280 KB compressed), which the page fetches the first time someone searches rather than carrying
+it. Names that match come before descriptions that do. Without JavaScript the whole catalog is still
+there in the system face, and every font still has its own page.
 
 Ten fonts' only color is COLRv1, like Honk and Foldit, which Safari can't draw: it draws them as nothing,
 not as their plain outlines. `scripts/color-fonts.py` finds them among the previews, from each file's table
@@ -153,14 +153,13 @@ exports the attachments. `oxipng` shrinks the PNGs, as it does the previews.
 
 ## Deploying
 
-`.github/workflows/site.yml` builds and deploys. It runs when a **TestFlight** run succeeds, which
-is the point of the whole arrangement, and also on a push to main that touches `site/`, on pull
-requests that touch it (build only, no deploy), every three hours for the App Store's version and
-rating, and from the Actions tab.
+`.github/workflows/site.yml` builds and deploys. It runs every three hours, which is how a new App Store
+version and rating reach the site. It also runs on a push to main that touches `site/`, on pull requests
+that touch it (build only, no deploy), when a **TestFlight** run succeeds, and from the Actions tab.
 
-Cloudflare Workers Builds would have been less machinery, but it only triggers on branch pushes and
-this has to trigger on a tag. If the trigger ever becomes a branch, the build moves there with
-little change: `HUGO_VERSION` is the same variable Workers Builds reads.
+Cloudflare Workers Builds would have been less machinery, but it only triggers on branch pushes and this
+has to run on a schedule. If a branch push ever becomes enough, the build moves there with little
+change: `HUGO_VERSION` is the same variable Workers Builds reads.
 
 It needs these in the repository's Actions settings:
 
@@ -169,12 +168,13 @@ It needs these in the repository's Actions settings:
 | `CLOUDFLARE_API_TOKEN` | a token with Workers Scripts:Edit on the account |
 | `CLOUDFLARE_ACCOUNT_ID` | the account the Worker lives in |
 
-`site/wrangler.toml` names the Worker and points it at `site/public`. There's no Worker script:
-unmatched paths get Hugo's `404.html` with a 404.
+`site/cloudflare.config.ts` names the Worker, and `cf deploy ./public` uploads what Hugo built, with the
+Cloudflare CLI ([`cf`](https://developers.cloudflare.com/cf/)) that `site/package.json` pins. There's no Worker
+script: unmatched paths get Hugo's `404.html` with a 404. Pass the directory: without it, `cf` looks for a
+project to build. `cf deploy ./public --dry-run` checks the config and the files without uploading.
 
-The build is about 5,100 files and 89 MB, against Cloudflare's limits of 20,000 files per version
-on the free plan and 25 MiB per file. The largest file is the catalog page at 1.1 MB, 110 KB over
-the wire.
+The build is about 5,200 files and 84 MB, against Cloudflare's limits of 20,000 files per version on the
+free plan and 25 MiB per file. The catalog page is 1.1 MB, about 120 KB over the wire.
 
 ### Previewing an unreleased version
 
@@ -184,17 +184,18 @@ Cloudflare's preview URLs show a version of the site without deploying it. Build
 ```sh
 TYPECASK_RELEASE_TAG=testflight-21 scripts/site-catalog.sh
 cd site && hugo --gc --minify --baseURL https://v1-2-typecask-site.marquard-org.workers.dev/
-npx wrangler versions upload --preview-alias v1-2
+npm ci
+npx cf workers versions create ./public --preview-alias v1-2
 ```
 
 It serves at `https://ALIAS-typecask-site.marquard-org.workers.dev`, with `X-Robots-Tag: noindex`, and
 typecask.app keeps the App Store's version: an upload makes a version without deploying it. Uploading again
-with the same alias moves it to the new version. Never preview with `wrangler deploy`, which replaces
+with the same alias moves it to the new version. Never preview with `cf deploy`, which replaces
 typecask.app.
 
-- `preview_urls = true` in `site/wrangler.toml` keeps preview URLs on through CI's deploys, and
-  `workers_dev = false` keeps the Worker's plain workers.dev address off.
-- It runs locally, after `npx wrangler login`. The Site workflow only deploys.
+- `previewUrls: true` in `site/cloudflare.config.ts` keeps preview URLs on through CI's deploys, and
+  `workersDev: false` keeps the Worker's plain workers.dev address off.
+- It runs locally, after `npx cf auth login`. The Site workflow only deploys.
 - The fonts bucket's CORS rule allows `https://*.marquard-org.workers.dev`, so Try It Out works there too.
 - `site-catalog.sh` takes the articles from the tag. To preview article edits a tag doesn't have yet, copy
   `Typecask/Articles.json` over `site/data/articles.json` before `hugo`; a changed specimen line also needs
@@ -226,9 +227,9 @@ typecask.app.
   it, like a local one, writes no file. It needs no version gate: iOS reads it only for an app that claims
   typecask.app in its entitlements, which 1.1 doesn't. `static/_headers` serves it as JSON. Within the
   site, the Smart App Banner does the same job, with the page's URL as `app-argument`.
-- `cloudflareAnalyticsToken` is empty until the site is live. With it set, production builds load
-  Cloudflare Web Analytics, which is cookieless and is what `/privacy/` describes. Local and preview
-  builds load no script at all.
+- Cloudflare Web Analytics is turned on in Cloudflare's dashboard, which adds its script to typecask.app's
+  pages as it serves them. It's cookieless, and it's what `/privacy/` describes. `cloudflareAnalyticsToken`
+  stays empty: setting it would have production builds load the script a second time.
 - `supportEmail` is empty, so `/support/` points at GitHub Issues only.
 
 The site is dark only, from the app icon: near-black, cream, one orange. The chrome is set in the
