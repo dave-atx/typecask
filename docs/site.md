@@ -14,7 +14,8 @@ version people don't have yet does.
 So each version submitted for review gets a `release-VERSION` tag on the commit its build came from,
 `release-1.1` on the commit `testflight-16` built, say. `scripts/site-catalog.sh` asks Apple's lookup API
 which version is live and builds from that version's tag; if the lookup fails or the version has no tag,
-the newest `release-*` tag stands in. The site rebuilds every three hours, so a release reaches it the
+the site keeps the version it already serves, and the newest `release-*` tag, which may still be in review,
+stands in only when that can't be read either. The site rebuilds every three hours, so a release reaches it the
 same day, with nothing to flip by hand. The site serves `release.json` too, and when a deploy moves it to
 another version the Site workflow posts the version's release notes in Discussions, under Announcements,
 which GitHub tells everyone watching the repository about. From the tag it copies:
