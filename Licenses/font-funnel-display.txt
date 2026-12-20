@@ -1,3 +1,5 @@
+License of github.com/google/fonts/ofl/funneldisplay:
+
 Copyright 2024 The Funnel Project Authors (https://github.com/Dicotype/Funnel)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
