@@ -1548,8 +1548,9 @@ def lock(count, google_top):
         {
             "generated": date.today().isoformat(),
             "googleFonts": commit,
-            # Every family's category, for Apple's fonts that Google also publishes.
-            "googleCategories": {family["family"]: family["category"] for family, _ in families},
+            # Every family's category, for Apple's fonts that Google also publishes. By name, since Google's
+            # popularity order keeps moving.
+            "googleCategories": dict(sorted((family["family"], family["category"]) for family, _ in families)),
             "casks": entries,
             # Why each cask in the previous lock isn't in this one, for the fonts pull request to say.
             "left": left,

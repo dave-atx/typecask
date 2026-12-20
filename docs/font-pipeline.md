@@ -302,7 +302,10 @@ tab:
    request with the lock, catalog, previews, licenses and pin, against the branch the run started
    from. Merging it into main is the release; the next app build ships it. Started from another
    branch, the run rebuilds the fonts for that branch's pipeline changes, so they merge together.
-   The repository has to allow GitHub Actions to create pull requests.
+   The repository has to allow GitHub Actions to create pull requests. A scheduled run skips this job
+   when `scripts/fonts-changed.py` finds nothing new: the catalog and the other generated files are the
+   same, and the lock differs only in its ranks, order, dates or `left`. A run started by hand always
+   publishes, unless told not to.
 
 The release notes and the pull request both say which casks were added, removed, updated to a new
 version or rebuilt into different files, compared with main as it is when the run publishes.
