@@ -995,6 +995,8 @@ LOCK = ROOT / "fonts.lock.json"
 DRAFTED_DESCRIPTIONS = ROOT / "scripts" / "descriptions.json"
 # Which makers are foundries, their spellings, and the makers of casks Google doesn't list, for makers().
 MAKERS = ROOT / "scripts" / "makers.json"
+# The original projects' home pages for Google families, by token, reviewed by hand: see scripts/homepages.py.
+HOMEPAGES = ROOT / "scripts" / "homepages.json"
 # Standard license texts, for google/fonts families that record theirs only in METADATA.pb.
 LICENSE_TEXTS = ROOT / "scripts" / "licenses"
 # Licenses kept by hand, by token, for casks whose download carries none find_license() can find, each read from
@@ -2567,6 +2569,37 @@ NERD_FONTS_DESCRIPTION = (
 
 
 @functools.cache
+def reviewed_homepages():
+    return json.loads(HOMEPAGES.read_text())
+
+
+def homepage_of(token, homepage):
+    """The cask's home page: homepages.json's, or else `homepage`, the one Homebrew gives."""
+    return reviewed_homepages().get(token) or homepage
+
+
+def update_homepages():
+    """`homepages`: puts homepages.json's pages into Catalog.json, as a build would, without building.
+
+    A Nerd Font version has the page of the cask it patches, so it moves with it."""
+    catalog = json.loads(CATALOG.read_text())
+    moved = {
+        record["homepage"]: page
+        for record in catalog["casks"]
+        if not record["glyphs"] and (page := homepage_of(record["token"], record["homepage"])) != record["homepage"]
+    }
+    changed = 0
+    for record in catalog["casks"]:
+        page = homepage_of(record["token"], record["homepage"])
+        if record["glyphs"]:
+            page = moved.get(page, page)
+        changed += page != record["homepage"]
+        record["homepage"] = page
+    write_json(CATALOG, catalog)
+    print(f"changed {changed} home pages in {CATALOG.name}")
+
+
+@functools.cache
 def drafted_descriptions():
     return json.loads(DRAFTED_DESCRIPTIONS.read_text()) if DRAFTED_DESCRIPTIONS.is_file() else {}
 
@@ -2859,7 +2892,7 @@ def try_casks(tokens, apply=False):
             {
                 "token": token,
                 "name": entry["name"],
-                "homepage": entry["homepage"],
+                "homepage": homepage_of(token, entry["homepage"]),
                 "installs": entry["installs"],
                 "bytes": sum(file["bytes"] for file in result["files"]),
                 "fonts": len(result["files"]),
@@ -3065,7 +3098,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         record = {
             "token": token,
             "name": CASK_NAMES.get(token, entry["name"]),
-            "homepage": entry["homepage"],
+            "homepage": homepage_of(token, entry["homepage"]),
             "installs": entry["installs"],
             "bytes": sum(file["bytes"] for file in files),
             "fonts": len(files),
@@ -3333,6 +3366,7 @@ def main():
     commands.add_parser(
         "apple-previews", help="subset Apple's downloadable fonts' previews; run right after ApplePreviewRenderer"
     )
+    commands.add_parser("homepages", help="put scripts/homepages.json into Catalog.json, without building")
     commands.add_parser("check-licenses", help="check that Licenses.deflate matches Licenses/")
     arguments = parser.parse_args()
     if arguments.command == "lock":
@@ -3347,6 +3381,8 @@ def main():
         try_casks(arguments.tokens, apply=arguments.apply)
     elif arguments.command == "mirror":
         mirror()
+    elif arguments.command == "homepages":
+        update_homepages()
     elif arguments.command == "check-licenses":
         return check_licenses()
     else:
