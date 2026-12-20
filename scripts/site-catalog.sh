@@ -8,7 +8,8 @@
 # review gets a release-VERSION tag on the commit its build came from, and this asks Apple's lookup API
 # which version is live and builds from that version's tag: new fonts, What's New and anything gated on
 # the version go live with the release, on the next site build after it. If the lookup fails, or the
-# live version has no tag, the newest release-* tag stands in.
+# live version has no tag, the site keeps the version it already serves. The newest release-* tag, which may
+# still be in review, stands in only when the site's version can't be read either.
 #
 # Everything this writes is gitignored. Run it before hugo, locally and in CI. TYPECASK_RELEASE_TAG
 # builds from a particular tag, as for a look at an unreleased version.
@@ -51,6 +52,9 @@ if [ -z "$tag" ] && [ "$pattern" = "release-*" ]; then
     if [ -n "$live" ] && have_tag "release-$live"; then
         tag="release-$live"
         echo "site-catalog.sh: the App Store has $live"
+    elif [ -n "$served" ] && have_tag "release-$served"; then
+        tag="release-$served"
+        echo "site-catalog.sh: no tag for the App Store's version (${live:-lookup failed}); keeping the site's $served" >&2
     else
         echo "site-catalog.sh: no tag for the App Store's version (${live:-lookup failed}); using the newest" >&2
     fi
