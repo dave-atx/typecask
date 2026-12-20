@@ -1783,7 +1783,7 @@
     {
       "slug": "what-kind-of-sans-defines-me",
       "title": "What kind of sans defines me?",
-      "summary": "Typefaces commissioned by companies, two insurers, and a country, then given away.",
+      "summary": "Typefaces commissioned by companies, and a country, then given away.",
       "order": 14,
       "blocks": [
         {
@@ -1806,7 +1806,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "For years IBM’s typeface was Helvetica Neue, the dining set everybody else had too. It reportedly cost IBM [more than a million dollars a year](https://www.creativebloq.com/news/ibm-ditches-1m-annual-helvetica-bill-with-new-font), and even that didn’t cover all 380,000 or so employees. **[IBM Plex Sans](font:font-ibm-plex-sans)**, by [Mike Abbink](designer:mike-abbink) and [Bold Monday](foundry:bold-monday), replaced it in 2017. There’s more about the family in [Workhorses](article:workhorses). Here it’s enough to say that IBM now owns the whole set, down to the matching [Serif](font:font-ibm-plex-serif) and [Mono](font:font-ibm-plex-mono)."
+          "text": "For years IBM’s typeface was Helvetica Neue, the dining set everybody else had too. **[IBM Plex Sans](font:font-ibm-plex-sans)**, by [Mike Abbink](designer:mike-abbink) and [Bold Monday](foundry:bold-monday), replaced it in 2017. There’s more about the family in [Workhorses](article:workhorses). Here it’s enough to say that the whole set, down to the matching [Serif](font:font-ibm-plex-serif) and [Mono](font:font-ibm-plex-mono), is uniquely IBM."
         },
         {
           "kind": "heading",
@@ -1925,8 +1925,8 @@
         {
           "kind": "specimen",
           "token": "font-hedvig-letters-serif",
-          "text": "Stuff happens. Please fill out this form.",
-          "font": "TypecaskArticle-65c48e2c1bc9.ttf"
+          "text": "Stuff happens. Please fill out FORM EF-7.",
+          "font": "TypecaskArticle-4e0f0e09822b.ttf"
         },
         {
           "kind": "paragraph",
@@ -1983,16 +1983,8 @@
           "text": "Finland has a typeface. **[Finlandica](font:font-finlandica)**, by [Helsinki Type Studio](foundry:helsinki-type-studio), was commissioned by the Prime Minister’s Office and is at the core of the country’s [official visual identity](https://toolbox.finland.fi/brand-identity-and-guidelines/finlandica-font/). Its designers compare the notches where its strokes meet to cuts from a blunt ax, and say the whole thing has *sisu*, the Finnish word for stubborn determination. No insurer has claimed that."
         },
         {
-          "kind": "heading",
-          "text": "Why give it away?"
-        },
-        {
           "kind": "paragraph",
-          "text": "It seems backward to pay for a typeface that’s yours alone and then hand it to everyone. Part of the answer is that the expensive bit is over. A company that licenses a typeface can pay for it year after year, while one that owns its typeface can put it on every laptop, app, and billboard it likes. Once it’s paid for, sharing costs little, and it’s good advertising. It also suits companies built on open source. GitHub said it didn’t need to be [the only one with access](https://github.blog/news-insights/company-news/introducing-mona-sans-and-hubot-sans/) to the things that make GitHub, GitHub."
-        },
-        {
-          "kind": "paragraph",
-          "text": "So does a font define you? The makers of the Zed code editor had their own, [Zed Sans](font:font-zed-sans) and [Zed Mono](font:font-zed-mono), customized from [Iosevka](font:font-iosevka) (there’s more on that in [A font you build yourself](article:a-font-you-build-yourself)). Then they switched the editor to IBM Plex."
+          "text": "So go ahead and pick the one that defines you. Somebody else already paid for it."
         }
       ]
     }
