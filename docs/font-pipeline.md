@@ -50,6 +50,12 @@ family's directory at one google/fonts commit, and builds read them from a singl
 are pinned by URL and SHA-256: Homebrew's own hash where it has one, and for a `:no_check` cask the
 hash of what was there when the lock was written, with the file kept in `.cache/downloads/`.
 
+A few Google families are ahead of google/fonts in their own project's releases. `scripts/upstreams.json` pins each
+of those to a release, by URL and SHA-256, after comparing it with Google's copy by hand: characters, letter widths,
+line height, names, and license. `lock` builds them from there, and from google/fonts if the release can't be had. A
+newer release isn't taken by itself; the fonts pull request lists it, and any of these that google/fonts has changed
+since, under Upstream releases to review (`scripts/upstreams.py list`).
+
 Everything that depends on the network is decided here. `lock` downloads each Google family's upstream
 release fresh, and falls back to google/fonts when it no longer matches Homebrew's hash or can't be
 had at all (PT Sans from paratype.com, say). Every other download that's new or changed since the last

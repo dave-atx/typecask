@@ -1,0 +1,446 @@
+{
+  "font-akatab": {
+    "tag": "v4.100",
+    "url": "https://github.com/silnrsi/font-akatab/releases/download/v4.100/Akatab-4.100.zip",
+    "sha256": "a9434033160145f156d6be8b2fe7cc4b28150fd9c331fe2faddd9fec86aa3b96",
+    "artifacts": [
+      "Akatab-4.100/Akatab-Black.ttf",
+      "Akatab-4.100/Akatab-Bold.ttf",
+      "Akatab-4.100/Akatab-ExtraBold.ttf",
+      "Akatab-4.100/Akatab-Medium.ttf",
+      "Akatab-4.100/Akatab-Regular.ttf",
+      "Akatab-4.100/Akatab-SemiBold.ttf"
+    ],
+    "googleTree": "4a25e7f1fcee371e706c933263cd8bc97012b0a7"
+  },
+  "font-alyamama": {
+    "tag": "v1.301",
+    "url": "https://github.com/Mestaratype/AlYamama/releases/download/v1.301/AlYamama-v1.301.zip",
+    "sha256": "1c4a3b8ef126eeefbe115ca0635192a4908c5748a4ad38e81b6fd3c4798b1076",
+    "artifacts": [
+      "AlYamama-v1.301/fonts/variable/Alyamama[wght].ttf"
+    ],
+    "googleTree": "cd0a621449f937f11dd979960e48670b7d594a76"
+  },
+  "font-annapurna-sil": {
+    "tag": "v3.100",
+    "url": "https://github.com/silnrsi/font-annapurna/releases/download/v3.100/AnnapurnaSIL-3.100.zip",
+    "sha256": "1ebd64ad1197680eaaf5acdf6486a29edb6a72d25b2e130391f0c1254d8088c9",
+    "artifacts": [
+      "AnnapurnaSIL-3.100/AnnapurnaSIL-Bold.ttf",
+      "AnnapurnaSIL-3.100/AnnapurnaSIL-Regular.ttf"
+    ],
+    "googleTree": "589b31ad20cec7ef37a7217c99798474661a53cf"
+  },
+  "font-aref-ruqaa": {
+    "tag": "v1.008",
+    "url": "https://github.com/aliftype/aref-ruqaa/releases/download/v1.008/ArefRuqaa-1.008.zip",
+    "sha256": "27e8b0b0d2c2f658fb4e115c959b919bc279ced18d2426e039f0beb21489afe9",
+    "artifacts": [
+      "ArefRuqaa-1.008/ArefRuqaa-Bold.ttf",
+      "ArefRuqaa-1.008/ArefRuqaa-Regular.ttf"
+    ],
+    "googleTree": "2ca11eabb19dbb5d065502e4954ac4e1ef0ea6be"
+  },
+  "font-bad-script": {
+    "tag": "v2.005",
+    "url": "https://github.com/alexeiva/badscript/releases/download/v2.005/Badscript-v2.005.zip",
+    "sha256": "ecac8b1cd5d7d8e1910b6546bbff788d7b99521bdec100f3ed7cbc0b6971b10b",
+    "artifacts": [
+      "ttf/BadScript-Regular.ttf"
+    ],
+    "googleTree": "d042d9f02a722939228fde4252ee16f0168479b2"
+  },
+  "font-balsamiq-sans": {
+    "tag": "1.030",
+    "url": "https://github.com/balsamiq/balsamiqsans/releases/download/1.030/balsamiqsans-fonts.zip",
+    "sha256": "b60e6493ef37d35d719b402737c69a1d0f389eaa6f27c2dc2c3050db9d420dc7",
+    "artifacts": [
+      "balsamiqsans-fonts/out/proof/BalsamiqSans-Bold.ttf",
+      "balsamiqsans-fonts/out/proof/BalsamiqSans-BoldItalic.ttf",
+      "balsamiqsans-fonts/fonts/ttf/BalsamiqSans-Italic.ttf",
+      "balsamiqsans-fonts/fonts/ttf/BalsamiqSans-Regular.ttf"
+    ],
+    "googleTree": "bffd3640e4dc4fd5ffaba4afe68b185a9e4cdc21"
+  },
+  "font-baskervville": {
+    "tag": "v1.102",
+    "url": "https://github.com/anrt-type/ANRT-Baskervville/releases/download/v1.102/fonts.zip",
+    "sha256": "4ec852d163fc10903851e3b157d4db11ae7a92881093d4918debd20b58133492",
+    "artifacts": [
+      "fonts/variable/Baskervville-Italic[wght].ttf",
+      "fonts/variable/Baskervville[wght].ttf"
+    ],
+    "googleTree": "b9f87d8c17e0459c2819df626edd0e30cf88557d"
+  },
+  "font-baskervville-sc": {
+    "tag": "v1.102",
+    "url": "https://github.com/anrt-type/ANRT-Baskervville/releases/download/v1.102/fonts.zip",
+    "sha256": "4ec852d163fc10903851e3b157d4db11ae7a92881093d4918debd20b58133492",
+    "artifacts": [
+      "fonts/variable/BaskervvilleSC[wght].ttf"
+    ],
+    "googleTree": "3c23ad4335486a449332c6a5dea4c78a4d23abf6"
+  },
+  "font-bellota": {
+    "tag": "5.006",
+    "url": "https://github.com/kemie/Bellota-Font/releases/download/5.006/Bellota-5.006.zip",
+    "sha256": "e29e7a984baffea9578dce87b56c471d7bafde849691c0d9b79c3f1098e6c252",
+    "artifacts": [
+      "Bellota-5.006/ttf/Bellota-Bold.ttf",
+      "Bellota-5.006/ttf/Bellota-BoldItalic.ttf",
+      "Bellota-5.006/ttf/Bellota-Italic.ttf",
+      "Bellota-5.006/ttf/Bellota-Light.ttf",
+      "Bellota-5.006/ttf/Bellota-LightItalic.ttf",
+      "Bellota-5.006/ttf/Bellota-Regular.ttf"
+    ],
+    "googleTree": "3a2fd709394eb869b54316378dc5ab47a4d171be"
+  },
+  "font-bellota-text": {
+    "tag": "5.006",
+    "url": "https://github.com/kemie/Bellota-Font/releases/download/5.006/BellotaText-5.006.zip",
+    "sha256": "a0a9ea65696c0910e7a99aef1792d4bad9c22af9edabaeaa39c9bde28b4cd843",
+    "artifacts": [
+      "BellotaText-5.006/ttf/BellotaText-Bold.ttf",
+      "BellotaText-5.006/ttf/BellotaText-BoldItalic.ttf",
+      "BellotaText-5.006/ttf/BellotaText-Italic.ttf",
+      "BellotaText-5.006/ttf/BellotaText-Light.ttf",
+      "BellotaText-5.006/ttf/BellotaText-LightItalic.ttf",
+      "BellotaText-5.006/ttf/BellotaText-Regular.ttf"
+    ],
+    "googleTree": "df23392948bfee6dd3e05d7437ae0149104b5c24"
+  },
+  "font-brawler": {
+    "tag": "v1.612",
+    "url": "https://github.com/cyrealtype/Brawler/releases/download/v1.612/Brawler-fonts.v1.612.zip",
+    "sha256": "708e29e057373fde1eb685385deff88675393ff6c67fef338ec7b51bde409100",
+    "artifacts": [
+      "Brawler-fonts v1.612/fonts/ttf/Brawler-Bold.ttf",
+      "Brawler-fonts v1.612/fonts/ttf/Brawler-Regular.ttf"
+    ],
+    "googleTree": "8fd9815587905cf9077802214f00158d2197cf43"
+  },
+  "font-bungee-hairline": {
+    "tag": "v2.001",
+    "url": "https://github.com/djrrb/Bungee/releases/download/v2.001/Bungee-fonts.zip",
+    "sha256": "df293931cb01e8a8737defbcee3eb853db2af67271005d65e4508d541b6f592c",
+    "artifacts": [
+      "Bungee-fonts/Bungee_Basic/BungeeHairline-Regular.ttf"
+    ],
+    "googleTree": "84cc7f6c00de016c19ef6500ed914d993552b827"
+  },
+  "font-bungee-inline": {
+    "tag": "v2.001",
+    "url": "https://github.com/djrrb/Bungee/releases/download/v2.001/Bungee-fonts.zip",
+    "sha256": "df293931cb01e8a8737defbcee3eb853db2af67271005d65e4508d541b6f592c",
+    "artifacts": [
+      "Bungee-fonts/Bungee_Basic/BungeeInline-Regular.ttf"
+    ],
+    "googleTree": "97ac40f8e55628b6f3710bb32f33021c1c80f5ee"
+  },
+  "font-bungee-outline": {
+    "tag": "v2.001",
+    "url": "https://github.com/djrrb/Bungee/releases/download/v2.001/Bungee-fonts.zip",
+    "sha256": "df293931cb01e8a8737defbcee3eb853db2af67271005d65e4508d541b6f592c",
+    "artifacts": [
+      "Bungee-fonts/Bungee_Basic/BungeeOutline-Regular.ttf"
+    ],
+    "googleTree": "453efb72acdfcf6830a8edd00943f1afe8e7fea6"
+  },
+  "font-bungee-shade": {
+    "tag": "v2.001",
+    "url": "https://github.com/djrrb/Bungee/releases/download/v2.001/Bungee-fonts.zip",
+    "sha256": "df293931cb01e8a8737defbcee3eb853db2af67271005d65e4508d541b6f592c",
+    "artifacts": [
+      "Bungee-fonts/Bungee_Basic/BungeeShade-Regular.ttf"
+    ],
+    "googleTree": "75e6151794b23196af147b661875300a9156aabb"
+  },
+  "font-bungee-spice": {
+    "tag": "v2.001",
+    "url": "https://github.com/djrrb/Bungee/releases/download/v2.001/Bungee-fonts.zip",
+    "sha256": "df293931cb01e8a8737defbcee3eb853db2af67271005d65e4508d541b6f592c",
+    "artifacts": [
+      "Bungee-fonts/Bungee_Color/BungeeSpice-Regular.ttf"
+    ],
+    "googleTree": "222066e4635af3e277dc2944601d7fbfae0faf11"
+  },
+  "font-bytesized": {
+    "tag": "v2.201",
+    "url": "https://github.com/balt-dev/bytesized-gf/releases/download/v2.201/Bytesized-Regular.ttf",
+    "sha256": "3c14986d7739304ecc435ada966f5c117a9adc12fe2e4cf8b77632e1165eee38",
+    "artifacts": [
+      "Bytesized-Regular.ttf"
+    ],
+    "googleTree": "62e52edc9dcc24f3eaf2c57aa6508e620a3e8e12"
+  },
+  "font-comic-relief": {
+    "tag": "v1.300",
+    "url": "https://github.com/loudifier/Comic-Relief/releases/download/v1.300/Comic-Relief-v1.300.zip",
+    "sha256": "c03968b482f0824aebb8279337c93fc202c221a4b982f4b0a13a74bea1889367",
+    "artifacts": [
+      "Comic-Relief-v1.300/fonts/ttf/ComicRelief-Bold.ttf",
+      "Comic-Relief-v1.300/fonts/ttf/ComicRelief-Regular.ttf"
+    ],
+    "googleTree": "e65e4ffe1946fdb444552df72623df7779f5d988"
+  },
+  "font-estedad": {
+    "tag": "8.5",
+    "url": "https://github.com/aminabedi68/Estedad/releases/download/8.5/Estedad-v8.5.zip",
+    "sha256": "e3764c6d0230d6c0171919bc906aa3ee9f81a9a73600ea2eea08de870cb48bb7",
+    "artifacts": [
+      "Estedad-v8.5/Estedad[wght].ttf"
+    ],
+    "googleTree": "a7c13a411e4c0f3f442dcf858dfdd06e2887ddc5"
+  },
+  "font-federo": {
+    "tag": "v1.120",
+    "url": "https://github.com/cyrealtype/Federo/releases/download/v1.120/Federo-v1.120.zip",
+    "sha256": "cff4029f04e61140ddf47d3891a2091e9ad6fc9a09685bc22b75c13f8beece9b",
+    "artifacts": [
+      "fonts/ttf/Federo-Regular.ttf"
+    ],
+    "googleTree": "659c8e6148caa3592c714bfdb2321a56c10f2606"
+  },
+  "font-fragment-mono": {
+    "tag": "1.21",
+    "url": "https://github.com/weiweihuanghuang/fragment-mono/releases/download/1.21/fragment-mono-1.21.zip",
+    "sha256": "1d3b711facfb0621638dc650708f8a26dbe83b1efb4382a2438ac5eadb716658",
+    "artifacts": [
+      "fragment-mono-1.21/fonts/ttf/FragmentMono-Italic.ttf",
+      "fragment-mono-1.21/fonts/ttf/FragmentMono-Regular.ttf"
+    ],
+    "googleTree": "b2d6da5eca142d766ddcfb1bcbe71220eae9aef6"
+  },
+  "font-funnel-display": {
+    "tag": "Upgrade",
+    "url": "https://github.com/Dicotype/Funnel/releases/download/Upgrade/Funnel_1001.zip",
+    "sha256": "00f3b4131ecf9164a5d52138c83c312d7edde3f1012b0f83b2e1fa6e65702374",
+    "artifacts": [
+      "Funnel_Display/variable/FunnelDisplay[wght].ttf"
+    ],
+    "googleTree": "20090a7e3c347daea36fc175209207f8cf8adf6c"
+  },
+  "font-funnel-sans": {
+    "tag": "Upgrade",
+    "url": "https://github.com/Dicotype/Funnel/releases/download/Upgrade/Funnel_1001.zip",
+    "sha256": "00f3b4131ecf9164a5d52138c83c312d7edde3f1012b0f83b2e1fa6e65702374",
+    "artifacts": [
+      "Funnel_Sans/variable/FunnelSans-Italic[wght].ttf",
+      "Funnel_Sans/variable/FunnelSans[wght].ttf"
+    ],
+    "googleTree": "014a329d6bf0c7327c07b7dbd25654bfb8cd5dce"
+  },
+  "font-fustat": {
+    "tag": "v1.011",
+    "url": "https://github.com/Kief-Type-Foundry/Fustat/releases/download/v1.011/Fustat-v1.011.zip",
+    "sha256": "7227fe449e68bb83ca76baf07f3b31256369851ae103e8fcb8b29b931a81686d",
+    "artifacts": [
+      "Fustat-v1.011/fonts/variable/Fustat[wght].ttf"
+    ],
+    "googleTree": "83c5f2f5f3f7efdf74f1c18fe7ea0586c9ad0f45"
+  },
+  "font-idiqlat": {
+    "tag": "v2.200",
+    "url": "https://github.com/silnrsi/font-idiqlat/releases/download/v2.200/Idiqlat-2.200.zip",
+    "sha256": "783a6c37985bd1bb21559c2825a5e509d5352431f962576f6c64e5996d3123cb",
+    "artifacts": [
+      "Idiqlat-2.200/Idiqlat-ExtraLight.ttf",
+      "Idiqlat-2.200/Idiqlat-Light.ttf",
+      "Idiqlat-2.200/Idiqlat-Regular.ttf"
+    ],
+    "googleTree": "f7d736a107fc1c6415b053bde6f83c8397640724"
+  },
+  "font-iosevka-charon-mono": {
+    "tag": "v34.801",
+    "url": "https://github.com/jul-sh/iosevka-charon/releases/download/v34.801/iosevka-charon.zip",
+    "sha256": "e00b1c41d69f045be34eda028959bf94367d0b053fe7e2bd4ccab8b1aa58ed32",
+    "artifacts": [
+      "iosevkacharonmono/IosevkaCharonMono-Bold.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-BoldItalic.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-Italic.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-Light.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-LightItalic.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-Medium.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-MediumItalic.ttf",
+      "iosevkacharonmono/IosevkaCharonMono-Regular.ttf"
+    ],
+    "googleTree": "ea929b9f592cd2d64b1f766e76b846eb5fa12db9"
+  },
+  "font-jacques-francois": {
+    "tag": "v1.100",
+    "url": "https://github.com/cyrealtype/Jacques-Francois/releases/download/v1.100/Jacques-Francois-v1.100.zip",
+    "sha256": "1fc65917a5760c89f85d078da0cf30a97d46d4cb572cac3ac1c9eb146e97ffe4",
+    "artifacts": [
+      "fonts/ttf/JacquesFrancois-Regular.ttf"
+    ],
+    "googleTree": "a3aee21faa801e5288f82492df7ee84225e55e0a"
+  },
+  "font-kablammo": {
+    "tag": "release",
+    "url": "https://github.com/Vectro-Type-Foundry/kablammo/releases/download/release/Kablammo-v0.1.zip",
+    "sha256": "380289ee2a62a1ea50546ddb91158db0593b1bd0ba911a483cd9414fe238f413",
+    "artifacts": [
+      "Kablammo-v0.1/variable/Kablammo[MORF].ttf"
+    ],
+    "googleTree": "5bd132fad49f663e4c2d13847a7f9fc85688abdf"
+  },
+  "font-kode-mono": {
+    "tag": "v2.003",
+    "url": "https://github.com/isaozler/kode-mono/releases/download/v2.003/kode-mono-v2.003.zip",
+    "sha256": "dd8e64e226aed1ea8b78651e378a0fd9549cd34ce61c0574e4f150a218e903d9",
+    "artifacts": [
+      "kode-mono-v2.003/fonts/variable/KodeMono[ROND,wdth,wght].ttf"
+    ],
+    "googleTree": "807ec12e289741cdeeb5ba32cb8f1cb7e3a5c835"
+  },
+  "font-lora": {
+    "tag": "v3.021",
+    "url": "https://github.com/cyrealtype/Lora-Cyrillic/releases/download/v3.021/Lora.zip",
+    "sha256": "19061972d1124d258dffd41f3ad12ce2db513f9b31fb98ece7afe7b538e8647f",
+    "artifacts": [
+      "variable/Lora-Italic[wght].ttf",
+      "variable/Lora[wght].ttf"
+    ],
+    "googleTree": "7e3fd6282eaf5744c69fb9f642eb4bb918007dd9"
+  },
+  "font-lxgw-marker-gothic": {
+    "tag": "v1.016",
+    "url": "https://github.com/lxgw/LxgwMarkerGothic/releases/download/v1.016/LxgwMarkerGothic-v1.016.zip",
+    "sha256": "662fceccc19587e66d659e866a8dfa596b33fb2ca945dc773fe2429254b259f9",
+    "artifacts": [
+      "LxgwMarkerGothic-v1.016/fonts/gf/LXGWMarkerGothic-Regular.ttf"
+    ],
+    "googleTree": "7d942388884df2fed152a3f1ba60be36497637b7"
+  },
+  "font-maname": {
+    "tag": "v1.100",
+    "url": "https://github.com/mooniak/maname-font/releases/download/v1.100/maname-font-release-fonts.zip",
+    "sha256": "d2de6a62f474d654eb1d9bbe82e2d7de18cd2599737e5527b9d6ac9e75dbe35a",
+    "artifacts": [
+      "ttf/Maname-Regular.ttf"
+    ],
+    "googleTree": "48c0adfdc3f6704f25593817051e9657b5f0cfb6"
+  },
+  "font-marko-one": {
+    "tag": "v1.100",
+    "url": "https://github.com/cyrealtype/Marko-One/releases/download/v1.100/Marko-v1.100.zip",
+    "sha256": "1874fb490e744c3dcd965e7c0794ceded8767edc9e17753f26dd8d1baa77d026",
+    "artifacts": [
+      "fonts/TTF/MarkoOne-Regular.ttf"
+    ],
+    "googleTree": "a3bd21d6a6a16f9d0fc228a34e342476c1d6547c"
+  },
+  "font-pliant": {
+    "tag": "1.200",
+    "url": "https://github.com/TheJonassss/Pliant/releases/download/1.200/Pliant-1.200.zip",
+    "sha256": "3e1d5ffe4f21dc4a45d36d92f3cbfe70b06a81f281ea69dad58476d2ee3c8b86",
+    "artifacts": [
+      "Pliant-1.200/fonts/variable/Pliant-Italic[wdth,wght].ttf",
+      "Pliant-1.200/fonts/variable/Pliant[wdth,wght].ttf"
+    ],
+    "googleTree": "533be34204d6a23a273d6482687d2b3836924b08"
+  },
+  "font-prata": {
+    "tag": "v.2.010",
+    "url": "https://github.com/cyrealtype/Prata/releases/download/v.2.010/Prata.v2.010.zip",
+    "sha256": "de55eaf9e62849b93c1a2cbf1447a159a72dd0a0165722e0ec01815eaaedc2ce",
+    "artifacts": [
+      "ttf/Prata-Regular.ttf"
+    ],
+    "googleTree": "cdcbc5172ea3ff6fb2038fbe69b3896a145059e3"
+  },
+  "font-rhodium-libre": {
+    "tag": "1.2.0",
+    "url": "https://github.com/DunwichType/RhodiumLibre/releases/download/1.2.0/RhodiumLibre.zip",
+    "sha256": "cba7a356dc366896b5acbe7951905c77876a7abd4575a96b3b8c2bdf70699664",
+    "artifacts": [
+      "RhodiumLibre/RhodiumLibre-Regular.ttf"
+    ],
+    "googleTree": "4a24bdc72c092ad55ff4ce0c56fba828d77b32b0"
+  },
+  "font-scoutie-sans": {
+    "tag": "v1.006",
+    "url": "https://github.com/sursly/scoutie/releases/download/v1.006/scoutie-v1.006.zip",
+    "sha256": "5ec6670456567898f56be90c0142025a95bd26f0f85d8d1f58c46d31e4f502dc",
+    "artifacts": [
+      "scoutie-v1.006/fonts/variable/ScoutieSans-Italic[wght].ttf",
+      "scoutie-v1.006/fonts/variable/ScoutieSans[wght].ttf"
+    ],
+    "googleTree": "1760d1a6cc3939ec4c800b779696c3f3a95d729e"
+  },
+  "font-sirin-stencil": {
+    "tag": "v1.100",
+    "url": "https://github.com/cyrealtype/Sirin-Stencil/releases/download/v1.100/SirinStencil-v1.100.zip",
+    "sha256": "3c4694cd882cb6f0a074e02a235bedf24438f6ec83ce07b48f52fe23c3ad40bc",
+    "artifacts": [
+      "TTF/SirinStencil-Regular.ttf"
+    ],
+    "googleTree": "4b2b3111cfdb223c712014a250c8d7d2d812453d"
+  },
+  "font-sixtyfour": {
+    "tag": "v2.3",
+    "url": "https://github.com/jenskutilek/homecomputer-fonts/releases/download/v2.3/homecomputer-fonts-v2.3.zip",
+    "sha256": "053ac96b96db2df05d33c9e710c63cc5e7ab745f1c21f0ca13f6c024e8f03b24",
+    "artifacts": [
+      "homecomputer-fonts-v2.3/Sixtyfour/fonts/variable/Sixtyfour[BLED,SCAN].ttf"
+    ],
+    "googleTree": "936c075022bc02cdf165a46c65d7034f0a9bdef9"
+  },
+  "font-sixtyfour-convergence": {
+    "tag": "v2.3",
+    "url": "https://github.com/jenskutilek/homecomputer-fonts/releases/download/v2.3/homecomputer-fonts-v2.3.zip",
+    "sha256": "053ac96b96db2df05d33c9e710c63cc5e7ab745f1c21f0ca13f6c024e8f03b24",
+    "artifacts": [
+      "homecomputer-fonts-v2.3/Sixtyfour/fonts/variable/SixtyfourConvergence[BLED,SCAN,XELA,YELA].ttf"
+    ],
+    "googleTree": "338561a8db2369022145620ad379e542236756a5"
+  },
+  "font-tasa-explorer": {
+    "tag": "v2.012",
+    "url": "https://github.com/localremotetw/TASA-Typeface-Collection/releases/download/v2.012/TASA-Typeface-Collection-v2.012.zip",
+    "sha256": "260824ffa96eccbb341af4ae26c216f3cb90e39063ac73084917037e8eb7bf11",
+    "artifacts": [
+      "TASA-Typeface-Collection-v2.012/fonts/TASAExplorer/variable/TASAExplorer[wght].ttf"
+    ],
+    "googleTree": "3e07357a40c91870b264575b87c3c8f691ba8834"
+  },
+  "font-tasa-orbiter": {
+    "tag": "v2.012",
+    "url": "https://github.com/localremotetw/TASA-Typeface-Collection/releases/download/v2.012/TASA-Typeface-Collection-v2.012.zip",
+    "sha256": "260824ffa96eccbb341af4ae26c216f3cb90e39063ac73084917037e8eb7bf11",
+    "artifacts": [
+      "TASA-Typeface-Collection-v2.012/fonts/TASAOrbiter/variable/TASAOrbiter[wght].ttf"
+    ],
+    "googleTree": "97a65e21ed8aba142df6e3e16b54c1f1f2cf25c7"
+  },
+  "font-ubuntu-sans-mono": {
+    "tag": "v1.100",
+    "url": "https://github.com/canonical/Ubuntu-Sans-Mono-fonts/releases/download/v1.100/Ubuntu-Sans-Mono-fonts-v1.100.zip",
+    "sha256": "0e459ed18b552190971561b3e474d0c4583db40483debf9e951321c2a1c2dec8",
+    "artifacts": [
+      "Ubuntu-Sans-Mono-fonts-v1.100/fonts/variable/UbuntuSansMono-Italic[wght].ttf",
+      "Ubuntu-Sans-Mono-fonts-v1.100/fonts/variable/UbuntuSansMono[wght].ttf"
+    ],
+    "googleTree": "a9c76f8080f0e7eb73443c841a42cef092b6f9dd"
+  },
+  "font-wittgenstein": {
+    "tag": "v1.521",
+    "url": "https://github.com/jrgdrs/Wittgenstein/releases/download/v1.521/Wittgenstein-v1.521.zip",
+    "sha256": "82b54569ba50361171294612e815c395767360d27befcf94f9756b166e8ce4fd",
+    "artifacts": [
+      "Wittgenstein-v1.521/fonts/variable/Wittgenstein-Italic[wght].ttf",
+      "Wittgenstein-v1.521/fonts/variable/Wittgenstein[wght].ttf"
+    ],
+    "googleTree": "c4d7bd8700a527a51470de7b3adbe16aa0dbc1bf"
+  },
+  "font-workbench": {
+    "tag": "v2.3",
+    "url": "https://github.com/jenskutilek/homecomputer-fonts/releases/download/v2.3/homecomputer-fonts-v2.3.zip",
+    "sha256": "053ac96b96db2df05d33c9e710c63cc5e7ab745f1c21f0ca13f6c024e8f03b24",
+    "artifacts": [
+      "homecomputer-fonts-v2.3/Workbench/fonts/variable/Workbench[BLED,SCAN].ttf"
+    ],
+    "googleTree": "7fbd7f9c1ed5cf3be87fc63e7916ff2586f56344"
+  }
+}
