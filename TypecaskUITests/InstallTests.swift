@@ -298,4 +298,33 @@ extension InstallTests {
         XCTAssertFalse(install.isEnabled, "offers to install an installed font")
         XCTAssertTrue(controls.buttons["uninstall"].waitForExistence(timeout: 15))
     }
+
+    /// An installed font's page reads its specimen from the device, so it mustn't say it's downloading.
+    @MainActor
+    func testInstalledCaskSpecimenIsNotDownloaded() {
+        let token = "font-monaspace-var"
+        let app = XCUIApplication.typecask()
+        app.launch()
+        app.openCask(token)
+        let controls = app.controls(for: token)
+        if !controls.buttons["uninstall"].waitForExistence(timeout: 10) {
+            controls.buttons["install"].tap()
+            waitForInstall(of: token, in: app)
+        }
+
+        app.terminate()
+        app.launchEnvironment["TYPECASK_SLOW_SPECIMEN"] = "1"
+        app.launchArguments += ["-lastPage", "collection:allFonts|font:\(token)"]
+        app.launch()
+        let loading = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Loading'"))
+        let downloading = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH 'Downloading'"))
+        XCTAssertTrue(loading.firstMatch.waitForExistence(timeout: 10), "the specimen loaded before it was seen")
+        XCTAssertFalse(downloading.firstMatch.exists, "says it's downloading an installed font")
+        XCTAssertTrue(app.staticTexts["section.typefaces"].waitForExistence(timeout: 30))
+
+        // Left as it was found, for the tests that install it themselves.
+        controls.buttons["uninstall"].tap()
+        XCTAssertTrue(controls.buttons["install"].waitForExistence(timeout: 30))
+    }
 }

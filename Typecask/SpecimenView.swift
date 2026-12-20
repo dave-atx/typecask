@@ -147,7 +147,7 @@ struct SpecimenSize: DynamicProperty {
     }
 }
 
-/// The full specimen's download, once the actions row's Full Specimen asks for it: its progress, or why it failed.
+/// The full specimen on its way: its download's progress, that an installed font's is loading, or why it failed.
 struct FullSpecimenPrompt: View {
     let cask: Cask
     let loader: TryOutLoader?
@@ -158,6 +158,8 @@ struct FullSpecimenPrompt: View {
             switch loader?.phase {
             case nil:
                 EmptyView()
+            case .loading where loader?.readsInstalled ?? false:
+                ProgressView("Loading…")
             case .loading:
                 ProgressView("Downloading \(cask.bytes.formatted(.byteCount(style: .file)))…",
                              value: loader?.progress ?? 0)

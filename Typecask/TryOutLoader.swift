@@ -48,8 +48,13 @@ final class TryOutLoader {
     private(set) var progress = 0.0
     /// Whether a load has begun, so the page and its editor, which share a loader, load once.
     private var started = false
-    /// Whether the faces are the installed copies, which an update replaces.
-    private(set) var readsInstalled = false
+    /// Whether the faces are the installed copies, which an update replaces and which need no download.
+    private(set) var readsInstalled: Bool
+
+    /// `installed` when the fonts to load are on the device already, so a page says so from its first frame.
+    init(installed: Bool = false) {
+        readsInstalled = installed
+    }
 
     var isLoaded: Bool {
         if case .loaded = phase { true } else { false }
@@ -61,6 +66,12 @@ final class TryOutLoader {
         readsInstalled = installed
         let prepared: Loaded?
         if installed {
+            #if DEBUG
+            // Holds back the installed fonts, for the UI tests to see a page reading them.
+            if ProcessInfo.processInfo.environment["TYPECASK_SLOW_SPECIMEN"] != nil {
+                try? await Task.sleep(for: .seconds(5))
+            }
+            #endif
             prepared = await Self.prepare(Self.installed(cask), sample: sample, glyphs: cask.glyphs,
                                           primaryFont: cask.primaryFont)
         } else {

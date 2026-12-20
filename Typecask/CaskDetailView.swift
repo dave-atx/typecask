@@ -324,9 +324,9 @@ struct CaskDetailView: View {
 
 private extension CaskDetailView {
     func loadSpecimen() {
-        let loader = TryOutLoader()
-        self.loader = loader
         let installed = installer.status(of: cask).isInstalled
+        let loader = TryOutLoader(installed: installed)
+        self.loader = loader
         Task { await loader.load(cask, installed: installed, sample: sample) }
     }
 
@@ -334,7 +334,7 @@ private extension CaskDetailView {
     /// until the new one is ready, so it doesn't collapse and lose its place.
     func refreshSpecimen() {
         specimenIsStale = false
-        let fresh = TryOutLoader()
+        let fresh = TryOutLoader(installed: true)
         Task {
             await fresh.load(cask, installed: true, sample: sample)
             if fresh.isLoaded {
