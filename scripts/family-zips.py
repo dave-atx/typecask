@@ -279,11 +279,13 @@ class Store:
         return json.loads((self.out / name).read_text()) if (self.out / name).is_file() else None
 
     def put(self, key, lasting=True):
+        """Uploads out/KEY, unless it's a lasting one the bucket has: a zip is named by what's in it. A release's
+        manifest isn't, and is written over when the release is run again."""
         if not self.client:
             return
         path = self.out / key
         size = path.stat().st_size
-        if key not in self.stored:
+        if key not in self.stored or not lasting:
             if sum(self.stored.values()) + size > self.cap:
                 sys.exit(f"{self.bucket} would pass R2_DOWNLOADS_MAX_GB, {self.cap / 1e9:.0f} GB: clear it out first")
             self.client.upload_file(
