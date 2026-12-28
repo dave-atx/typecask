@@ -1,0 +1,109 @@
+{{- /*
+  The Get it box on a font's page: the whole family to download, Homebrew's command, the app, and the code
+  that sends the page to a phone. In the order for a computer, and all of it shown, for a browser without JavaScript.
+  assets/js/order.js, inline so nothing moves after it's drawn, puts what suits the visitor's device first and
+  drops what can't work there. Takes the page.
+*/ -}}
+{{- $p := .Params -}}
+{{- $family := index ((hugo.Data.downloads | default dict).casks | default dict) $p.token | default dict -}}
+{{- $styles := len ($family.styles | default slice) -}}
+{{- /* A catalog from before googleFamily knows a Google family only by a homepage on fonts.google.com. */ -}}
+{{- $google := "" -}}
+{{- if $p.googleFamily -}}
+  {{- $google = printf "https://fonts.google.com/specimen/%s" (replace $p.googleFamily " " "+") -}}
+{{- else if hasPrefix $p.homepage "https://fonts.google.com/specimen/" -}}
+  {{- $google = $p.homepage -}}
+{{- end -}}
+<section class="bar" aria-labelledby="get-title">
+  <div class="get" id="get">
+    <h2 id="get-title">Get {{ .Title }}</h2>
+    {{- with $p.licenseName }}
+      <p class="fine license-line"><a href="#license">{{ . }}</a>{{ with $p.licenseSummary }}: {{ . }}{{ end }}.</p>
+    {{- end }}
+    <div class="ways">
+      <div class="way" data-way="download">
+        <h3 data-on="ios">On a computer</h3>
+        {{- if $family.zip }}
+          {{- $file := $family.file | default $family.zip }}
+          {{- $bytes := $family.fileBytes | default $family.bytes }}
+          <a class="btn btn-big" id="download" data-count="{{ $p.token }}" download
+            href="{{ site.Params.downloadsURL }}{{ partial "download-path.html" $file }}">
+            {{- if gt $styles 1 }}Download the family · {{ $styles }} styles{{ else }}Download{{ end }} · {{ partial "bytes.html" $bytes }}</a>
+          <p class="fine">
+            {{- if $family.file }}The font file its makers released{{ if gt $styles 1 }}, with every style in it{{ end }}.
+            {{- else }}A zip of every font file its makers released, with its license.{{ end }}</p>
+          {{- if gt $styles 1 }}
+            <details class="fine family-styles">
+              <summary>The {{ $styles }} styles</summary>
+              <p>{{ delimit (first 120 $family.styles) ", " }}
+                {{- if gt $styles 120 }}, and {{ sub $styles 120 }} more{{ end }}.</p>
+            </details>
+          {{- end }}
+          <details class="fine" id="steps">
+            <summary>How to install it</summary>
+            <ul class="steps">
+              <li data-on="mac"><b>Mac:</b> {{ if $family.file }}open the file in your Downloads{{ else }}open the
+                {{ .Title }} folder in your Downloads (or the zip, if it's still one), select every font file, and open
+                them{{ end }}. Then click Install in Font Book.</li>
+              <li data-on="windows"><b>Windows:</b> {{ if $family.file }}right-click the file{{ else }}open the zip and
+                choose Extract All, then select every font file, right-click{{ end }}, and choose Install.</li>
+              <li data-on="linux"><b>Linux:</b> {{ if $family.file }}copy the file{{ else }}unzip it, and copy the font
+                files{{ end }} to <code>~/.local/share/fonts</code>. Then run <code>fc-cache -f</code>.</li>
+            </ul>
+          </details>
+          <p class="fine">Or from its makers: {{ partial "makers-download.html" (dict "page" . "google" $google) }}.</p>
+        {{- else }}
+          {{- if gt (int ($family.bytes | default 0)) 0 }}
+            <p>The whole family is {{ partial "bytes.html" $family.bytes }}, too large to keep a copy of here.</p>
+          {{- end }}
+          <p>Download it from its makers: {{ partial "makers-download.html" (dict "page" . "google" $google) }}.</p>
+          <details class="fine" id="steps">
+            <summary>How to install it</summary>
+            <p>Install the font files, the ones ending in .ttf, .otf, or .ttc.</p>
+            <ul class="steps">
+              <li data-on="mac"><b>Mac:</b> select them, open them, and click Install in Font Book.</li>
+              <li data-on="windows"><b>Windows:</b> select them, right-click, and choose Install.</li>
+              <li data-on="linux"><b>Linux:</b> copy them to <code>~/.local/share/fonts</code>, then run
+                <code>fc-cache -f</code>.</li>
+            </ul>
+          </details>
+        {{- end }}
+      </div>
+      {{- if or $p.homebrew $p.nerdCask }}
+        <div class="way" data-way="brew">
+          <h3>With Homebrew</h3>
+          {{- if $p.homebrew }}
+            {{ partial "command.html" (dict "command" (printf "brew install --cask %s" $p.token) "count" $p.token) }}
+            <p class="fine"><a href="https://brew.sh" rel="noopener">Homebrew</a> installs it on a Mac or on Linux, and
+              keeps it up to date.</p>
+          {{- end }}
+          {{- with $p.nerdCask }}
+            {{- $nerd := (printf "/fonts/%s/" (partial "cask-slug.html" .)) | relURL }}
+            <p class="fine">
+              {{- if $p.homebrew }}Also as{{ else }}<a href="https://brew.sh" rel="noopener">Homebrew</a> installs it as{{ end }}
+              a <a href="{{ $nerd }}">Nerd Font</a>, with icons for a terminal:</p>
+            {{ partial "command.html" (dict "command" (printf "brew install --cask %s" .) "count" .) }}
+          {{- end }}
+        </div>
+      {{- end }}
+      <div class="way" data-way="app">
+        <h3>On an iPhone or iPad</h3>
+        <p class="fine">Typecask, a free app, installs {{ .Title }} for every app that uses fonts.
+          <span data-on="ios">If you have it, open this page in it from the top of Safari.</span></p>
+        <div class="app-links">
+          {{ partial "download-button.html" (dict "page" . "small" false) }}
+          {{- /* Shown by font.js, which draws the code, anywhere but on a phone. */}}
+          <button type="button" class="btn btn-big btn-quiet" id="send" hidden aria-expanded="false"
+            aria-controls="send-code">Send to iPhone</button>
+        </div>
+        <div id="send-code" class="send-code" hidden data-link="{{ .Permalink }}" data-count="{{ $p.token }}">
+          <p class="fine">Scan this with the Camera app. The page opens in Typecask, or in Safari with a link to get
+            it: <a href="{{ .Permalink }}">{{ strings.TrimPrefix "https://" .Permalink }}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{- with resources.Get "js/order.js" }}
+    <script>{{ (. | js.Build (dict "minify" true "target" "es2022" "format" "iife")).Content | safeJS }}</script>
+  {{- end }}
+</section>

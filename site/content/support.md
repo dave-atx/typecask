@@ -18,6 +18,13 @@ looking for isn't in the catalog, that's the most likely reason.
 
 ## Common questions
 
+### How do I install a font on my computer?
+
+Download the family from its page here. On a Mac, open the font files and click Install in Font Book. On Windows,
+extract the zip, select the font files, right-click and choose Install. On Linux, copy them to
+`~/.local/share/fonts` and run `fc-cache -f`. With [Homebrew](https://brew.sh) on a Mac or Linux, the command on
+the font's page does it all.
+
 ### A font says "Built into iOS" and won't install
 
 iOS already ships a font under that same internal name, so registering another copy fails and every

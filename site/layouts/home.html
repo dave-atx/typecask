@@ -14,18 +14,22 @@
   {{- $count := len $catalog.casks -}}
 
   <section class="hero">
-    <div class="bar hero-grid">
+    <div class="bar">
       <div class="hero-copy">
         <p class="eyebrow">{{ lang.FormatNumber 0 $count }} free fonts · no account needed</p>
         <h1>{{ site.Params.tagline }}</h1>
-        <p class="lede">Typecask is a catalog of free fonts you can install on your iPhone or iPad:
-          the most popular fonts from Homebrew, plus nearly every family on Google Fonts. Find one you like,
-          tap Install, and it shows up in Pages, Keynote, Word, Procreate, and most other apps with a
-          font picker.</p>
-        <div class="hero-cta">
+        <p class="lede">The most popular fonts from Homebrew, plus nearly every family on Google Fonts. On a computer,
+          download any of them here, or install it with Homebrew. On an iPhone or iPad, the free Typecask
+          app installs them for every app that uses fonts.</p>
+        {{- /* In the order for a phone, where the app's the way to install a font. A computer gets the catalog
+          first, before anything's drawn. */}}
+        <div class="hero-cta" id="hero-cta">
           {{ partial "download-button.html" (dict "page" . "small" false) }}
-          <a class="btn btn-big btn-quiet" href="{{ "/fonts/" | relURL }}">Browse the catalog</a>
+          <a class="btn btn-big btn-quiet" href="{{ "/fonts/" | relURL }}">Browse the fonts</a>
         </div>
+        {{- with resources.Get "js/hero.js" }}
+          <script>{{ (. | js.Build (dict "minify" true "target" "es2022" "format" "iife")).Content | safeJS }}</script>
+        {{- end }}
         <p class="fine">
           {{- with partialCached "app-store.html" . }}
             <span class="stars" aria-hidden="true">★</span> {{ .rating }} from
@@ -34,32 +38,40 @@
           {{- end }}
           {{ site.Params.minimumOS }} or later, on iPhone and iPad.</p>
       </div>
-
-      <figure class="device device-phone">
-        {{ partial "screenshot.html" (dict "name" "iphone-samples" "width" 280 "eager" true
-          "alt" "Typecask on iPhone, listing fonts by what's trending as sample lines, each set in its own face: a handwriting font, a sans, a serif and a monospaced font.") }}
-      </figure>
     </div>
   </section>
 
   <section class="strip">
     <div class="bar strip-head">
       <h2>Climbing this month</h2>
+      {{ partial "typed-field.html" . }}
       <a class="more" href="{{ "/fonts/" | relURL }}">All {{ lang.FormatNumber 0 $count }} fonts →</a>
     </div>
     <div class="wall">
       {{- range $picks.trending }}
-        <a class="spec-row" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
-          <span class="spec-meta">
-            <b>{{ .name }}</b>
-            <span>{{ .styleName }}</span>
-            {{- if .glyphs }}<span class="tag-nerd">Nerd Font</span>{{ end }}
-          </span>
-          {{- $colrv1 := partial "colrv1.html" .previewFile }}
-        <span class="spec-line{{ if $colrv1 }} colrv1{{ end }}" style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .line }}</span>
-        {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
-        </a>
+        {{- $face := partialCached "typed-face.html" .token .token }}
+        {{- $attributes := dict }}
+        {{- with $face.file }}
+          {{- $attributes = dict "w" (print site.Params.webFontsURL .) "wb" $face.bytes "wv" $face.weight }}
+        {{- end }}
+        {{ partial "spec-row.html" (dict "view" . "url" ((printf "/fonts/%s/" .slug) | relURL) "attributes" $attributes) }}
       {{- end }}
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="bar showcase-grid">
+      <div class="showcase-copy">
+        <p class="eyebrow">The app</p>
+        <h2>Install them on your iPhone or iPad</h2>
+        <p>Typecask is a free app with the whole catalog in it. Find a font you like, tap Install, and it shows up in
+          Pages, Keynote, Word, Procreate, and most other apps with a font picker.</p>
+        {{ partial "download-button.html" (dict "page" . "small" false) }}
+      </div>
+      <figure class="device device-phone">
+        {{ partial "screenshot.html" (dict "name" "iphone-samples" "width" 280
+          "alt" "Typecask on iPhone, listing fonts by what's trending as sample lines, each set in its own face: a handwriting font, a sans, a serif and a monospaced font.") }}
+      </figure>
     </div>
   </section>
 
@@ -103,4 +115,5 @@
       </div>
     </div>
   </section>
+  {{ partial "script.html" "home.js" }}
 {{ end }}

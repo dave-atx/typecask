@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Readies a release's catalog and previews for the site, once site-catalog.sh has put them in site/.
+"""Readies a release's catalog, previews and licenses for the site, once site-catalog.sh has put them in site/.
 
-    scripts/site-data.py CATALOG PREVIEWS
+    scripts/site-data.py [--tags families.csv]
 
 - Each preview is renamed by what's in it, HASH.ttf, and the catalog's previewFile follows, so a browser can
   keep it for good (site/static/_headers). The app's own names stay the same from one release to the next, so
@@ -11,16 +11,35 @@
   value first. _partials/rank.html shows no number for it.
 - A link in a description that isn't a whole address is made one, as build-catalog.py's web_link() does: the
   catalogs of releases up to 1.2.1 have a few.
+- Each cask gets its license's name and what it allows in a line (licenseName, licenseSummary), from
+  license_policy.py. One under the plain OFL gets its copyright lines too, and its own copy of the license goes
+  in static/licenses/text/, since the page links the OFL rather than repeating it 2,000 times.
+- A cask whose Nerd Font is in Homebrew gets it as nerdCask.
+- Each cask gets the line its share card is drawn with (cardLine), unless Hugo would draw it wrong.
+- Each cask gets tags, from google/fonts' scores of its families (TAGS). data/filters.json lists the filters
+  the catalog page offers.
 """
 
+import argparse
+import csv
 import hashlib
 import itertools
 import json
-import pathlib
 import re
+import shutil
 import struct
-import sys
+import unicodedata
 import urllib.parse
+from pathlib import Path
+
+import license_policy
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+CATALOG = SITE / "data" / "catalog.json"
+FILTERS = SITE / "data" / "filters.json"
+PREVIEWS = SITE / "static" / "p"
+LICENSES = SITE / "licenses"
+LICENSE_TEXTS = SITE / "static" / "licenses" / "text"
 
 UNRANKED = 99999  # site/layouts/_partials/rank.html knows it too
 REPEAT, OVERLAP = 0x08, 0x40  # flags of a glyf point
@@ -57,6 +76,264 @@ def for_browsers(data):
     return bytes(font)
 
 
+FREE = "free to use, including commercially, and to share with its license"
+# What people call each license license_policy.py knows, and what it allows, for someone about to download. A
+# license with no line here shows its name alone: one nobody has summed up isn't guessed at.
+SUMMARIES = {
+    "OFL-1.1": ("SIL Open Font License 1.1", FREE),
+    "OFL-1.0": ("SIL Open Font License 1.0", FREE),
+    "Apache-2.0": ("Apache License 2.0", FREE),
+    "MIT": ("MIT License", FREE),
+    "BSD-2-Clause": ("BSD 2-Clause License", FREE),
+    "BSD-3-Clause": ("BSD 3-Clause License", FREE),
+    "Bitstream-Vera": ("Bitstream Vera license", FREE),
+    "Ubuntu-font-1.0": ("Ubuntu Font Licence 1.0", FREE),
+    "IPA": ("IPA Font License 1.0", FREE),
+    "CC-BY-4.0": ("Creative Commons BY 4.0", "free to use, including commercially, and to share with credit"),
+    "CC-BY-SA-4.0": (
+        "Creative Commons BY-SA 4.0",
+        "free to use, including commercially, and to share with credit under the same license",
+    ),
+    "CC-BY-NC-3.0": ("Creative Commons BY-NC 3.0", "for personal use only, since it doesn't allow commercial use"),
+    "GPL-2.0-only": ("GNU General Public License 2", None),
+    "GPL-2.0-or-later": ("GNU General Public License 2 or later", FREE),
+    "LGPL-2.1-only": ("GNU Lesser General Public License 2.1", FREE),
+    "mplus": ("M+ Fonts license", FREE),
+}
+
+# The catalog page's tags: each id, its label, its group, and the google/fonts tags that earn it, with the score
+# out of 100 a family needs in any of them. Chosen by looking at what falls either side of the cutoff.
+TAGS = [
+    ("geometric", "Geometric", "Shape", {"/Sans/Geometric": 60, "/Slab/Geometric": 60}),
+    ("humanist", "Humanist", "Shape", {"/Sans/Humanist": 70, "/Slab/Humanist": 60}),
+    ("grotesque", "Grotesque", "Shape", {"/Sans/Grotesque": 60, "/Sans/Neo Grotesque": 60}),
+    ("rounded", "Rounded", "Shape", {"/Sans/Rounded": 60}),
+    ("slab", "Slab", "Shape", {"/Slab/Geometric": 50, "/Slab/Humanist": 50, "/Slab/Clarendon": 50}),
+    ("old-style", "Old style", "Shape", {"/Serif/Old Style Garalde": 60, "/Serif/Humanist Venetian": 60}),
+    ("transitional", "Transitional", "Shape", {"/Serif/Transitional": 60}),
+    ("didone", "Didone", "Shape", {"/Serif/Didone": 60, "/Serif/Modern": 60, "/Serif/Fat Face": 60}),
+    ("formal-script", "Formal script", "Shape", {"/Script/Formal": 60}),
+    ("casual-script", "Casual script", "Shape", {"/Script/Informal": 80}),
+    ("brush", "Brush", "Look", {"/Theme/Brush": 60}),
+    ("pixel", "Pixel", "Look", {"/Theme/Pixel": 60}),
+    ("techno", "Techno", "Look", {"/Theme/Techno": 60}),
+    ("blackletter", "Blackletter", "Look", {"/Theme/Blackletter": 50, "/Theme/Medieval": 60}),
+    ("stencil", "Stencil", "Look", {"/Theme/Stencil": 60}),
+    ("wood-type", "Wood type", "Look", {"/Theme/Woodtype": 60, "/Theme/Tuscan": 50}),
+    ("art-deco", "Art Deco", "Look", {"/Theme/Art Deco": 50, "/Theme/Art Nouveau": 50}),
+    ("distressed", "Distressed", "Look", {"/Theme/Distressed": 60}),
+    ("outlined", "Inline and shaded", "Look", {"/Theme/Inline": 50, "/Theme/Shaded": 50}),
+    ("calm", "Calm", "Feeling", {"/Expressive/Calm": 85}),
+    ("business", "Business", "Feeling", {"/Expressive/Business": 85}),
+    ("playful", "Playful", "Feeling", {"/Expressive/Playful": 60}),
+    ("cute", "Cute", "Feeling", {"/Expressive/Cute": 55}),
+    ("childlike", "Childlike", "Feeling", {"/Expressive/Childlike": 75}),
+    ("fancy", "Fancy", "Feeling", {"/Expressive/Fancy": 60, "/Expressive/Sophisticated": 60}),
+    ("vintage", "Vintage", "Feeling", {"/Expressive/Vintage": 80}),
+    ("futuristic", "Futuristic", "Feeling", {"/Expressive/Futuristic": 70}),
+    ("loud", "Loud", "Feeling", {"/Expressive/Loud": 80}),
+    ("rugged", "Rugged", "Feeling", {"/Expressive/Rugged": 75}),
+]
+
+# Fields the catalog already has, as filters: each id, its label, and the field.
+COLLECTIONS = [
+    ("nerd", "Nerd Fonts", "glyphs"),
+    ("ligatures", "Coding ligatures", "ligatures"),
+    ("legible", "Made for legibility", "legible"),
+    ("symbols", "Symbols", "symbols"),
+    ("holidays", "Holidays", "holidays"),
+]
+
+# Writing systems to filter by, by ISO 15924 code. The rest have a font or two apiece, which search finds.
+SCRIPTS = {
+    "Latn": "Latin",
+    "Cyrl": "Cyrillic",
+    "Grek": "Greek",
+    "Arab": "Arabic",
+    "Armn": "Armenian",
+    "Beng": "Bengali",
+    "Cans": "Canadian Aboriginal",
+    "Cher": "Cherokee",
+    "Hans": "Chinese, simplified",
+    "Hant": "Chinese, traditional",
+    "Deva": "Devanagari",
+    "Ethi": "Ethiopic",
+    "Geor": "Georgian",
+    "Gujr": "Gujarati",
+    "Guru": "Gurmukhi",
+    "Hebr": "Hebrew",
+    "Jpan": "Japanese",
+    "Knda": "Kannada",
+    "Khmr": "Khmer",
+    "Kore": "Korean",
+    "Laoo": "Lao",
+    "Mlym": "Malayalam",
+    "Mymr": "Myanmar",
+    "Orya": "Odia",
+    "Sinh": "Sinhala",
+    "Syrc": "Syriac",
+    "Taml": "Tamil",
+    "Telu": "Telugu",
+    "Thai": "Thai",
+    "Tibt": "Tibetan",
+}
+
+# Words people search by, for the filter each means. A filter's own label works too.
+ALIASES = {
+    "monospace": "style:monospaced",
+    "monospaced": "style:monospaced",
+    "mono": "style:monospaced",
+    "coding": "style:monospaced",
+    "code": "style:monospaced",
+    "sans": "style:sansSerif",
+    "serif": "style:serif",
+    "script": "style:handwriting",
+    "handwritten": "style:handwriting",
+    "cursive": "style:handwriting",
+    "dyslexia": "has:legible",
+    "legible": "has:legible",
+    "readable": "has:legible",
+    "ligatures": "has:ligatures",
+    "nerd": "has:nerd",
+    "icons": "has:symbols",
+    "gothic": "tag:blackletter",
+    "medieval": "tag:blackletter",
+    "western": "tag:wood-type",
+    "cowboy": "tag:wood-type",
+    "retro": "tag:vintage",
+    "bitmap": "tag:pixel",
+    "8-bit": "tag:pixel",
+    "elegant": "tag:fancy",
+    "kids": "tag:childlike",
+    "fun": "tag:playful",
+    "deco": "tag:art-deco",
+    "chinese": "script:Hans",
+}
+
+
+# Scripts that need no shaping, and read left to right: Hugo sets a line one character after another, each with the
+# glyph the font maps it to.
+UNSHAPED = {
+    *("LATIN", "GREEK", "CYRILLIC", "ARMENIAN", "GEORGIAN", "ETHIOPIC", "CHEROKEE", "CANADIAN"),
+    *("CJK", "HIRAGANA", "KATAKANA", "KATAKANA-HIRAGANA", "HANGUL", "BOPOMOFO"),
+}
+CARD_LINE = "The quick brown fox jumps over the lazy dog"
+
+
+def card_line(cask, sample, preview):
+    """The first of the font's sample lines its share card can show, or None."""
+    tables = struct.unpack(">H", preview[4:6])[0]
+    names = {preview[12 + 16 * i : 16 + 16 * i] for i in range(tables)}
+    # Hugo reads TrueType and CFF outlines, not a variable CFF font's, and no color or bitmap glyphs.
+    if not names & {b"glyf", b"CFF "} or names & {b"COLR", b"CBDT", b"sbix", b"SVG "}:
+        return None
+    for line in (cask.get("sample") or sample).split("\n"):
+        letters = [c for c in line if unicodedata.category(c)[0] in "LM"]
+        if all(unicodedata.name(c, "?").split()[0] in UNSHAPED for c in letters):
+            return CARD_LINE if line.startswith(CARD_LINE) else line
+    return None
+
+
+def license_line(name):
+    """The license's name as people write it, and what it allows or None, from one of license_policy.py's names,
+    which join two licenses with AND, or with OR where either will do."""
+    parts = re.split(r" (AND|OR) ", name)
+    known = [SUMMARIES.get(part, (part, None)) for part in parts[::2]]
+    joiner = f" {parts[1].lower()} " if len(parts) > 1 else ""
+    summaries = {summary for _, summary in known}
+    return joiner.join(label for label, _ in known), summaries.pop() if len(summaries) == 1 else None
+
+
+def copyright_lines(text):
+    """The lines before the OFL's body that say whose the font is."""
+    head = license_policy.OFL_BODY.split(text)[0]
+    lines = [re.sub(r"\s+", " ", line).strip() for line in head.splitlines()]
+    return [line for line in lines if re.search(r"copyright|©|\(c\)|reserved font name", line, re.IGNORECASE)]
+
+
+def add_licenses(casks):
+    shutil.rmtree(LICENSE_TEXTS, ignore_errors=True)
+    LICENSE_TEXTS.mkdir(parents=True)
+    for cask in casks:
+        path = LICENSES / f"{cask['token']}.txt"
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        name = license_policy.judge(cask["token"], text).license
+        if not name:
+            continue
+        cask["licenseName"], summary = license_line(name)
+        if summary:
+            cask["licenseSummary"] = summary
+        if license_policy.noncommercial(cask["token"]):
+            cask["personalUse"] = True
+        if license_policy.is_plain_ofl(text) and (lines := copyright_lines(text)):
+            cask["copyright"] = lines
+            shutil.copyfile(path, LICENSE_TEXTS / f"{slug_of(cask['token'])}.txt")
+
+
+def slug_of(token):
+    """As site/layouts/_partials/cask-slug.html makes it."""
+    return token.removeprefix("font-").replace("+", "-plus")
+
+
+def add_tags(casks, scores_path):
+    """Gives each cask its tags, and a Nerd Font its original's: it's the same design with icons added."""
+    scores = {}
+    with scores_path.open(encoding="utf-8", newline="") as file:
+        for family, location, tag, score in csv.reader(file):
+            # A row naming a place on the family's axes scores one instance, not the family.
+            if not location:
+                scores.setdefault(family, {})[tag] = float(score or 0)
+    by_token = {cask["token"]: cask for cask in casks}
+    for cask in casks:
+        family = scores.get(cask.get("googleFamily"), {})
+        tags = [tag for tag, _, _, needs in TAGS if any(family.get(name, 0) >= least for name, least in needs.items())]
+        if tags:
+            cask["tags"] = tags
+    for cask in casks:
+        patched = by_token.get(cask.get("nerdFont"))
+        if patched and cask.get("tags"):
+            patched.setdefault("tags", cask["tags"])
+
+
+def add_nerd_commands(casks):
+    """nerdCask, a font's Nerd Font if Homebrew has it, for the command its page offers."""
+    brewed = {cask["token"] for cask in casks if cask.get("homebrew", True)}
+    for cask in casks:
+        if cask.get("nerdFont") in brewed:
+            cask["nerdCask"] = cask["nerdFont"]
+
+
+def filters(casks):
+    """What the catalog page offers, each only if some font has it."""
+    tags = [
+        {"id": tag, "label": label, "group": group, "count": sum(tag in cask.get("tags", ()) for cask in casks)}
+        for tag, label, group, _ in TAGS
+    ]
+    collections = [
+        {"id": name, "label": label, "count": sum(bool(cask.get(field)) for cask in casks)}
+        for name, label, field in COLLECTIONS
+    ]
+    scripts = [
+        {"id": code, "label": label, "count": sum(code in cask.get("scripts", ()) for cask in casks)}
+        for code, label in SCRIPTS.items()
+    ]
+    words = {label.lower(): f"tag:{tag}" for tag, label, _, _ in TAGS}
+    words |= {label.lower(): f"script:{code}" for code, label in SCRIPTS.items() if "," not in label}
+    kept = {f"tag:{item['id']}" for item in tags if item["count"]} | {f"has:{name}" for name, _, _ in COLLECTIONS}
+    kept |= {f"script:{item['id']}" for item in scripts if item["count"]}
+    words = {
+        word: target for word, target in (words | ALIASES).items() if target in kept or target.startswith("style:")
+    }
+    return {
+        "tags": [item for item in tags if item["count"]],
+        "collections": [item for item in collections if item["count"]],
+        "scripts": [item for item in scripts if item["count"]],
+        "words": dict(sorted(words.items())),
+    }
+
+
 def whole_link(match):
     href = match[1]
     if re.match(r"[\w-]+(\.[\w-]+)+/", href):
@@ -65,21 +342,31 @@ def whole_link(match):
 
 
 def main():
-    catalog_path, previews = map(pathlib.Path, sys.argv[1:])
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--tags", type=Path, help="google/fonts' tags/all/families.csv; without it, no cask has tags")
+    arguments = parser.parse_args()
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    casks = catalog["casks"]
     names = {}
-    for path in sorted(previews.iterdir()):
+    for path in sorted(PREVIEWS.iterdir()):
         font = path.read_bytes()
         if (fixed := for_browsers(font)) != font:
             path.write_bytes(fixed)
         names[path.name] = hashlib.sha256(fixed).hexdigest()[:16] + path.suffix
-        path.rename(previews / names[path.name])
-    for cask in catalog["casks"]:
+        path.rename(PREVIEWS / names[path.name])
+    for cask in casks:
         cask["previewFile"] = names[cask["previewFile"]]
+        if line := card_line(cask, catalog["sampleText"], (PREVIEWS / cask["previewFile"]).read_bytes()):
+            cask["cardLine"] = line
         cask.setdefault("popularity", UNRANKED)
         if description := cask.get("description"):
             cask["description"] = re.sub(r"\]\(([^()\s]+)\)", whole_link, description)
-    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    add_licenses(casks)
+    add_nerd_commands(casks)
+    if arguments.tags:
+        add_tags(casks, arguments.tags)
+    CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    FILTERS.write_text(json.dumps(filters(casks), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

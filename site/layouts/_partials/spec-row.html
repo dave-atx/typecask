@@ -1,0 +1,20 @@
+{{- /*
+  One font's row on a wall: its name, style and rank over its sample line, all one link, and a heart that
+  assets/js/site.js adds. Takes the cask-view.html fields, the font's url, and attributes for catalog.js to
+  filter and sort by, where there are any. None can be called style: Go's templates take data-style for CSS.
+*/ -}}
+{{- $v := .view -}}
+{{- $colrv1 := partial "colrv1.html" $v.previewFile -}}
+<div class="spec-row" data-f="{{ $v.slug }}" data-p="{{ $v.previewFile }}"
+  {{- range $name, $value := .attributes }} data-{{ $name }}="{{ $value }}"{{ end }}>
+  <a class="spec-link" href="{{ .url }}">
+    <span class="spec-meta">
+      <b>{{ $v.name }}</b>
+      <span>{{ $v.styleName }}</span>
+      {{- if $v.glyphs }}<span class="tag-nerd">Nerd Font</span>{{ end }}
+      {{ with .rank }}{{ partial "rank.html" . }}{{ end }}
+    </span>
+    <span class="spec-line{{ if $colrv1 }} colrv1{{ end }}" style="font-family:'tc-{{ $v.slug }}',var(--ui)">{{ $v.line }}</span>
+    {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
+  </a>
+</div>

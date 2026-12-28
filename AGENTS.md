@@ -55,6 +55,8 @@ scripts/descriptions.py check
   and leave a doubtful one to Dave: never `allow` one just to get a build or a check through.
 - A web font has to be its font repacked and nothing more, or the OFL's reserved names apply. Save it from a `TTFont`
   nothing has read from: fontTools rewrites the tables it reads. `web-fonts.py`'s `same_font` checks each one.
+- A family download (`scripts/family-zips.py`) holds more files than the app ships, and the license policy reads every
+  one: a cask with a file that names other terms has no zip, and its page links its makers.
 - Never ship a GPL or AGPL font: Apple's App Store terms conflict with GPL section 6, and a font
   exception doesn't cover it. Add it to `EXCLUDED`.
 - Never ship a Fontshare font: ITF's Free Font License doesn't allow redistributing it through an app.
@@ -72,7 +74,7 @@ scripts/descriptions.py check
 Read [site/AGENTS.md](site/AGENTS.md) before changing the site.
 
 - To show an unreleased version, build against its tag (`TYPECASK_RELEASE_TAG=testflight-N`) and upload
-  it to a preview URL with `cf workers versions create ./public --preview-alias`, never `cf deploy`,
+  it to a preview URL with `cf workers versions create --preview-alias`, never `cf deploy`,
   which replaces typecask.app. See [docs/site.md](docs/site.md#previewing-an-unreleased-version).
 - Use `cf`, Cloudflare's CLI, for anything on Cloudflare, not Wrangler.
 - Apple's fonts stay off the site; `apple-previews` subsets Apple's own files.

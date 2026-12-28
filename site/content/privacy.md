@@ -1,7 +1,7 @@
 ---
 title: Privacy
-updated: 2026-10-28
-description: Typecask collects nothing. The website counts page views without cookies.
+updated: 2026-12-27
+description: Typecask collects nothing. The website counts page views and downloads without cookies.
 ---
 
 Typecask collects nothing about you, and the app has no way to send anything anywhere.
@@ -36,9 +36,17 @@ request. Cloudflare's
 [Web Analytics privacy documentation](https://developers.cloudflare.com/web-analytics/data-metrics/)
 describes what it collects.
 
+**Downloads are counted by font.** When you press Download, copy a Homebrew command or show a font's QR
+code, the site adds one to that font's count. It keeps which font it was and which of the three you did,
+and nothing about you: no IP address, browser or identifier.
+
+**Your shortlist stays in your browser.** The fonts you put a heart on are kept in your browser's local
+storage, and Clear on the [Shortlist](/shortlist/) page removes them. A link to a shortlist has its fonts
+after the # in the address, a part browsers don't send to the site.
+
 **There are no other trackers.** No advertising, no session recording, no third-party embeds. Fonts,
-styles and scripts are served from typecask.app itself, so loading a page makes no request to anyone
-else.
+styles, scripts and downloads are served from typecask.app and its own subdomains, so loading a page makes
+no request to anyone else.
 
 **Server logs.** Cloudflare, which hosts the site, processes requests and keeps short-lived logs as
 part of delivering it.

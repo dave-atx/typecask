@@ -1,6 +1,7 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
-// The site is static: Workers serves site/public and there's no Worker script to run.
+// The site is static: Workers serves site/public. Its one script, worker/index.js, counts presses at /count and
+// runs for nothing else that's a page.
 //
 // Deployed by .github/workflows/site.yml with `cf deploy ./public`, once it has built the catalog from
 // the shipping app's tag. Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the repository's
@@ -15,6 +16,11 @@ export default defineConfig({
     workersDev: false,
     previewUrls: true,
     // Serve Hugo's 404.html with a 404 status for anything that isn't a file.
-    assets: { notFoundHandling: "404-page" },
+    assets: { notFoundHandling: "404-page", runWorkerFirst: ["/count"] },
+    entrypoint: "./worker/index.js",
+    env: {
+      ASSETS: bindings.assets(),
+      PRESSES: bindings.analyticsEngineDataset({ name: "typecask_presses" }),
+    },
   },
 });

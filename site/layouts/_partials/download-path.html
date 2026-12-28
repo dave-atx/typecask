@@ -1,0 +1,2 @@
+{{- /* A file's key in the downloads bucket as a URL's path: HASH/Name[wght].ttf has characters a URL can't. */ -}}
+{{- return printf "%s/%s" (path.Dir .) (path.Base . | urlquery | replaceRE `\+` "%20") -}}

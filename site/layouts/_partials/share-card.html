@@ -1,0 +1,28 @@
+{{- /*
+  The picture a link to a font's page shows where it's shared: the font's name in one text face over a line set in the
+  font itself, drawn by Hugo from the preview. Takes the page and returns the image. scripts/site-data.py leaves
+  cardLine off a font Hugo can't draw or would draw wrong, and its card is the name alone.
+*/ -}}
+{{- $p := .Params -}}
+{{- $face := resources.Get "og/InterDisplay-Bold.ttf" -}}
+{{- $ground := (resources.Get "og/ground.png").Resize "1200x630 png" -}}
+{{- $icon := (resources.Get "icon.png").Resize "72x72 png" -}}
+{{- $long := gt (len .Title) 26 -}}
+{{- $filters := slice
+  (images.Overlay $icon 60 60)
+  (images.Text "typecask" (dict "font" $face "size" 40 "x" 150 "y" 74 "color" "#f7f5f0"))
+-}}
+{{- with $p.cardLine -}}
+  {{- $length := len (split . "") -}}
+  {{- $size := cond (le $length 8) 150 (cond (le $length 26) 112 86) -}}
+  {{- $preview := resources.Get (printf "p/%s" $p.preview) -}}
+  {{- $filters = $filters | append
+    (images.Text $.Title (dict "font" $face "size" (cond (gt (len $.Title) 40) 36 (cond $long 44 58)) "x" 60 "y" 184 "color" "#ff9f43"))
+    (images.Text . (dict "font" $preview "size" $size "x" 60 "y" 290 "linespacing" 14 "color" "#f7f5f0"))
+  -}}
+{{- else -}}
+  {{- $filters = $filters | append
+    (images.Text $.Title (dict "font" $face "size" (cond $long 76 112) "x" 60 "y" 250 "linespacing" 14 "color" "#f7f5f0"))
+  -}}
+{{- end -}}
+{{- return ($ground | images.Filter $filters) -}}

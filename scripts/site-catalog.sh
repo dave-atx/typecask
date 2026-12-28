@@ -98,18 +98,13 @@ fi
 git archive "$tag" Typecask/Catalog.json Typecask/Previews Licenses "$icon" | tar -x -C "$tmp"
 
 rm -rf site/data/catalog.json site/data/release.json site/data/notes.json site/data/webfonts.json \
-    site/data/articles.json site/data/colrv1.json site/static/release.json \
-    site/static/p site/static/a site/licenses \
+    site/data/articles.json site/data/colrv1.json site/data/filters.json site/data/downloads.json \
+    site/static/release.json site/static/p site/static/a site/static/licenses site/licenses \
     site/assets/icon.png
 mkdir -p site/data site/static site/licenses site/assets
 
 mv "$tmp/Typecask/Catalog.json" site/data/catalog.json
 mv "$tmp/Typecask/Previews" site/static/p
-# The previews by hash, and the casks nobody has ranked last.
-python3 scripts/site-data.py site/data/catalog.json site/static/p
-# The previews whose only color is COLRv1, which Safari draws blank: the site says so in their place
-# there (_partials/colrv1.html).
-python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json
 mv "$tmp/Licenses"/*.txt site/licenses/
 # A license kept by hand since the release is the right one for a font that went out with only part of it, or
 # with another's.
@@ -118,6 +113,21 @@ for kept in scripts/licenses/casks/*.txt; do
         cp "$kept" site/licenses/
     fi
 done
+# For /licenses/ofl/, which every font under the plain OFL links.
+cp scripts/licenses/OFL.txt site/licenses/OFL.txt
+# google/fonts' tag scores, for the catalog page's filters, as of the commit the version's fonts come from.
+google=$(git show "$tag:fonts.lock.json" | python3 -c 'import json, sys; print(json.load(sys.stdin)["googleFonts"])')
+if curl -fsS --retry 3 --max-time 60 -o "$tmp/families.csv" \
+    "https://raw.githubusercontent.com/google/fonts/$google/tags/all/families.csv"; then
+    set -- --tags "$tmp/families.csv"
+else
+    echo "site-catalog.sh: can't read google/fonts' tags; the catalog page goes without them" >&2
+    set --
+fi
+python3 scripts/site-data.py "$@"
+# The previews whose only color is COLRv1, which Safari draws blank: the site says so in their place
+# there (_partials/colrv1.html).
+python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json
 mv "$tmp/$icon" site/assets/icon.png
 
 # The getting-started articles and their specimen lines' fonts, which content/start/ makes pages of: the
@@ -171,6 +181,16 @@ if [ -n "$webfonts" ]; then
 else
     echo '{}' > site/data/webfonts.json
     echo "site-catalog.sh: no web fonts for ${fonts_tag:-this tag}; Try It Out is left out" >&2
+fi
+
+# The whole families to download: the manifest scripts/family-zips.py published for the same release. Without
+# one, or for a font it leaves out, the page links the font's makers.
+if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/downloads.json \
+    "https://downloads.typecask.app/manifests/$fonts_tag.json" 2> /dev/null; then
+    echo "site-catalog.sh: family downloads from $fonts_tag"
+else
+    echo '{}' > site/data/downloads.json
+    echo "site-catalog.sh: no family downloads for ${fonts_tag:-this tag}; pages link the fonts' makers" >&2
 fi
 
 # Served too, as typecask.app/release.json, so the Site workflow can tell when a deploy moves the site to

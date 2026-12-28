@@ -37,6 +37,7 @@
 }
 
 html {
+    accent-color: var(--hot);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -183,6 +184,9 @@ img {
 /* ---------- buttons ---------- */
 
 .btn {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -369,18 +373,8 @@ img {
     border-bottom: 1px solid var(--rule);
 }
 
-.hero-grid {
-    display: grid;
-    gap: 40px;
-    padding-block: clamp(44px, 7vw, 86px);
-    align-items: center;
-}
-
-@media (min-width: 880px) {
-    .hero-grid {
-        grid-template-columns: minmax(0, 1fr) 280px;
-        gap: 64px;
-    }
+.hero .bar {
+    padding-block: clamp(32px, 5vw, 60px);
 }
 
 .hero-copy {
@@ -701,9 +695,8 @@ img {
 }
 
 .spec-row {
-    display: block;
+    position: relative;
     border-bottom: 1px solid var(--rule);
-    padding: 18px var(--gut-r) 20px var(--gut);
     max-width: var(--wide);
     margin-inline: auto;
     /* 2,193 rows: don't lay out or paint the ones nobody has scrolled to. */
@@ -718,6 +711,69 @@ img {
 
 .spec-row:hover {
     background: var(--ground-2);
+}
+
+/* The link fills the row, short of the heart. */
+.spec-link {
+    display: block;
+    padding: 18px calc(var(--gut-r) + 52px) 20px var(--gut);
+}
+
+.spec-row > .heart {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--gut-r) - 10px);
+    translate: 0 -50%;
+}
+
+/* A heart that puts a font on the shortlist (assets/js/lib/heart.js): outlined, and filled once it's on. */
+.heart {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+.heart svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.heart:hover svg {
+    stroke: var(--ink);
+}
+
+.heart[aria-pressed="true"] svg {
+    fill: var(--hot);
+    stroke: var(--hot);
+}
+
+.font-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shortlist-count {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    background: var(--hot);
+    color: var(--hot-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
 }
 
 .spec-meta {
@@ -838,6 +894,56 @@ img {
     font-weight: 600;
 }
 
+/* An option that would leave nothing. */
+.chip:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.chip-n {
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.chip.is-on .chip-n {
+    color: inherit;
+}
+
+.chip-more {
+    color: var(--ink);
+}
+
+.more-filters {
+    display: grid;
+    gap: 14px;
+    padding-bottom: 14px;
+}
+
+/* Open, the panel is taller than a phone, so it scrolls away with the page rather than stick over the wall. */
+.filters:has(.more-filters:not([hidden])) {
+    position: static;
+}
+
+.more-filters[hidden] {
+    display: none;
+}
+
+.more-filters fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.more-filters legend,
+.more-filters .sort {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+}
+
+.more-filters legend {
+    padding: 0 0 6px;
+}
+
 .sort select {
     background: var(--ground-2);
     border: 1px solid var(--rule-2);
@@ -850,8 +956,8 @@ img {
 
 .result-line {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     padding-bottom: 11px;
     font-family: var(--mono);
@@ -859,6 +965,17 @@ img {
     color: var(--ink-3);
     letter-spacing: 0.06em;
     text-transform: uppercase;
+}
+
+.result-line .chip {
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.result-line .chip-clear {
+    margin-left: auto;
 }
 
 .empty {
@@ -967,13 +1084,134 @@ img {
     background: var(--ground-2);
 }
 
-.desktop {
-    margin: 24px 0;
+.get {
+    width: 100%;
 }
 
-.desktop h2 {
+.font-page .specimen {
+    padding-bottom: 28px;
+    border-bottom: 0;
+}
+
+.font-page .get {
+    margin-bottom: 36px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.get h2 {
+    font-size: 1.25rem;
+}
+
+.get h3 {
     font-size: 1rem;
-    margin: 0 0 6px;
+}
+
+.license-line a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The ways to get a font: one under another on a phone, side by side where there's room, the first the widest. */
+.ways {
+    display: grid;
+    gap: 24px 40px;
+    width: 100%;
+}
+
+.way {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.way p {
+    margin: 0;
+}
+
+.way .btn-big {
+    max-width: 100%;
+    padding-block: 8px;
+    white-space: normal;
+    text-align: center;
+}
+
+.way .command {
+    align-self: stretch;
+    margin: 0;
+    background: var(--ground);
+}
+
+.way details {
+    max-width: 62ch;
+}
+
+.way summary {
+    cursor: pointer;
+}
+
+.way:not([data-way]) a,
+.way .fine a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* On a phone the app is the way to install it, and the files are for another computer. */
+[data-device="ios"] [data-way="download"] .btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule-2);
+}
+
+@media (min-width: 820px) {
+    .ways {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .way:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+.app-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.send-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.send-code svg {
+    width: 168px;
+    height: 168px;
+    border-radius: 8px;
+}
+
+.send-code p {
+    flex: 1 1 200px;
+}
+
+/* A button that reads as a link in a sentence. */
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
 }
 
 .command {
@@ -1001,6 +1239,20 @@ img {
     font-size: 0.8rem;
 }
 
+.license h2 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.license p {
+    margin: 0 0 8px;
+}
+
+.license a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .license summary {
     cursor: pointer;
     font-weight: 650;
@@ -1019,6 +1271,11 @@ img {
     margin: 16px 0 0;
     max-height: 420px;
     overflow-y: auto;
+}
+
+.license pre.whole {
+    max-height: none;
+    color: var(--ink-2);
 }
 
 .font-facts {
@@ -1071,6 +1328,21 @@ img {
     display: grid;
     gap: 12px;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.related-cell {
+    position: relative;
+    display: grid;
+}
+
+.related-cell > .heart {
+    position: absolute;
+    right: 4px;
+    bottom: 1px;
+}
+
+.related-cell .related-name {
+    padding-right: 32px;
 }
 
 .related-card {
@@ -1168,6 +1440,16 @@ img {
     vertical-align: top;
 }
 
+/* For someone who's asked for more contrast: the quiet grays come up, and so do the lines around things. */
+@media (prefers-contrast: more) {
+    :root {
+        --ink-2: #dcd9e3;
+        --ink-3: #c6c2d0;
+        --rule: #6d6980;
+        --rule-2: #8f8b99;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     @view-transition {
         navigation: none;
@@ -1220,6 +1502,103 @@ img {
     color: inherit;
     line-height: 1.35;
     white-space: pre-wrap;
+}
+
+/* Every style of a font, each in itself: assets/js/styles.js. */
+.styles {
+    padding-top: 36px;
+}
+
+.styles-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+}
+
+.styles-list li {
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0 14px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 84px;
+}
+
+.style-name {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+}
+
+.style-line {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: clamp(1.25rem, 0.5rem + 3vw, 2.25rem);
+    line-height: 1.3;
+    opacity: 0.45;
+}
+
+.is-loaded .style-line {
+    opacity: 1;
+}
+
+.styles .try-axes {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+}
+
+.styles .try-axes label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- the shortlist ---------- */
+
+.list-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+}
+
+.list-bar h2 {
+    font-size: 1.25rem;
+    margin-right: auto;
+}
+
+.typed {
+    display: block;
+    max-width: 560px;
+    margin-bottom: 18px;
+}
+
+.strip-head .typed {
+    flex: 1 1 260px;
+    margin: 0;
+}
+
+.row-action {
+    display: inline-block;
+    margin: 0 var(--gut-r) 14px var(--gut);
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.row-action:hover {
+    color: var(--ink);
+}
+
+#list-wall + .bar {
+    padding-block: 32px;
+    display: grid;
+    gap: 16px;
 }
 
 /* ---------- articles, under /start/ ---------- */
@@ -1343,11 +1722,6 @@ abbr.term {
 .start-card-summary {
     color: var(--ink-2);
     font-size: 0.95rem;
-}
-
-.desktop h3 {
-    font-size: 0.9rem;
-    margin: 14px 0 4px;
 }
 
 .steps {

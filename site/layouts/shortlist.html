@@ -1,0 +1,78 @@
+{{- /*
+  The visitor's shortlist, which only their browser knows: assets/js/shortlist.js fills it in, from one file of every
+  font's name, preview and downloads that no other page loads.
+*/ -}}
+{{ define "main" }}
+  {{- $catalog := hugo.Data.catalog -}}
+  {{- $downloads := (hugo.Data.downloads | default dict).casks | default dict -}}
+  {{- $line := index (split $catalog.sampleText "\n") 0 -}}
+  {{- $fonts := newScratch -}}
+  {{- range $catalog.casks -}}
+    {{- $v := partial "cask-view.html" (dict "cask" . "sampleText" $catalog.sampleText) -}}
+    {{- $font := dict "n" .name "s" $v.styleName "p" .previewFile "t" .token -}}
+    {{- if ne $v.line $line }}{{ $font = merge $font (dict "l" $v.line) }}{{ end -}}
+    {{- if ne .homebrew false }}{{ $font = merge $font (dict "b" 1) }}{{ end -}}
+    {{- if .personalUse }}{{ $font = merge $font (dict "x" 1) }}{{ end -}}
+    {{- with index $downloads .token -}}
+      {{- if .zip }}{{ $font = merge $font (dict "z" (slice (partial "download-path.html" .zip) (int .bytes))) }}{{ end -}}
+      {{- if .file }}{{ $font = merge $font (dict "f" (slice (partial "download-path.html" .file) (int .fileBytes))) }}{{ end -}}
+    {{- end -}}
+    {{- with partialCached "typed-face.html" .token .token -}}
+      {{- if .file }}{{ $font = merge $font (dict "w" (slice .file .bytes .weight)) }}{{ end -}}
+    {{- end -}}
+    {{- $fonts.SetInMap "all" $v.slug $font -}}
+  {{- end -}}
+  {{- $data := dict "line" $line "web" site.Params.webFontsURL "downloads" site.Params.downloadsURL
+    "fonts" ($fonts.Get "all") -}}
+  {{- $file := resources.FromString "js/fonts.json" ($data | jsonify) | fingerprint -}}
+  <div id="shortlist" data-fonts="{{ $file.RelPermalink }}">
+    <div class="bar catalog-head">
+      <h1>{{ .Title }}</h1>
+      <p class="lede">The fonts you've put a heart on, to compare in your own words and get together.</p>
+      <noscript><p class="note">The shortlist is kept by your browser, so it needs JavaScript. Every font can be
+        downloaded from its own page without it.</p></noscript>
+      <div id="list-empty" hidden>
+        <p>Nothing here yet. Tap the heart on any font to add it.</p>
+        <p><a class="btn btn-big btn-quiet" href="{{ "/fonts/" | relURL }}">Browse the fonts</a></p>
+      </div>
+      <p class="fine" id="list-status" role="status"></p>
+    </div>
+    <div id="list-tools" hidden>
+      <div class="bar list-bar">
+        <h2 id="list-count" tabindex="-1"></h2>
+        <button type="button" class="btn btn-small" id="list-save" hidden>Save to my shortlist</button>
+        <button type="button" class="btn btn-small btn-quiet copy" id="list-link" data-copy="" hidden>Copy link</button>
+        <button type="button" class="btn btn-small btn-quiet" id="list-clear" hidden>Clear</button>
+      </div>
+      <div class="bar">
+        {{ partial "typed-field.html" . }}
+      </div>
+      <div class="wall" id="list-wall"></div>
+      <div class="bar">
+        <div class="get">
+          <h2>Get them all</h2>
+          <div class="ways">
+            <div class="way" id="get-phone" hidden>
+              <p>Open a font's page, then open it in Typecask from the top of Safari to install it.</p>
+              {{ partial "download-button.html" (dict "page" . "small" false) }}
+            </div>
+            <div class="way" id="get-all">
+              <button type="button" class="btn btn-big" id="get-all-button"></button>
+              <p class="fine" id="get-all-note"></p>
+            </div>
+            <div class="way" id="get-brew">
+              <h3>With Homebrew</h3>
+              {{ partial "command.html" (dict "command" "" "count" "") }}
+              <p class="fine"><span id="get-brew-note"></span></p>
+              <p class="fine"><button type="button" class="link" id="brewfile">Save them as a Brewfile</button>, to
+                install with <code>brew bundle --file ~/Downloads/Brewfile</code>.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fine">Your shortlist is kept in this browser and sent nowhere. Safari forgets it after a week without
+          a visit, so bookmark this page to keep it: its address holds the list.</p>
+      </div>
+    </div>
+  </div>
+  {{ partial "script.html" "shortlist.js" }}
+{{ end }}

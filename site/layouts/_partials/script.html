@@ -1,0 +1,9 @@
+{{- /*
+  A script from assets/js/, bundled with what it imports from assets/js/lib/, minified and fingerprinted. Takes
+  the file's name.
+*/ -}}
+{{- with resources.Get (printf "js/%s" .) -}}
+  {{- with . | js.Build (dict "minify" true "target" "es2022" "format" "iife") | fingerprint -}}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end -}}
+{{- end -}}
