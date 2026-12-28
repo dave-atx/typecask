@@ -558,6 +558,12 @@
       "https://github.com/lxgw/LxgwWenKai"
     ]
   },
+  "font-lxgw-wenkai-gb": {
+    "description": "LXGW WenKai GB is a Simplified Chinese typeface by LXGW, derived from Fontworks' Japanese font Klee One, that combines qualities of Fangsong and Kaiti (regular script) styles. It adjusts glyphs and stroke forms to follow mainland China's national standard forms more closely, and its lowercase l is a straight stroke while its capital I has crossbars to tell them apart. It covers the basic and Extension A blocks of CJK Unified Ideographs, includes all Hangul syllables, and uses Unicode variation sequences to switch punctuation width and position and stroke forms.",
+    "sources": [
+      "https://github.com/lxgw/LxgwWenkaiGB"
+    ]
+  },
   "font-maple-mono": {
     "description": "Maple Mono is a monospace typeface designed to smooth the coding experience, with rounded corners and a variable font format offering infinite weights. Its distinctive features include brand-new glyphs for @, $, %, &, Q, and ->, cursive-style italics for f, i, j, k, l, x, and y, and a large set of smart ligatures. The family also includes built-in Nerd Font icons and a Chinese, Japanese, and Traditional Chinese variant that uses a 2:1 width ratio with Latin text.",
     "sources": [
@@ -905,6 +911,12 @@
     "description": null,
     "sources": [
       "http://jikasei.me/font/rounded-mplus/"
+    ]
+  },
+  "font-sarasa-gothic": {
+    "description": "Sarasa Mono SC is a monospaced typeface for simplified Chinese that sets Iosevka's Latin, Greek, and Cyrillic beside Source Han Sans's characters. It's one family of Renzhi Li's Sarasa Gothic, a collection for Chinese, Japanese, and Korean. Its em dashes are full width, where the collection's Term and Fixed families have half-width ones.",
+    "sources": [
+      "https://github.com/be5invis/Sarasa-Gothic"
     ]
   },
   "font-scientifica": {

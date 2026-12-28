@@ -998,6 +998,11 @@
         "LXGW"
       ]
     },
+    "font-lxgw-wenkai-gb": {
+      "designers": [
+        "LXGW"
+      ]
+    },
     "font-m+-nerd-font": {
       "foundries": [
         "M+ Fonts Project"
@@ -2100,6 +2105,11 @@
     "font-rounded-mplus": {
       "foundries": [
         "M+ Fonts Project"
+      ]
+    },
+    "font-sarasa-gothic": {
+      "designers": [
+        "Renzhi Li"
       ]
     },
     "font-scientifica": {
