@@ -105,6 +105,8 @@ mkdir -p site/data site/static site/licenses site/assets
 
 mv "$tmp/Typecask/Catalog.json" site/data/catalog.json
 mv "$tmp/Typecask/Previews" site/static/p
+# The previews by hash, and the casks nobody has ranked last.
+python3 scripts/site-data.py site/data/catalog.json site/static/p
 # The previews whose only color is COLRv1, which Safari draws blank: the site says so in their place
 # there (_partials/colrv1.html).
 python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json

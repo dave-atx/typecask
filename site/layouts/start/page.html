@@ -59,10 +59,6 @@
 
     <div class="get">
       {{ partial "download-button.html" (dict "page" . "small" false) }}
-      {{- /* Only where there's an iPhone or iPad to open it on (site.css): elsewhere the link goes nowhere.
-        No version check, as the font pages need: an article is here only once the App Store's version
-        carries it, and that version opens typecask://start/ links. */}}
-      <a class="btn btn-big btn-quiet open-app" href="typecask://start/{{ .Params.slug }}">Open in Typecask</a>
     </div>
 
     {{- /* The next article in Start Here's order, by hand: Hugo's NextInSection runs the other way. */}}

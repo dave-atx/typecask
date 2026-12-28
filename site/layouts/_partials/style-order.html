@@ -1,0 +1,2 @@
+{{- /* A design style's casks, most popular first. Cached by style: every font page asks. */ -}}
+{{- return sort (where hugo.Data.catalog.casks "style" .) "popularity" -}}

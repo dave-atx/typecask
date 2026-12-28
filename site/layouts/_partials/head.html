@@ -1,9 +1,23 @@
-{{- $title := cond .IsHome site.Title (printf "%s — %s" .Title site.Title) -}}
+{{- /* Pages people search for say what they are: a font to download, for which computers. */ -}}
+{{- $fonts := .Title -}}
+{{- if not (findRE `(?i)\bfonts?\b` .Title) -}}
+  {{- $fonts = printf "%s font%s" .Title (cond (eq .Kind "term") "s" "") -}}
+{{- end -}}
+{{- $title := printf "%s — %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- else if .Params.token -}}
+  {{- $title = printf "%s: free download for Mac, iPhone, and iPad" $fonts -}}
+{{- else if and (eq .Kind "term") (eq .Data.Plural "styles") -}}
+  {{- $title = printf "%s: free downloads for Mac, iPhone, and iPad" $fonts -}}
+{{- else if eq .RelPermalink "/fonts/" -}}
+  {{- $title = printf "%s free fonts for Mac, iPhone, and iPad" (lang.FormatNumber 0 (len hugo.Data.catalog.casks)) -}}
+{{- end -}}
 {{- /* A content adapter's page, like What's New, carries its description as a param. */ -}}
 {{- $desc := .Description | default .Params.description | default site.Params.description -}}
 {{- if and .Params.token (not .Description) -}}
-  {{- $faces := int .Params.faces -}}
-  {{- $desc = printf "Install %s on your iPhone or iPad with Typecask. %s, %d %s, free." .Title .Params.styleName $faces (cond (eq $faces 1) "face" "faces") -}}
+  {{- $styles := int .Params.faces -}}
+  {{- $desc = printf "Download the %s free for your computer, or install it on your iPhone or iPad with Typecask. %s, %d %s." $fonts .Params.styleName $styles (cond (eq $styles 1) "style" "styles") -}}
 {{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +29,7 @@
 {{- /* Safari's Smart App Banner. app-argument hands the app this page's URL when it opens: Typecask/DeepLink.swift
   opens the page it names, as it does a universal link, and anything else opens the app where it was. Universal
   links don't cover a tap within typecask.app, which iOS keeps in Safari. */}}
-<meta name="apple-itunes-app" content="app-id={{ site.Params.appStoreID }}, app-argument={{ .Permalink }}">
+<meta name="apple-itunes-app" content="app-id={{ site.Params.appStoreID }}, app-argument={{ .Permalink }}{{ with partial "campaign.html" . }}, affiliate-data={{ . }}{{ end }}">
 {{- end }}
 
 <meta property="og:type" content="website">
