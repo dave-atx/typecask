@@ -101,9 +101,6 @@ EXCLUDED = {
     "font-nimbus-sans-l",
     "font-urw-base35",
     "font-urw-core35",
-    # BigBlue Terminal is CC BY-SA 4.0, which bars applying technical measures that restrict what the license
-    # allows: the App Store's DRM, the same conflict as the GPL's. Nerd Fonts' patch carries the same license.
-    "font-bigblue-terminal-nerd-font",
     # Vic Fieger's freeware notice lets anyone download and use Heavy Data but never says it may be
     # redistributed, which shipping it in the app is.
     "font-heavy-data-nerd-font",
@@ -1878,8 +1875,16 @@ def write_preview(face, token, directory, text=SAMPLE_TEXT):
         return subset_preview(face, token, directory, text, drop=OPTIONAL_TABLES)
 
 
+def preview_name(token):
+    """The preview's name, as its font and its file have it: after its cask, or a hash of that for a font whose
+    license keeps its name off a changed copy."""
+    if license_policy.bars_name(token):
+        token = hashlib.sha256(token.encode()).hexdigest()[:12]
+    return "TypecaskPreview-" + re.sub(r"[^A-Za-z0-9-]", "_", token)
+
+
 def subset_preview(face, token, directory, text, drop):
-    postscript_name = "TypecaskPreview-" + re.sub(r"[^A-Za-z0-9-]", "_", token)
+    postscript_name = preview_name(token)
     # recalcTimestamp=False keeps the source's modified date. Otherwise every save stamps the time of the
     # build into the head table, and every preview changes on every rebuild of the same font.
     with TTFont(face.path, fontNumber=face.number, lazy=True, recalcTimestamp=False) as font:
@@ -2288,6 +2293,9 @@ def cache_key(entry):
     # A license kept by hand can rescue a cask skipped for want of one, which a cached skip would hide.
     if (kept := KEPT_LICENSES / f"{entry['token']}.txt").is_file():
         material["keptLicense"] = hashlib.sha256(kept.read_bytes()).hexdigest()
+    # A preview that can't have its font's name in its own, once license_policy.py says so.
+    if license_policy.bars_name(entry["token"]):
+        material["previewName"] = preview_name(entry["token"])
     return hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()[:20]
 
 
@@ -2657,6 +2665,15 @@ def update_homepages():
 @functools.cache
 def drafted_descriptions():
     return json.loads(DRAFTED_DESCRIPTIONS.read_text()) if DRAFTED_DESCRIPTIONS.is_file() else {}
+
+
+def label_noncommercial(catalog):
+    """Says so first in the description of a cask whose license isn't for commercial use, since the app and the
+    site call their fonts free. After describe_patched(), so a Nerd Font version doesn't get its original's."""
+    for record in catalog:
+        if license := license_policy.noncommercial(record["token"]):
+            label = f"For personal use only: its license, {license}, doesn't allow commercial use."
+            record["description"] = "\n\n".join(filter(None, (label, record.get("description"))))
 
 
 def describe_patched(catalog):
@@ -3238,6 +3255,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
     rank_popularity(catalog, entries)
     pair_nerd_fonts(catalog)
     describe_patched(catalog)
+    label_noncommercial(catalog)
     tokens = {record["token"] for record in catalog}
     if missing := sorted(token for casks in HOLIDAY_CASKS.values() for token in casks if token not in tokens):
         print(f"warning: HOLIDAY_CASKS names casks not in the catalog: {', '.join(missing)}")

@@ -18,9 +18,13 @@ The great majority are under the
 ## The previews on this site
 
 The specimens on this site are the same preview files the app ships: each font's main face, cut down
-to the sample text and renamed `TypecaskPreview-<font>`, which is roughly fifty glyphs. They hold
+to the sample text and renamed `TypecaskPreview-<font>`, which is roughly fifty glyphs. A few have a
+code in place of the font's name, since their licenses don't let a changed copy use it. They hold
 little more than the lowercase alphabet and the digits, so they won't work as webfonts. Each one stays
-under the license on its font's page, and every font's page links to where it came from.
+under the license on its font's page. To replace a preview with the font it was cut from, install that font
+from its page, which also links to where it came from.
+
+**Try It Out** loads the full fonts, compressed for the web and otherwise unchanged.
 
 ## Typecask itself
 

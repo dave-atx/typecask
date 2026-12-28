@@ -53,6 +53,8 @@ scripts/descriptions.py check
 - `scripts/license_policy.py` decides which licenses ship. The standard OFL passes; any other text needs an entry
   in `scripts/licenses/reviewed.json`, which its `allow` and `deny` commands write. Read the whole license first,
   and leave a doubtful one to Dave: never `allow` one just to get a build or a check through.
+- A web font has to be its font repacked and nothing more, or the OFL's reserved names apply. Save it from a `TTFont`
+  nothing has read from: fontTools rewrites the tables it reads. `web-fonts.py`'s `same_font` checks each one.
 - Never ship a GPL or AGPL font: Apple's App Store terms conflict with GPL section 6, and a font
   exception doesn't cover it. Add it to `EXCLUDED`.
 - Never ship a Fontshare font: ITF's Free Font License doesn't allow redistributing it through an app.

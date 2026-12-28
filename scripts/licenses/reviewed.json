@@ -11,12 +11,13 @@
     },
     "cd3f4f25407268475e3c528f26275e89": {
       "license": "CC-BY-SA-4.0",
-      "decision": "undecided",
-      "read": null,
+      "decision": "allow",
+      "read": "2026-12-27",
       "casks": [
-        "font-437-plus"
+        "font-437-plus",
+        "font-bigblue-terminal-nerd-font"
       ],
-      "why": "Its ban on technical restrictions is the clause that keeps BigBlue Terminal out, so both should ship or neither."
+      "why": "Credit, and the same license on changed versions. Its ban on technical restrictions covers ones that keep people from their rights, and anyone can take a font's files out of Typecask with Install on Mac."
     },
     "e5a34ea34093df99a63b32c24c5dd7fd": {
       "license": "Apache-2.0",
@@ -100,7 +101,7 @@
     "efee3e8bafd102edcf43f14fcbcc456a": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-bilbo-swash-caps"
       ],
@@ -127,7 +128,7 @@
     "56bb74857041df463787a94f6e0220ea": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-bodoni-moda"
       ],
@@ -173,12 +174,12 @@
     "c2932a3bbbbc084f4b11258bf5b5d1a1": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-code-new-roman",
         "font-code-new-roman-nerd-font"
       ],
-      "why": "The designer offers it under the OFL, with odd terms beside it, and says it is \"based on\" Monaco and Consolas, which are not theirs to license."
+      "why": "The designer offers it under the OFL, with odd terms beside it, and says it's \"based on\" Monaco and Consolas. Dave decided to keep it on the designer's word."
     },
     "54cdd276f275550aff3633355e2d5720": {
       "license": "MIT",
@@ -320,7 +321,7 @@
     "8fd31ac352bd28035455a05c99a9ec99": {
       "license": "WTFPL",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-gohufont",
         "font-gohufont-nerd-font"
@@ -413,7 +414,7 @@
     "6fd9f2a51ecf21e07ef98e966a1a0f9d": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-iosevka-charon-mono"
       ],
@@ -432,13 +433,13 @@
     "d176ddef3883912e4e09fd646c309f27": {
       "license": "IPA",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-ipaexfont",
         "font-ipafont",
         "font-migu-1m"
       ],
-      "why": "Unmodified copies are fine. A modified one, which a preview subset or a WOFF2 file may be, can't use the font's name."
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original."
     },
     "e75a20e94640954c8fe84248c5cf3ac0": {
       "license": "OFL-1.1",
@@ -452,15 +453,16 @@
     "0b24cc29fa642eb0a66937724e1956e7": {
       "license": "OFL-1.0",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-jomolhari"
-      ]
+      ],
+      "why": "A changed version can't have the reserved name in any part of its own."
     },
     "386b5b9111034f57f92411b25786a43e": {
       "license": "GUST Font License",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-latin-modern-math",
         "font-tex-gyre-bonum-math",
@@ -468,12 +470,12 @@
         "font-tex-gyre-schola-math",
         "font-tex-gyre-termes-math"
       ],
-      "why": "The LPPL 1.3c, which only asks that modified fonts be renamed."
+      "why": "The LPPL 1.3c, with a request, not a condition, that changed fonts get new names."
     },
     "f94b860a4060042df77b986b674b0249": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-league-script"
       ],
@@ -510,34 +512,34 @@
     "3e7ce9d856e895add1d4fd7d297805e2": {
       "license": "CC-BY-4.0",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-luciole"
       ],
-      "why": "Its ban on technical restrictions is the clause that keeps BigBlue Terminal out too, though this one asks only for credit."
+      "why": "Asks for credit. Its ban on technical restrictions covers ones that keep people from their rights, and anyone can take a font's files out of Typecask with Install on Mac."
     },
     "1ca272db3dfef17c93343a89991a67a2": {
       "license": "IPA",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-lxgw-neoxihei"
       ],
-      "why": "The fonts name this license too. Unmodified copies are fine. A modified one, which a preview subset or a WOFF2 file may be, can't use the font's name."
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original. The fonts name this license too."
     },
     "cd817e9f5733685afe5f0651d64ebabd": {
       "license": "IPA",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-lxgw-neozhisong"
       ],
-      "why": "The fonts name this license too. Unmodified copies are fine. A modified one, which a preview subset or a WOFF2 file may be, can't use the font's name."
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original. The fonts name this license too."
     },
     "8dc9c012ba16871de0be0f47bc3784cd": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-lxgw-wenkai"
       ],
@@ -616,20 +618,20 @@
     "ff1ec5fb52fab70e76e4ccc2bb35584c": {
       "license": "Monofur freeware",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-monofur"
       ],
-      "why": "May be distributed together with its text file."
+      "why": "May be distributed together with its text file, which is this license. It says nothing about changing them, so the fonts ship as they came, and only the preview is cut down."
     },
     "279244ae4a46771ddec1858f024d335e": {
       "license": "Monofur freeware",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-monofur-nerd-font"
       ],
-      "why": "May be distributed together with its text file."
+      "why": "May be distributed together with its text file, which is this license."
     },
     "0ab8c20b06786bd4c35dafe31ba677e2": {
       "license": "MIT OR OFL-1.1",
@@ -695,11 +697,11 @@
     "aa41409176c4dc1e610c5f0668026251": {
       "license": "Bitstream-Vera",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-opendyslexic-nerd-font"
       ],
-      "why": "The fonts put OpenDyslexic's own changes under CC BY 3.0. The current OpenDyslexic is OFL."
+      "why": "Bitstream's license, which the fonts also name, with CC BY 3.0 for OpenDyslexic's changes. The current OpenDyslexic is OFL."
     },
     "85760e84fe97e0515b1cefcef571ef27": {
       "license": "OFL-1.1 OR LGPL-2.1-only",
@@ -785,7 +787,7 @@
     "d6c705df3746d9e300dd4b2f86e9b2c9": {
       "license": "mplus",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-rounded-mplus"
       ],
@@ -899,7 +901,7 @@
     "16aa4cd84e8e5a4a66ba059d7ad4376c": {
       "license": "Tamsyn License",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-tamzen"
       ],
@@ -947,10 +949,11 @@
     "82844af9843b9fb53fc94bc2e157dddb": {
       "license": "OFL-1.0",
       "decision": "allow",
-      "read": null,
+      "read": "2026-12-27",
       "casks": [
         "font-uchen"
-      ]
+      ],
+      "why": "A changed version can't have the reserved name in any part of its own."
     },
     "bda6eddb2d838b53cfbe953b007151e0": {
       "license": "OFL-1.1",
@@ -981,13 +984,13 @@
     },
     "cd41f5120b338fbe02924c64baa66e8f": {
       "license": "CC-BY-NC-3.0",
-      "decision": "undecided",
-      "read": null,
+      "decision": "allow",
+      "read": "2026-12-27",
       "casks": [
         "font-xkcd",
         "font-xkcd-script"
       ],
-      "why": "It bars commercial use. xkcd.otf names the OFL instead, while xkcd Script names this license."
+      "why": "Not for commercial use, which the build adds to its description. xkcd.otf names the OFL instead, while xkcd Script names this license."
     },
     "7cb06388b79db8ea751f85427e7473e8": {
       "license": "OFL-1.1",
@@ -1084,6 +1087,13 @@
         "a3b04accb337a95ab2237daeabe5b2c9"
       ],
       "why": "Google Fonts has it under Apache, as one of its two styles says. Either allows shipping it."
+    },
+    "font-xkcd": {
+      "read": "2026-12-27",
+      "says": [
+        "dc5da9578ada7c55a8e6d33422daadc6"
+      ],
+      "why": "Not for commercial use, which the build adds to its description. xkcd.otf names the OFL instead, while xkcd Script names this license."
     }
   }
 }

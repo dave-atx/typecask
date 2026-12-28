@@ -258,9 +258,7 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
   and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, and Awesome
   Terminal Fonts with the MIT license of its patching scripts, for a font that's under the OFL.
-  `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
-  conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
-  redistributed.
+  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed.
 - **Powerline versions.** `POWERLINE` keeps out every cask with the Powerline symbols patched in, Microsoft's
   Cascadia Code PL and Cascadia Mono PL among them: Nerd Fonts took over that patching, so each original's
   Nerd Font, or Cascadia's NF, has the same symbols and more.
@@ -296,8 +294,19 @@ scripts/license_policy.py allow font-name --name OFL-1.1 --why "The MIT license 
 scripts/license_policy.py deny font-name --name GPL-2.0-only --why "The App Store's terms conflict with the GPL."
 ```
 
-An allowed cask ships from the next build. `scripts/license_policy.py unread` lists the uncommon licenses that
-were allowed when the policy came in, because their fonts already shipped, and still want a person's reading.
+An allowed cask ships from the next build. `scripts/license_policy.py unread` lists allowed licenses that still
+want reading.
+
+Some licenses ask for something more, which `build` does from the license's name in `reviewed.json`:
+
+- **Creative Commons** licenses ban technical restrictions that keep people from what the license allows. They
+  ship: Install on Mac hands anyone a font's files, so nothing keeps them from it. Dave decided this in December
+  2026 for 437 Plus, BigBlue Terminal, Luciole, and OpenDyslexic's Nerd Font. The GPL is different, since the App
+  Store's terms themselves are the conflict.
+- **Noncommercial** ones (`-NC-` in the name) ship labeled. `label_noncommercial()` starts the font's description
+  with "For personal use only", which the app and the site both show. xkcd and xkcd Script are the two.
+- **IPA's and OFL 1.0** keep the font's name off a changed copy, in its file name too. `preview_name()` names those
+  previews by a hash of the cask, and `web-fonts.py` publishes those fonts as they came rather than as WOFF2.
 
 ### Asset packs
 
@@ -367,14 +376,19 @@ don't match the ones `Catalog.json` says are installable. Without a pin it build
 
 Once it publishes a release, the Fonts workflow starts **Web Fonts** (`.github/workflows/web-fonts.yml`),
 which runs `scripts/web-fonts.py` on the release's archive: each face as WOFF2, named by a hash of its
-bytes, and a manifest of each cask's faces, axes and Try It Out text, put in the `typecask-fonts` R2
+bytes, and a manifest of each cask's faces, axes, named styles and Try It Out text, put in the `typecask-fonts` R2
 bucket that fonts.typecask.app serves. The site's Try It Out reads them.
+
+A web font is the font packed smaller and nothing else, since the OFL lets a pure conversion keep the font's name
+where a changed copy can't. The script unpacks each one and compares it with the original, every table's bytes and
+every glyph, and fails it on a difference. A font whose license keeps its name off any other version, like IPA's,
+goes up as the TrueType file it came as.
 
 Each cask goes up to R2 as soon as it's converted, filed (`cache/`) under a hash of its files, so a run
 that fails or times out keeps its work: run it again and it picks up where it stopped, and any later
 release converts only the casks whose files changed. The first run over every cask takes an hour or two.
 Runs go one at a time, and each cask prints a line as it finishes, with a count and about how long the
-rest will take. A font that can't be converted is a warning and goes without Try It Out; more than 25
+rest will take. A font that can't be converted, or changes when it is, is a warning and goes without Try It Out; more than 25
 and the run fails without publishing the manifest. Run it by hand for an older release:
 
 ```sh

@@ -91,6 +91,11 @@ FAMILIES = {
     "BSD": r"redistribution and use in source and binary forms",
     "GPL": r"general public licen[sc]e|\bgpl|gnu\.org/",
 }
+# Licenses that keep a font's name, or any part of it, off a changed copy, its file name included. OFL 1.1 asks
+# that only of the name people see, which no preview shows.
+NAME_BARRED = {"IPA", "OFL-1.0"}
+# One that isn't for commercial use says so in its name, as SPDX and Creative Commons write it.
+NONCOMMERCIAL = re.compile(r"-NC-")
 # OS/2 fsType's low bits say how a font may be embedded, and the least restrictive one set wins: this one
 # alone means not at all.
 EMBEDDING, RESTRICTED = 0x000F, 0x0002
@@ -137,6 +142,24 @@ def ofl_body():
 @functools.cache
 def reviewed():
     return json.loads(REVIEWED.read_text())
+
+
+def licenses_of(token):
+    """The names of the licenses the cask is allowed under in REVIEWED. A plain OFL file has no entry there."""
+    entries = reviewed()["texts"].values()
+    return {entry["license"] for entry in entries if entry["decision"] == "allow" and token in entry["casks"]}
+
+
+def bars_name(token):
+    """Whether the cask's license keeps its font's name off a changed copy, which a preview is and a web font
+    could be."""
+    return bool(licenses_of(token) & NAME_BARRED)
+
+
+def noncommercial(token):
+    """The cask's license, as people write it, if it isn't for commercial use, else None."""
+    barred = next((name for name in sorted(licenses_of(token)) if NONCOMMERCIAL.search(name)), None)
+    return barred and re.sub(r"^CC-([A-Z-]+)-(\d)", r"CC \1 \2", barred)
 
 
 def is_plain_ofl(text):
