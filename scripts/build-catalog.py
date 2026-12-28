@@ -1269,6 +1269,19 @@ def mirrored_hashes():
     return names
 
 
+def still_mirrored(planned, previous, matches):
+    """The hashes of downloads that failed their check but that the last lock used and the mirror still has. A host
+    down for a minute would otherwise swap in Google's copy, whose fonts can have other PostScript names: Cardo's
+    do, and the app would no longer know the installed ones."""
+    locked = {
+        source["sha256"]
+        for token, *_, source in planned
+        if source and "url" in source and source == (previous.get(token) or {}).get("source")
+    }
+    failed = {sha256 for sha256, matched in matches.items() if not matched} & locked
+    return failed & mirrored_hashes() if failed else set()
+
+
 def upstream_matches(source):
     """Whether `source`'s URL serves the file its hash pins, downloaded fresh, as CI would: Homebrew's
     cache can hold a copy from before the host changed it. A match is kept for the build to use."""
@@ -1476,6 +1489,7 @@ def lock(count, google_top):
     checked = list({source["sha256"]: source for source in checked + changed}.values())
     with ThreadPoolExecutor(8) as pool:
         matches = dict(zip((source["sha256"] for source in checked), pool.map(upstream_matches, checked)))
+    matches |= dict.fromkeys(still_mirrored(planned, previous, matches), True)
 
     entries, unpinned, held = [], [], []
     for token, cask, family, directory, source in planned:
