@@ -362,6 +362,9 @@ fonts never are. After `build`, `scripts/build-catalog.py mirror` gathers what t
 `.cache/mirror/`, and `publish-fonts.sh upload` attaches it. Never delete the mirror's assets: an old
 lock builds from them.
 
+`lock` looks there too. When a host doesn't answer, a family Google also has would switch to Google's copy,
+whose fonts can have other names, so a download the last lock used stays if the mirror has it.
+
 ## Apple's fonts
 
 `Typecask/AppleFonts.json` and `Typecask/ApplePreviews/` list Apple's fonts and hold previews of the
