@@ -1293,5 +1293,573 @@
       ],
       "why": "Not for commercial use, which the build adds to its description. xkcd.otf names the OFL instead, while xkcd Script names this license."
     }
-  }
+  },
+  "names": [
+    {
+      "casks": [
+        "font-akatab",
+        "font-andika",
+        "font-annapurna-sil",
+        "font-charis",
+        "font-gentium",
+        "font-gentium-book",
+        "font-idiqlat"
+      ],
+      "names": [
+        "Akatab",
+        "Andika",
+        "Annapurna",
+        "Charis",
+        "Gentium",
+        "Idiqlat",
+        "SIL"
+      ],
+      "read": "2026-12-28",
+      "why": "SIL's own fonts."
+    },
+    {
+      "casks": [
+        "font-alegreya",
+        "font-alegreya-sans"
+      ],
+      "names": [
+        "Alegreya",
+        "Alegreya Sans"
+      ],
+      "read": "2026-12-28",
+      "why": "Huerta Tipográfica's own fonts."
+    },
+    {
+      "casks": [
+        "font-anka-coder"
+      ],
+      "names": [
+        "Anka",
+        "Coder"
+      ],
+      "read": "2026-12-28",
+      "why": "Andrey Makarov's own font."
+    },
+    {
+      "casks": [
+        "font-anonymous-pro"
+      ],
+      "names": [
+        "Anonymous Pro"
+      ],
+      "read": "2026-12-28",
+      "why": "Mark Simonson's own font."
+    },
+    {
+      "casks": [
+        "font-atkinson-hyperlegible"
+      ],
+      "names": [
+        "ATKINSON",
+        "HYPERLEGIBLE"
+      ],
+      "read": "2026-12-28",
+      "why": "The Braille Institute's own font."
+    },
+    {
+      "casks": [
+        "font-aurulent-sans-mono"
+      ],
+      "names": [
+        "Aurulent"
+      ],
+      "read": "2026-12-28",
+      "why": "Stephen G. Hartke's own font, from the unpatched copy Nerd Fonts keeps."
+    },
+    {
+      "casks": [
+        "font-bitstream-vera",
+        "font-bitstream-vera-sans-mono"
+      ],
+      "names": [
+        "Bitstream",
+        "Vera"
+      ],
+      "read": "2026-12-28",
+      "why": "Bitstream's own fonts, which it released through GNOME."
+    },
+    {
+      "casks": [
+        "font-blackout",
+        "font-chunk",
+        "font-junction",
+        "font-league-gothic",
+        "font-league-spartan",
+        "font-ostrich-sans",
+        "font-raleway"
+      ],
+      "names": [
+        "Blackout",
+        "Chunk",
+        "Junction",
+        "League Gothic",
+        "League Spartan",
+        "Ostrich Sans",
+        "Raleway"
+      ],
+      "read": "2026-12-28",
+      "why": "The League of Moveable Type's own releases, with their designers."
+    },
+    {
+      "casks": [
+        "font-cardo"
+      ],
+      "names": [
+        "Cardo"
+      ],
+      "read": "2026-12-28",
+      "why": "David J. Perry's own font."
+    },
+    {
+      "casks": [
+        "font-cascadia-code",
+        "font-cascadia-code-nf"
+      ],
+      "names": [
+        "Cascadia Code"
+      ],
+      "read": "2026-12-28",
+      "why": "Microsoft's own fonts. It makes the NF version itself."
+    },
+    {
+      "casks": [
+        "font-cica"
+      ],
+      "names": [
+        "Cica"
+      ],
+      "read": "2026-12-28",
+      "why": "Miiton's own font."
+    },
+    {
+      "casks": [
+        "font-cooper-hewitt"
+      ],
+      "names": [
+        "Cooper Hewitt"
+      ],
+      "read": "2026-12-28",
+      "why": "The Cooper Hewitt museum's own font."
+    },
+    {
+      "casks": [
+        "font-courier-prime",
+        "font-courier-prime-sans"
+      ],
+      "names": [
+        "Courier Prime",
+        "Courier Prime Sans"
+      ],
+      "read": "2026-12-28",
+      "why": "Quote-Unquote Apps' own fonts."
+    },
+    {
+      "casks": [
+        "font-d2coding"
+      ],
+      "names": [
+        "D2Coding"
+      ],
+      "read": "2026-12-28",
+      "why": "Naver's own font."
+    },
+    {
+      "casks": [
+        "font-envy-code-r"
+      ],
+      "names": [
+        "Envy Code R"
+      ],
+      "read": "2026-12-28",
+      "why": "Damien Guard's own font."
+    },
+    {
+      "casks": [
+        "font-envy-code-r-nerd-font"
+      ],
+      "names": [
+        "Envy Code R"
+      ],
+      "read": "2026-12-28",
+      "why": "Damien Guard gave Nerd Fonts permission for the name on July 15, 2023: https://github.com/ryanoasis/nerd-fonts/pull/1318"
+    },
+    {
+      "casks": [
+        "font-firge",
+        "font-hackgen",
+        "font-hackgen-nerd",
+        "font-plemol-jp",
+        "font-plemol-jp-hs",
+        "font-plemol-jp-nf",
+        "font-udev-gothic",
+        "font-udev-gothic-nf"
+      ],
+      "names": [
+        "Firge",
+        "HackGen",
+        "PlemolJP",
+        "UDEV Gothic"
+      ],
+      "read": "2026-12-28",
+      "why": "Yuko Otawara's own fonts, the versions with Nerd Fonts' icons included."
+    },
+    {
+      "casks": [
+        "font-hermit"
+      ],
+      "names": [
+        "Hermit"
+      ],
+      "read": "2026-12-28",
+      "why": "Pablo Caro's own font."
+    },
+    {
+      "casks": [
+        "font-hubot-sans",
+        "font-mona-sans"
+      ],
+      "names": [
+        "Hubot",
+        "Hubot Sans",
+        "Mona",
+        "Mona Sans"
+      ],
+      "read": "2026-12-28",
+      "why": "GitHub's own fonts."
+    },
+    {
+      "casks": [
+        "font-ia-writer-duo",
+        "font-ia-writer-mono",
+        "font-ia-writer-quattro"
+      ],
+      "names": [
+        "iA Writer"
+      ],
+      "read": "2026-12-28",
+      "why": "iA's own fonts, made from IBM Plex, whose reserved name they don't have."
+    },
+    {
+      "casks": [
+        "font-ibm-plex-math",
+        "font-ibm-plex-mono",
+        "font-ibm-plex-sans",
+        "font-ibm-plex-sans-arabic",
+        "font-ibm-plex-sans-condensed",
+        "font-ibm-plex-sans-devanagari",
+        "font-ibm-plex-sans-hebrew",
+        "font-ibm-plex-sans-jp",
+        "font-ibm-plex-sans-kr",
+        "font-ibm-plex-sans-sc",
+        "font-ibm-plex-sans-tc",
+        "font-ibm-plex-sans-thai",
+        "font-ibm-plex-sans-thai-looped",
+        "font-ibm-plex-serif"
+      ],
+      "names": [
+        "Plex"
+      ],
+      "read": "2026-12-28",
+      "why": "IBM's own fonts."
+    },
+    {
+      "casks": [
+        "font-intel-one-mono"
+      ],
+      "names": [
+        "Intel",
+        "Intel One Mono"
+      ],
+      "read": "2026-12-28",
+      "why": "Intel's own font."
+    },
+    {
+      "casks": [
+        "font-ipafont"
+      ],
+      "names": [
+        "IPA"
+      ],
+      "read": "2026-12-28",
+      "why": "IPA's own fonts."
+    },
+    {
+      "casks": [
+        "font-jacques-francois",
+        "font-lora",
+        "font-prata"
+      ],
+      "names": [
+        "Jacques Francois",
+        "Lora",
+        "Prata"
+      ],
+      "read": "2026-12-28",
+      "why": "Cyreal's own fonts."
+    },
+    {
+      "casks": [
+        "font-juliamono"
+      ],
+      "names": [
+        "JuliaMono"
+      ],
+      "read": "2026-12-28",
+      "why": "Cormullion's own font."
+    },
+    {
+      "casks": [
+        "font-liberation"
+      ],
+      "names": [
+        "Liberation"
+      ],
+      "read": "2026-12-28",
+      "why": "Red Hat's own fonts."
+    },
+    {
+      "casks": [
+        "font-libron"
+      ],
+      "names": [
+        "Libron"
+      ],
+      "read": "2026-12-28",
+      "why": "Nico Verbruggen's own font."
+    },
+    {
+      "casks": [
+        "font-linux-biolinum",
+        "font-linux-libertine"
+      ],
+      "names": [
+        "Biolinum",
+        "Linux Libertine"
+      ],
+      "read": "2026-12-28",
+      "why": "The Libertine project's own fonts."
+    },
+    {
+      "casks": [
+        "font-lxgw-marker-gothic",
+        "font-lxgw-neoxihei",
+        "font-lxgw-neozhisong",
+        "font-lxgw-wenkai",
+        "font-lxgw-wenkai-gb",
+        "font-lxgw-wenkai-tc"
+      ],
+      "names": [
+        "LXGW",
+        "落霞孤鶩",
+        "落霞孤鹜"
+      ],
+      "read": "2026-12-28",
+      "why": "LXGW's own fonts."
+    },
+    {
+      "casks": [
+        "font-metropolis"
+      ],
+      "names": [
+        "Metropolis"
+      ],
+      "read": "2026-12-28",
+      "why": "Chris Simpson's own font. The files on 1001 Fonts are the same, byte for byte, as in the project's history."
+    },
+    {
+      "casks": [
+        "font-monaspace",
+        "font-monaspace-argon",
+        "font-monaspace-frozen",
+        "font-monaspace-krypton",
+        "font-monaspace-krypton-nf",
+        "font-monaspace-nf",
+        "font-monaspace-radon",
+        "font-monaspace-radon-nf",
+        "font-monaspace-var",
+        "font-monaspace-xenon",
+        "font-monaspace-xenon-nf"
+      ],
+      "names": [
+        "Argon",
+        "Krypton",
+        "Monaspace",
+        "Monaspace Argon",
+        "Monaspace Krypton",
+        "Monaspace Neon",
+        "Monaspace Radon",
+        "Monaspace Xenon",
+        "Neon",
+        "Radon",
+        "Xenon"
+      ],
+      "read": "2026-12-28",
+      "why": "GitHub's own fonts. It makes the NF versions itself."
+    },
+    {
+      "casks": [
+        "font-mononoki"
+      ],
+      "names": [
+        "mononoki"
+      ],
+      "read": "2026-12-28",
+      "why": "Matthias Tellen's own font."
+    },
+    {
+      "casks": [
+        "font-mononoki-nerd-font"
+      ],
+      "names": [
+        "mononoki"
+      ],
+      "read": "2026-12-28",
+      "why": "Nerd Fonts says it has an exception (https://github.com/ryanoasis/nerd-fonts/pull/1318), and Matthias Tellen doesn't mind the name being part of a changed font's (https://github.com/madmalik/mononoki/issues/120)."
+    },
+    {
+      "casks": [
+        "font-opendyslexic"
+      ],
+      "names": [
+        "OpenDyslexic"
+      ],
+      "read": "2026-12-28",
+      "why": "Abbie Gonzalez's own font."
+    },
+    {
+      "casks": [
+        "font-opendyslexic-nerd-font"
+      ],
+      "names": [
+        "OpenDyslexic"
+      ],
+      "read": "2026-12-28",
+      "why": "Made from a version before the name was reserved. Its license reserves only Bitstream and Vera."
+    },
+    {
+      "casks": [
+        "font-overused-grotesk"
+      ],
+      "names": [
+        "Overused Grotesk"
+      ],
+      "read": "2026-12-28",
+      "why": "RandomMaerks's own font."
+    },
+    {
+      "casks": [
+        "font-pretendard",
+        "font-pretendard-gov",
+        "font-pretendard-jp",
+        "font-pretendard-std"
+      ],
+      "names": [
+        "Pretendard",
+        "Pretendard JP",
+        "Pretendard Std"
+      ],
+      "read": "2026-12-28",
+      "why": "Kil Hyung-jin's own fonts."
+    },
+    {
+      "casks": [
+        "font-selawik"
+      ],
+      "names": [
+        "Selawik"
+      ],
+      "read": "2026-12-28",
+      "why": "Microsoft's own font."
+    },
+    {
+      "casks": [
+        "font-sixtyfour-convergence"
+      ],
+      "names": [
+        "Convergence"
+      ],
+      "read": "2026-12-28",
+      "why": "Jens Kutilek's own font, which has nothing of Convergence, the font whose license reserves the word."
+    },
+    {
+      "casks": [
+        "font-smiley-sans"
+      ],
+      "names": [
+        "Smiley",
+        "得意黑"
+      ],
+      "read": "2026-12-28",
+      "why": "atelierAnchor's own font."
+    },
+    {
+      "casks": [
+        "font-sn-pro"
+      ],
+      "names": [
+        "SN Pro"
+      ],
+      "read": "2026-12-28",
+      "why": "Supernotes' own font."
+    },
+    {
+      "casks": [
+        "font-source-han-code-jp",
+        "font-source-han-sans-vf",
+        "font-source-han-serif-vf"
+      ],
+      "names": [
+        "Source"
+      ],
+      "read": "2026-12-28",
+      "why": "Adobe's own fonts."
+    },
+    {
+      "casks": [
+        "font-suit"
+      ],
+      "names": [
+        "SUIT"
+      ],
+      "read": "2026-12-28",
+      "why": "Sunn's own font."
+    },
+    {
+      "casks": [
+        "font-twilio-sans-mono"
+      ],
+      "names": [
+        "Twilio Sans Mono"
+      ],
+      "read": "2026-12-28",
+      "why": "Twilio's own font."
+    },
+    {
+      "casks": [
+        "font-ubuntu-mono-nerd-font",
+        "font-ubuntu-nerd-font",
+        "font-ubuntu-sans-nerd-font"
+      ],
+      "names": [
+        "Ubuntu"
+      ],
+      "read": "2026-12-28",
+      "why": "Dave's decision. Ubuntu's license keeps its name on a lightly changed copy but wants \"derivative\" after it, which Nerd Fonts leaves out."
+    },
+    {
+      "casks": [
+        "font-ubuntu-sans-mono"
+      ],
+      "names": [
+        "Ubuntu"
+      ],
+      "read": "2026-12-28",
+      "why": "Canonical's own font."
+    }
+  ]
 }

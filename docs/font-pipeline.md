@@ -19,7 +19,7 @@ same OFL, took 20 MB on a device, where the one file takes 0.5 MB.
 
 These are generated, so don't edit them by hand: change the script and rebuild. Both copies of the
 licenses are committed, so CI runs `scripts/build-catalog.py check-licenses`, which fails if
-`Licenses.deflate` isn't what `Licenses/` deflates to, or if any cask's license isn't
+`Licenses.deflate` isn't what `Licenses/` deflates to, or if any cask's license or name isn't
 [one that's allowed](#which-licenses-ship).
 
 ## Lock
@@ -259,8 +259,9 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
   and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, Nordwand Mono and
   Plangothic with the MIT license of their code, for fonts under the OFL, and I.Ming with its license eleven times.
-  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed, and Awesome
-  Terminal Fonts, a changed Source Code Pro that kept the name Adobe reserves.
+  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed, and three changed
+  copies that kept [a name their originals' licenses reserve](#which-licenses-ship): Awesome Terminal Fonts,
+  AurulentSansM Nerd Font, and Moralerspace.
 - **Duplicates.** `EXCLUDED` also has the casks whose fonts another cask already ships: DejaVu Sans, Red Hat, and
   Monocraft's Nerd Font, which has plain Monocraft's PostScript names.
 - **Powerline versions.** `POWERLINE` keeps out every cask with the Powerline symbols patched in, Microsoft's
@@ -292,13 +293,27 @@ goes in `scripts/licenses/casks/`.
 that names a different license, or forbids embedding in its OS/2 `fsType`, is held too. `statements` in
 `reviewed.json` lists the ones that are known and fine, such as Cardo, whose one style still has its old terms.
 
-A cask that's held goes under **Licenses to review** in the fonts pull request, with its license and what its
-fonts say in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft. Read the text, then:
+A license can also reserve a font's name, which a changed copy can't keep without its maker's permission. Awesome
+Terminal Fonts, AurulentSansM Nerd Font and Moralerspace shipped that way until December 2026. Nothing in a font says
+whether it's a changed copy, so a cask with a reserved word in its name is held until `names` in `reviewed.json` says
+why it may have it: it's the maker's own font, or has the maker's permission, with a link to it. `build` compares
+every name in the fonts with every name that any cask's license or fonts reserve, since a changed copy can leave the
+original's out of its own license. `check-licenses` does the same from the catalog's PostScript names and `Licenses/`.
+Google's fonts are left out of this, since Google arranges names with their makers. A name declared in no license or
+font here can't be caught. The Nerd Fonts of Ubuntu's fonts stay by Dave's decision: Ubuntu's license wants
+"derivative" in a changed copy's name, which Nerd Fonts leaves out.
+
+A cask that's held goes under **Licenses to review** in the fonts pull request, with its license, what its fonts say
+and the reserved names it has in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft.
+Read the text, then:
 
 ```sh
 scripts/license_policy.py allow font-name --name OFL-1.1 --why "The MIT license after it covers its scripts."
 scripts/license_policy.py deny font-name --name GPL-2.0-only --why "The App Store's terms conflict with the GPL."
 ```
+
+`allow` covers the reserved names too, and then needs a `--why`. A cask that can't have its name goes in `EXCLUDED`,
+since `deny` is for a license's text, which other casks can share.
 
 An allowed cask ships from the next build. `scripts/license_policy.py unread` lists allowed licenses that still
 want reading.

@@ -23,8 +23,14 @@ isn't a change.
 The build has the fonts too, and asks what each says of its own license in its name table: it has to name the
 license it ships with, and can't forbid embedding. `statements` in reviewed.json holds the exceptions.
 
+A license can also reserve a font's name, which no changed copy may keep without permission. Nothing in a font says
+whether it's a changed copy, so every cask whose name has a word that any license here reserves needs an entry
+under `names` in reviewed.json, saying why it may: it's the maker's own, or has the maker's permission. Google's
+fonts don't, since Google arranges that with their makers.
+
 A cask with no decision is left out of the build, and what there is to read goes into
-scripts/licenses/undecided/ for the fonts pull request: its license, and what its fonts say where that differs.
+scripts/licenses/undecided/ for the fonts pull request: its license, what its fonts say where that differs, and any
+reserved names it has.
 Allowing it takes effect at the next build.
 """
 
@@ -41,10 +47,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "Typecask" / "Catalog.json"
 LICENSES = ROOT / "Licenses"
+LOCK = ROOT / "fonts.lock.json"
 OFL_TEXT = ROOT / "scripts" / "licenses" / "OFL.txt"
 REVIEWED = ROOT / "scripts" / "licenses" / "reviewed.json"
-# TOKEN.txt, a license no one has decided on, and TOKEN.fonts.json, what the cask's fonts say when they name
-# another license. build writes both afresh each time.
+# TOKEN.txt, a license no one has decided on, TOKEN.fonts.json, what the cask's fonts say when they name another
+# license, and TOKEN.names.json, the reserved names it has. build writes them afresh each time.
 UNDECIDED = ROOT / "scripts" / "licenses" / "undecided"
 # TOKEN.txt, a license kept by hand, which the next build takes ahead of any the cask comes with.
 KEPT = ROOT / "scripts" / "licenses" / "casks"
@@ -96,6 +103,27 @@ FAMILIES = {
 # Licenses that keep a font's name, or any part of it, off a changed copy, its file name included. OFL 1.1 asks
 # that only of the name people see, which no preview shows.
 NAME_BARRED = {"IPA", "OFL-1.0"}
+# Where a license names what it reserves: after the words, as nearly all do, or before them.
+RESERVES = re.compile(
+    r"reserved\s+(?:font\s+)?names?(?:\s*\(s\))?\s*(?:is|are)?[\s:,]*(.{0,400})", re.IGNORECASE | re.DOTALL
+)
+RESERVED_BEFORE = re.compile(r"[\"“]([^\"“”\n]{2,50})[\"”]\s+is\s+an?\s+reserved\s+font\s+name", re.IGNORECASE)
+RESERVES_NONE = re.compile(r"\b(?:no|without)\s+(?:any\s+|the\s+)?reserved\s+font\s+names?", re.IGNORECASE)
+QUOTED = re.compile(r"[\"“”„'‘’<«]+\s*([^\"“”„'‘’<>«»]{2,50}?)\s*[\"“”'‘’>»]+")
+# Where a list of names without quotes ends.
+NAMES_END = re.compile(
+    r"\.\s|\.$|\n\s*\n|;|\[|©|\(c\)|https?:|\b(?:(?:for )?this (?:font|licen)|as applicable|copyright|all rights|licensed|is a trademark"
+    r"|portions|digitized|refers)\b",
+    re.IGNORECASE,
+)
+# Licenses that reserve names in words of their own, or whose makers' names they do.
+NAMES_KEPT = {
+    r"ubuntu font licen[sc]e": {"Ubuntu"},
+    r"ipa font licen[sc]e": {"IPA"},
+    r"names not containing either the words? .?bitstream": {"Bitstream", "Vera"},
+}
+# Where a PostScript name's words part: MoralerspaceNeon, IPAGothic.
+CAPITALS = re.compile(r"(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 # One that isn't for commercial use says so in its name, as SPDX and Creative Commons write it.
 NONCOMMERCIAL = re.compile(r"-NC-")
 # OS/2 fsType's low bits say how a font may be embedded, and the least restrictive one set wins: this one
@@ -212,6 +240,79 @@ def statement_problem(token, text, statement, decisions=None):
     return f"a font names {names} rather than the license it ships with"
 
 
+def reserved_names(text):
+    """The names a license, or a font's own word on it, reserves."""
+    text = RESERVES_NONE.sub(" ", OFL_BODY.sub("\n\n", text))
+    found = set(RESERVED_BEFORE.findall(text))
+    for tail in RESERVES.findall(text):
+        listed = NAMES_END.split(tail)[0]
+        if quoted := QUOTED.findall(f"{listed} "):
+            found.update(quoted)
+        elif re.match(r"\s*[\"“”„'‘’<«]", tail) and (quoted := QUOTED.findall(tail)):
+            # One with a full stop inside its quotes.
+            found.add(quoted[0])
+        else:
+            found.update(re.split(r"[,/&<>\n]|\b(?:and|or)\b", listed))
+    for pattern, names in NAMES_KEPT.items():
+        if re.search(pattern, " ".join(text.split()), re.IGNORECASE):
+            found |= names
+    found = {" ".join(name.split()).strip(" .,:\"'“”‘’()<>*■•") for name in found}
+    return frozenset(name for name in found if 2 <= len(name) <= 50 and name.isprintable() and "\ufffd" not in name)
+
+
+@functools.cache
+def spelled(name):
+    """The name's words, however it writes them: Anonymous Pro and AnonymousPro-Bold both have "anonymous pro"."""
+    return " ".join(re.sub(r"[\W_]+", " ", CAPITALS.sub(" ", name)).casefold().split())
+
+
+def has_name(shown, name):
+    """Whether one of a font's names has the reserved one: as whole words, or run into others where it's long enough
+    not to turn up by chance."""
+    name = spelled(name)
+    run = name.replace(" ", "")
+    return bool(name) and any(
+        f" {name} " in f" {spelled(one)} " or (len(run) >= 6 and run in spelled(one).replace(" ", "")) for one in shown
+    )
+
+
+def names_allowed(token, decisions=None):
+    """The reserved names the cask may have, spelled as spelled() does."""
+    groups = (decisions or reviewed())["names"]
+    return {spelled(name) for group in groups if token in group["casks"] for name in group["names"]}
+
+
+def names_held(token, shown, reserved, decisions=None):
+    """The reserved names among a cask's own that nobody has allowed it."""
+    allowed = names_allowed(token, decisions)
+    return sorted(name for name in reserved if spelled(name) not in allowed and has_name(shown, name))
+
+
+def names_recorded():
+    """Every reserved name in REVIEWED. Some are declared only in a font, so no license in LICENSES has them."""
+    return {name for group in reviewed()["names"] for name in group["names"]}
+
+
+def names_problem(names):
+    listed = " and ".join(f'"{name}"' for name in names)
+    return f"its name has {listed}, which a license reserves: allow it if it's the maker's own or has permission"
+
+
+def names_reserved_in_catalog():
+    """Every name that a license in LICENSES reserves, and those in REVIEWED."""
+    return names_recorded().union(*(reserved_names(path.read_text()) for path in LICENSES.glob("*.txt")))
+
+
+def names_held_in_catalog():
+    """The reserved names that each cask in the catalog has and nobody has allowed, going by the licenses in LICENSES
+    and the fonts' PostScript names. build reads every name in the fonts themselves."""
+    reserved = names_reserved_in_catalog()
+    google = {entry["token"] for entry in json.loads(LOCK.read_text())["casks"] if "google" in entry["source"]}
+    casks = [cask for cask in json.loads(CATALOG.read_text())["casks"] if cask["token"] not in google]
+    held = {cask["token"]: names_held(cask["token"], cask["assets"], reserved) for cask in casks}
+    return {token: names for token, names in sorted(held.items()) if names}
+
+
 def problem(token, text, statements=(), decisions=None):
     """Why the cask can't ship, as a Verdict that isn't allowed, or None when it can. `statements` are its fonts'."""
     if not (verdict := judge(token, text, decisions)).allowed:
@@ -222,13 +323,22 @@ def problem(token, text, statements=(), decisions=None):
     return None
 
 
-def keep_for_review(token, text, statements=()):
+def keep_for_review(token, text, statements=(), names=()):
     """Puts what there is to read about an undecided cask into UNDECIDED."""
     UNDECIDED.mkdir(parents=True, exist_ok=True)
     (UNDECIDED / f"{token}.txt").write_text(text)
     if doubtful := [asdict(statement) for statement in statements if statement_problem(token, text, statement)]:
         path = UNDECIDED / f"{token}.fonts.json"
         path.write_text(json.dumps(doubtful, ensure_ascii=False, indent=2) + "\n")
+    if names:
+        (UNDECIDED / f"{token}.names.json").write_text(json.dumps(names, ensure_ascii=False, indent=2) + "\n")
+
+
+def undecided_names(token):
+    """The reserved names the last build held the cask for, less any allowed since."""
+    path = UNDECIDED / f"{token}.names.json"
+    allowed = names_allowed(token)
+    return [name for name in json.loads(path.read_text()) if spelled(name) not in allowed] if path.is_file() else []
 
 
 def undecided_statements(token):
@@ -265,11 +375,16 @@ def waiting():
         path.stem: problem(path.stem, path.read_text(), undecided_statements(path.stem))
         for path in sorted(UNDECIDED.glob("*.txt"))
     }
-    return {token: verdict.reason for token, verdict in found.items() if verdict and not verdict.denied}
+    reasons = {token: verdict.reason for token, verdict in found.items() if verdict and not verdict.denied}
+    for token, verdict in found.items():
+        if not verdict and (names := undecided_names(token)):
+            reasons[token] = names_problem(names)
+    return dict(sorted(reasons.items()))
 
 
 def record(token, decision, name, why):
-    """Puts a decision about the cask's license, and about what its fonts say where that differs, in REVIEWED."""
+    """Puts a decision about the cask's license in REVIEWED, and about what its fonts say where that differs and the
+    reserved names it has."""
     paths = [directory / f"{token}.txt" for directory in (KEPT, UNDECIDED, LICENSES)]
     if not (path := next((path for path in paths if path.is_file()), None)):
         sys.exit(f"{token} has no license in {LICENSES.name}/ or {UNDECIDED.relative_to(ROOT)}/")
@@ -280,8 +395,13 @@ def record(token, decision, name, why):
         sys.exit("Give the license's name with --name")
     if decision == "deny" and not (why := why or known.get("why")):
         sys.exit("Say why with --why")
-    # A plain OFL file needs no entry to be allowed; only what the fonts say does.
-    if decision == "deny" or not plain:
+    names = undecided_names(token) or names_held_in_catalog().get(token) if decision == "allow" else None
+    if names and not why:
+        sys.exit(f"{names_problem(names)}. Say which with --why")
+    # A plain OFL file needs no entry to be allowed; only what the fonts say, and the names they have, do.
+    # Nor does a text that's already allowed for the cask, when it's held for its name alone.
+    settled = bool(names) and judge(token, text, decisions).allowed
+    if decision == "deny" or not (plain or settled):
         # Casks sharing the text stay on its entry only while the decision is the same one.
         casks = known["casks"] if known.get("decision") == decision else []
         entry = {"license": name, "decision": decision, "read": today, "casks": sorted({*casks, token})}
@@ -291,6 +411,8 @@ def record(token, decision, name, why):
     if decision == "allow" and (said := undecided_statements(token)):
         entry = {"read": today, "says": sorted({fingerprint(statement.says) for statement in said})}
         decisions["statements"][token] = entry | ({"why": why} if why else {})
+    if names:
+        decisions["names"].append({"casks": [token], "names": names, "read": today, "why": why})
     save(decisions)
     print(f"{token}: {decision} {name}")
 
@@ -298,7 +420,9 @@ def record(token, decision, name, why):
 def save(decisions):
     texts = dict(sorted(decisions["texts"].items(), key=lambda item: (item[1]["casks"], item[0])))
     statements = dict(sorted(decisions["statements"].items()))
-    REVIEWED.write_text(json.dumps({"texts": texts, "statements": statements}, ensure_ascii=False, indent=2) + "\n")
+    names = sorted(decisions["names"], key=lambda group: (group["casks"], group["names"]))
+    decisions = {"texts": texts, "statements": statements, "names": names}
+    REVIEWED.write_text(json.dumps(decisions, ensure_ascii=False, indent=2) + "\n")
 
 
 def main():
