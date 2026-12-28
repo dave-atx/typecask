@@ -50,6 +50,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_compl
 from pathlib import Path
 
 import license_policy
+import r2
 import uharfbuzz
 from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
@@ -333,8 +334,9 @@ class Store:
     only once its faces are there, those another cask's upload is still sending included."""
 
     def __init__(self):
-        self.client, self.bucket = r2()
-        stored = sizes(self.client, self.bucket) if self.client else {}
+        self.bucket = os.environ.get("R2_BUCKET", "typecask-fonts")
+        self.client = r2.connect(self.bucket)
+        stored = r2.sizes(self.client, self.bucket) if self.client else {}
         self.keys = set(stored)
         self.total = sum(stored.values())
         # R2 has no quota of its own, and nothing here deletes old releases' faces, so the bucket only grows.
@@ -385,10 +387,7 @@ class Store:
             str(path),
             self.bucket,
             name,
-            ExtraArgs={
-                "ContentType": CONTENT_TYPES[path.suffix],
-                "CacheControl": "public, max-age=31536000, immutable",
-            },
+            ExtraArgs={"ContentType": CONTENT_TYPES[path.suffix], "CacheControl": r2.FOREVER},
         )
 
     def send_entry(self, key, entry, faces):
@@ -469,32 +468,6 @@ def build(xcassets, out, jobs, tag=None):
 
 def say(line):
     print(line, flush=True)
-
-
-def r2():
-    """An S3 client for R2, and the bucket, or (None, None) without credentials."""
-    if not os.environ.get("R2_ACCESS_KEY_ID"):
-        return None, None
-    import boto3  # Only R2 needs it.
-
-    client = boto3.client(
-        "s3",
-        # R2_ENDPOINT points it at a stand-in, for a test against a local S3 server.
-        endpoint_url=os.environ.get("R2_ENDPOINT")
-        or f"https://{os.environ['CLOUDFLARE_ACCOUNT_ID']}.r2.cloudflarestorage.com",
-        aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
-        aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
-        region_name="auto",
-    )
-    return client, os.environ.get("R2_BUCKET", "typecask-fonts")
-
-
-def sizes(client, bucket, prefix=""):
-    """Every object under prefix, with its size in bytes."""
-    found = {}
-    for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
-        found.update((item["Key"], item["Size"]) for item in page.get("Contents", []))
-    return found
 
 
 def cask_key(folder):
