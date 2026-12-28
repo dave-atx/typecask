@@ -53,6 +53,8 @@ scripts/descriptions.py check
 - `scripts/license_policy.py` decides which licenses ship. The standard OFL passes; any other text needs an entry
   in `scripts/licenses/reviewed.json`, which its `allow` and `deny` commands write. Read the whole license first,
   and leave a doubtful one to Dave: never `allow` one just to get a build or a check through.
+- A changed copy of a font can't keep a name its license reserves. The build holds any cask outside Google's that has
+  one until `allow --why` says it's the maker's own font or links the maker's permission.
 - A web font has to be its font repacked and nothing more, or the OFL's reserved names apply. Save it from a `TTFont`
   nothing has read from: fontTools rewrites the tables it reads. `web-fonts.py`'s `same_font` checks each one.
 - A family download (`scripts/family-zips.py`) holds more files than the app ships, and the license policy reads every

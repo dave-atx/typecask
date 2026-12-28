@@ -108,6 +108,11 @@ EXCLUDED = {
     # Adobe reserves "Source", and the OFL keeps a reserved name off a changed copy. Sauce Code Pro Nerd Font is
     # the same design under a name of its own.
     "font-awesome-terminal-fonts",
+    # Two more changed copies that keep a reserved name. Aurulent Sans Mono's fonts reserve "Aurulent", which Nerd
+    # Fonts lists as having no reserved name. Moralerspace is built from GitHub's Monaspace, whose license reserves
+    # "Neon" and its other subfamilies' names, and calls its own Moralerspace Neon and so on.
+    "font-aurulent-sans-mono-nerd-font",
+    "font-moralerspace",
     # Fontshare's fonts, under ITF's Free Font License, which doesn't allow redistributing them through
     # an app. EXCLUDED_HOSTS keeps out any other cask that downloads from Fontshare.
     "font-satoshi",
@@ -2545,28 +2550,36 @@ def build_job(job):
 
 
 def font_statements(destination):
-    """What a built cask's shipped fonts say of their own license, one of each. Kept beside them, so a cached
-    cask's fonts are read once."""
-    path = destination / "statements.json"
+    """What a built cask's shipped fonts say of their own license, one of each, and every name people see them by.
+    Kept beside them, so a cached cask's fonts are read once."""
+    path = destination / "says.json"
     if not path.is_file():
-        found = set()
+        found, names = set(), set()
         for file in sorted((destination / "fonts").glob("*")):
             collection = file.suffix.lower() in COLLECTION_SUFFIXES
             with TTCollection(file, lazy=True) if collection else TTFont(file, lazy=True) as opened:
                 for font in opened.fonts if collection else [opened]:
                     texts = [font["name"].getDebugName(number) or "" for number in (0, 13, 14)]
                     found.add((*texts, font["OS/2"].fsType if "OS/2" in font else 0))
-        write_json(path, sorted(found))
-    return [license_policy.Statement(*statement) for statement in json.loads(path.read_text())]
+                    # In every language: family, full, PostScript, typographic family, Mac full, WWS family.
+                    records = (record for record in font["name"].names if record.nameID in (1, 4, 6, 16, 18, 21))
+                    names.update(record.toUnicode(errors="replace") for record in records)
+        write_json(path, {"statements": sorted(found), "names": sorted(names)})
+    says = json.loads(path.read_text())
+    return [license_policy.Statement(*statement) for statement in says["statements"]], says["names"]
 
 
 def license_job(job):
-    """Runs in a worker process: why a built cask's license keeps it out, or None, and what its fonts say."""
+    """Runs in a worker process: why a built cask's license keeps it out, or None, what its fonts say, their names,
+    and the names that its license and they reserve."""
     token, destination = job
-    if not (license := destination / "license.txt").is_file():
-        return token, None, []
-    statements = font_statements(destination)
-    return token, license_policy.problem(token, license.read_text(), statements), statements
+    if not (path := destination / "license.txt").is_file():
+        return token, None, [], [], frozenset()
+    license = path.read_text()
+    statements, names = font_statements(destination)
+    says = (license, *(text for statement in statements for text in (statement.copyright, statement.license)))
+    reserved = frozenset().union(*map(license_policy.reserved_names, says))
+    return token, license_policy.problem(token, license, statements), statements, names, reserved
 
 
 # MARK: - Assembling the catalog
@@ -3018,9 +3031,12 @@ def try_casks(tokens, apply=False):
         built[entry["token"]] = result
         summary = {key: result[key] for key in ("skip", "error", "ligatures", "sample", "glyphs") if key in result}
         if not error:
-            _, verdict, _ = license_job((entry["token"], destination))
+            _, verdict, _, names, reserved = license_job((entry["token"], destination))
             if verdict:
                 summary["license"] = verdict.reason
+            reserved |= license_policy.names_reserved_in_catalog()
+            if "google" not in entry["source"] and (held := license_policy.names_held(entry["token"], names, reserved)):
+                summary["names"] = license_policy.names_problem(held)
         print(f"{entry['token']}: {json.dumps(summary, ensure_ascii=False)}")
     if not apply:
         return
@@ -3158,9 +3174,17 @@ def build(only=None, max_mb_per_install=None, jobs=1):
 
     with ProcessPoolExecutor(max_workers=jobs) as pool:
         judged = [(token, directory) for token, directory in destinations.items() if directory.is_dir()]
-        barred = {
-            token: (verdict, said) for token, verdict, said in pool.map(license_job, judged, chunksize=16) if verdict
-        }
+        judgments = list(pool.map(license_job, judged, chunksize=16))
+    # Against the names that any cask's license reserves, since a changed copy can leave its original's out of its own.
+    reserved = license_policy.names_recorded().union(*(judgment[-1] for judgment in judgments))
+    google_built = {entry["token"] for entry in entries if "google" in entry["source"]}
+    barred = {}
+    for token, verdict, said, names, _ in judgments:
+        held = [] if token in google_built else license_policy.names_held(token, names, reserved)
+        if held and not verdict:
+            verdict = license_policy.Verdict(False, None, license_policy.names_problem(held))
+        if verdict:
+            barred[token] = verdict, said, held
 
     for directory in (FONTS, PREVIEWS, LICENSES):
         shutil.rmtree(directory, ignore_errors=True)
@@ -3199,11 +3223,12 @@ def build(only=None, max_mb_per_install=None, jobs=1):
             skipped[token] = f"one of Apple's fonts, {apple_family}"
             continue
         if token in barred:
-            verdict, statements = barred[token]
+            verdict, statements, names = barred[token]
             skipped[token] = f"license not allowed: {verdict.reason}"
             if not verdict.denied:
                 undecided[token] = verdict.reason
-                license_policy.keep_for_review(token, (destination / "license.txt").read_text(), statements)
+                license = (destination / "license.txt").read_text()
+                license_policy.keep_for_review(token, license, statements, names)
             continue
         # Two casks can carry the same face; the higher-ranked one keeps it, except that a Nerd Font cask
         # yields its plain sibling's faces to it: Monocraft's patched collection reuses the plain one's
@@ -3386,10 +3411,16 @@ def license_bundle(licenses):
 
 
 def check_licenses():
-    """`check-licenses`: whether every cask in the catalog has a license license_policy.py allows, and whether
-    LICENSE_BUNDLE holds exactly the texts in LICENSES, one for each cask. build writes them all together, so
-    they differ only when one was edited by hand or committed without the others."""
+    """`check-licenses`: whether every cask in the catalog has a license license_policy.py allows and no reserved name
+    it doesn't, and whether LICENSE_BUNDLE holds exactly the texts in LICENSES, one for each cask. build writes them
+    all together, so they differ only when one was edited by hand or committed without the others."""
     failed = license_policy.check()
+    for token, names in license_policy.names_held_in_catalog().items():
+        if token in EXCLUDED:
+            print(f"{token} has a reserved name and is in EXCLUDED: the next build leaves it out")
+        else:
+            print(f"{token}: {license_policy.names_problem(names)}")
+            failed = 1
     licenses = {path.stem: path.read_text() for path in sorted(LICENSES.glob("*.txt"))}
     if strays := sorted(licenses.keys() - {record["token"] for record in json.loads(CATALOG.read_text())["casks"]}):
         print(f"Licenses/ has licenses for casks not in the catalog: {', '.join(strays)}")
