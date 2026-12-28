@@ -46,6 +46,8 @@ REVIEWED = ROOT / "scripts" / "licenses" / "reviewed.json"
 # TOKEN.txt, a license no one has decided on, and TOKEN.fonts.json, what the cask's fonts say when they name
 # another license. build writes both afresh each time.
 UNDECIDED = ROOT / "scripts" / "licenses" / "undecided"
+# TOKEN.txt, a license kept by hand, which the next build takes ahead of any the cask comes with.
+KEPT = ROOT / "scripts" / "licenses" / "casks"
 
 OFL = "OFL-1.1"
 YEARS = re.compile(r"\b(?:19|20)\d\d\b(?: (?:19|20)\d\d\b)*")
@@ -268,8 +270,8 @@ def waiting():
 
 def record(token, decision, name, why):
     """Puts a decision about the cask's license, and about what its fonts say where that differs, in REVIEWED."""
-    path = next((path for path in (UNDECIDED / f"{token}.txt", LICENSES / f"{token}.txt") if path.is_file()), None)
-    if not path:
+    paths = [directory / f"{token}.txt" for directory in (KEPT, UNDECIDED, LICENSES)]
+    if not (path := next((path for path in paths if path.is_file()), None)):
         sys.exit(f"{token} has no license in {LICENSES.name}/ or {UNDECIDED.relative_to(ROOT)}/")
     text, decisions = path.read_text(), json.loads(REVIEWED.read_text())
     known, today = decisions["texts"].get(fingerprint(text), {}), date.today().isoformat()
