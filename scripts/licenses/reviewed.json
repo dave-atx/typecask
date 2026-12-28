@@ -389,6 +389,16 @@
         "font-im-writing-nerd-font"
       ]
     },
+    "02fa9f845182912b977654bde438a35d": {
+      "license": "OFL-1.1 AND Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-inconsolata-go",
+        "font-inconsolata-go-nerd-font"
+      ],
+      "why": "The regular is OFL and the bold Apache, by each font's own name table."
+    },
     "032473beb8ad217025bc76beccd32148": {
       "license": "OFL-1.1",
       "decision": "allow",
@@ -1038,13 +1048,6 @@
         "edc093a807e05c8b991cbff452358118"
       ],
       "why": "One style still has the terms from before the designer moved Cardo to the OFL in 2011, which the others name."
-    },
-    "font-inconsolata-go": {
-      "read": "2026-12-22",
-      "says": [
-        "f72f68454f509595ed8fff606cd9668a"
-      ],
-      "why": "Inconsolata was Apache before Google Fonts' OFL version. Either allows shipping it."
     },
     "font-khmer": {
       "read": "2026-12-22",
