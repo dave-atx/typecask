@@ -93,13 +93,6 @@
 
         <div class="get">
           {{ partial "download-button.html" (dict "page" . "small" false) }}
-          {{- if partial "released.html" site.Params.deepLinksSince }}
-            {{- /* Only where there's an iPhone or iPad to open it on: elsewhere the link goes nowhere. */}}
-            <a class="btn btn-big btn-quiet open-app" href="typecask://font/{{ $p.token }}">Open in Typecask</a>
-          {{- else }}
-          <p class="fine">Typecask has no deep links yet. Open the app and search for
-            &ldquo;{{ .Title }}&rdquo;.</p>
-          {{- end }}
         </div>
 
         {{- /* Homebrew installs font casks on macOS, and on Linux since Homebrew 4.5. A catalog from before
@@ -178,7 +171,7 @@
           {{- end }}{{ end }}
           <dt>Faces</dt><dd>{{ int $p.faces }}</dd>
           <dt>Download</dt><dd>{{ partial "bytes.html" $p.bytes }}</dd>
-          <dt>Popularity</dt><dd>#{{ lang.FormatNumber 0 $p.popularity }}</dd>
+          {{- with partial "rank.html" $p.popularity }}<dt>Popularity</dt><dd>{{ . }}</dd>{{ end }}
           {{- with $p.trending }}<dt>Climbing</dt><dd>#{{ . }}</dd>{{ end }}
           {{- if $p.glyphs }}<dt>Collection</dt>
             <dd><a href="{{ "/styles/nerd-fonts/" | relURL }}">Nerd Fonts</a></dd>{{ end }}

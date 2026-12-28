@@ -23,7 +23,7 @@ which GitHub tells everyone watching the repository about. From the tag it copie
 | Written to | From the tag |
 | --- | --- |
 | `site/data/catalog.json` | `Typecask/Catalog.json` |
-| `site/static/p/` | `Typecask/Previews/` |
+| `site/static/p/` | `Typecask/Previews/`, each renamed by what's in it |
 | `site/licenses/` | `Licenses/` |
 | `site/assets/icon.png` | `docs/icon/default.png`, the app icon as `scripts/icon.sh` renders it |
 | `site/data/release.json` | the tag, version, build number (the `testflight-N` on the same commit), fonts release, commit and date |
@@ -35,6 +35,12 @@ All of it is gitignored. The script runs `git archive` against the tag, so it wo
 of any revision, and it fetches the tag itself when the clone doesn't have one, which is what CI
 does. Set `TYPECASK_RELEASE_TAG` to build against a particular tag, as for a look at an unreleased
 version.
+
+`scripts/site-data.py` then readies the catalog and previews for the site. A preview's name in the app is the
+same from one release to the next, so the site names each by a hash of its bytes and `static/_headers` has
+browsers keep it for good, where they used to ask about every one on every page. A cask without a popularity
+rank gets one past the end, since Hugo sorts a missing value first: 26 unranked fonts once led the catalog page
+as #0.
 
 Try It Out on a font page reads `site/data/webfonts.json`, the manifest `scripts/web-fonts.py` put on R2
 for the fonts release the tag pins (`fontsTag` in `release.json`), and loads the font's WOFF2 faces
@@ -52,8 +58,7 @@ catalog from before those fields offers the command for every cask, knows a Goog
 homepage, and has no downloads.
 
 What depends on the version follows it too. What's New (`content/_content.gotmpl`) exists only once the
-live version has notes. `_partials/released.html` says whether the live version is at least a given one,
-which gates Open in Typecask on `deepLinksSince`. Templates and styles still deploy as soon as they're
+live version has notes. `_partials/released.html` says whether the live version is at least a given one. Templates and styles still deploy as soon as they're
 pushed, so anything new that needs a newer app has to check the version that way.
 
 ## Building it
@@ -211,10 +216,14 @@ typecask.app.
   unaltered) and Safari shows its Smart App Banner. With it false they point at `testflightURL`, or
   read "Coming to the App Store" when that's empty, and never render a link to a listing that isn't
   public.
-- `deepLinksSince` is the first version that opens `typecask://font/TOKEN`. Once the App Store has it,
-  each font page offers Open in Typecask, on touch devices only; until then it says to search the app.
-  The Smart App Banner needs no gate: it hands the app the page's own URL as `app-argument`, which 1.1
-  opens and earlier versions ignore.
+- `appStoreProviderToken` is the account's provider token, the `pt` in a campaign link that App Store Connect
+  makes (App Analytics, Acquisition, Campaigns). With it, every App Store link and the Smart App Banner carry a
+  campaign for the kind of page they're on (`_partials/campaign.html`): `font-page`, `wall`, `guide`, or
+  `site` for the rest. App Analytics shows a campaign once five people have installed from it. Empty, as it is
+  until someone fills it in, leaves the links plain.
+- The Smart App Banner is the site's only way into the app. It hands the app the page's own URL as
+  `app-argument`, which 1.1 and later open. Pages had an Open in Typecask button too, a `typecask://` link, but
+  Safari shows an error for one when the app isn't installed, and a page can't tell.
 - `_partials/app-store.html` reads the app's US rating from Apple's lookup API
   (`itunes.apple.com/lookup`) at build time, which the three-hourly rebuild keeps current. The home page
   shows it under the badge once there is one, and a failed lookup only drops it, with a warning.
@@ -226,7 +235,8 @@ typecask.app.
   the pages the app has in it as universal links (see [how it works](how-it-works.md#links)), with the team
   from `HUGO_PARAMS_APPLETEAMID`, which `site.yml` sets from the `APPLE_TEAM_ID` variable. A build without
   it, like a local one, writes no file. It needs no version gate: iOS reads it only for an app that claims
-  typecask.app in its entitlements, which 1.1 doesn't. `static/_headers` serves it as JSON. Within the
+  typecask.app in its entitlements, which 1.1 doesn't. `static/_headers` serves it as JSON. It leaves out All
+  Fonts with a query, like `/fonts/?style=serif`, which the app would open without the filter. Within the
   site, the Smart App Banner does the same job, with the page's URL as `app-argument`.
 - Cloudflare Web Analytics is turned on in Cloudflare's dashboard, which adds its script to typecask.app's
   pages as it serves them. It's cookieless, and it's what `/privacy/` describes. `cloudflareAnalyticsToken`

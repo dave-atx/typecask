@@ -7,6 +7,7 @@
 */ -}}
 {{- $class := cond .small "btn btn-small" "btn btn-big" -}}
 {{- $store := printf "https://apps.apple.com/app/id%s" site.Params.appStoreID -}}
+{{- with partial "campaign.html" .page -}}{{- $store = printf "%s?%s" $store . -}}{{- end -}}
 {{- if and site.Params.appStoreLive .small -}}
   <a class="{{ $class }}" href="{{ $store }}">Get the App</a>
 {{- else if site.Params.appStoreLive -}}

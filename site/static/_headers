@@ -11,7 +11,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 # Hugo names these by a hash of what's in them, so a changed file gets a new URL and an old one never
-# changes. The previews in /p/ keep their names across releases, so they keep Cloudflare's default.
+# changes. scripts/site-data.py names the previews in /p/ the same way.
+/p/*
+  Cache-Control: public, max-age=31536000, immutable
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 /js/*

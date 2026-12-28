@@ -1,0 +1,5 @@
+{{- /*
+  A cask's rank by popularity, as "#12", or nothing for one without a rank, which scripts/site-data.py gives
+  99999 so it sorts last.
+*/ -}}
+{{- if lt . 99999 -}}<span class="spec-rank">#{{ lang.FormatNumber 0 . }}</span>{{- end -}}

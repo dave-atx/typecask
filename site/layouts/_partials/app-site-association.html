@@ -13,6 +13,7 @@
     "appIDs" (slice (printf "%s.%s" . site.Params.appBundleID))
     "components" (slice
       (dict "/" "/fonts/search.*" "exclude" true "comment" "The site's search index, not a page")
+      (dict "/" "/fonts/" "?" "?*" "exclude" true "comment" "All Fonts with a search, filter or sort, which the app would open without it")
       (dict "/" "/fonts/*" "comment" "All Fonts and each font's page")
       (dict "/" "/styles/*" "comment" "Each design style's page, and Nerd Fonts")
       (dict "/" "/start/*" "comment" "Start Here and its articles")

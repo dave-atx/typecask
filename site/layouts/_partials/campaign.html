@@ -1,0 +1,19 @@
+{{- /*
+  The App Store campaign for a page, for App Analytics to count installs by: a query string like
+  pt=123&ct=font-page&mt=8, or nothing without a provider token (appStoreProviderToken in hugo.toml). Takes the
+  page. Apple shows a campaign only after five first-time downloads, so there's one for each kind of page, not
+  for each page.
+*/ -}}
+{{- $out := "" -}}
+{{- with site.Params.appStoreProviderToken -}}
+  {{- $campaign := "site" -}}
+  {{- if $.Params.token -}}
+    {{- $campaign = "font-page" -}}
+  {{- else if hasPrefix $.RelPermalink "/start/" -}}
+    {{- $campaign = "guide" -}}
+  {{- else if or (eq $.RelPermalink "/fonts/") (in (slice "taxonomy" "term") $.Kind) -}}
+    {{- $campaign = "wall" -}}
+  {{- end -}}
+  {{- $out = printf "pt=%s&ct=%s&mt=8" . $campaign -}}
+{{- end -}}
+{{- return $out -}}

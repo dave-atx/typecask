@@ -7,6 +7,10 @@
   Run it before `hugo`. Anything new that needs a newer app checks the version (`_partials/released.html`).
 - Previews hold about fifty glyphs, so nothing on the site can be set in a font but the sample line,
   except an article's specimen lines, each with a font of its own from `scripts/articles.py`.
+- `scripts/site-data.py` renames the previews by hash and gives unranked casks a popularity of 99999: show a rank
+  through `_partials/rank.html`, never on its own.
+- Never link to `typecask://`: Safari shows an error without the app. The Smart App Banner opens the page in it.
+- Every App Store link goes through `_partials/download-button.html`, which adds the page's campaign.
 - Safari can't draw COLRv1 and draws a COLRv1-only font as nothing, not its plain outlines. Anything set in
   a preview checks `_partials/colrv1.html` and puts `colrv1-note.html` beside it.
 - `layouts/_markup/render-link.html` renders every Markdown link on the site, the catalog's descriptions
