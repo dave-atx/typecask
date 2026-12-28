@@ -43,6 +43,7 @@ import io
 import json
 import logging
 import os
+import struct
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
@@ -51,6 +52,8 @@ from pathlib import Path
 import license_policy
 import uharfbuzz
 from fontTools.ttLib import TTCollection, TTFont
+from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
+from fontTools.ttLib.tables._h_e_a_d import table__h_e_a_d
 
 FONT_SUFFIXES = (".ttf", ".otf", ".ttc", ".otc")
 
@@ -162,6 +165,24 @@ def woff2(path, number):
     return data
 
 
+def keep_dates(self, data, font, decompile=table__h_e_a_d.decompile):
+    """fontTools reads a date from before 1970 as a Unix one and moves it 66 years, and packing a WOFF2 reads and
+    rewrites head to set a flag."""
+    decompile(self, data, font)
+    self.created, self.modified = struct.unpack(">QQ", data[20:36])
+
+
+table__h_e_a_d.decompile = keep_dates
+
+
+def as_drawn(glyph):
+    """The glyph without the overlap flag on any point but its first. OpenType reads it only there, and WOFF2 has
+    nowhere to keep the others, which Iosevka and fonts built from it set on the second."""
+    if glyph.numberOfContours > 0:
+        glyph.flags[1:] = bytes(flag & ~flagOverlapSimple for flag in glyph.flags[1:])
+    return glyph
+
+
 def fixed_head(data):
     """A head table without the parts packing changes: the checksum of the whole file, the flag that says a font
     has been through lossless compression, which every WOFF2 encoder sets, and the size of loca's offsets."""
@@ -184,7 +205,7 @@ def same_font(path, number, data):
         if "glyf" in new:
             old_glyphs, new_glyphs = before["glyf"], after["glyf"]
             for name in before.getGlyphOrder():
-                if old_glyphs[name] != new_glyphs[name]:
+                if as_drawn(old_glyphs[name]) != as_drawn(new_glyphs[name]):
                     return f"glyph {name}"
                 # Read once: a CJK font's 65,000 unpacked glyphs, twice, would fill the runner's memory.
                 old_glyphs.glyphs[name] = new_glyphs.glyphs[name] = None
