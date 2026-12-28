@@ -19,7 +19,8 @@ same OFL, took 20 MB on a device, where the one file takes 0.5 MB.
 
 These are generated, so don't edit them by hand: change the script and rebuild. Both copies of the
 licenses are committed, so CI runs `scripts/build-catalog.py check-licenses`, which fails if
-`Licenses.deflate` isn't what `Licenses/` deflates to.
+`Licenses.deflate` isn't what `Licenses/` deflates to, or if any cask's license isn't
+[one that's allowed](#which-licenses-ship).
 
 ## Lock
 
@@ -250,12 +251,13 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   families, whose terms conflict with the App Store's. Satoshi is there too, and `EXCLUDED_HOSTS` keeps
   out any cask that downloads from Fontshare: ITF's Free Font License doesn't allow redistributing its
   fonts through an app. `build` skips them too, so a cask added to
-  `EXCLUDED` stops shipping at the next build even from a lock written before. Watch casks whose license came from the
-  GitHub API, since that reports the repository's license and can't say whether it covers the font
-  files beside it. A download with no license file `build` can find takes one kept by hand in
-  `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
-  google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka and its Nerd Font.
+  `EXCLUDED` stops shipping at the next build even from a lock written before. Every other license has to pass
+  [the policy](#which-licenses-ship). A download with no license file `build` can find, or without the whole
+  license, takes one kept by hand in `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and
+  saying where from, ahead of the download's own, google/fonts and the GitHub API: Meslo LG and Meslo LG DZ,
+  Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
+  and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, and Awesome
+  Terminal Fonts with the MIT license of its patching scripts, for a font that's under the OFL.
   `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
   conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
   redistributed.
@@ -268,6 +270,34 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Garamond has an entry for another reason: its 8-point size draws its fraction slash as an empty glyph, so
   the 12-point size ships. An entry changes that cask's build key alone. See [checking
   fonts](releasing.md#check-the-fonts).
+
+### Which licenses ship
+
+`scripts/license_policy.py` decides, from the license texts and the fonts' name tables alone, so the same files
+always get the same answer. Nothing ships by default. `build` leaves out a cask whose license isn't allowed, and
+`check-licenses` fails on one in the catalog.
+
+A license passes if it's the OFL 1.1 word for word, with nothing beside it but copyright lines and the usual
+introduction, as it is for nine casks in ten. Any other text needs an entry in `scripts/licenses/reviewed.json`,
+by a hash of its words, naming the license, the decision, and the casks it's for. So a license that changes is
+held for a new decision, though a new year in a copyright line isn't a change. A license from the GitHub API
+always needs an entry, even the OFL, since it's the repository's and can't say whether it covers the font files
+beside it.
+
+`build` also compares what every font says of its own license, in its name table, with the one it ships with. One
+that names a different license, or forbids embedding in its OS/2 `fsType`, is held too. `statements` in
+`reviewed.json` lists the ones that are known and fine, such as Cardo, whose one style still has its old terms.
+
+A cask that's held goes under **Licenses to review** in the fonts pull request, with its license and what its
+fonts say in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft. Read the text, then:
+
+```sh
+scripts/license_policy.py allow font-name --name OFL-1.1 --why "The MIT license after it covers its scripts."
+scripts/license_policy.py deny font-name --name GPL-2.0-only --why "The App Store's terms conflict with the GPL."
+```
+
+An allowed cask ships from the next build. `scripts/license_policy.py unread` lists the uncommon licenses that
+were allowed when the policy came in, because their fonts already shipped, and still want a person's reading.
 
 ### Asset packs
 
