@@ -8,14 +8,25 @@
   under those a browser had to ask about every preview on every page.
 - A cask with no popularity rank gets UNRANKED, which sorts it last, as the app does. Hugo sorts a missing
   value first. _partials/rank.html shows no number for it.
+- A link in a description that isn't a whole address is made one, as build-catalog.py's web_link() does: the
+  catalogs of releases up to 1.2.1 have a few.
 """
 
 import hashlib
 import json
 import pathlib
+import re
 import sys
+import urllib.parse
 
 UNRANKED = 99999  # site/layouts/_partials/rank.html knows it too
+
+
+def whole_link(match):
+    href = match[1]
+    if re.match(r"[\w-]+(\.[\w-]+)+/", href):
+        href = f"https://{href}"
+    return f"]({urllib.parse.urljoin('https://fonts.google.com/', href)})"
 
 
 def main():
@@ -28,6 +39,8 @@ def main():
     for cask in catalog["casks"]:
         cask["previewFile"] = names[cask["previewFile"]]
         cask.setdefault("popularity", UNRANKED)
+        if description := cask.get("description"):
+            cask["description"] = re.sub(r"\]\(([^()\s]+)\)", whole_link, description)
     catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

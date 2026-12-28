@@ -2202,6 +2202,14 @@ def find_license(root, url, google_directory=None, token=None):
     return repo and github_license(*repo.groups())
 
 
+def web_link(href):
+    """A link in a google/fonts description as a whole address. A few leave part of it out: "/?query=Anek" is
+    fonts.google.com's own, and "github.com/googlefonts/gidole" lacks its scheme."""
+    if href and re.match(r"[\w-]+(\.[\w-]+)+/", href):
+        href = f"https://{href}"
+    return href and urllib.parse.urljoin("https://fonts.google.com/", href)
+
+
 class DescriptionParser(HTMLParser):
     """Turns a google/fonts description into the Markdown subset SwiftUI's Text renders: paragraphs,
     links, emphasis and list items. Images, rules and anything else are dropped."""
@@ -2228,7 +2236,7 @@ class DescriptionParser(HTMLParser):
         elif tag in ("strong", "b"):
             self.current.append("**")
         elif tag == "a":
-            self.links.append(dict(attrs).get("href"))
+            self.links.append(web_link(dict(attrs).get("href")))
             self.current.append("[" if self.links[-1] else "")
 
     def handle_endtag(self, tag):

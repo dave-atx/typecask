@@ -1,3 +1,20 @@
 # Cloudflare's rules for the site. The M+ page lost the + from its URL; see cask-slug.html.
 /fonts/m+-nerd-font/ /fonts/m-plus-nerd-font/ 301
 /fonts/m%2B-nerd-font/ /fonts/m-plus-nerd-font/ 301
+
+# The Powerline versions 1.0 and 1.1 had, each to the Nerd Font that has the same symbols and more.
+/fonts/anonymice-powerline/ /fonts/anonymice-nerd-font/ 301
+/fonts/cascadia-code-pl/ /fonts/cascadia-code-nf/ 301
+/fonts/cascadia-mono-pl/ /fonts/cascadia-mono-nf/ 301
+/fonts/dejavu-sans-mono-for-powerline/ /fonts/dejavu-sans-mono-nerd-font/ 301
+/fonts/delugia-mono-powerline/ /fonts/cascadia-mono-nf/ 301
+/fonts/delugia-powerline/ /fonts/cascadia-code-nf/ 301
+/fonts/droid-sans-mono-for-powerline/ /fonts/droid-sans-mono-nerd-font/ 301
+/fonts/fira-mono-for-powerline/ /fonts/fira-mono-nerd-font/ 301
+/fonts/liberation-mono-for-powerline/ /fonts/liberation-nerd-font/ 301
+/fonts/meslo-for-powerline/ /fonts/meslo-lg-nerd-font/ 301
+/fonts/monofur-for-powerline/ /fonts/monofur-nerd-font/ 301
+/fonts/noto-mono-for-powerline/ /fonts/noto-nerd-font/ 301
+/fonts/roboto-mono-for-powerline/ /fonts/roboto-mono-nerd-font/ 301
+/fonts/source-code-pro-for-powerline/ /fonts/sauce-code-pro-nerd-font/ 301
+/fonts/ubuntu-mono-derivative-powerline/ /fonts/ubuntu-mono-nerd-font/ 301
