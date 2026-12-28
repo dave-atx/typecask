@@ -23,6 +23,7 @@ GENERATED = [
     "Typecask/Previews",
     "Typecask/Licenses.deflate",
     "Licenses",
+    "scripts/licenses/undecided",
     "scripts/descriptions.json",
 ]
 

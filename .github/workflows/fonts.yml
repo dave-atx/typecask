@@ -168,6 +168,7 @@ jobs:
             Typecask/Previews/
             Typecask/Licenses.deflate
             Licenses/
+            scripts/licenses/undecided/
             scripts/descriptions.json
             Typecask/ArticleFonts/
             .cache/article-fonts-failed.txt
@@ -318,7 +319,7 @@ jobs:
       # The artifact holds every generated file that should exist. Unpacked over the checkout, a
       # removed cask's preview and license would stay behind and ship in the app forever.
       - name: Clear the generated files
-        run: rm -rf Typecask/Previews Licenses
+        run: rm -rf Typecask/Previews Licenses scripts/licenses/undecided
 
       - uses: actions/download-artifact@v8
         with:
@@ -344,7 +345,7 @@ jobs:
           git switch -c "update-fonts/$TAG"
           # -A, so the files of casks that are gone are deleted rather than kept.
           git add -A fonts.lock.json Typecask/Catalog.json Typecask/AppleFonts.json Typecask/Previews \
-            Typecask/Licenses.deflate Licenses Typecask/FontsAsset.json scripts/descriptions.json
+            Typecask/Licenses.deflate Licenses scripts/licenses Typecask/FontsAsset.json scripts/descriptions.json
           # Only the recut ones: a line added to or dropped from the base during the build keeps its own.
           git diff -z --name-only --diff-filter=M -- Typecask/ArticleFonts | xargs -0 -r git add --
           # The message carries the list of what changed, links dropped, so `git log` shows it.
@@ -384,6 +385,18 @@ jobs:
               printf '\n~~~\n%s\n~~~\n' "$(cat .cache/article-fonts-failed.txt)"
             } >> .cache/pr-body.md
           fi
+          # Casks left out because no one has read their licenses yet, or because their fonts name another.
+          undecided=$(python3 scripts/license_policy.py list --markdown)
+          if [ -n "$undecided" ]; then
+            {
+              printf '\n## Licenses to review\n\n'
+              cat <<'NOTE'
+          These casks are left out until someone decides. Read each in `scripts/licenses/undecided/`, then run
+          `scripts/license_policy.py allow` or `deny` on this branch. An allowed cask ships from the next build.
+          NOTE
+              printf '\n%s\n' "$undecided"
+            } >> .cache/pr-body.md
+          fi
           # Makers read from name tables, for a look before they show in the app and on the site.
           drafted=$(python3 scripts/makers.py list --markdown)
           if [ -n "$drafted" ]; then
@@ -419,7 +432,8 @@ jobs:
               printf '\n%s\n' "$overtaken"
             } >> .cache/pr-body.md
           fi
-          # A draft, so fonts lost to a failed build aren't merged away without someone deciding to.
+          # A draft, so fonts lost to a failed build or an undecided license aren't merged away without
+          # someone deciding to.
           flags=()
           if [ -s ".cache/$TAG.lost.txt" ]; then
             flags+=(--draft)

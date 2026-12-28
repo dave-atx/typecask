@@ -50,12 +50,17 @@ scripts/descriptions.py check
   permits (least restrictive bit wins).
 - A rename of a cask's fonts strands the installed ones: the app knows them only by PostScript name. When an
   update changes a `primaryFont` or drops a name from `assets`, add the old names to `FormerFonts.swift`.
+- `scripts/license_policy.py` decides which licenses ship. The standard OFL passes; any other text needs an entry
+  in `scripts/licenses/reviewed.json`, which its `allow` and `deny` commands write. Read the whole license first,
+  and leave a doubtful one to Dave: never `allow` one just to get a build or a check through.
+- A web font has to be its font repacked and nothing more, or the OFL's reserved names apply. Save it from a `TTFont`
+  nothing has read from: fontTools rewrites the tables it reads. `web-fonts.py`'s `same_font` checks each one.
 - Never ship a GPL or AGPL font: Apple's App Store terms conflict with GPL section 6, and a font
   exception doesn't cover it. Add it to `EXCLUDED`.
 - Never ship a Fontshare font: ITF's Free Font License doesn't allow redistributing it through an app.
   `EXCLUDED_HOSTS` keeps out casks that download from fontshare.com. ITF's Google Fonts families are OFL.
 - A license found through the GitHub API is the repository's, not the fonts': that's how Consolas
-  got in under someone else's BSD license. Check a cask whose license came from there.
+  got in under someone else's BSD license. It always needs an entry: check that it covers the fonts.
 - Run font-heavy scripts under the cap, `python3 scripts/memcap.py 14 <command>`, and open fonts with
   `lazy=True`: fontTools has reached 26 GB and crashed the Mac, invisibly to RSS.
 - On the Mac, never resolve a downloadable Apple font through Core Text; it pops a download dialog per

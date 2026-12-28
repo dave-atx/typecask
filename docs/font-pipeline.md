@@ -19,7 +19,8 @@ same OFL, took 20 MB on a device, where the one file takes 0.5 MB.
 
 These are generated, so don't edit them by hand: change the script and rebuild. Both copies of the
 licenses are committed, so CI runs `scripts/build-catalog.py check-licenses`, which fails if
-`Licenses.deflate` isn't what `Licenses/` deflates to.
+`Licenses.deflate` isn't what `Licenses/` deflates to, or if any cask's license isn't
+[one that's allowed](#which-licenses-ship).
 
 ## Lock
 
@@ -250,15 +251,14 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   families, whose terms conflict with the App Store's. Satoshi is there too, and `EXCLUDED_HOSTS` keeps
   out any cask that downloads from Fontshare: ITF's Free Font License doesn't allow redistributing its
   fonts through an app. `build` skips them too, so a cask added to
-  `EXCLUDED` stops shipping at the next build even from a lock written before. Watch casks whose license came from the
-  GitHub API, since that reports the repository's license and can't say whether it covers the font
-  files beside it. A download with no license file `build` can find takes one kept by hand in
-  `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and saying where from, ahead of
-  google/fonts and the GitHub API: Meslo LG and Meslo LG DZ, Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans,
-  Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka and its Nerd Font.
-  `EXCLUDED` holds BigBlue Terminal's Nerd Font, which is CC BY-SA, whose ban on technical restrictions
-  conflicts with the App Store as the GPL does, and Heavy Data's, freeware that doesn't say it may be
-  redistributed.
+  `EXCLUDED` stops shipping at the next build even from a lock written before. Every other license has to pass
+  [the policy](#which-licenses-ship). A download with no license file `build` can find, or without the whole
+  license, takes one kept by hand in `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and
+  saying where from, ahead of the download's own, google/fonts and the GitHub API: Meslo LG and Meslo LG DZ,
+  Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
+  and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, and Awesome
+  Terminal Fonts with the MIT license of its patching scripts, for a font that's under the OFL.
+  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed.
 - **Powerline versions.** `POWERLINE` keeps out every cask with the Powerline symbols patched in, Microsoft's
   Cascadia Code PL and Cascadia Mono PL among them: Nerd Fonts took over that patching, so each original's
   Nerd Font, or Cascadia's NF, has the same symbols and more.
@@ -268,6 +268,45 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Garamond has an entry for another reason: its 8-point size draws its fraction slash as an empty glyph, so
   the 12-point size ships. An entry changes that cask's build key alone. See [checking
   fonts](releasing.md#check-the-fonts).
+
+### Which licenses ship
+
+`scripts/license_policy.py` decides, from the license texts and the fonts' name tables alone, so the same files
+always get the same answer. Nothing ships by default. `build` leaves out a cask whose license isn't allowed, and
+`check-licenses` fails on one in the catalog.
+
+A license passes if it's the OFL 1.1 word for word, with nothing beside it but copyright lines and the usual
+introduction, as it is for nine casks in ten. Any other text needs an entry in `scripts/licenses/reviewed.json`,
+by a hash of its words, naming the license, the decision, and the casks it's for. So a license that changes is
+held for a new decision, though a new year in a copyright line isn't a change. A license from the GitHub API
+always needs an entry, even the OFL, since it's the repository's and can't say whether it covers the font files
+beside it.
+
+`build` also compares what every font says of its own license, in its name table, with the one it ships with. One
+that names a different license, or forbids embedding in its OS/2 `fsType`, is held too. `statements` in
+`reviewed.json` lists the ones that are known and fine, such as Cardo, whose one style still has its old terms.
+
+A cask that's held goes under **Licenses to review** in the fonts pull request, with its license and what its
+fonts say in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft. Read the text, then:
+
+```sh
+scripts/license_policy.py allow font-name --name OFL-1.1 --why "The MIT license after it covers its scripts."
+scripts/license_policy.py deny font-name --name GPL-2.0-only --why "The App Store's terms conflict with the GPL."
+```
+
+An allowed cask ships from the next build. `scripts/license_policy.py unread` lists allowed licenses that still
+want reading.
+
+Some licenses ask for something more, which `build` does from the license's name in `reviewed.json`:
+
+- **Creative Commons** licenses ban technical restrictions that keep people from what the license allows. They
+  ship: Install on Mac hands anyone a font's files, so nothing keeps them from it. Dave decided this in December
+  2026 for 437 Plus, BigBlue Terminal, Luciole, and OpenDyslexic's Nerd Font. The GPL is different, since the App
+  Store's terms themselves are the conflict.
+- **Noncommercial** ones (`-NC-` in the name) ship labeled. `label_noncommercial()` starts the font's description
+  with "For personal use only", which the app and the site both show. xkcd and xkcd Script are the two.
+- **IPA's and OFL 1.0** keep the font's name off a changed copy, in its file name too. `preview_name()` names those
+  previews by a hash of the cask, and `web-fonts.py` publishes those fonts as they came rather than as WOFF2.
 
 ### Asset packs
 
@@ -337,14 +376,19 @@ don't match the ones `Catalog.json` says are installable. Without a pin it build
 
 Once it publishes a release, the Fonts workflow starts **Web Fonts** (`.github/workflows/web-fonts.yml`),
 which runs `scripts/web-fonts.py` on the release's archive: each face as WOFF2, named by a hash of its
-bytes, and a manifest of each cask's faces, axes and Try It Out text, put in the `typecask-fonts` R2
+bytes, and a manifest of each cask's faces, axes, named styles and Try It Out text, put in the `typecask-fonts` R2
 bucket that fonts.typecask.app serves. The site's Try It Out reads them.
+
+A web font is the font packed smaller and nothing else, since the OFL lets a pure conversion keep the font's name
+where a changed copy can't. The script unpacks each one and compares it with the original, every table's bytes and
+every glyph, and fails it on a difference. A font whose license keeps its name off any other version, like IPA's,
+goes up as the TrueType file it came as.
 
 Each cask goes up to R2 as soon as it's converted, filed (`cache/`) under a hash of its files, so a run
 that fails or times out keeps its work: run it again and it picks up where it stopped, and any later
 release converts only the casks whose files changed. The first run over every cask takes an hour or two.
 Runs go one at a time, and each cask prints a line as it finishes, with a count and about how long the
-rest will take. A font that can't be converted is a warning and goes without Try It Out; more than 25
+rest will take. A font that can't be converted, or changes when it is, is a warning and goes without Try It Out; more than 25
 and the run fails without publishing the manifest. Run it by hand for an older release:
 
 ```sh

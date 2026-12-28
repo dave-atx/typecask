@@ -22,7 +22,8 @@ build writes into Typecask/:
 and the same licenses as text into Licenses/, beside the app rather than in it, for review.
 
 apple-previews subsets the previews of Apple's downloadable fonts; see docs/font-pipeline.md.
-check-licenses fails if Licenses.deflate isn't what Licenses/ deflates to, for CI.
+check-licenses fails if a cask's license isn't one license_policy.py allows, or if Licenses.deflate isn't what
+Licenses/ deflates to, for CI.
 """
 
 import argparse
@@ -52,6 +53,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 
+import license_policy
 import uharfbuzz
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTCollection, TTFont
@@ -94,12 +96,11 @@ EXCLUDED = {
     "font-average-mono",
     "font-fandol",
     "font-freefont",
+    # Culmus's Miriam Mono, GPL 2 with a font exception, and with glyphs from FreeSans and Nimbus Sans L.
+    "font-miriam-mono-clm",
     "font-nimbus-sans-l",
     "font-urw-base35",
     "font-urw-core35",
-    # BigBlue Terminal is CC BY-SA 4.0, which bars applying technical measures that restrict what the license
-    # allows: the App Store's DRM, the same conflict as the GPL's. Nerd Fonts' patch carries the same license.
-    "font-bigblue-terminal-nerd-font",
     # Vic Fieger's freeware notice lets anyone download and use Heavy Data but never says it may be
     # redistributed, which shipping it in the app is.
     "font-heavy-data-nerd-font",
@@ -1002,9 +1003,9 @@ HOMEPAGES = ROOT / "scripts" / "homepages.json"
 UPSTREAMS = ROOT / "scripts" / "upstreams.json"
 # Standard license texts, for google/fonts families that record theirs only in METADATA.pb.
 LICENSE_TEXTS = ROOT / "scripts" / "licenses"
-# Licenses kept by hand, by token, for casks whose download carries none find_license() can find, each read from
-# the font's own project and saying where from. The GitHub API would answer with the repository's license, which
-# for a font kept in another project's repository isn't the font's.
+# Licenses kept by hand, by token, for casks whose download carries none find_license() can find, or not the whole
+# of it, each read from the font's own project and saying where from. The GitHub API would answer with the
+# repository's license, which for a font kept in another project's repository isn't the font's.
 KEPT_LICENSES = LICENSE_TEXTS / "casks"
 CACHE = ROOT / ".cache"
 CLONE = CACHE / "google-fonts"
@@ -1888,8 +1889,16 @@ def write_preview(face, token, directory, text=SAMPLE_TEXT):
         return subset_preview(face, token, directory, text, drop=OPTIONAL_TABLES)
 
 
+def preview_name(token):
+    """The preview's name, as its font and its file have it: after its cask, or a hash of that for a font whose
+    license keeps its name off a changed copy."""
+    if license_policy.bars_name(token):
+        token = hashlib.sha256(token.encode()).hexdigest()[:12]
+    return "TypecaskPreview-" + re.sub(r"[^A-Za-z0-9-]", "_", token)
+
+
 def subset_preview(face, token, directory, text, drop):
-    postscript_name = "TypecaskPreview-" + re.sub(r"[^A-Za-z0-9-]", "_", token)
+    postscript_name = preview_name(token)
     # recalcTimestamp=False keeps the source's modified date. Otherwise every save stamps the time of the
     # build into the head table, and every preview changes on every rebuild of the same font.
     with TTFont(face.path, fontNumber=face.number, lazy=True, recalcTimestamp=False) as font:
@@ -2181,8 +2190,11 @@ def google_fonts_license(directory):
 
 
 def find_license(root, url, google_directory=None, token=None):
-    """The cask's license: its download's own license files, else one kept by hand in KEPT_LICENSES for a
-    download that has none, else its google/fonts directory's, else its GitHub repository's."""
+    """The cask's license: the one kept by hand in KEPT_LICENSES, for a download without its whole license, else
+    the download's own license files, else its google/fonts directory's, else its GitHub repository's. Whether
+    it's one that can ship is license_policy.py's to say, once the catalog is assembled."""
+    if token and (kept := KEPT_LICENSES / f"{token}.txt").is_file():
+        return kept.read_text()
     for suffixes in (LICENSE_SUFFIXES, FALLBACK_LICENSE_SUFFIXES):
         paths = sorted(
             path
@@ -2194,8 +2206,6 @@ def find_license(root, url, google_directory=None, token=None):
         )
         if paths:
             return "\n\n".join(path.read_text(errors="replace") for path in paths)
-    if token and (kept := KEPT_LICENSES / f"{token}.txt").is_file():
-        return kept.read_text()
     if google_directory and (license := google_fonts_license(google_directory)):
         return license
     repo = GITHUB_REPO.search((url or "") + "/")
@@ -2305,6 +2315,9 @@ def cache_key(entry):
     # A license kept by hand can rescue a cask skipped for want of one, which a cached skip would hide.
     if (kept := KEPT_LICENSES / f"{entry['token']}.txt").is_file():
         material["keptLicense"] = hashlib.sha256(kept.read_bytes()).hexdigest()
+    # A preview that can't have its font's name in its own, once license_policy.py says so.
+    if license_policy.bars_name(entry["token"]):
+        material["previewName"] = preview_name(entry["token"])
     return hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()[:20]
 
 
@@ -2486,6 +2499,31 @@ def build_job(job):
     return entry["token"], None
 
 
+def font_statements(destination):
+    """What a built cask's shipped fonts say of their own license, one of each. Kept beside them, so a cached
+    cask's fonts are read once."""
+    path = destination / "statements.json"
+    if not path.is_file():
+        found = set()
+        for file in sorted((destination / "fonts").glob("*")):
+            collection = file.suffix.lower() in COLLECTION_SUFFIXES
+            with TTCollection(file, lazy=True) if collection else TTFont(file, lazy=True) as opened:
+                for font in opened.fonts if collection else [opened]:
+                    texts = [font["name"].getDebugName(number) or "" for number in (0, 13, 14)]
+                    found.add((*texts, font["OS/2"].fsType if "OS/2" in font else 0))
+        write_json(path, sorted(found))
+    return [license_policy.Statement(*statement) for statement in json.loads(path.read_text())]
+
+
+def license_job(job):
+    """Runs in a worker process: why a built cask's license keeps it out, or None, and what its fonts say."""
+    token, destination = job
+    if not (license := destination / "license.txt").is_file():
+        return token, None, []
+    statements = font_statements(destination)
+    return token, license_policy.problem(token, license.read_text(), statements), statements
+
+
 # MARK: - Assembling the catalog
 
 
@@ -2649,6 +2687,15 @@ def update_homepages():
 @functools.cache
 def drafted_descriptions():
     return json.loads(DRAFTED_DESCRIPTIONS.read_text()) if DRAFTED_DESCRIPTIONS.is_file() else {}
+
+
+def label_noncommercial(catalog):
+    """Says so first in the description of a cask whose license isn't for commercial use, since the app and the
+    site call their fonts free. After describe_patched(), so a Nerd Font version doesn't get its original's."""
+    for record in catalog:
+        if license := license_policy.noncommercial(record["token"]):
+            label = f"For personal use only: its license, {license}, doesn't allow commercial use."
+            record["description"] = "\n\n".join(filter(None, (label, record.get("description"))))
 
 
 def describe_patched(catalog):
@@ -2925,6 +2972,10 @@ def try_casks(tokens, apply=False):
         result = {"error": error} if error else json.loads((destination / "entry.json").read_text())
         built[entry["token"]] = result
         summary = {key: result[key] for key in ("skip", "error", "ligatures", "sample", "glyphs") if key in result}
+        if not error:
+            _, verdict, _ = license_job((entry["token"], destination))
+            if verdict:
+                summary["license"] = verdict.reason
         print(f"{entry['token']}: {json.dumps(summary, ensure_ascii=False)}")
     if not apply:
         return
@@ -3060,13 +3111,20 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         if directory.is_dir() and not any(directory.iterdir()):
             directory.rmdir()
 
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        judged = [(token, directory) for token, directory in destinations.items() if directory.is_dir()]
+        barred = {
+            token: (verdict, said) for token, verdict, said in pool.map(license_job, judged, chunksize=16) if verdict
+        }
+
     for directory in (FONTS, PREVIEWS, LICENSES):
         shutil.rmtree(directory, ignore_errors=True)
         directory.mkdir(parents=True)
+    shutil.rmtree(license_policy.UNDECIDED, ignore_errors=True)
     write_json(FONTS / "Contents.json", CATALOG_INFO)
 
     catalog, owners, weights, licenses = [], {}, {}, {}
-    skipped, trimmed, unshippable, shadowed = dict(excluded), {}, {}, {}
+    skipped, trimmed, unshippable, shadowed, undecided = dict(excluded), {}, {}, {}, {}
     # (Nerd Font cask, face) → the plain sibling that built that face too, which keeps it.
     plain_owners = {}
     for entry in entries:
@@ -3094,6 +3152,13 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         matches += [apple_faces.get(file["asset"]) for file in built["files"]]
         if apple_family := next(filter(None, matches), None):
             skipped[token] = f"one of Apple's fonts, {apple_family}"
+            continue
+        if token in barred:
+            verdict, statements = barred[token]
+            skipped[token] = f"license not allowed: {verdict.reason}"
+            if not verdict.denied:
+                undecided[token] = verdict.reason
+                license_policy.keep_for_review(token, (destination / "license.txt").read_text(), statements)
             continue
         # Two casks can carry the same face; the higher-ranked one keeps it, except that a Nerd Font cask
         # yields its plain sibling's faces to it: Monocraft's patched collection reuses the plain one's
@@ -3212,6 +3277,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
     rank_popularity(catalog, entries)
     pair_nerd_fonts(catalog)
     describe_patched(catalog)
+    label_noncommercial(catalog)
     tokens = {record["token"] for record in catalog}
     if missing := sorted(token for casks in HOLIDAY_CASKS.values() for token in casks if token not in tokens):
         print(f"warning: HOLIDAY_CASKS names casks not in the catalog: {', '.join(missing)}")
@@ -3243,10 +3309,18 @@ def build(only=None, max_mb_per_install=None, jobs=1):
     report("skipped", [f"{token} ({reason})" for token, reason in skipped.items()])
     report("trimmed heavy niche casks", [f"{token} ({reason})" for token, reason in trimmed.items()])
     report("left out, too large to ship", list(unshippable))
+    report("left out until license_policy.py allows their licenses", list(undecided))
     # Why a locked cask is missing from the catalog or ships nothing, for scripts/fonts-changelog.py.
     write_json(
         CACHE / "build-report.json",
-        {"failed": failed, "skipped": skipped, "trimmed": trimmed, "unshippable": unshippable, "shadowed": shadowed},
+        {
+            "failed": failed,
+            "skipped": skipped,
+            "trimmed": trimmed,
+            "unshippable": unshippable,
+            "shadowed": shadowed,
+            "undecided": undecided,
+        },
     )
     print(
         f"{len(catalog)} casks; {len(weights)} ship {sum(len(r['assets']) for r in catalog)} fonts "
@@ -3267,13 +3341,17 @@ def license_bundle(licenses):
 
 
 def check_licenses():
-    """`check-licenses`: whether LICENSE_BUNDLE holds exactly the texts in LICENSES. build writes both
-    from the same licenses, so they differ only when one was edited by hand or committed without the
-    other."""
+    """`check-licenses`: whether every cask in the catalog has a license license_policy.py allows, and whether
+    LICENSE_BUNDLE holds exactly the texts in LICENSES, one for each cask. build writes them all together, so
+    they differ only when one was edited by hand or committed without the others."""
+    failed = license_policy.check()
     licenses = {path.stem: path.read_text() for path in sorted(LICENSES.glob("*.txt"))}
+    if strays := sorted(licenses.keys() - {record["token"] for record in json.loads(CATALOG.read_text())["casks"]}):
+        print(f"Licenses/ has licenses for casks not in the catalog: {', '.join(strays)}")
+        failed = 1
     if LICENSE_BUNDLE.read_bytes() == license_bundle(licenses):
         print(f"{LICENSE_BUNDLE.relative_to(ROOT)} matches the {len(licenses)} licenses in Licenses/")
-        return 0
+        return failed
     print(f"{LICENSE_BUNDLE.relative_to(ROOT)} doesn't match Licenses/: rebuild both with build-catalog.py build")
     return 1
 
@@ -3421,7 +3499,7 @@ def main():
         "apple-previews", help="subset Apple's downloadable fonts' previews; run right after ApplePreviewRenderer"
     )
     commands.add_parser("homepages", help="put scripts/homepages.json into Catalog.json, without building")
-    commands.add_parser("check-licenses", help="check that Licenses.deflate matches Licenses/")
+    commands.add_parser("check-licenses", help="check that every license is allowed and matches the bundle")
     arguments = parser.parse_args()
     if arguments.command == "lock":
         lock(arguments.count, arguments.google_top)

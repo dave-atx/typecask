@@ -111,6 +111,13 @@ python3 scripts/site-data.py site/data/catalog.json site/static/p
 # there (_partials/colrv1.html).
 python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json
 mv "$tmp/Licenses"/*.txt site/licenses/
+# A license kept by hand since the release is the right one for a font that went out with only part of it, or
+# with another's.
+for kept in scripts/licenses/casks/*.txt; do
+    if [ -f "site/licenses/${kept##*/}" ]; then
+        cp "$kept" site/licenses/
+    fi
+done
 mv "$tmp/$icon" site/assets/icon.png
 
 # The getting-started articles and their specimen lines' fonts, which content/start/ makes pages of: the
@@ -148,10 +155,19 @@ cat > site/data/release.json << JSON
 JSON
 
 # Try It Out's web fonts: the manifest scripts/web-fonts.py put on R2 for this version's fonts release.
-# Without one, as before the Web Fonts workflow has run on it, the pages leave Try It Out out.
-if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/webfonts.json \
-    "https://fonts.typecask.app/manifests/$fonts_tag.json" 2> /dev/null; then
-    echo "site-catalog.sh: web fonts from $fonts_tag"
+# Its first form, from before web-fonts.py's MANIFESTS had a number, stands in for a release not converted since:
+# that one has no named styles. Without either, as before the Web Fonts workflow has run on it, the pages leave Try
+# It Out out.
+webfonts=
+for folder in manifests/v2 manifests; do
+    if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/webfonts.json \
+        "https://fonts.typecask.app/$folder/$fonts_tag.json" 2> /dev/null; then
+        webfonts=$folder/$fonts_tag.json
+        break
+    fi
+done
+if [ -n "$webfonts" ]; then
+    echo "site-catalog.sh: web fonts from $webfonts"
 else
     echo '{}' > site/data/webfonts.json
     echo "site-catalog.sh: no web fonts for ${fonts_tag:-this tag}; Try It Out is left out" >&2

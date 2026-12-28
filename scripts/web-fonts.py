@@ -10,7 +10,14 @@
 Reads a Fonts.xcassets (or DebugFonts.xcassets), one folder per cask, and makes a WOFF2 of each face, a
 collection's split into its faces, since browsers don't load collections. Each is named by a hash of its
 bytes, w/HASH.woff2, so a fonts release uploads only the faces that changed and a page never caches a
-stale one. The manifest lists each cask's faces, with their axes, and the text Try It Out starts with,
+stale one.
+
+A WOFF2 here is its font packed smaller and nothing else, which the OFL lets keep the font's name. Every one
+is unpacked again and compared with the font, table by table and glyph by glyph (same_font), and a difference
+fails it. A font whose license keeps its name off any other version (license_policy.bars_name, like IPA's)
+goes up as it came, w/HASH.ttf, since browsers load that too.
+
+The manifest lists each cask's faces, with their axes and named styles, and the text Try It Out starts with,
 made as the app's TryOutText makes it (Typecask/TryOutText.swift, whose lists these mirror): the coding
 sequences and fi and fl words the face joins, shaped by HarfBuzz both ways, then whichever lines of
 letters, figures and symbols it covers, box drawing, Nerd Fonts' icons and another script's letters. The
@@ -20,7 +27,8 @@ With R2's S3 credentials (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_ACC
 and its entry go up to R2_BUCKET (default typecask-fonts, which fonts.typecask.app serves) as soon as it's
 converted, filed under a hash of its files: a run that fails or times out keeps what it did, and every
 later run, whatever the release, reuses the casks whose files haven't changed. --tag then publishes the
-manifest as manifests/TAG.json. A font that can't be converted is reported and left out; more than
+manifest as manifests/v2/TAG.json: a new number for each new shape, so a site from before it still finds its own.
+A font that can't be converted is reported and left out; more than
 MAX_FAILURES and the manifest isn't published. Nothing deletes old faces, so uploads stop rather than take
 the bucket past R2_MAX_GB (default 8, short of R2's 10 GB free tier): the sign to clear it out.
 
@@ -35,13 +43,17 @@ import io
 import json
 import logging
 import os
+import struct
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
+import license_policy
 import uharfbuzz
 from fontTools.ttLib import TTCollection, TTFont
+from fontTools.ttLib.tables._g_l_y_f import flagOverlapSimple
+from fontTools.ttLib.tables._h_e_a_d import table__h_e_a_d
 
 FONT_SUFFIXES = (".ttf", ".otf", ".ttc", ".otc")
 
@@ -77,7 +89,9 @@ OTHER_SCRIPTS = [(0x0530, 0x1DFF), (0x2E80, 0xD7FF), (0xF900, 0xFDFF), (0x10000,
 OTHER_SCRIPT_CHARACTERS = 240
 OFF = {"liga": False, "calt": False, "clig": False}
 # Bump when a manifest entry changes shape or its text is made differently, so cached entries are redone.
-FORMAT = 1
+FORMAT = 2
+# Where build publishes the manifests, for the site to read. Bump with a FORMAT the site's code can't read.
+MANIFESTS = "manifests/v2"
 # Fonts that can't be converted, past which a run fails rather than publish a manifest without them.
 MAX_FAILURES = 25
 # Uploads to R2 at once.
@@ -87,11 +101,21 @@ UPLOADS = 8
 logging.getLogger("fontTools").setLevel(logging.ERROR)
 
 
+CONTENT_TYPES = {".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf"}
+COLLECTION_SUFFIXES = (".ttc", ".otc")
+
+
 def faces_in(path):
-    """Each face in a font file, as (number, TTFont)."""
-    if path.suffix.lower() in (".ttc", ".otc"):
-        return list(enumerate(TTCollection(path, lazy=True).fonts))
-    return [(0, TTFont(path, lazy=True, recalcTimestamp=False))]
+    """How many faces a font file holds."""
+    if path.suffix.lower() in COLLECTION_SUFFIXES:
+        with TTCollection(path, lazy=True) as collection:
+            return len(collection.fonts)
+    return 1
+
+
+def open_face(path, number):
+    """One face, to read or to save as it is: nothing recalculated on the way out."""
+    return TTFont(path, fontNumber=number, lazy=True, recalcTimestamp=False, recalcBBoxes=False)
 
 
 def name_of(font, ids):
@@ -102,11 +126,12 @@ def name_of(font, ids):
 
 
 def describe(font):
-    """A face's style name, weight, italic and axes, as the site's style menu and sliders want them."""
+    """A face's style name, weight, italic, axes and named styles, as the site's style menu, sliders and list of
+    styles want them."""
     os2 = font.get("OS/2")
     weight = os2.usWeightClass if os2 else 400
     italic = bool(os2 and os2.fsSelection & 1) or bool("head" in font and font["head"].macStyle & 2)
-    axes = []
+    axes, instances = [], []
     if "fvar" in font:
         for axis in font["fvar"].axes:
             if axis.flags & 1:  # hidden
@@ -120,16 +145,71 @@ def describe(font):
                     "default": axis.defaultValue,
                 }
             )
+        for instance in font["fvar"].instances:
+            if name := name_of(font, [instance.subfamilyNameID]):
+                instances.append({"name": name, "axes": dict(sorted(instance.coordinates.items()))})
     style = name_of(font, [17, 2]) or "Regular"
-    return {"name": style, "weight": weight, "italic": italic, "axes": axes}
+    return {"name": style, "weight": weight, "italic": italic, "axes": axes, "instances": instances}
 
 
-def woff2(font):
-    """The face as WOFF2 bytes."""
-    font.flavor = "woff2"
+def woff2(path, number):
+    """The face as WOFF2 bytes. It gets a TTFont of its own that nothing has read from, because fontTools writes
+    a table it has read from its own idea of it: the name table lost records and cmap its spare subtables."""
     buffer = io.BytesIO()
-    font.save(buffer)
-    return buffer.getvalue()
+    with open_face(path, number) as font:
+        font.flavor = "woff2"
+        font.save(buffer, reorderTables=None)
+    data = buffer.getvalue()
+    if difference := same_font(path, number, data):
+        raise ValueError(f"{path.name} changed as a WOFF2: {difference}")
+    return data
+
+
+def keep_dates(self, data, font, decompile=table__h_e_a_d.decompile):
+    """fontTools reads a date from before 1970 as a Unix one and moves it 66 years, and packing a WOFF2 reads and
+    rewrites head to set a flag."""
+    decompile(self, data, font)
+    self.created, self.modified = struct.unpack(">QQ", data[20:36])
+
+
+table__h_e_a_d.decompile = keep_dates
+
+
+def as_drawn(glyph):
+    """The glyph without the overlap flag on any point but its first. OpenType reads it only there, and WOFF2 has
+    nowhere to keep the others, which Iosevka and fonts built from it set on the second."""
+    if glyph.numberOfContours > 0:
+        glyph.flags[1:] = bytes(flag & ~flagOverlapSimple for flag in glyph.flags[1:])
+    return glyph
+
+
+def fixed_head(data):
+    """A head table without the parts packing changes: the checksum of the whole file, the flag that says a font
+    has been through lossless compression, which every WOFF2 encoder sets, and the size of loca's offsets."""
+    flags = int.from_bytes(data[16:18], "big") & ~0x0800
+    return data[:8] + data[12:16], flags, data[18:50] + data[52:]
+
+
+def same_font(path, number, data):
+    """What differs between a face and its WOFF2 but the packing, or None. The standard repacks glyf, whose
+    offsets loca holds, and drops DSIG, a signature of the original bytes, so glyphs are compared as drawn."""
+    with open_face(path, number) as before, TTFont(io.BytesIO(data), lazy=True) as after:
+        old, new = before.reader, after.reader
+        if tables := (set(old.keys()) - {"DSIG"}) ^ set(new.keys()):
+            return f"tables {', '.join(sorted(tables))}"
+        for tag in sorted(set(new.keys()) - {"glyf", "loca", "head"}):
+            if old[tag] != new[tag]:
+                return tag
+        if fixed_head(old["head"]) != fixed_head(new["head"]):
+            return "head"
+        if "glyf" in new:
+            old_glyphs, new_glyphs = before["glyf"], after["glyf"]
+            for name in before.getGlyphOrder():
+                if as_drawn(old_glyphs[name]) != as_drawn(new_glyphs[name]):
+                    return f"glyph {name}"
+                # Read once: a CJK font's 65,000 unpacked glyphs, twice, would fill the runner's memory.
+                old_glyphs.glyphs[name] = new_glyphs.glyphs[name] = None
+    return None
 
 
 def joins(hb_font, text):
@@ -207,21 +287,26 @@ def build_cask(job):
 
 def convert(folder, out):
     files = sorted(path for path in folder.rglob("*") if path.suffix.lower() in FONT_SUFFIXES)
+    as_it_came = license_policy.bars_name(folder.name)
     faces, written = [], []
     for path in files:
-        for number, font in faces_in(path):
-            face = describe(font)
-            covered = set(font.getBestCmap() or {})
-            data = woff2(font)
+        if as_it_came and path.suffix.lower() in COLLECTION_SUFFIXES:
+            raise ValueError(f"{path.name} is a collection, which no browser loads and its license won't let us split")
+        for number in range(faces_in(path)):
+            with open_face(path, number) as font:
+                face = describe(font)
+                covered = set(font.getBestCmap() or {})
+            data = path.read_bytes() if as_it_came else woff2(path, number)
+            suffix = path.suffix.lower() if as_it_came else ".woff2"
             digest = hashlib.sha256(data).hexdigest()[:32]
-            target = out / "w" / f"{digest}.woff2"
+            target = out / "w" / f"{digest}{suffix}"
             if not target.exists():
                 target.write_bytes(data)
             written.append(target)
             faces.append(
                 face
                 | {
-                    "file": f"w/{digest}.woff2",
+                    "file": f"w/{target.name}",
                     "bytes": len(data),
                     "_path": path,
                     "_number": number,
@@ -300,7 +385,10 @@ class Store:
             str(path),
             self.bucket,
             name,
-            ExtraArgs={"ContentType": "font/woff2", "CacheControl": "public, max-age=31536000, immutable"},
+            ExtraArgs={
+                "ContentType": CONTENT_TYPES[path.suffix],
+                "CacheControl": "public, max-age=31536000, immutable",
+            },
         )
 
     def send_entry(self, key, entry, faces):
@@ -324,7 +412,7 @@ class Store:
         self.client.upload_file(
             str(manifest),
             self.bucket,
-            f"manifests/{tag}.json",
+            f"{MANIFESTS}/{tag}.json",
             ExtraArgs={"ContentType": "application/json", "CacheControl": "public, max-age=3600"},
         )
 
@@ -376,7 +464,7 @@ def build(xcassets, out, jobs, tag=None):
         sys.exit(f"{len(failed)} casks failed, more than {MAX_FAILURES}: not publishing the manifest")
     if tag and store.client:
         store.publish(manifest, tag)
-        say(f"published manifests/{tag}.json")
+        say(f"published {MANIFESTS}/{tag}.json")
 
 
 def say(line):
@@ -410,9 +498,9 @@ def sizes(client, bucket, prefix=""):
 
 
 def cask_key(folder):
-    """A hash of the cask's font files and of this script's output format: the same files make the same
-    entry, so a cached one stands in for converting them again."""
-    digest = hashlib.sha256(str(FORMAT).encode())
+    """A hash of the cask's font files, of this script's output format, and of whether they go up as they came:
+    the same files make the same entry, so a cached one stands in for converting them again."""
+    digest = hashlib.sha256(f"{FORMAT}{' as it came' * license_policy.bars_name(folder.name)}".encode())
     for path in sorted(path for path in folder.rglob("*") if path.suffix.lower() in FONT_SUFFIXES):
         digest.update(path.name.encode())
         digest.update(hashlib.sha256(path.read_bytes()).digest())
@@ -426,7 +514,7 @@ def main():
     built.add_argument("xcassets", type=Path)
     built.add_argument("out", type=Path)
     built.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
-    built.add_argument("--tag", help="publish the manifest on R2 as manifests/TAG.json")
+    built.add_argument("--tag", help=f"publish the manifest on R2 as {MANIFESTS}/TAG.json")
     arguments = parser.parse_args()
     build(arguments.xcassets, arguments.out, arguments.jobs, arguments.tag)
 

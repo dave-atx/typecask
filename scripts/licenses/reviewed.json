@@ -1,0 +1,1102 @@
+{
+  "texts": {
+    "0456d9260cf172515788c3543bbbb954": {
+      "license": "BSD-3-Clause",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-3270",
+        "font-3270-nerd-font"
+      ]
+    },
+    "cd3f4f25407268475e3c528f26275e89": {
+      "license": "CC-BY-SA-4.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-437-plus",
+        "font-bigblue-terminal-nerd-font"
+      ],
+      "why": "Credit, and the same license on changed versions. Its ban on technical restrictions covers ones that keep people from their rights, and anyone can take a font's files out of Typecask with Install on Mac."
+    },
+    "e5a34ea34093df99a63b32c24c5dd7fd": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-aclonica",
+        "font-calligraffitti",
+        "font-cherry-cream-soda",
+        "font-chewy",
+        "font-coming-soon",
+        "font-crafty-girls",
+        "font-crushed",
+        "font-fontdiner-swanky",
+        "font-homemade-apple",
+        "font-irish-grover",
+        "font-just-another-hand",
+        "font-kosugi",
+        "font-kosugi-maru",
+        "font-kranky",
+        "font-luckiest-guy",
+        "font-maiden-orange",
+        "font-montez",
+        "font-mountains-of-christmas",
+        "font-open-sans-hebrew",
+        "font-open-sans-hebrew-condensed",
+        "font-permanent-marker",
+        "font-rancho",
+        "font-redressed",
+        "font-roboto-mono-nerd-font",
+        "font-rochester",
+        "font-rock-salt",
+        "font-satisfy",
+        "font-schoolbell",
+        "font-slackey",
+        "font-smokum",
+        "font-special-elite",
+        "font-sunshiney",
+        "font-syncopate",
+        "font-ultra",
+        "font-unkempt",
+        "font-walter-turncoat",
+        "font-yellowtail"
+      ]
+    },
+    "73d57e03631eb90514d1d0cf20d87bcd": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-agane",
+        "font-agane-s"
+      ]
+    },
+    "fdcc8c750dcfc0ff0905ff0bfd6f8cec": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-agave"
+      ],
+      "why": "The MIT license after it covers its code."
+    },
+    "67dd9773a555ab25ac61a00ec0af00a4": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-annotation-mono"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "9b633ef11c0b375aa297a28e8b36aad0": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-awesome-terminal-fonts"
+      ]
+    },
+    "efee3e8bafd102edcf43f14fcbcc456a": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-bilbo-swash-caps"
+      ],
+      "why": "An early wording of 1.1, dated 1 February 2007."
+    },
+    "855961f5c07a7f61fd830fcc06b328fe": {
+      "license": "Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-bitstream-vera",
+        "font-bitstream-vera-sans-mono",
+        "font-bitstream-vera-sans-mono-nerd-font"
+      ]
+    },
+    "729f230d51065e9ade2ea9fb8474b3df": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-blackout"
+      ]
+    },
+    "56bb74857041df463787a94f6e0220ea": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-bodoni-moda"
+      ],
+      "why": "Without the clause and definition for reserved names."
+    },
+    "987580941212161a59b2f2ebe30bf86a": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-cantarell"
+      ],
+      "why": "The Apache license after it covers its scripts."
+    },
+    "925f2096862598584eb9a5b6893eca21": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-cascadia-code-nf",
+        "font-cascadia-mono-nf"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "8a3d06ac3bc4c2dbeef52e2450d7919b": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-cause"
+      ],
+      "why": "The CC license it mentions covers the repository's images."
+    },
+    "62a5ee08d05b9f05eb71a62092f9cdc1": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-cica"
+      ],
+      "why": "The MIT license after it covers its scripts, and it lists the fonts it combines."
+    },
+    "c2932a3bbbbc084f4b11258bf5b5d1a1": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-code-new-roman",
+        "font-code-new-roman-nerd-font"
+      ],
+      "why": "The designer offers it under the OFL, with odd terms beside it, and says it's \"based on\" Monaco and Consolas. Dave decided to keep it on the designer's word."
+    },
+    "54cdd276f275550aff3633355e2d5720": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-comic-mono"
+      ]
+    },
+    "ed817ea2dafa1a5514121ab1abc830ca": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-comic-shanns-mono",
+        "font-comic-shanns-mono-nerd-font"
+      ]
+    },
+    "f3f0dc1cb2dc5ad616f7d9af914e0971": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-cozette"
+      ]
+    },
+    "34d8fc99bb93006cde7bf56e4e3e9925": {
+      "license": "Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-dejavu",
+        "font-dejavu-sans-mono"
+      ]
+    },
+    "aabfcba03b2f7ab63a4e9b058a9f1655": {
+      "license": "Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-dejavu-sans-mono-nerd-font"
+      ]
+    },
+    "48faae1543307646e4c4e24edbb24e73": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-dinish"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "9ae3664d769b98e023150fe37b3403ac": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-donegal-one"
+      ],
+      "why": "A stray replacement put another font's name in place of the word \"source\"."
+    },
+    "957ee5d970430cfa09eeeb790b36ac6a": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-droid-sans-mono"
+      ]
+    },
+    "34fb79ec0922140d2bef074955802e00": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-droid-sans-mono-nerd-font"
+      ]
+    },
+    "5971fe7cbac5ac0026e52fb71018e753": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-et-book"
+      ]
+    },
+    "3587b859c06323acd4ca8222db88f267": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-firago"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "bffce9e226588bc653b34910e9558277": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-firge"
+      ],
+      "why": "The repository is the fonts' own project. The MIT license after it covers its scripts."
+    },
+    "44283c267e28920561429b03f2c7e261": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-geist-mono-nerd-font"
+      ],
+      "why": "It has one \"and\" more than the standard text."
+    },
+    "d39e77b243bf7a10ededcf01e5b4dfb5": {
+      "license": "OFL-1.1 OR GPL-2.0-or-later",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-gnu-unifont"
+      ],
+      "why": "Typecask takes the OFL. The GPL alone covers the package's code, and the jiskan16 glyphs are public domain."
+    },
+    "1c78461968a0a20fd7627670182d88de": {
+      "license": "BSD-3-Clause",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-go"
+      ]
+    },
+    "7190a2964e21edc32206e4912b7aa70d": {
+      "license": "BSD-3-Clause",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-go-mono",
+        "font-go-mono-nerd-font"
+      ]
+    },
+    "8fd31ac352bd28035455a05c99a9ec99": {
+      "license": "WTFPL",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-gohufont",
+        "font-gohufont-nerd-font"
+      ]
+    },
+    "005aa9721ceb3dbbdf413a07c1a315c8": {
+      "license": "MIT AND Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-hack"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "97d88321b9991d8af2f4b697036027dd": {
+      "license": "MIT AND Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-hack-nerd-font"
+      ]
+    },
+    "4875d8ce513dbc49a2cf9ddf5e32a69c": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-hackgen",
+        "font-hackgen-nerd"
+      ],
+      "why": "The repository is the fonts' own project. The MIT license after it covers its scripts."
+    },
+    "df2b8a0c7b0747a4cd643eb7dd8bc8a6": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-hasklig"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "b30650e6ab82287f2f89509157a23386": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-henny-penny"
+      ]
+    },
+    "9d8916cd10f2d938751a2540ef5da13b": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-ia-writer-duo",
+        "font-ia-writer-mono",
+        "font-ia-writer-quattro"
+      ]
+    },
+    "dc071fea089b284ad6e120637f1dbd4b": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-im-writing-nerd-font"
+      ]
+    },
+    "02fa9f845182912b977654bde438a35d": {
+      "license": "OFL-1.1 AND Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-inconsolata-go",
+        "font-inconsolata-go-nerd-font"
+      ],
+      "why": "The regular is OFL and the bold Apache, by each font's own name table."
+    },
+    "032473beb8ad217025bc76beccd32148": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-inter"
+      ],
+      "why": "It has one \"and\" more than the standard text."
+    },
+    "3ea0da33e9560435d20e82533566e3b1": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-iosevka",
+        "font-iosevka-aile",
+        "font-iosevka-etoile",
+        "font-iosevka-term",
+        "font-iosevka-term-slab"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "6fd9f2a51ecf21e07ef98e966a1a0f9d": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-iosevka-charon-mono"
+      ],
+      "why": "Without the definition of reserved names."
+    },
+    "711502ba11822a47783362ea2d887d6d": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-ioskeley-mono",
+        "font-ioskeley-mono-term-nerd-font"
+      ],
+      "why": "The fonts name this license too. Its conditions are all numbered 1."
+    },
+    "d176ddef3883912e4e09fd646c309f27": {
+      "license": "IPA",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-ipaexfont",
+        "font-ipafont",
+        "font-migu-1m"
+      ],
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original."
+    },
+    "e75a20e94640954c8fe84248c5cf3ac0": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-jf-open-huninn"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "0b24cc29fa642eb0a66937724e1956e7": {
+      "license": "OFL-1.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-jomolhari"
+      ],
+      "why": "A changed version can't have the reserved name in any part of its own."
+    },
+    "386b5b9111034f57f92411b25786a43e": {
+      "license": "GUST Font License",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-latin-modern-math",
+        "font-tex-gyre-bonum-math",
+        "font-tex-gyre-pagella-math",
+        "font-tex-gyre-schola-math",
+        "font-tex-gyre-termes-math"
+      ],
+      "why": "The LPPL 1.3c, with a request, not a condition, that changed fonts get new names."
+    },
+    "f94b860a4060042df77b986b674b0249": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-league-script"
+      ],
+      "why": "Without the clause and definition for reserved names."
+    },
+    "11c2f4a097528c89777fea97a0f342c8": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-libron"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "0967c3e68624a207dac22a28fad428f4": {
+      "license": "MIT AND OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-liga-comic-mono"
+      ],
+      "why": "The GPL it mentions covers only the tool that added the ligatures."
+    },
+    "6d7dc5e8c6c705f7c5042db557fa44f7": {
+      "license": "OFL-1.1 OR GPL-2.0-or-later",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-linux-biolinum",
+        "font-linux-libertine"
+      ],
+      "why": "Typecask takes the OFL."
+    },
+    "3e7ce9d856e895add1d4fd7d297805e2": {
+      "license": "CC-BY-4.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-luciole"
+      ],
+      "why": "Asks for credit. Its ban on technical restrictions covers ones that keep people from their rights, and anyone can take a font's files out of Typecask with Install on Mac."
+    },
+    "1ca272db3dfef17c93343a89991a67a2": {
+      "license": "IPA",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-lxgw-neoxihei"
+      ],
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original. The fonts name this license too."
+    },
+    "cd817e9f5733685afe5f0651d64ebabd": {
+      "license": "IPA",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-lxgw-neozhisong"
+      ],
+      "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original. The fonts name this license too."
+    },
+    "8dc9c012ba16871de0be0f47bc3784cd": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-lxgw-wenkai"
+      ],
+      "why": "An added permission lets web versions keep the reserved names, but not installable ones."
+    },
+    "4a3ca075d9e65b5348aee66eeb63499f": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-meslo-lg"
+      ]
+    },
+    "ff7887f2eeb13f45873638615dffc192": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-meslo-lg-dz"
+      ]
+    },
+    "bb1686d380f05e459d98835993fa09cf": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-meslo-lg-nerd-font"
+      ]
+    },
+    "761b37502b0dc0c397c37661679f48e7": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-miracode"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "b78b527168c60fcce498e1aff818737d": {
+      "license": "GPL-2.0-only",
+      "decision": "deny",
+      "read": "2026-12-22",
+      "casks": [
+        "font-miriam-mono-clm"
+      ],
+      "why": "the App Store's terms conflict with the GPL, which its font exception doesn't change"
+    },
+    "6f6ed39845a96aa053ba726062a8ae29": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-monaspace",
+        "font-monaspace-argon",
+        "font-monaspace-frozen",
+        "font-monaspace-krypton",
+        "font-monaspace-krypton-nf",
+        "font-monaspace-nf",
+        "font-monaspace-radon",
+        "font-monaspace-radon-nf",
+        "font-monaspace-var",
+        "font-monaspace-xenon",
+        "font-monaspace-xenon-nf"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "cfa61a8d3c54d67a8252c763b7607b2c": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-monocraft"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "ff1ec5fb52fab70e76e4ccc2bb35584c": {
+      "license": "Monofur freeware",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-monofur"
+      ],
+      "why": "May be distributed together with its text file, which is this license. It says nothing about changing them, so the fonts ship as they came, and only the preview is cut down."
+    },
+    "279244ae4a46771ddec1858f024d335e": {
+      "license": "Monofur freeware",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-monofur-nerd-font"
+      ],
+      "why": "May be distributed together with its text file, which is this license."
+    },
+    "0ab8c20b06786bd4c35dafe31ba677e2": {
+      "license": "MIT OR OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-monoid"
+      ]
+    },
+    "4f89c03bf149571c1a94a916b1e16300": {
+      "license": "MIT OR OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-monoid-nerd-font"
+      ]
+    },
+    "e69646e7b7d15710d6719e8c6bcad73b": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-mononoki"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "eacc30c65460f2ae323dbff6899fef10": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-moralerspace"
+      ],
+      "why": "The fonts name this license too. Its conditions are all numbered 1."
+    },
+    "46e52a7b7e4ef06f790c9568352515aa": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-myna"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "b09f958673f7ce859d5eeaf3b197d5e2": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-nordwand-mono"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "07f1e52842daa309b787a5a0794e97b6": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-opendyslexic"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "aa41409176c4dc1e610c5f0668026251": {
+      "license": "Bitstream-Vera",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-opendyslexic-nerd-font"
+      ],
+      "why": "Bitstream's license, which the fonts also name, with CC BY 3.0 for OpenDyslexic's changes. The current OpenDyslexic is OFL."
+    },
+    "85760e84fe97e0515b1cefcef571ef27": {
+      "license": "OFL-1.1 OR LGPL-2.1-only",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-overpass",
+        "font-overpass-nerd-font"
+      ],
+      "why": "Typecask takes the OFL."
+    },
+    "e5c9bbb8f70b70928c801effc170c709": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-pixel-code"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "2eb5a8f17af0b395f51ff15f87652f1a": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-plemol-jp",
+        "font-plemol-jp-hs",
+        "font-plemol-jp-nf"
+      ],
+      "why": "The fonts name this license too. The MIT license after it covers its scripts."
+    },
+    "18dd85204c0cb5e1e043d66e144a4851": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-profont"
+      ]
+    },
+    "5486f6d3141fb20ac41a8c94632d5da0": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-profont-nerd-font"
+      ]
+    },
+    "69ac122fa5769d67abe855f04658cf54": {
+      "license": "MIT",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-proggy-clean-tt",
+        "font-proggy-clean-tt-nerd-font"
+      ]
+    },
+    "d8295017309551795c866bfbf3c2a667": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-psudofont-liga-mono"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "0860a47e187eaa97a19044c962417a69": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-public-sans"
+      ],
+      "why": "GSA's own changes are CC0."
+    },
+    "c6e45fac3e831a50a12131c495a26689": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-roboto-slab"
+      ]
+    },
+    "d6c705df3746d9e300dd4b2f86e9b2c9": {
+      "license": "mplus",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-rounded-mplus"
+      ],
+      "why": "Use, copy and distribute, modified or not, commercially or not."
+    },
+    "b21a6facc52d82d5fbef621b9096a5a6": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-savate"
+      ],
+      "why": "The CC license it mentions covers the repository's images."
+    },
+    "5537bd50749edff2021df378584e652a": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-science-gothic"
+      ],
+      "why": "The Apache license it mentions covers files other than the fonts."
+    },
+    "a1e70bbc07fc44bbecdcbf965e0c9a59": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-scientifica"
+      ],
+      "why": "The repository is the fonts' own project. It has one \"and\" more than the standard text."
+    },
+    "cd3897d22ed711c35c100be0deb1afcb": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-selawik"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "6ae4b8053b13b2330fa579c5c39ac306": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-server-mono"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "a89cfecdfa71d4657cf7de17ac6a57ba": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-sevillana"
+      ]
+    },
+    "055e13c4d82ba8fa43c718db5f58578d": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-simonetta"
+      ]
+    },
+    "b87629705c0f36d119e3ab40d5492165": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-smiley-sans"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "68d7d2e57f61f3bfab14bc7b88e7e46c": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-source-han-sans-vf"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "ab47260c6e2f156a2f1e8959808e4225": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-source-han-serif-vf"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "9c7a54bae8fd941cb7543eacc0784445": {
+      "license": "BSD-2-Clause",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-spleen"
+      ]
+    },
+    "036ab48c8dbcfb62bb0fcf64ff5fb9c8": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-stix"
+      ],
+      "why": "With the history of its earlier license."
+    },
+    "16aa4cd84e8e5a4a66ba059d7ad4376c": {
+      "license": "Tamsyn License",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-tamzen"
+      ],
+      "why": "Use, copy, modify and distribute as you see fit."
+    },
+    "3e1b852e0a858802551e5a0382811ff6": {
+      "license": "Apache-2.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-tinos-nerd-font"
+      ]
+    },
+    "baa19064a7a5f7062c6848a53bcd2184": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-twilio-sans-mono"
+      ],
+      "why": "The repository is the fonts' own project."
+    },
+    "e157905caff460fb449a2084b68caeab": {
+      "license": "Ubuntu-font-1.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-ubuntu",
+        "font-ubuntu-condensed",
+        "font-ubuntu-mono"
+      ]
+    },
+    "1993af0b1a4328717275a8e4b07c27d7": {
+      "license": "Ubuntu-font-1.0",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-ubuntu-mono-nerd-font",
+        "font-ubuntu-nerd-font",
+        "font-ubuntu-sans",
+        "font-ubuntu-sans-mono",
+        "font-ubuntu-sans-nerd-font"
+      ]
+    },
+    "82844af9843b9fb53fc94bc2e157dddb": {
+      "license": "OFL-1.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-uchen"
+      ],
+      "why": "A changed version can't have the reserved name in any part of its own."
+    },
+    "bda6eddb2d838b53cfbe953b007151e0": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-udev-gothic",
+        "font-udev-gothic-nf"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "49bfa41a19170256e416aef306af8dd1": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-vampiro-one"
+      ],
+      "why": "A stray replacement put another font's name in place of the word \"source\"."
+    },
+    "40dcc2c446dc4463341d80983d314061": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-voces"
+      ]
+    },
+    "cd41f5120b338fbe02924c64baa66e8f": {
+      "license": "CC-BY-NC-3.0",
+      "decision": "allow",
+      "read": "2026-12-27",
+      "casks": [
+        "font-xkcd",
+        "font-xkcd-script"
+      ],
+      "why": "Not for commercial use, which the build adds to its description. xkcd.otf names the OFL instead, while xkcd Script names this license."
+    },
+    "7cb06388b79db8ea751f85427e7473e8": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-zhuque-fangsong"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "9c8d2342a41557f29403c53b61f6ecf3": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-22",
+      "casks": [
+        "font-zxgamut"
+      ]
+    }
+  },
+  "statements": {
+    "font-arvo": {
+      "read": "2026-12-22",
+      "says": [
+        "07bd5a0bf16750003ccc2e4f02014de6"
+      ],
+      "why": "Links the maker's own page. Google Fonts has it under the OFL."
+    },
+    "font-atkinson-hyperlegible": {
+      "read": "2026-12-22",
+      "says": [
+        "eb6225324af1beac8d3d42b2c05c5f5c"
+      ],
+      "why": "The Braille Institute's first terms, still in the fonts. It has since released them under the OFL through Google Fonts."
+    },
+    "font-atkynson-mono-nerd-font": {
+      "read": "2026-12-22",
+      "says": [
+        "eb6225324af1beac8d3d42b2c05c5f5c"
+      ],
+      "why": "The Braille Institute's first terms, still in the fonts. It has since released them under the OFL."
+    },
+    "font-cardo": {
+      "read": "2026-12-22",
+      "says": [
+        "edc093a807e05c8b991cbff452358118"
+      ],
+      "why": "One style still has the terms from before the designer moved Cardo to the OFL in 2011, which the others name."
+    },
+    "font-khmer": {
+      "read": "2026-12-22",
+      "says": [
+        "3669f05d3381bdbc4060bea29e34c2dd"
+      ],
+      "why": "Google Fonts has it under the OFL. Either allows shipping it."
+    },
+    "font-mountains-of-christmas": {
+      "read": "2026-12-22",
+      "says": [
+        "a3b04accb337a95ab2237daeabe5b2c9"
+      ],
+      "why": "Google Fonts has it under Apache. Either allows shipping it."
+    },
+    "font-opendyslexic-nerd-font": {
+      "read": "2026-12-22",
+      "says": [
+        "24b19e726b83c68f0a5f6b52c818bf23"
+      ],
+      "why": "Bitstream's license, which the fonts also name, with CC BY 3.0 for OpenDyslexic's changes."
+    },
+    "font-roboto-condensed": {
+      "read": "2026-12-22",
+      "says": [
+        "3669f05d3381bdbc4060bea29e34c2dd"
+      ],
+      "why": "Roboto was Apache before its OFL version. Either allows shipping it."
+    },
+    "font-trirong": {
+      "read": "2026-12-22",
+      "says": [
+        "e8f6cab9868a1cc4121e8ade0d66f407"
+      ],
+      "why": "One style has \"New Parameter\" in both fields, a tool's placeholder. The others name the OFL."
+    },
+    "font-unkempt": {
+      "read": "2026-12-22",
+      "says": [
+        "a3b04accb337a95ab2237daeabe5b2c9"
+      ],
+      "why": "Google Fonts has it under Apache, as one of its two styles says. Either allows shipping it."
+    },
+    "font-xkcd": {
+      "read": "2026-12-27",
+      "says": [
+        "dc5da9578ada7c55a8e6d33422daadc6"
+      ],
+      "why": "Not for commercial use, which the build adds to its description. xkcd.otf names the OFL instead, while xkcd Script names this license."
+    }
+  }
+}

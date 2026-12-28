@@ -175,12 +175,12 @@
     "googleTree": "62e52edc9dcc24f3eaf2c57aa6508e620a3e8e12"
   },
   "font-comic-relief": {
-    "tag": "v1.300",
-    "url": "https://github.com/loudifier/Comic-Relief/releases/download/v1.300/Comic-Relief-v1.300.zip",
-    "sha256": "c03968b482f0824aebb8279337c93fc202c221a4b982f4b0a13a74bea1889367",
+    "tag": "v1.310",
+    "url": "https://github.com/loudifier/Comic-Relief/releases/download/v1.310/Comic-Relief-v1.310.zip",
+    "sha256": "43bf1d9362e2e5fbbbc16d2f901b10d37e18938ea92372acdc1b1f2eef0190b1",
     "artifacts": [
-      "Comic-Relief-v1.300/fonts/ttf/ComicRelief-Bold.ttf",
-      "Comic-Relief-v1.300/fonts/ttf/ComicRelief-Regular.ttf"
+      "Comic-Relief-v1.310/fonts/ttf/ComicRelief-Bold.ttf",
+      "Comic-Relief-v1.310/fonts/ttf/ComicRelief-Regular.ttf"
     ],
     "googleTree": "e65e4ffe1946fdb444552df72623df7779f5d988"
   },

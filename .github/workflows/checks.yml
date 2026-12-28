@@ -40,7 +40,7 @@ jobs:
       - name: actionlint
         run: uvx --from actionlint-py==1.7.12.25 actionlint
 
-      - name: Licenses.deflate matches Licenses/
+      - name: Every license is allowed, and Licenses.deflate matches Licenses/
         run: scripts/build-catalog.py check-licenses
 
       # On a fonts pull request too, so a release that drops a cask an article shows fails here.

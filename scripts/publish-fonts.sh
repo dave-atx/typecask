@@ -8,8 +8,8 @@
 #
 # upload's release notes say which casks changed since BASE (default HEAD), from
 # scripts/fonts-changelog.py, which also leaves them in .cache/TAG.changes.md for the pull request,
-# and the casks lost to a failed build in .cache/TAG.lost.txt. build also gathers the downloads the
-# font-sources mirror lacks, and upload adds them to it.
+# and the casks lost to a failed build or an undecided license in .cache/TAG.lost.txt. build also
+# gathers the downloads the font-sources mirror lacks, and upload adds them to it.
 #
 # Separate steps so the archive that gets uploaded is the one already built and tried in the
 # simulator, and so CI shows each one on its own. TAG defaults to fonts-YYYYMMDD. The GitHub
