@@ -914,7 +914,7 @@
     ]
   },
   "font-sarasa-gothic": {
-    "description": "Sarasa Gothic is a CJK composite typeface based on Inter, Iosevka, and Source Han Sans. Its Gothic and UI styles use Inter for Latin, Greek, and Cyrillic, while its Mono, Term, and Fixed styles use Iosevka, with differences in quote width, em dash width, and ligatures. It offers classical orthography as well as regional orthographies that follow Source Han Sans conventions.",
+    "description": "Sarasa Mono SC is a monospaced typeface for simplified Chinese that sets Iosevka's Latin, Greek, and Cyrillic beside Source Han Sans's characters. It's one family of Renzhi Li's Sarasa Gothic, a collection for Chinese, Japanese, and Korean. Its em dashes are full width, where the collection's Term and Fixed families have half-width ones.",
     "sources": [
       "https://github.com/be5invis/Sarasa-Gothic"
     ]
