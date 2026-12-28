@@ -7,7 +7,7 @@
 scripts/descriptions.json for review. build-catalog.py reads that file when it assembles the catalog.
 
   gather [TOKEN ...]   fetch and clean each cask's sources into .cache/descriptions/
-  draft [TOKEN ...]    summarize what gather found with Claude Haiku via claude -p, for casks the file lacks
+  draft [TOKEN ...]    summarize what gather found with Claude Sonnet via claude -p, for casks the file lacks
   list [--markdown]    print the casks that still have no description and no entry here
   check                fail, listing them, if there are any: a check on every pull request
 
@@ -37,7 +37,7 @@ CATALOG = ROOT / "Typecask" / "Catalog.json"
 LOCK = ROOT / "fonts.lock.json"
 DESCRIPTIONS = ROOT / "scripts" / "descriptions.json"
 SOURCES = ROOT / ".cache" / "descriptions"
-MODEL = "haiku"
+MODEL = "sonnet"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)"
 GITHUB_REPO = re.compile(r"github\.com/([^/]+)/([^/#?]+)")
 PATCHED = re.compile(r"nerd|-nf(-|$)")
@@ -206,7 +206,7 @@ def save_descriptions(descriptions):
 
 
 def summarize(source):
-    """One description from Claude Haiku through `claude -p`, which uses Claude Code's sign-in: no tools,
+    """One description from Claude Sonnet through `claude -p`, which uses Claude Code's sign-in: no tools,
     no session kept, and run from an empty directory so no CLAUDE.md comes along."""
     prompt = f"Font: {source['name']}\n\n<source>\n{source['text']}\n</source>"
     with tempfile.TemporaryDirectory() as empty:
