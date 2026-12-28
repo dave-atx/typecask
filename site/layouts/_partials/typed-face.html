@@ -1,0 +1,25 @@
+{{- /*
+  The one web font to set someone's own text in for a font: its upright face nearest regular. Takes the cask's token.
+  Returns its file, its size, and the weight to ask a variable font for when its default isn't regular; or an empty
+  dict for a font with no web fonts.
+*/ -}}
+{{- $faces := (index ((hugo.Data.webfonts | default dict).casks | default dict) .).faces | default slice -}}
+{{- $found := dict -}}
+{{- $least := 99999 -}}
+{{- range $faces -}}
+  {{- $off := cond .italic 1000 0 -}}
+  {{- $weight := "" -}}
+  {{- $varies := false -}}
+  {{- range .axes -}}
+    {{- if and (eq .tag "wght") (le .min 400) (ge .max 400) -}}
+      {{- $varies = true -}}
+      {{- if ne (int .default) 400 }}{{ $weight = "400" }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $varies -}}{{- $off = add $off (math.Abs (sub (float (.weight | default 400)) 400)) -}}{{- end -}}
+  {{- if lt $off $least -}}
+    {{- $least = $off -}}
+    {{- $found = dict "file" .file "bytes" (int .bytes) "weight" $weight -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

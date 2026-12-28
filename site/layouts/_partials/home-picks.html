@@ -6,9 +6,17 @@
 {{- $catalog := hugo.Data.catalog -}}
 {{- $sample := $catalog.sampleText -}}
 
+{{- /* The wall can be set in the visitor's own text, which loads each font whole, so only small ones are picked: a
+  Japanese font is 3 MB. Without web fonts, as in a build with no network, any will do. */ -}}
+{{- $most := 200000 -}}
 {{- $trending := slice -}}
-{{- range first 6 (sort (where $catalog.casks "trending" "gt" 0) "trending") -}}
-  {{- $trending = $trending | append (partial "cask-view.html" (dict "cask" . "sampleText" $sample)) -}}
+{{- range sort (where $catalog.casks "trending" "gt" 0) "trending" -}}
+  {{- if lt (len $trending) 7 -}}
+    {{- $face := partialCached "typed-face.html" .token .token -}}
+    {{- if and (le ($face.bytes | default 0) $most) (not (partial "colrv1.html" .previewFile)) -}}
+      {{- $trending = $trending | append (partial "cask-view.html" (dict "cask" . "sampleText" $sample)) -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- return (dict "trending" $trending) -}}

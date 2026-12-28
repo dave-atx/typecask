@@ -24,7 +24,7 @@ capitalizeListTitles = false
   foundry = "foundries"
 
 [params]
-  tagline = "Thousands of free fonts for your iPhone and iPad."
+  tagline = "Thousands of free fonts for your Mac, iPhone, and iPad."
   # With appStoreLive the download buttons link to the App Store listing; turn it off and they
   # fall back to TestFlight, or to "Coming to the App Store".
   appStoreID = "6826936046"
@@ -38,6 +38,8 @@ capitalizeListTitles = false
   appStoreLive = true
   # Where scripts/web-fonts.py puts each fonts release's web fonts, for Try It Out: the R2 bucket.
   webFontsURL = "https://fonts.typecask.app/"
+  # And where scripts/family-zips.py puts the whole families to download.
+  downloadsURL = "https://downloads.typecask.app/"
   # A public TestFlight link, if there is one. Empty means the buttons say "coming soon" instead.
   testflightURL = ""
   minimumOS = "iOS or iPadOS 27"
@@ -46,7 +48,16 @@ capitalizeListTitles = false
   supportEmail = ""
   # Cloudflare Web Analytics. Cookieless, and disclosed on /privacy/. Empty loads no script at all.
   cloudflareAnalyticsToken = ""
-  description = "Typecask installs free fonts on your iPhone and iPad, system-wide, from a catalog of thousands of families."
+  description = "Thousands of free fonts to download for your computer, or to install on your iPhone and iPad with Typecask."
+
+# The previews are assets too, for the share cards (_partials/share-card.html) to draw with. Naming one mount for
+# assets drops the usual one, so it's here as well.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/p"
+  target = "assets/p"
 
 # The App Store rating comes from Apple's lookup API at build time. A local build would otherwise
 # keep the first answer forever.

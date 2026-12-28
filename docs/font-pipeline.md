@@ -395,6 +395,23 @@ and the run fails without publishing the manifest. Run it by hand for an older r
 gh workflow run web-fonts.yml -f tag=fonts-20261117-38
 ```
 
+### Family downloads
+
+The app ships a family's core styles, but someone at a computer wants all of it. The same workflow's second job runs
+`scripts/family-zips.py`, which zips every font file each cask installs, byte for byte as its makers released it, with
+its license and a Read Me, and puts them in the `typecask-downloads` R2 bucket that downloads.typecask.app serves,
+with a manifest the site reads. A family that's one OFL file, with its copyright and license inside, is there as that
+file too. A zip over 250 MB isn't kept, about 7 GB are, and the site links the makers of the rest.
+
+The license policy reads every file in the zip, so a cask can have fonts in the app and no zip: three of
+Inconsolata Go Nerd Font's files name the Apache license, where the rest are under the OFL. The run lists each as a warning. A denied license takes the zip out of the next
+manifest, and its file stays in the bucket until someone deletes it.
+
+The job runs once the `R2_DOWNLOADS_BUCKET` variable names the bucket and the workflow's R2 token can write to it. It
+reads the lock and catalog from the commit that pins the release, wherever that is: the fonts pull request, a
+`release-*` tag, or main. Like the web fonts it keeps what each cask made (`cache/`), so a later run makes only what
+changed. The bucket only grows; past `R2_DOWNLOADS_MAX_GB`, 40 unless the variable says otherwise, uploads fail.
+
 ### The download mirror
 
 Downloads from hosts other than GitHub are kept as assets of the `font-sources` release, named by

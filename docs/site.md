@@ -1,8 +1,8 @@
 # The site
 
 [typecask.app](https://typecask.app) is a Hugo site in `site/`, deployed to Cloudflare Workers as
-static assets. It describes the app, carries the privacy policy and support pages the App Store
-listing points at, and publishes the whole font catalog, each family set in its own face.
+static assets, with one small script that counts downloads. It describes the app, carries the privacy policy and support pages the App Store
+listing points at, and publishes the whole font catalog, each family set in its own face and free to download.
 
 ## The catalog it shows
 
@@ -24,11 +24,12 @@ which GitHub tells everyone watching the repository about. From the tag it copie
 | --- | --- |
 | `site/data/catalog.json` | `Typecask/Catalog.json` |
 | `site/static/p/` | `Typecask/Previews/`, each renamed by what's in it |
-| `site/licenses/` | `Licenses/` |
+| `site/licenses/` | `Licenses/`, with any license kept by hand since (`scripts/licenses/casks/`) over it |
 | `site/assets/icon.png` | `docs/icon/default.png`, the app icon as `scripts/icon.sh` renders it |
 | `site/data/release.json` | the tag, version, build number (the `testflight-N` on the same commit), fonts release, commit and date |
 | `site/data/notes.json` | release notes of every version up to the tag's, from main's `docs/release-notes/` so a line can be fixed after a release, for What's New |
 | `site/data/webfonts.json` | Try It Out's manifest for the tag's fonts release, from R2 rather than the tag |
+| `site/data/downloads.json` | the family downloads' manifest for the same fonts release, from R2 too |
 | `site/data/articles.json`, `site/static/a/` | `Typecask/Articles.json` and `Typecask/ArticleFonts/`, the getting-started articles under `/start/` (see [articles.md](articles.md#on-the-site)), when the tag has them |
 
 All of it is gitignored. The script runs `git archive` against the tag, so it works from a checkout
@@ -40,7 +41,15 @@ version.
 same from one release to the next, so the site names each by a hash of its bytes and `static/_headers` has
 browsers keep it for good, where they used to ask about every one on every page. A cask without a popularity
 rank gets one past the end, since Hugo sorts a missing value first: 26 unranked fonts once led the catalog page
-as #0.
+as #0. It also gives each cask what its page and the filters need:
+
+- its license's name and what that allows in a line, from `scripts/license_policy.py`. One it has no line for shows
+  its name alone.
+- its tags, from google/fonts' scores of its families in `tags/all/families.csv`, as of the commit the version's
+  lock pins. `TAGS` in the script sets each tag's cutoff. A Nerd Font takes its original's.
+- the line its share card is drawn with.
+
+`data/filters.json` lists the filters, and the words people type for them.
 
 Try It Out on a font page reads `site/data/webfonts.json`, the manifest `scripts/web-fonts.py` put on R2
 for the fonts release the tag pins (`fontsTag` in `release.json`), and loads the font's WOFF2 faces
@@ -48,16 +57,57 @@ from `webFontsURL`, fonts.typecask.app, only once someone presses the button (`a
 release with no manifest yet leaves the section out. The bucket's CORS rule lets typecask.app, and the
 preview URLs (below), load them.
 
-A font page's On your computer section gives the cask's `brew install --cask` command, which Homebrew runs
-on Linux too since 4.5, unless the catalog marks the cask `homebrew: false` (the `EXTRA_CASKS` Homebrew
-doesn't have). Then, without Homebrew, where to download it, and how to install the files on a Mac, on
-Windows, and on Linux. The download is a Google family's Google Fonts page, from `googleFamily`, else the
-cask's own archive or font file, from `download`: `build-catalog.py` sets it only for a zip, a tarball, or a
-font file, not an installer, a disk image, or a 7-Zip archive. Anything else gets the font's home page. A
-catalog from before those fields offers the command for every cask, knows a Google family only by its
-homepage, and has no downloads.
+## Getting a font
 
-What depends on the version follows it too. What's New (`content/_content.gotmpl`) exists only once the
+A font page's Get it box (`_partials/get.html`) has every way to get the font: the whole family to download,
+`brew install --cask`, the app, and a QR code that opens the page on a phone. A small inline script
+(`assets/js/order.js`) puts what suits the visitor's device first and takes out what can't work there, before the
+page is drawn. An iPad says it's a Mac, so a Mac with a touchscreen counts as an iPad. Without JavaScript, all of
+it shows. The site can't know what a visitor has installed, and doesn't guess.
+
+The download is what `scripts/family-zips.py` made for the fonts release the tag pins, from `downloadsURL`,
+downloads.typecask.app (see [font-pipeline.md](font-pipeline.md#family-downloads)): a zip, or the font file itself
+for a family that's one. A cask with none, because it's too large or a file in it names another license, gets its
+makers' instead: a Google family's Google Fonts page, from `googleFamily`, else the cask's own archive or font
+file, from `download`. `build-catalog.py` sets that only for a zip, a tarball, or a font file, not an installer, a
+disk image, or a 7-Zip archive. Anything else gets the font's home page.
+
+The command shows unless the catalog marks the cask `homebrew: false` (the `EXTRA_CASKS` Homebrew doesn't have).
+A font whose Nerd Font (`nerdFont`) is in Homebrew offers that one's command too.
+
+Styles, below it, sets each style in itself from the web fonts, every named style of a variable font included, with
+sliders for its axes. The faces load as they come near, and a font over 5 MB waits for a press.
+
+A page under the plain OFL links [/licenses/ofl/](https://typecask.app/licenses/ofl/) and carries its own copyright
+lines, rather than the same license 2,000 times over. Its own copy is at `/licenses/text/SLUG.txt`.
+
+### The shortlist
+
+A heart on any font adds it to the visitor's shortlist, a list of slugs in `localStorage` that never leaves the
+browser. `/shortlist/` sets the fonts in the visitor's own text and gets them all at once: one zip, one Homebrew
+command, or a Brewfile. The zip is made in the browser (`assets/js/lib/zip.js`) by copying the already compressed
+files out of each family's zip, so nothing's unpacked. The page keeps the list in its address after the #, for a
+bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
+
+Its fonts' names, previews and downloads come from one file, `js/fonts.HASH.json`, about 230 KB compressed, that no
+other page loads.
+
+### Counting
+
+The site counts three things by font: downloads, copied commands, and QR codes shown. `assets/js/lib/count.js` sends
+each press to `/count`, and `worker/index.js` writes the cask and the event to a Workers Analytics Engine
+dataset, `typecask_presses`, and nothing about the visitor. It counts presses rather than files served, so a crawler
+or a resumed download doesn't count. Analytics Engine keeps three months. To read four weeks of it:
+
+```sh
+cf analytics-engine sql query --body "SELECT blob1 AS event, index1 AS font, SUM(_sample_interval) AS presses
+  FROM typecask_presses WHERE timestamp > NOW() - INTERVAL '28' DAY
+  GROUP BY event, font ORDER BY presses DESC LIMIT 50"
+```
+
+## What waits for a version
+
+What depends on the version follows the App Store's too. What's New (`content/_content.gotmpl`) exists only once the
 live version has notes. `_partials/released.html` says whether the live version is at least a given one. Templates and styles still deploy as soon as they're
 pushed, so anything new that needs a newer app has to check the version that way.
 
@@ -68,7 +118,8 @@ scripts/site-catalog.sh          # from the repository root
 cd site && hugo server
 ```
 
-Hugo 0.170 or later. A full build is about three seconds for some 3,000 pages: one per cask, design style,
+Hugo 0.170 or later. `hugo server` leaves out the share cards, which take a minute or two to draw the first time;
+`hugo` draws them and keeps them in `resources/_gen`, and then a full build is about ten seconds for some 3,000 pages: one per cask, design style,
 foundry, and designer, the catalog, the home page, and the documents.
 
 Pages come from `content/fonts/_content.gotmpl`, a content adapter that emits one page per cask
@@ -93,8 +144,8 @@ Every specimen on the site is the preview file the app ships: the cask's primary
 gallery's sample text, renamed `TypecaskPreview-<cask>`, roughly fifty glyphs. That's the whole
 Latin lowercase, the digits, a capital T and the sample's punctuation, which is enough for the
 sample line and nothing else. A font's own name can't be set in its own face, and neither can
-anything a visitor might type. Serving wider subsets would mean a new `build-catalog.py`
-subcommand and something like 60 - 120 MB of woff2.
+anything a visitor might type. Where someone can type, on the home page and the shortlist, each font's web font
+loads whole once they do (`assets/js/lib/typed.js`), so the home page picks small ones.
 
 The catalog page carries a row for every cask, over 2,100. The first 24 get a `@font-face` rule in the
 page's head; the rest load as they come near the viewport, in `assets/js/catalog.js`, so a visit
@@ -103,7 +154,12 @@ browser doesn't lay out what nobody has scrolled to. Search, filtering and sorti
 with the state in the query string. Words in a search are alternatives, so `rubik gidole` lists both,
 and search reads descriptions too, from `fonts/search.*.json`: each description's distinct words, about
 1.3 MB (280 KB compressed), which the page fetches the first time someone searches rather than carrying
-it. Names that match come before descriptions that do. Without JavaScript the whole catalog is still
+it. Names that match come before descriptions that do.
+
+The filters combine: one design style, one writing system, and any number of tags and collections, each showing how
+many fonts it would leave and off when that's none. A search for words that name filters, like "rounded", offers
+them. The address keeps them all (`?style=serif&tag=vintage&sort=newest`), and a filtered page's canonical URL is
+still `/fonts/`. Without JavaScript the whole catalog is still
 there in the system face, and every font still has its own page.
 
 Ten fonts' only color is COLRv1, like Honk and Foldit, which Safari can't draw: it draws them as nothing,
@@ -116,6 +172,14 @@ and Firefox draw the fonts and never see a note. The app draws them through Core
 Apple's fonts aren't on the site. The app lists them, but `apple-previews` subsets Apple's own font
 files, and publishing those on a website is a different kind of distribution from shipping them
 inside an iOS app.
+
+## Share cards
+
+A link to a font's page shows a 1200 × 630 picture of it: its name over a line set in the font.
+`_partials/share-card.html` draws it from the preview with Hugo's `images.Text`, and the name in Inter, a bold cut of
+which is in `assets/og/` with its license. Hugo sets one character after another, without shaping, and can't read a
+variable CFF font or draw color, so `site-data.py` gives those no `cardLine`, nor a font whose only line is in a
+script like Arabic or Devanagari, and their cards are the name alone. About 40 are.
 
 ## Screenshots
 
@@ -174,13 +238,14 @@ It needs these in the repository's Actions settings:
 | `CLOUDFLARE_API_TOKEN` | a token with Workers Scripts:Edit on the account |
 | `CLOUDFLARE_ACCOUNT_ID` | the account the Worker lives in |
 
-`site/cloudflare.config.ts` names the Worker, and `cf deploy ./public` uploads what Hugo built, with the
-Cloudflare CLI ([`cf`](https://developers.cloudflare.com/cf/)) that `site/package.json` pins. There's no Worker
-script: unmatched paths get Hugo's `404.html` with a 404. Pass the directory: without it, `cf` looks for a
-project to build. `cf deploy ./public --dry-run` checks the config and the files without uploading.
+`site/cloudflare.config.ts` names the Worker, its script and its bindings, and `cf deploy` builds and uploads it all,
+with the Cloudflare CLI ([`cf`](https://developers.cloudflare.com/cf/)) that `site/package.json` pins. cf builds with
+Vite (`vite.config.js`), which bundles `worker/index.js` and takes `public/` as Hugo built it, so run `hugo` first.
+The script runs for `/count` and for paths that aren't files, which get Hugo's `404.html` with a 404.
+`cf deploy --dry-run` checks the config and the files without uploading.
 
-The build is about 5,200 files and 84 MB, against Cloudflare's limits of 20,000 files per version on the
-free plan and 25 MiB per file. The catalog page is 1.1 MB, about 120 KB over the wire.
+The build is about 9,400 files and 260 MB, against Cloudflare's limits of 20,000 files per version on the
+free plan and 25 MiB per file. The catalog page is 1.2 MB, about 150 KB over the wire.
 
 ### Previewing an unreleased version
 
@@ -191,7 +256,7 @@ Cloudflare's preview URLs show a version of the site without deploying it. Build
 TYPECASK_RELEASE_TAG=testflight-21 scripts/site-catalog.sh
 cd site && hugo --gc --minify --baseURL https://v1-2-typecask-site.marquard-org.workers.dev/
 npm ci
-npx cf workers versions create ./public --preview-alias v1-2
+npx cf workers versions create --preview-alias v1-2
 ```
 
 It serves at `https://ALIAS-typecask-site.marquard-org.workers.dev`, with `X-Robots-Tag: noindex`, and

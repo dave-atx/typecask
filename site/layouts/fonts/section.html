@@ -17,6 +17,7 @@
   {{- $catalog := hugo.Data.catalog -}}
   {{- $casks := sort $catalog.casks "popularity" -}}
   {{- $count := len $casks -}}
+  {{- $filters := hugo.Data.filters -}}
 
   {{- /*
     Search reads descriptions from a file of its own, since they would nearly double the page:
@@ -38,8 +39,8 @@
 
   <div class="bar catalog-head">
     <h1>{{ lang.FormatNumber 0 $count }} fonts</h1>
-    <p class="lede">Every family Typecask can install, set in its own face. Ordered by popularity,
-      across Homebrew and Google Fonts.</p>
+    <p class="lede">Every one free to download for your computer, or to install on your iPhone or iPad, and set in
+      its own face. Ordered by popularity, across Homebrew and Google Fonts.</p>
     {{- $foundries := site.GetPage "/foundries" }}
     {{- $designers := site.GetPage "/designers" }}
     {{- if and $foundries $designers $foundries.Pages $designers.Pages }}
@@ -55,31 +56,71 @@
         <input type="search" id="q" placeholder="Search {{ lang.FormatNumber 0 $count }} fonts"
           autocomplete="off" spellcheck="false" data-words="{{ $search.RelPermalink }}">
       </label>
-      <div class="chips" role="group" aria-label="Filter by design style">
+      <div class="chips" role="group" aria-label="Design style">
         <button type="button" class="chip is-on" data-style="" aria-pressed="true">All</button>
         {{- range (slice "monospaced" "serif" "sansSerif" "display" "handwriting") }}
           {{- $names := dict "monospaced" "Fixed Width" "serif" "Serif" "sansSerif" "Sans Serif" "display" "Display" "handwriting" "Handwriting" }}
-          <button type="button" class="chip" data-style="{{ . }}" aria-pressed="false">{{ index $names . }}</button>
+          <button type="button" class="chip" data-style="{{ . }}" aria-pressed="false">
+            {{- index $names . }} <span class="chip-n">{{ lang.FormatNumber 0 (len (where $casks "style" .)) }}</span></button>
         {{- end }}
-        <button type="button" class="chip" data-nerd="1" aria-pressed="false">Nerd Fonts</button>
       </div>
+      <button type="button" class="chip chip-more" id="more" aria-expanded="false" aria-controls="more-filters">More filters</button>
       <label class="sort">
         <span class="vh">Sort</span>
         <select id="sort">
           <option value="popularity">Most popular</option>
           <option value="trending">Climbing</option>
+          <option value="newest">Newest</option>
+          <option value="updated">Recently updated</option>
           <option value="name">Name</option>
           <option value="bytes">Smallest</option>
         </select>
       </label>
     </div>
+    {{- /* Every option says how many of the fonts showing have it, and one that would leave none is off:
+      catalog.js keeps the numbers. */}}
+    <div class="bar more-filters" id="more-filters" hidden>
+      {{- $groups := slice "Shape" "Look" "Feeling" }}
+      {{- range $group := $groups }}
+        {{- with where $filters.tags "group" $group }}
+          <fieldset class="chips">
+            <legend>{{ $group }}</legend>
+            {{- range . }}
+              <button type="button" class="chip" data-toggle="tag:{{ .id }}" aria-pressed="false">
+                {{- .label }} <span class="chip-n">{{ lang.FormatNumber 0 .count }}</span></button>
+            {{- end }}
+          </fieldset>
+        {{- end }}
+      {{- end }}
+      <fieldset class="chips">
+        <legend>Collection</legend>
+        {{- range $filters.collections }}
+          <button type="button" class="chip" data-toggle="has:{{ .id }}" aria-pressed="false">
+            {{- .label }} <span class="chip-n">{{ lang.FormatNumber 0 .count }}</span></button>
+        {{- end }}
+      </fieldset>
+      <label class="sort">Writing system
+        <select id="script">
+          <option value="">Any</option>
+          {{- range $filters.scripts }}
+            <option value="{{ .id }}" data-label="{{ .label }}">{{ .label }} ({{ lang.FormatNumber 0 .count }})</option>
+          {{- end }}
+        </select>
+      </label>
+      {{- if $filters.tags }}
+        <p class="fine">Shapes, looks and feelings come from Google Fonts' scores of its own families. A Nerd Font
+          has its original's.</p>
+      {{- end }}
+    </div>
     <div class="bar result-line">
       <p id="count">{{ lang.FormatNumber 0 $count }} fonts</p>
+      <div class="chips" id="active"></div>
       <button type="button" class="chip chip-clear" id="clear" hidden>Clear filters</button>
     </div>
     {{- /* The one place a change to the wall is announced, once per change: how many fonts now
       show, and the order when that's what changed. Empty until the reader acts. */}}
     <p class="vh" id="status" role="status"></p>
+    <script type="application/json" id="filter-words">{{ $filters.words | jsonify | safeJS }}</script>
   </div>
 
   <noscript>
@@ -90,23 +131,23 @@
   <div class="wall" id="wall">
     {{- range $casks }}
       {{- $v := partial "cask-view.html" (dict "cask" . "sampleText" $catalog.sampleText) }}
-      <a class="spec-row" href="{{ (printf "/fonts/%s/" $v.slug) | relURL }}"
-        data-f="{{ $v.slug }}" data-p="{{ $v.previewFile }}"
-        data-style="{{ $v.styleKey }}" data-nerd="{{ if $v.glyphs }}1{{ else }}0{{ end }}"
-        data-name="{{ lower $v.name }}"
-        data-installs="{{ $v.installs }}" data-bytes="{{ .bytes }}"
-        data-popularity="{{ .popularity }}"
-        data-trending="{{ .trending | default 99999 }}">
-        <span class="spec-meta">
-          <b>{{ $v.name }}</b>
-          <span>{{ $v.styleName }}</span>
-          {{- if $v.glyphs }}<span class="tag-nerd">Nerd Font</span>{{ end }}
-          {{ partial "rank.html" .popularity }}
-        </span>
-        {{- $colrv1 := partial "colrv1.html" $v.previewFile }}
-        <span class="spec-line{{ if $colrv1 }} colrv1{{ end }}" style="font-family:'tc-{{ $v.slug }}',var(--ui)">{{ $v.line }}</span>
-        {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
-      </a>
+      {{- $has := slice }}
+      {{- if .glyphs }}{{ $has = $has | append "nerd" }}{{ end }}
+      {{- range $field := slice "ligatures" "legible" "symbols" "holidays" }}
+        {{- if index $v.cask $field }}{{ $has = $has | append $field }}{{ end }}
+      {{- end }}
+      {{ partial "spec-row.html" (dict "view" $v "url" ((printf "/fonts/%s/" $v.slug) | relURL) "rank" .popularity
+        "attributes" (dict
+          "kind" $v.styleKey
+          "name" (lower $v.name)
+          "tags" (delimit (.tags | default slice) " ")
+          "has" (delimit $has " ")
+          "scripts" (delimit (.scripts | default slice) " ")
+          "bytes" (int .bytes)
+          "popularity" .popularity
+          "trending" (.trending | default 99999)
+          "added" (.added | default "")
+          "updated" (.updated | default ""))) }}
     {{- end }}
   </div>
 
@@ -114,8 +155,5 @@
     <p>No font matches that.</p>
   </div>
 
-  {{- with resources.Get "js/catalog.js" }}
-    {{- $js := . | fingerprint }}
-    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-  {{- end }}
+  {{ partial "script.html" "catalog.js" }}
 {{ end }}

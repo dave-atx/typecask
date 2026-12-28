@@ -1,7 +1,6 @@
 // The specimen wall: load each row's face when it comes near the viewport, and filter and sort in
 // place. 2,193 rows is far too many to download 2,193 fonts for, and far too few to need a server.
 (function () {
-    "use strict";
 
     // Each row carries the file its face lives in. A FontFace is added once and never again, so a
     // row that scrolls out and back costs nothing.
@@ -53,11 +52,43 @@
     var emptyEl = document.getElementById("empty");
     var clearEl = document.getElementById("clear");
     var statusEl = document.getElementById("status");
-    var chips = [].slice.call(document.querySelectorAll(".chip[data-style], .chip[data-nerd]"));
+    var activeEl = document.getElementById("active");
+    var moreEl = document.getElementById("more");
+    var panel = document.getElementById("more-filters");
+    var scriptSelect = document.getElementById("script");
+    // The design styles, one at a time, and the toggles, any number together: a tag as "tag:rounded", a
+    // collection as "has:ligatures".
+    var styleChips = [].slice.call(document.querySelectorAll(".chip[data-style]"));
+    var toggles = [].slice.call(document.querySelectorAll(".chip[data-toggle]"));
+    var labels = Object.create(null);
+    toggles.forEach(function (chip) {
+        labels[chip.dataset.toggle] = chip.firstChild.textContent.trim();
+    });
+    styleChips.forEach(function (chip) {
+        labels["style:" + chip.dataset.style] = chip.firstChild.textContent.trim();
+    });
+    [].forEach.call(scriptSelect.options, function (option) {
+        if (option.value) labels["script:" + option.value] = option.dataset.label;
+    });
+    // What people type for a filter: "rounded" for tag:rounded, "coding" for style:monospaced.
+    var filterWords = JSON.parse(document.getElementById("filter-words").textContent);
     var all = [].slice.call(wall.children);
     var total = all.length;
 
-    var state = { q: "", terms: [], style: "", nerd: false, sort: "popularity" };
+    var state = { q: "", terms: [], style: "", on: [], script: "", sort: "popularity" };
+
+    // Each row's filters, read once: 2,000 rows' attributes on every keystroke would show.
+    var facts = new Map();
+    all.forEach(function (row) {
+        var split = function (name) {
+            return row.dataset[name] ? row.dataset[name].split(" ") : [];
+        };
+        facts.set(row, {
+            on: new Set(split("tags").map(function (tag) { return "tag:" + tag; })
+                .concat(split("has").map(function (name) { return "has:" + name; }))),
+            scripts: split("scripts")
+        });
+    });
 
     // Each description's distinct words by slug, from the file section.html writes. Fetched the
     // first time someone searches, since it outweighs the page; until it arrives, search reads names.
@@ -89,6 +120,8 @@
     var orderNames = {
         popularity: "Most popular first",
         trending: "Climbing fastest first",
+        newest: "Newest first",
+        updated: "Most recently updated first",
         name: "By name",
         bytes: "Smallest first"
     };
@@ -97,14 +130,12 @@
         return n.toLocaleString();
     }
 
-    // Where a row ranks for the filters, or -1 when it doesn't match: 0 when its name holds the whole
+    // Where a row ranks for the search, or -1 when it doesn't match: 0 when its name holds the whole
     // query or is one of the words, so "rubik gidole" leads with Rubik and Gidole before Rubik's
     // dozens of display cuts; 1 when its name holds any of the words; 2 when only its description
     // does. A description match needs three letters, so the first letters typed don't match nearly
     // every description.
     function rank(row) {
-        if (state.nerd && row.dataset.nerd !== "1") return -1;
-        if (state.style && row.dataset.style !== state.style) return -1;
         if (!state.terms.length) return 0;
         var name = row.dataset.name;
         if (name.indexOf(state.q) !== -1 || state.terms.indexOf(name) !== -1) return 0;
@@ -125,8 +156,11 @@
         switch (state.sort) {
             case "name":
                 return a.dataset.name < b.dataset.name ? -1 : a.dataset.name > b.dataset.name ? 1 : 0;
-            case "installs":
-                return Number(b.dataset.installs) - Number(a.dataset.installs);
+            // Dates are YYYY-MM-DD, which sort as text. A stable sort leaves a day's fonts by popularity.
+            case "newest":
+                return a.dataset.added < b.dataset.added ? 1 : a.dataset.added > b.dataset.added ? -1 : 0;
+            case "updated":
+                return a.dataset.updated < b.dataset.updated ? 1 : a.dataset.updated > b.dataset.updated ? -1 : 0;
             case "trending":
                 return Number(a.dataset.trending) - Number(b.dataset.trending);
             case "bytes":
@@ -202,9 +236,29 @@
         // Name matches above description matches, each in the chosen order.
         var tiers = [[], [], []];
         var ranks = new Array(sorted.length);
+        // How many fonts each option would leave, counted along the way: for a toggle, those showing that have
+        // it; for a style or a writing system, those every other choice leaves.
+        var counts = Object.create(null);
+        var add = function (name) {
+            counts[name] = (counts[name] || 0) + 1;
+        };
         for (i = 0; i < sorted.length; i++) {
-            ranks[i] = rank(sorted[i]);
-            if (ranks[i] >= 0) tiers[ranks[i]].push(sorted[i]);
+            var row = sorted[i];
+            var fact = facts.get(row);
+            var found = rank(row);
+            ranks[i] = -1;
+            if (found < 0 || !state.on.every(function (name) { return fact.on.has(name); })) continue;
+            var styled = !state.style || row.dataset.kind === state.style;
+            var written = !state.script || fact.scripts.indexOf(state.script) !== -1;
+            if (written) {
+                add("style:");
+                add("style:" + row.dataset.kind);
+            }
+            if (styled) fact.scripts.forEach(function (code) { add("script:" + code); });
+            if (!styled || !written) continue;
+            fact.on.forEach(add);
+            ranks[i] = found;
+            tiers[found].push(row);
         }
         var shown = tiers[0].length + tiers[1].length + tiers[2].length;
 
@@ -246,9 +300,125 @@
                 : count + ".";
         }
         emptyEl.hidden = shown !== 0;
-        var filtering = Boolean(state.q || state.style || state.nerd);
-        clearEl.hidden = !filtering;
+        clearEl.hidden = !(state.q || state.style || state.on.length || state.script);
+        paint(counts);
         writeURL();
+    }
+
+    // The filters as they stand: what's on, what each option would leave, and what's on again beside the count,
+    // where each can be taken off with the panel closed.
+    function paint(counts) {
+        var chip = function (el, name, on) {
+            var count = counts[name] || 0;
+            var number = el.querySelector(".chip-n");
+            if (number) number.textContent = format(count);
+            el.classList.toggle("is-on", on);
+            el.setAttribute("aria-pressed", String(on));
+            el.disabled = !on && !count;
+        };
+        styleChips.forEach(function (el) {
+            chip(el, "style:" + el.dataset.style, el.dataset.style === state.style);
+        });
+        toggles.forEach(function (el) {
+            chip(el, el.dataset.toggle, state.on.indexOf(el.dataset.toggle) !== -1);
+        });
+        [].forEach.call(scriptSelect.options, function (option) {
+            if (!option.value) return;
+            var count = counts["script:" + option.value] || 0;
+            option.textContent = option.dataset.label + " (" + format(count) + ")";
+            option.disabled = !count && option.value !== state.script;
+        });
+        scriptSelect.value = state.script;
+
+        var focused = activeEl.contains(document.activeElement);
+        activeEl.replaceChildren();
+        var button = function (text, label, press) {
+            var el = document.createElement("button");
+            el.type = "button";
+            el.className = "chip";
+            el.textContent = text;
+            el.setAttribute("aria-label", label);
+            el.addEventListener("click", press);
+            activeEl.append(el);
+        };
+        state.on.concat(state.script ? ["script:" + state.script] : []).forEach(function (name) {
+            button(labels[name] + " ✕", "Remove the " + labels[name] + " filter", function () {
+                turn(name, false);
+                apply(true);
+            });
+        });
+        offers().forEach(function (names) {
+            var words = names.map(function (name) { return labels[name]; });
+            button("+ " + words.join(" + ") + " (" + format(leaves(names)) + ")",
+                "Filter by " + words.join(" and "), function () {
+                    useWords(names);
+                    apply(true);
+                });
+        });
+        if (focused) (activeEl.firstChild || q).focus();
+        var extra = state.on.length + (state.script ? 1 : 0);
+        moreEl.textContent = extra ? "More filters (" + extra + ")" : "More filters";
+    }
+
+    // Turns one filter on or off by name.
+    function turn(name, on) {
+        var kind = name.slice(0, name.indexOf(":"));
+        var value = name.slice(kind.length + 1);
+        if (kind === "style") state.style = on ? value : "";
+        else if (kind === "script") state.script = on ? value : "";
+        else {
+            state.on = state.on.filter(function (other) { return other !== name; });
+            if (on) state.on.push(name);
+        }
+    }
+
+    // The search's words, with the filter each names or none, longest name first so "art deco" isn't deco.
+    function parse() {
+        var words = state.q.split(/\s+/).filter(Boolean);
+        var parts = [];
+        while (words.length) {
+            var length = Math.min(3, words.length);
+            while (length > 1 && !labels[filterWords[words.slice(0, length).join(" ")]]) length--;
+            var text = words.splice(0, length).join(" ");
+            var name = filterWords[text];
+            parts.push({ text: text, name: labels[name] ? name : "" });
+        }
+        return parts;
+    }
+
+    // How many fonts the filters would leave with these on too, whatever the search says.
+    function leaves(names) {
+        var kept = { style: state.style, script: state.script, on: state.on };
+        names.forEach(function (name) { turn(name, true); });
+        var count = all.filter(function (row) {
+            var fact = facts.get(row);
+            return state.on.every(function (name) { return fact.on.has(name); }) &&
+                (!state.style || row.dataset.kind === state.style) &&
+                (!state.script || fact.scripts.indexOf(state.script) !== -1);
+        }).length;
+        state.style = kept.style;
+        state.script = kept.script;
+        state.on = kept.on;
+        return count;
+    }
+
+    // The filters to offer for the search: all it names together, or each alone when no font is all of them.
+    function offers() {
+        var names = parse().map(function (part) { return part.name; }).filter(function (name, i, names) {
+            return name && names.indexOf(name) === i && state.on.indexOf(name) === -1 &&
+                name !== "style:" + state.style && name !== "script:" + state.script;
+        });
+        if (!names.length) return [];
+        if (leaves(names)) return [names];
+        return names.map(function (name) { return [name]; }).filter(leaves);
+    }
+
+    // Makes filters of the search's words: "rounded slab" as a search shows what's either, and as filters what's both.
+    function useWords(names) {
+        var rest = parse().filter(function (part) { return names.indexOf(part.name) === -1; });
+        names.forEach(function (name) { turn(name, true); });
+        q.value = rest.map(function (part) { return part.text; }).join(" ");
+        setQuery(q.value);
     }
 
     function writeURL() {
@@ -256,31 +426,36 @@
         var params = new URLSearchParams();
         if (state.q) params.set("q", state.q);
         if (state.style) params.set("style", state.style);
-        if (state.nerd) params.set("nerd", "1");
+        ["tag", "has"].forEach(function (kind) {
+            var values = state.on.filter(function (name) { return name.indexOf(kind + ":") === 0; });
+            if (values.length) {
+                params.set(kind, values.map(function (name) { return name.slice(kind.length + 1); }).join(","));
+            }
+        });
+        if (state.script) params.set("script", state.script);
         if (state.sort !== "popularity") params.set("sort", state.sort);
-        var qs = params.toString();
+        var qs = params.toString().replaceAll("%2C", ",");
         history.replaceState(null, "", qs ? "?" + qs : location.pathname);
     }
 
     function readURL() {
         var params = new URLSearchParams(location.search);
         setQuery(params.get("q") || "");
-        state.style = params.get("style") || "";
-        state.nerd = params.get("nerd") === "1";
-        state.sort = params.get("sort") || "popularity";
+        // Only what the page offers, since a link can say anything.
+        var known = function (name) { return labels[name] ? name : ""; };
+        state.style = known("style:" + (params.get("style") || "")).slice(6);
+        state.script = known("script:" + (params.get("script") || "")).slice(7);
+        state.on = [];
+        ["tag", "has"].forEach(function (kind) {
+            (params.get(kind) || "").split(",").forEach(function (value) {
+                if (known(kind + ":" + value)) turn(kind + ":" + value, true);
+            });
+        });
+        // As links to the Nerd Fonts were before there were other collections.
+        if (params.get("nerd") === "1") turn("has:nerd", true);
+        state.sort = orderNames[params.get("sort")] ? params.get("sort") : "popularity";
         q.value = params.get("q") || "";
         if (sortSelect) sortSelect.value = state.sort;
-        paintChips();
-    }
-
-    function paintChips() {
-        chips.forEach(function (chip) {
-            var on = chip.dataset.nerd
-                ? state.nerd
-                : chip.dataset.style === state.style && !state.nerd;
-            chip.classList.toggle("is-on", on);
-            chip.setAttribute("aria-pressed", String(on));
-        });
     }
 
     var typing;
@@ -293,18 +468,40 @@
         }, 120);
     });
 
-    chips.forEach(function (chip) {
+    q.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter") return;
+        clearTimeout(typing);
+        setQuery(q.value);
+        // Only when every word names a filter, since "roboto slab" is a font, and some font is all of them.
+        var offered = offers();
+        if (offered.length === 1 && parse().every(function (part) { return offered[0].indexOf(part.name) !== -1; })) {
+            useWords(offered[0]);
+        }
+        apply(true);
+    });
+
+    styleChips.forEach(function (chip) {
         chip.addEventListener("click", function () {
-            if (chip.dataset.nerd) {
-                state.nerd = !state.nerd;
-                if (state.nerd) state.style = "";
-            } else {
-                state.style = chip.dataset.style;
-                state.nerd = false;
-            }
-            paintChips();
+            state.style = chip.dataset.style;
             apply(true);
         });
+    });
+
+    toggles.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            turn(chip.dataset.toggle, state.on.indexOf(chip.dataset.toggle) === -1);
+            apply(true);
+        });
+    });
+
+    scriptSelect.addEventListener("change", function () {
+        state.script = scriptSelect.value;
+        apply(true);
+    });
+
+    moreEl.addEventListener("click", function () {
+        panel.hidden = !panel.hidden;
+        moreEl.setAttribute("aria-expanded", String(!panel.hidden));
     });
 
     if (sortSelect) {
@@ -317,10 +514,12 @@
     clearEl.addEventListener("click", function () {
         setQuery("");
         state.style = "";
-        state.nerd = false;
+        state.script = "";
+        state.on = [];
         q.value = "";
-        paintChips();
         apply(true);
+        // The button goes with the filters, and the focus with it.
+        q.focus({ preventScroll: true });
     });
 
     q.addEventListener("focus", loadWords);

@@ -1,11 +1,14 @@
-# Web fonts for the site's Try It Out: a fonts release's fonts as WOFF2 on R2, served from
-# fonts.typecask.app, with a manifest per release that the site reads. The Fonts workflow starts this
-# once it publishes a release; run it by hand for an older one (the release the App Store's version pins,
-# say). See scripts/web-fonts.py.
+# What the site needs of a fonts release, on R2, each with a manifest per release that the site reads:
+#
+# - its fonts as WOFF2, for Try It Out, served from fonts.typecask.app (scripts/web-fonts.py);
+# - each cask's whole family as a zip, to download, from downloads.typecask.app (scripts/family-zips.py).
+#
+# The Fonts workflow starts this once it publishes a release; run it by hand for an older one (the release the
+# App Store's version pins, say).
 #
 # Needs R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY, an R2 token's S3 credentials with read and write on the
-# bucket, and CLOUDFLARE_ACCOUNT_ID. The bucket is typecask-fonts unless the R2_BUCKET variable says
-# otherwise.
+# buckets, and CLOUDFLARE_ACCOUNT_ID. The web fonts' bucket is typecask-fonts unless the R2_BUCKET variable says
+# otherwise. The zips' is R2_DOWNLOADS_BUCKET, and there are no zips until it's set.
 name: Web Fonts
 
 on:
@@ -58,3 +61,53 @@ jobs:
         run: >-
           uv run --script scripts/web-fonts.py build --jobs 3 --tag "$TAG"
           "$RUNNER_TEMP/fonts/Fonts.xcassets" "$RUNNER_TEMP/web"
+
+  family-zips:
+    if: vars.R2_DOWNLOADS_BUCKET != ''
+    runs-on: ubuntu-26.04
+    # Making every zip takes half an hour or so; a release that changes a few casks, a few minutes.
+    timeout-minutes: 120
+    env:
+      TAG: ${{ inputs.tag }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_DOWNLOADS_BUCKET: ${{ vars.R2_DOWNLOADS_BUCKET }}
+      # To list the font-sources mirror: without it, GitHub limits everyone on the runner's address together.
+      GITHUB_TOKEN: ${{ github.token }}
+      # Uploads fail rather than take the bucket past this; set the variable to move it.
+      R2_DOWNLOADS_MAX_GB: ${{ vars.R2_DOWNLOADS_MAX_GB || '40' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The release's lock and catalog are in the pull request that updates the fonts, or the version that shipped
+      # them, or main: its own tag is on the commit it was built from, the one before.
+      - name: Find the commit that has the release
+        run: |
+          git fetch -q --depth 1 origin "+refs/heads/update-fonts/*:refs/remotes/origin/update-fonts/*" \
+            "+refs/tags/release-*:refs/tags/release-*" "+refs/heads/main:refs/remotes/origin/main"
+          for ref in "origin/update-fonts/$TAG" $(git tag -l 'release-*') origin/main; do
+            if [ "$(git show "$ref:Typecask/FontsAsset.json" 2> /dev/null | jq -r .tag)" = "$TAG" ]; then
+              echo "$TAG is $ref's"
+              echo "REF=$ref" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "Neither main, a release-* tag, nor an update-fonts branch has $TAG" >&2
+          exit 1
+
+      # As in the Fonts workflow: the root disk is small, and some casks download as 7-Zip archives.
+      - name: Put .cache on the larger disk
+        run: |
+          sudo mkdir -p /mnt/typecask
+          sudo chown "$USER" /mnt/typecask
+          ln -s /mnt/typecask .cache
+
+      - name: Install 7-Zip
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends p7zip-full
+
+      - uses: astral-sh/setup-uv@v10.3.2
+
+      # Each zip goes up as it's made, so a run that stops partway carries on when it's run again.
+      - name: Make and upload
+        run: uv run --script scripts/family-zips.py build --ref "$REF" --jobs 3 --tag "$TAG" .cache/zips

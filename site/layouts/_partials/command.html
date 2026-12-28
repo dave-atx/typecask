@@ -1,0 +1,6 @@
+{{- /* A command to paste in a terminal, with a Copy button (assets/js/lib/copy.js) that counts for the fonts given. */ -}}
+<div class="command">
+  <code>{{ .command }}</code>
+  <button type="button" class="btn btn-quiet copy" hidden data-copy="{{ .command }}"
+    data-count="{{ .count }}">Copy</button>
+</div>

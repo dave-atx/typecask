@@ -14,7 +14,7 @@
   {{- $title = printf "%s free fonts for Mac, iPhone, and iPad" (lang.FormatNumber 0 (len hugo.Data.catalog.casks)) -}}
 {{- end -}}
 {{- /* A content adapter's page, like What's New, carries its description as a param. */ -}}
-{{- $desc := .Description | default .Params.description | default site.Params.description -}}
+{{- $desc := .Description | default site.Params.description -}}
 {{- if and .Params.token (not .Description) -}}
   {{- $styles := int .Params.faces -}}
   {{- $desc = printf "Download the %s free for your computer, or install it on your iPhone or iPad with Typecask. %s, %d %s." $fonts .Params.styleName $styles (cond (eq $styles 1) "style" "styles") -}}
@@ -23,6 +23,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+{{- if .Params.private }}
+<meta name="robots" content="noindex">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="theme-color" content="#141318">
 {{- if site.Params.appStoreLive }}
@@ -37,13 +40,24 @@
 <meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta name="twitter:card" content="summary">
 
+{{- /* A font's page has a picture of the font. Two thousand take minutes to draw, so only a build does it. */}}
+{{- if and .Params.token hugo.IsProduction }}
+  {{- $card := partial "share-card.html" . }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="{{ $card.Permalink }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ .Title }}{{ with .Params.cardLine }}: {{ . }}{{ end }}">
+{{- end }}
 {{- with resources.Get "icon.png" }}
-  {{- $og := .Resize "1024x1024 png" }}
-  <meta property="og:image" content="{{ $og.Permalink }}">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
+  {{- if not (and $.Params.token hugo.IsProduction) }}
+    {{- $og := .Resize "1024x1024 png" }}
+    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ $og.Permalink }}">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+  {{- end }}
   {{- $touch := .Resize "180x180 png" }}
   <link rel="apple-touch-icon" href="{{ $touch.RelPermalink }}">
   {{- $fav := .Resize "32x32 png" }}

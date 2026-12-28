@@ -1,0 +1,14 @@
+{{- /* A row of cards, each a font's sample and name, linking its page. Takes a slice of cask-view.html's fields. */ -}}
+<div class="related-grid">
+  {{- range . }}
+    {{- $colrv1 := partial "colrv1.html" .previewFile }}
+    <div class="related-cell" data-f="{{ .slug }}" data-p="{{ .previewFile }}">
+      <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
+        <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}"
+          style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
+        {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
+        <b class="related-name">{{ .name }}</b>
+      </a>
+    </div>
+  {{- end }}
+</div>

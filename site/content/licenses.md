@@ -8,12 +8,17 @@ can't be found isn't in the catalog at all, in the app or on this site.
 
 ## Reading a font's license
 
-Each font's page here has its full license text under **License**, and the app shows the same text on
-each font's page. The whole set is also in the
+Each font's page here names its license, says in a line what it allows, and has the full text under
+**License**. The great majority are under the [SIL Open Font License 1.1](/licenses/ofl/), with the rest mostly
+Apache 2.0 or MIT. A few are for personal use only, and their pages say so.
+
+The app shows the full text on each font's page too, and the whole set is in the
 [repository](https://github.com/dave-atx/typecask/tree/main/Licenses), one file per font.
 
-The great majority are under the
-[SIL Open Font License 1.1](https://openfontlicense.org), with the rest mostly Apache 2.0 or MIT.
+## The downloads
+
+A family's download is the font files its makers released, unchanged, in a zip with its license. A font that's a
+single file with its license inside downloads as that file.
 
 ## The previews on this site
 

@@ -19,12 +19,16 @@ on:
       - site/**
       - scripts/site-catalog.sh
       - scripts/site-data.py
+      - scripts/license_policy.py
+      - scripts/licenses/**
       - .github/workflows/site.yml
   pull_request:
     paths:
       - site/**
       - scripts/site-catalog.sh
       - scripts/site-data.py
+      - scripts/license_policy.py
+      - scripts/licenses/**
       - .github/workflows/site.yml
   # The App Store rating the home page shows comes along too.
   schedule:
@@ -78,6 +82,15 @@ jobs:
           TYPECASK_RELEASE_TAG: ${{ inputs.tag }}
         run: scripts/site-catalog.sh
 
+      # The share cards take minutes to draw, two thousand of them, and change only with the fonts or the
+      # template. Anything else Hugo made and kept is there too.
+      - name: Restore the share cards
+        uses: actions/cache@v6
+        with:
+          path: site/resources/_gen
+          key: hugo-${{ env.HUGO_VERSION }}-${{ hashFiles('site/data/catalog.json', 'site/layouts/_partials/share-card.html', 'site/assets/**') }}
+          restore-keys: hugo-${{ env.HUGO_VERSION }}-
+
       - name: Build
         working-directory: site
         env:
@@ -95,11 +108,17 @@ jobs:
           casks=$(python3 -c 'import json; print(len(json.load(open("data/catalog.json"))["casks"]))')
           pages=$(find public -name '*.html' | wc -l)
           fonts=$(find public/p -type f | wc -l)
-          echo "$casks casks: $pages pages, $fonts previews"
+          files=$(find public -type f | wc -l)
+          echo "$casks casks: $pages pages, $fonts previews, $files files"
           # A page and a preview for each cask, plus the home, catalog, style and document pages. Counted
           # against the catalog, since a fonts release can drop casks: 2,130 failed a floor set at 2,193.
           if [ "$casks" -lt 1000 ] || [ "$pages" -le "$casks" ] || [ "$fonts" -lt "$casks" ]; then
             echo "The build is short; the catalog probably didn't load." >&2
+            exit 1
+          fi
+          # Cloudflare takes 20,000 files a version and refuses the deploy past it.
+          if [ "$files" -gt 19000 ]; then
+            echo "$files files is close to Cloudflare's 20,000." >&2
             exit 1
           fi
           test -s public/index.html
@@ -109,7 +128,8 @@ jobs:
             python3 -m json.tool public/.well-known/apple-app-site-association > /dev/null
           fi
 
-      # cf, the Cloudflare CLI, at the version site/package-lock.json pins.
+      # cf, the Cloudflare CLI, and Vite, which it builds the site's Worker with, at the versions
+      # site/package-lock.json pins.
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -122,7 +142,7 @@ jobs:
       # request checks them too.
       - name: Check the deploy
         working-directory: site
-        run: npx --no-install cf deploy ./public --dry-run
+        run: npx --no-install cf deploy --dry-run
 
       # Which version the live site shows, to say so when this deploy moves it to another.
       - name: Read the version the site shows
@@ -139,7 +159,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --no-install cf deploy ./public
+        run: npx --no-install cf deploy
 
       # A discussion in Announcements with the version's release notes, which GitHub tells everyone watching
       # the repository about, its owner included: the fonts, What's New and anything gated on the version

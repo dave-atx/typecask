@@ -24,7 +24,7 @@
         <a href="{{ (printf "/styles/%s/" (urlize $p.styleName)) | relURL }}">{{ $p.styleName }}</a>
       </nav>
 
-      <h1>{{ .Title }}</h1>
+      <div class="font-title" data-heart="{{ $p.slug }}" data-name="{{ .Title }}"><h1>{{ .Title }}</h1></div>
 
       <div class="specimen{{ if $colrv1 }} colrv1{{ end }}" id="specimen">
         <p class="specimen-big" style="font-family:'tc-specimen',var(--ui)">{{ $p.sample }}</p>
@@ -36,6 +36,8 @@
       </div>
       {{- if $colrv1 }}{{ partial "colrv1-note.html" (dict "name" .Title "page" .) }}{{ end }}
     </div>
+
+    {{ partial "get.html" . }}
 
     {{- /* Try It Out, from the release's web fonts on R2 (data/webfonts.json, which site-catalog.sh fetches),
       loaded only when asked for: the full fonts, not the preview's few dozen glyphs. assets/js/try.js. */}}
@@ -64,10 +66,20 @@
           {{- jsonify (dict "base" site.Params.webFontsURL "faces" .faces "text" (printf "%s\n\n%s" $p.sample .text)) | safeJS -}}
         </script>
       </section>
-      {{- with resources.Get "js/try.js" }}
-        {{- $js := . | minify | fingerprint }}
-        <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-      {{- end }}
+      {{- /* Every style in itself: assets/js/styles.js fills it in, where there's more than one. */}}
+      <section class="bar styles{{ if $colrv1 }} colrv1{{ end }}" aria-labelledby="styles-title" hidden
+        data-line="{{ $p.line }}">
+        <h2 id="styles-title">Styles</h2>
+        {{- $family := index ((hugo.Data.downloads | default dict).casks | default dict) $p.token | default dict }}
+        {{- $whole := len ($family.styles | default slice) }}
+        {{- $here := 0 }}
+        {{- range .faces }}{{ $here = add $here (math.Max 1 (len (.instances | default slice))) }}{{ end }}
+        {{- if gt $whole $here }}
+          <p class="fine">These are the {{ $here }} the app installs. The download has all {{ $whole }}.</p>
+        {{- end }}
+        <button type="button" class="btn btn-big btn-quiet styles-start">Show the styles, {{ partial "bytes.html" $bytes }}</button>
+        <ul class="styles-list" hidden></ul>
+      </section>
     {{- end }}
 
     <div class="bar font-grid">
@@ -91,67 +103,28 @@
           {{- end }}
         {{- end }}
 
-        <div class="get">
-          {{ partial "download-button.html" (dict "page" . "small" false) }}
-        </div>
-
-        {{- /* Homebrew installs font casks on macOS, and on Linux since Homebrew 4.5. A catalog from before
-          googleFamily knows a Google family only by a homepage on fonts.google.com. */}}
-        {{- $google := "" }}
-        {{- with $p.googleFamily }}
-          {{- $google = printf "https://fonts.google.com/specimen/%s" (replace . " " "+") }}
-        {{- else }}{{ if hasPrefix $p.homepage "https://fonts.google.com/specimen/" }}
-          {{- $google = $p.homepage }}
-        {{- end }}{{ end }}
-        <section class="desktop" aria-labelledby="desktop-title">
-          <h2 id="desktop-title">On your computer</h2>
-          {{- if $p.homebrew }}
-            <h3>With Homebrew</h3>
-            <p class="fine">On a Mac or on Linux, <a href="https://brew.sh" rel="noopener">Homebrew</a> installs
-              it and keeps it up to date:</p>
-            <div class="command">
-              <code>brew install --cask {{ $p.token }}</code>
-              <button type="button" class="btn btn-quiet copy" hidden
-                data-copy="brew install --cask {{ $p.token }}">Copy</button>
-            </div>
-            <h3>Without Homebrew</h3>
+        {{- $path := printf "licenses/%s.txt" $p.token }}
+        <section class="license" id="license" aria-labelledby="license-title">
+          <h2 id="license-title">License</h2>
+          {{- with $p.licenseName }}
+            <p>{{ . }}{{ with $p.licenseSummary }}: {{ . }}{{ end }}.</p>
           {{- end }}
-          <ol class="steps fine">
-            {{- if $google }}
-              <li>Download it from <a href="{{ $google }}" rel="noopener">Google Fonts</a>: choose Get font, then
-                Download all, and open the zip file.</li>
-            {{- else if $p.download }}
-              {{- $file := path.Base $p.download }}
-              <li>Download <a href="{{ $p.download }}" rel="noopener"><code>{{ $file }}</code></a>
-                {{- if not (findRE `(?i)\.(ttf|otf|ttc)$` $file) }} and open it{{ end }}.</li>
-            {{- else }}
-              <li>Download it from its <a href="{{ $p.homepage }}" rel="noopener">home page</a>.</li>
-            {{- end }}
-            <li>Install the font files, the ones ending in .ttf, .otf, or .ttc:
-              <ul>
-                <li>On a Mac, open each one and click Install, or drag them all into Font Book.</li>
-                <li>On Windows, select them, right-click, and choose Install.</li>
-                <li>On Linux, copy them to <code>~/.local/share/fonts</code>, then run <code>fc-cache -f</code>.</li>
-              </ul>
-            </li>
-          </ol>
-        </section>
-        {{- with resources.Get "js/copy.js" }}
-          {{- $js := . | minify | fingerprint }}
-          <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-        {{- end }}
-
-        <details class="license">
-          <summary>License</summary>
-          {{- $path := printf "licenses/%s.txt" $p.token }}
-          {{- if fileExists $path }}
-            <pre>{{ os.ReadFile $path }}</pre>
+          {{- if $p.copyright }}
+            {{- range $p.copyright }}<p class="fine">{{ . }}</p>{{ end }}
+            <p class="fine"><a href="{{ "/licenses/ofl/" | relURL }}">Read the license</a>, or
+              <a href="{{ (printf "/licenses/text/%s.txt" $p.slug) | relURL }}">the copy that comes with
+              {{ .Title }}</a>.</p>
+          {{- else if fileExists $path }}
+            <details>
+              <summary>The whole license</summary>
+              <pre>{{ os.ReadFile $path }}</pre>
+            </details>
           {{- else }}
             <p class="fine">The license text didn't make it into this build. It's in
               <a href="{{ site.Params.repoURL }}/blob/main/Licenses/{{ $p.token }}.txt">the
               repository</a>.</p>
           {{- end }}
-        </details>
+        </section>
       </div>
 
       <aside class="font-facts">
@@ -169,8 +142,7 @@
           {{- else }}{{ if not $p.foundries }}{{ with $credit }}<dt>Created by</dt>
             <dd><a href="{{ .url }}" rel="noopener">{{ .creator }}</a></dd>{{ end }}{{ end }}
           {{- end }}{{ end }}
-          <dt>Faces</dt><dd>{{ int $p.faces }}</dd>
-          <dt>Download</dt><dd>{{ partial "bytes.html" $p.bytes }}</dd>
+          <dt>In the app</dt><dd>{{ int $p.faces }} {{ cond (eq (int $p.faces) 1) "file" "files" }}, {{ partial "bytes.html" $p.bytes }}</dd>
           {{- with partial "rank.html" $p.popularity }}<dt>Popularity</dt><dd>{{ . }}</dd>{{ end }}
           {{- with $p.trending }}<dt>Climbing</dt><dd>#{{ . }}</dd>{{ end }}
           {{- if $p.glyphs }}<dt>Collection</dt>
@@ -186,17 +158,7 @@
     {{- range partial "maker-related.html" . }}
       <div class="bar related">
         <h2>More from {{ .name }}</h2>
-        <div class="related-grid">
-          {{- range .cards }}
-            <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
-              {{- $colrv1 := partial "colrv1.html" .previewFile }}
-              <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
-                style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
-              {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
-              <span class="related-name">{{ .name }}</span>
-            </a>
-          {{- end }}
-        </div>
+        {{ partial "related-cards.html" .cards }}
         {{- if gt .count (add (len .cards) 1) }}
           <p><a class="more" href="{{ .url }}">All {{ lang.FormatNumber 0 .count }} from {{ .name }} →</a></p>
         {{- end }}
@@ -207,22 +169,10 @@
     {{- with $related }}
       <div class="bar related">
         <h2>More {{ $p.styleName }}</h2>
-        <div class="related-grid">
-          {{- range . }}
-            <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
-              {{- $colrv1 := partial "colrv1.html" .previewFile }}
-              <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}" data-f="{{ .slug }}" data-p="{{ .previewFile }}"
-                style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
-              {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
-              <span class="related-name">{{ .name }}</span>
-            </a>
-          {{- end }}
-        </div>
+        {{ partial "related-cards.html" . }}
       </div>
-      {{- with resources.Get "js/catalog.js" }}
-        {{- $js := . | fingerprint }}
-        <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-      {{- end }}
     {{- end }}
   </article>
+  {{ partial "script.html" "catalog.js" }}
+  {{ partial "script.html" "font.js" }}
 {{ end }}

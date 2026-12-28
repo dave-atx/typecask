@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <article class="bar doc license">
+    <h1>{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+    <pre class="whole">{{ os.ReadFile "licenses/OFL.txt" }}</pre>
+  </article>
+{{ end }}
