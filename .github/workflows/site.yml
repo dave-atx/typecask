@@ -18,11 +18,13 @@ on:
     paths:
       - site/**
       - scripts/site-catalog.sh
+      - scripts/site-data.py
       - .github/workflows/site.yml
   pull_request:
     paths:
       - site/**
       - scripts/site-catalog.sh
+      - scripts/site-data.py
       - .github/workflows/site.yml
   # The App Store rating the home page shows comes along too.
   schedule:
