@@ -241,6 +241,15 @@
       ],
       "why": "A stray replacement put another font's name in place of the word \"source\"."
     },
+    "bb50185893b03653b86f2c1f5a083241": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-dream-han-sans"
+      ],
+      "why": "The fonts name this license too."
+    },
     "957ee5d970430cfa09eeeb790b36ac6a": {
       "license": "Apache-2.0",
       "decision": "allow",
@@ -265,6 +274,15 @@
         "font-et-book"
       ]
     },
+    "584ce2276c6453d2a7f0c3f0bf7d90a3": {
+      "license": "Everson Mono shareware",
+      "decision": "deny",
+      "read": "2026-12-28",
+      "casks": [
+        "font-everson-mono"
+      ],
+      "why": "it's shareware that can't be passed on anywhere else without the designer's permission, nor converted"
+    },
     "3587b859c06323acd4ca8222db88f267": {
       "license": "OFL-1.1",
       "decision": "allow",
@@ -277,9 +295,10 @@
     "bffce9e226588bc653b34910e9558277": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": "2026-12-22",
+      "read": "2026-12-28",
       "casks": [
-        "font-firge"
+        "font-firge",
+        "font-firgenerd"
       ],
       "why": "The repository is the fonts' own project. The MIT license after it covers its scripts."
     },
@@ -291,6 +310,16 @@
         "font-geist-mono-nerd-font"
       ],
       "why": "It has one \"and\" more than the standard text."
+    },
+    "5e2d5bdcf428da24002f59c14fc4c74d": {
+      "license": "OFL-1.1 AND mplus",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-genjyuugothic",
+        "font-genshingothic"
+      ],
+      "why": "M+'s license, for the glyphs from its fonts, lets anyone use, copy and distribute them, modified or not."
     },
     "d39e77b243bf7a10ededcf01e5b4dfb5": {
       "license": "OFL-1.1 OR GPL-2.0-or-later",
@@ -326,6 +355,16 @@
         "font-gohufont",
         "font-gohufont-nerd-font"
       ]
+    },
+    "67a80a12fcc0276b8389fd7ec96abb3c": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-guguru-sans-code",
+        "font-guguru-sans-code-nf"
+      ],
+      "why": "The fonts name this license too. Its conditions are all numbered 1."
     },
     "005aa9721ceb3dbbdf413a07c1a315c8": {
       "license": "MIT AND Bitstream-Vera",
@@ -389,6 +428,15 @@
         "font-im-writing-nerd-font"
       ]
     },
+    "ab31f13b0daf3c2247576aac50b53f3a": {
+      "license": "IPA",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-iming"
+      ],
+      "why": "IPAfont's license, word for word. A changed copy, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original."
+    },
     "02fa9f845182912b977654bde438a35d": {
       "license": "OFL-1.1 AND Apache-2.0",
       "decision": "allow",
@@ -411,11 +459,32 @@
     "3ea0da33e9560435d20e82533566e3b1": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": "2026-12-22",
+      "read": "2026-12-28",
       "casks": [
         "font-iosevka",
         "font-iosevka-aile",
+        "font-iosevka-curly",
+        "font-iosevka-curly-slab",
         "font-iosevka-etoile",
+        "font-iosevka-slab",
+        "font-iosevka-ss01",
+        "font-iosevka-ss02",
+        "font-iosevka-ss03",
+        "font-iosevka-ss04",
+        "font-iosevka-ss05",
+        "font-iosevka-ss06",
+        "font-iosevka-ss07",
+        "font-iosevka-ss08",
+        "font-iosevka-ss09",
+        "font-iosevka-ss10",
+        "font-iosevka-ss11",
+        "font-iosevka-ss12",
+        "font-iosevka-ss13",
+        "font-iosevka-ss14",
+        "font-iosevka-ss15",
+        "font-iosevka-ss16",
+        "font-iosevka-ss17",
+        "font-iosevka-ss18",
         "font-iosevka-term",
         "font-iosevka-term-slab"
       ],
@@ -451,6 +520,15 @@
       ],
       "why": "Unchanged copies can go anywhere with the license. A changed one, like a preview, can't have the font's name in its own name or its file's, and has to say how to get the original."
     },
+    "28bae9e747766882b74ca1fe80568fa1": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-jetendard"
+      ],
+      "why": "The fonts name this license too. A few words of a definition and the disclaimer are changed."
+    },
     "e75a20e94640954c8fe84248c5cf3ac0": {
       "license": "OFL-1.1",
       "decision": "allow",
@@ -468,6 +546,15 @@
         "font-jomolhari"
       ],
       "why": "A changed version can't have the reserved name in any part of its own."
+    },
+    "e6855ad16ac76ada6e4c9169a883741e": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-juisee-nf"
+      ],
+      "why": "The fonts name this license too. Its conditions are all numbered 1."
     },
     "386b5b9111034f57f92411b25786a43e": {
       "license": "GUST Font License",
@@ -528,6 +615,16 @@
       ],
       "why": "Asks for credit. Its ban on technical restrictions covers ones that keep people from their rights, and anyone can take a font's files out of Typecask with Install on Mac."
     },
+    "9dfb0a142ef2c055d696ae0165dac7bb": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-lxgw-bright",
+        "font-lxgw-bright-gb"
+      ],
+      "why": "An added permission lets web versions keep the reserved names, but not installable ones."
+    },
     "1ca272db3dfef17c93343a89991a67a2": {
       "license": "IPA",
       "decision": "allow",
@@ -554,6 +651,33 @@
         "font-lxgw-wenkai"
       ],
       "why": "An added permission lets web versions keep the reserved names, but not installable ones."
+    },
+    "21ce51a893e3c6787c076f5b52b0d201": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-lxgw-wenkai-gb"
+      ],
+      "why": "An added permission lets web versions keep the reserved names, but not installable ones."
+    },
+    "1d76296452feaa98dac129094636e689": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-lxgw-wenkai-lite"
+      ],
+      "why": "An added permission lets web versions keep the reserved names, but not installable ones."
+    },
+    "a0d4334ea18e925bc92f69b3ceb255e9": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-mengshen-serif"
+      ],
+      "why": "The fonts name this license too."
     },
     "4a3ca075d9e65b5348aee66eeb63499f": {
       "license": "Apache-2.0",
@@ -671,9 +795,12 @@
     "eacc30c65460f2ae323dbff6899fef10": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": "2026-12-22",
+      "read": "2026-12-28",
       "casks": [
-        "font-moralerspace"
+        "font-moralerspace",
+        "font-moralerspace-hw",
+        "font-moralerspace-hw-jpdoc",
+        "font-moralerspace-jpdoc"
       ],
       "why": "The fonts name this license too. Its conditions are all numbered 1."
     },
@@ -686,14 +813,23 @@
       ],
       "why": "The fonts name this license too."
     },
-    "b09f958673f7ce859d5eeaf3b197d5e2": {
-      "license": "MIT",
-      "decision": "allow",
-      "read": "2026-12-22",
+    "31566db842eacbbc1cf0f6c22bb639c4": {
+      "license": "OFL-1.1 AND Apache-2.0",
+      "decision": "deny",
+      "read": "2026-12-28",
       "casks": [
-        "font-nordwand-mono"
+        "font-myrica"
       ],
-      "why": "The repository is the fonts' own project."
+      "why": "one font mixes outlines under the OFL, which wants a changed copy to be all OFL, with ones under Apache"
+    },
+    "4859f67fd9b9a8aa11dbe32893e909eb": {
+      "license": "OFL-1.1 AND CC-BY-4.0 AND Apache-2.0 AND MIT",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-nerdwand-mono"
+      ],
+      "why": "The OFL for the font, then the licenses of the icon sets patched into it."
     },
     "07f1e52842daa309b787a5a0794e97b6": {
       "license": "OFL-1.1",
@@ -712,6 +848,15 @@
         "font-opendyslexic-nerd-font"
       ],
       "why": "Bitstream's license, which the fonts also name, with CC BY 3.0 for OpenDyslexic's changes. The current OpenDyslexic is OFL."
+    },
+    "66bec1d93da939690a133af943831e74": {
+      "license": "OPPO Sans License",
+      "decision": "deny",
+      "read": "2026-12-28",
+      "casks": [
+        "font-oppo-sans"
+      ],
+      "why": "it can be bundled with any software except font software, can't be changed, and can be revoked"
     },
     "85760e84fe97e0515b1cefcef571ef27": {
       "license": "OFL-1.1 OR LGPL-2.1-only",
@@ -802,6 +947,15 @@
         "font-rounded-mplus"
       ],
       "why": "Use, copy and distribute, modified or not, commercially or not."
+    },
+    "e37b0280b289a8cc7375bc87c601a362": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-sarasa-gothic"
+      ],
+      "why": "The repository is the fonts' own project. The fonts have its copyright line and no license field."
     },
     "b21a6facc52d82d5fbef621b9096a5a6": {
       "license": "OFL-1.1",
@@ -968,9 +1122,10 @@
     "bda6eddb2d838b53cfbe953b007151e0": {
       "license": "OFL-1.1",
       "decision": "allow",
-      "read": "2026-12-22",
+      "read": "2026-12-28",
       "casks": [
         "font-udev-gothic",
+        "font-udev-gothic-hs",
         "font-udev-gothic-nf"
       ],
       "why": "The fonts name this license too."
@@ -991,6 +1146,25 @@
       "casks": [
         "font-voces"
       ]
+    },
+    "6e4addb8b2f20a9e8715d0e7591602fe": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-wenjin-mincho"
+      ],
+      "why": "The fonts name this license too."
+    },
+    "640d48dbcf2ec88543a0d295ba5e1217": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-28",
+      "casks": [
+        "font-xiaolai",
+        "font-xiaolai-mono"
+      ],
+      "why": "The fonts name this license too."
     },
     "cd41f5120b338fbe02924c64baa66e8f": {
       "license": "CC-BY-NC-3.0",
@@ -1049,6 +1223,13 @@
       ],
       "why": "One style still has the terms from before the designer moved Cardo to the OFL in 2011, which the others name."
     },
+    "font-dejavu": {
+      "read": "2026-12-28",
+      "says": [
+        "b9921170982ac755079afc2d9d8e0dc1"
+      ],
+      "why": "DejaVu Math TeX Gyre has only a link to DejaVu's license page. The license it ships with covers it by name."
+    },
     "font-khmer": {
       "read": "2026-12-22",
       "says": [
@@ -1070,12 +1251,26 @@
       ],
       "why": "Bitstream's license, which the fonts also name, with CC BY 3.0 for OpenDyslexic's changes."
     },
+    "font-ostrich-sans": {
+      "read": "2026-12-28",
+      "says": [
+        "f15dc1689c7bc80d9b18fa8df1bc332b"
+      ],
+      "why": "The bold still has a request from its designer's own release in 2011, to hear where it's used. The same designer has since put the family under the OFL."
+    },
     "font-roboto-condensed": {
       "read": "2026-12-22",
       "says": [
         "3669f05d3381bdbc4060bea29e34c2dd"
       ],
       "why": "Roboto was Apache before its OFL version. Either allows shipping it."
+    },
+    "font-taviraj": {
+      "read": "2026-12-28",
+      "says": [
+        "e8f6cab9868a1cc4121e8ade0d66f407"
+      ],
+      "why": "The light italic has \"New Parameter\" in both fields, a tool's placeholder. The others name the OFL."
     },
     "font-trirong": {
       "read": "2026-12-22",

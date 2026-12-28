@@ -203,12 +203,13 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   Propo spacing variants are left out, and so is any file over 100 MB (CJK collections and Iosevka
   SuperTTCs), so a cask made only of those is left out of the catalog. `REPACKAGED` locks such a cask
   from an upstream package of the same release with each style in a file of its own, as plain Iosevka
-  is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and one whose files have moved since
-  Homebrew's cask named them, as Luciole's have. A cask's other families ship only as
+  is locked from its PkgTTF zip rather than Homebrew's SuperTTC, and Sarasa Gothic from the package of one of
+  its families, Sarasa Mono SC. One whose files have moved since Homebrew's cask named them, as Luciole's have,
+  is there too. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono,
   Iosevka Term and Term Slab, Monaspace's Argon, Krypton, Radon, and Xenon, and the Nerd Font versions of its
   Krypton, Radon, and Xenon. A cask Homebrew names after the
-  whole, like Monaspace, which ships Neon, gets its family's name from `CASK_NAMES`.
+  whole, like Monaspace, which ships Neon, or Sarasa Gothic, gets its family's name from `CASK_NAMES`.
 - **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
   face's typographic family instead of the core four, its widths too where they share the family name, as
   Monaspace's do. A document made with the whole family asks for its Light or Medium by PostScript name, and a
@@ -256,9 +257,12 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   license, takes one kept by hand in `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and
   saying where from, ahead of the download's own, google/fonts and the GitHub API: Meslo LG and Meslo LG DZ,
   Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
-  and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, and Awesome
-  Terminal Fonts with the MIT license of its patching scripts, for a font that's under the OFL.
-  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed.
+  and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, Nordwand Mono and
+  Plangothic with the MIT license of their code, for fonts under the OFL, and I.Ming with its license eleven times.
+  `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed, and Awesome
+  Terminal Fonts, a changed Source Code Pro that kept the name Adobe reserves.
+- **Duplicates.** `EXCLUDED` also has the casks whose fonts another cask already ships: DejaVu Sans, Red Hat, and
+  Monocraft's Nerd Font, which has plain Monocraft's PostScript names.
 - **Powerline versions.** `POWERLINE` keeps out every cask with the Powerline symbols patched in, Microsoft's
   Cascadia Code PL and Cascadia Mono PL among them: Nerd Fonts took over that patching, so each original's
   Nerd Font, or Cascadia's NF, has the same symbols and more.
@@ -280,7 +284,9 @@ introduction, as it is for nine casks in ten. Any other text needs an entry in `
 by a hash of its words, naming the license, the decision, and the casks it's for. So a license that changes is
 held for a new decision, though a new year in a copyright line isn't a change. A license from the GitHub API
 always needs an entry, even the OFL, since it's the repository's and can't say whether it covers the font files
-beside it.
+beside it. The API gives one license per repository, so `build` also looks for a second one named for the fonts,
+like Nordwand Mono's `LICENSE-FONT.txt`, and puts it after the first for whoever reads them. The fonts' own then
+goes in `scripts/licenses/casks/`.
 
 `build` also compares what every font says of its own license, in its name table, with the one it ships with. One
 that names a different license, or forbids embedding in its OS/2 `fsType`, is held too. `statements` in

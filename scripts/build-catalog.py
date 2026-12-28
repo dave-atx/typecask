@@ -104,6 +104,10 @@ EXCLUDED = {
     # Vic Fieger's freeware notice lets anyone download and use Heavy Data but never says it may be
     # redistributed, which shipping it in the app is.
     "font-heavy-data-nerd-font",
+    # Its one face here is Adobe's Source Code Pro with more glyphs, still named SourceCodePro+Powerline+Awesome.
+    # Adobe reserves "Source", and the OFL keeps a reserved name off a changed copy. Sauce Code Pro Nerd Font is
+    # the same design under a name of its own.
+    "font-awesome-terminal-fonts",
     # Fontshare's fonts, under ITF's Free Font License, which doesn't allow redistributing them through
     # an app. EXCLUDED_HOSTS keeps out any other cask that downloads from Fontshare.
     "font-satoshi",
@@ -122,6 +126,12 @@ EXCLUDED = {
     "font-noto-color-emoji-compat-test",
     # Bundles the faces of font-noto-sans-cjk-{sc,jp,kr}, which would collide.
     "font-noto-sans-cjk",
+    # The one font that font-dejavu's own cask has too.
+    "font-dejavu-sans",
+    # The faces of Google's Red Hat Display, Mono and Text, each of which has a cask.
+    "font-redhat",
+    # Patched, but under plain Monocraft's own PostScript names, so an app can't tell the two apart.
+    "font-monocraft-nerd-font",
     # Renamed Asta Sans on Google Fonts, which font-asta-sans installs. Homebrew still has the old
     # cask, pointing at a specimen page that's gone.
     "font-42dot-sans",
@@ -284,6 +294,9 @@ ALWAYS_INCLUDED = [
     # A wayfinding sans in the spirit of Frutiger, and its cut for signs, which Homebrew has no casks for.
     "font-agane",
     "font-agane-s",
+    # The mainland China cut of LXGW WenKai, at 26 MB one install a year over what its size needs, so any slow
+    # month would drop it.
+    "font-lxgw-wenkai-gb",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -505,7 +518,8 @@ EXTRA_CASKS = [
 
 # Casks whose Homebrew download holds only files past MAX_FILE_BYTES, and the upstream package of the
 # same release with the styles as files of their own; the cask's version fills in {version}. Iosevka's
-# cask installs a 134 MB SuperTTC of all 54 styles, so plain Iosevka shipped nothing.
+# cask installs a 134 MB SuperTTC of all 54 styles, so plain Iosevka shipped nothing, and Sarasa Gothic's
+# an 845 MB one of 480 fonts.
 def iosevka_package(family):
     """The PkgTTF package of an Iosevka family's release, each style a file of its own."""
     return {
@@ -521,6 +535,11 @@ REPACKAGED = {
     "font-iosevka-slab": iosevka_package("IosevkaSlab"),
     "font-iosevka-aile": iosevka_package("IosevkaAile"),
     "font-iosevka-etoile": iosevka_package("IosevkaEtoile"),
+    # The family most people download: Iosevka's Latin with Source Han Sans's simplified Chinese.
+    "font-sarasa-gothic": {
+        "url": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v{version}/SarasaMonoSC-TTF-{version}.7z",
+        "artifacts": [f"SarasaMonoSC-{style}.ttf" for style in ("Regular", "Italic", "Bold", "BoldItalic")],
+    },
     # Its 2.002 zip dropped the Luciole folder that Homebrew's cask still names. Remove this once the cask
     # names the files as they are.
     "font-luciole": {
@@ -573,6 +592,7 @@ CASK_NAMES = {
     "font-monaspace-frozen": "Monaspace Neon Frozen",
     "font-monaspace-nf": "Monaspace Neon NF",
     "font-monaspice-nerd-font": "Monaspice Argon Nerd Font",
+    "font-sarasa-gothic": "Sarasa Mono SC",
 }
 # Casks `brew install` can't install: the site offers a download instead.
 NOT_IN_HOMEBREW = frozenset(cask["token"] for cask in EXTRA_CASKS) | FAMILY_CASKS.keys()
@@ -965,6 +985,8 @@ LICENSE_SUFFIXES = ("", ".txt", ".md")
 # The League of Moveable Type's older repositories name theirs "Open Font License.markdown". Read only when
 # nothing above turns up, so casks that already have a license build as before.
 FALLBACK_LICENSE_SUFFIXES = (".markdown",)
+# A repository's license file for its fonts alone, which GitHub's API passes over for the one for its code.
+FONT_LICENSE_NAME = re.compile(r"font|ofl", re.IGNORECASE)
 GITHUB_REPO = re.compile(r"github\.com/([^/]+)/([^/]+?)(?:\.git)?/")
 CATALOG_INFO = {"info": {"author": "xcode", "version": 1}}
 # Some hosts turn away clients that don't look like a browser or Homebrew.
@@ -2147,9 +2169,10 @@ class RateLimited(Exception):
     """The GitHub API refused a license lookup for quota, not because the repository has no license."""
 
 
-def github_license(owner, repo):
+def github_api(owner, repo, path):
+    """What GitHub's API has at a path of the repository's, or None where there's nothing."""
     try:
-        response = fetch_json(f"https://api.github.com/repos/{owner}/{repo}/license", github_headers())
+        return fetch_json(f"https://api.github.com/repos/{owner}/{repo}/{path}", github_headers())
     except urllib.error.HTTPError as error:
         # 404 means the repository really has no license. Quota refusals look nothing like that, and
         # swallowing them drops casks that do have one: a run without a token lost 218 that way.
@@ -2159,7 +2182,29 @@ def github_license(owner, repo):
                 "set GITHUB_TOKEN to raise the limit from 60 an hour to 5000"
             ) from error
         return None
-    return f"License of github.com/{owner}/{repo}:\n\n" + base64.b64decode(response["content"]).decode()
+
+
+def github_license(owner, repo):
+    """The repository's license, as GitHub's API picks it, with any it has for its fonts alone after it. Nordwand
+    Mono shipped under the MIT license of its code that way, with the fonts' OFL in LICENSE-FONT.txt beside it.
+    license_policy.py lets neither through until someone has read both."""
+    if not (picked := github_api(owner, repo, "license")):
+        return None
+    others = sorted(
+        item["name"]
+        for item in github_api(owner, repo, "contents") or []
+        if item["type"] == "file"
+        and item["name"] != picked["path"]
+        and Path(item["name"]).suffix.lower() in LICENSE_SUFFIXES + FALLBACK_LICENSE_SUFFIXES
+        and LICENSE_NAME.search(Path(item["name"]).stem)
+        and FONT_LICENSE_NAME.search(Path(item["name"]).stem)
+        and not NOT_LICENSE_NAME.search(Path(item["name"]).stem)
+    )
+    text = f"License of github.com/{owner}/{repo}:\n\n" + base64.b64decode(picked["content"]).decode()
+    for name in others:
+        other = github_api(owner, repo, f"contents/{urllib.parse.quote(name)}")
+        text += f"\n\nIts {name}:\n\n" + base64.b64decode(other["content"]).decode()
+    return text
 
 
 def google_fonts_license(directory):
