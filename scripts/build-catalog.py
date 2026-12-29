@@ -3222,14 +3222,6 @@ def build(only=None, max_mb_per_install=None, jobs=1):
         if apple_family := next(filter(None, matches), None):
             skipped[token] = f"one of Apple's fonts, {apple_family}"
             continue
-        if token in barred:
-            verdict, statements, names = barred[token]
-            skipped[token] = f"license not allowed: {verdict.reason}"
-            if not verdict.denied:
-                undecided[token] = verdict.reason
-                license = (destination / "license.txt").read_text()
-                license_policy.keep_for_review(token, license, statements, names)
-            continue
         # Two casks can carry the same face; the higher-ranked one keeps it, except that a Nerd Font cask
         # yields its plain sibling's faces to it: Monocraft's patched collection reuses the plain one's
         # names, and the plain font is the one to offer.
@@ -3266,6 +3258,15 @@ def build(only=None, max_mb_per_install=None, jobs=1):
             # its faces, so a lower-ranked cask that has them can still ship them.
             if token not in trimmed:
                 unshippable[token] = f"every file is over {MAX_FILE_BYTES // 1024**2} MB"
+            continue
+        # Only now, so nobody is asked to review a cask that's left out whatever its license says.
+        if token in barred:
+            verdict, statements, names = barred[token]
+            skipped[token] = f"license not allowed: {verdict.reason}"
+            if not verdict.denied:
+                undecided[token] = verdict.reason
+                license = (destination / "license.txt").read_text()
+                license_policy.keep_for_review(token, license, statements, names)
             continue
         owners.update(dict.fromkeys(faces, token))
         for file in shipping:
