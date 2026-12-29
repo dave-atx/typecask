@@ -304,8 +304,8 @@ font here can't be caught. The Nerd Fonts of Ubuntu's fonts stay by Dave's decis
 "derivative" in a changed copy's name, which Nerd Fonts leaves out.
 
 A cask that's held goes under **Licenses to review** in the fonts pull request, with its license, what its fonts say
-and the reserved names it has in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft.
-Read the text, then:
+and the reserved names it has in `scripts/licenses/undecided/`. If it shipped before, the pull request is a draft. One
+that's left out for its size anyway isn't listed until it's popular enough to ship. Read the text, then:
 
 ```sh
 scripts/license_policy.py allow font-name --name OFL-1.1 --why "The MIT license after it covers its scripts."
