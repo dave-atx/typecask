@@ -7,10 +7,13 @@
       ],
       "add": [
         "font-clarity-city",
+        "font-formera",
+        "font-lil-grotesk",
         "font-lineal",
         "font-mattone",
         "font-metropolis",
-        "font-montserrat-subrayada"
+        "font-montserrat-subrayada",
+        "font-nemoy"
       ],
       "leave": [
         "font-vina-sans"
@@ -163,6 +166,7 @@
         "font-happy-times",
         "font-libertinus",
         "font-linux-libertine",
+        "font-minipax",
         "font-redaction",
         "font-sneaky-times",
         "font-stix",
@@ -233,8 +237,10 @@
       ],
       "add": [
         "font-basteleur",
+        "font-chomsky",
         "font-jacquarda-bastarda-9",
         "font-jacquarda-bastarda-9-charted",
+        "font-kjv1611",
         "font-sinistre",
         "font-trickster"
       ],
@@ -284,6 +290,7 @@
         "/Theme/Stencil"
       ],
       "add": [
+        "font-beon",
         "font-big-shoulders-stencil",
         "font-black-ops-one",
         "font-saira-stencil"
@@ -409,6 +416,7 @@
       "add": [
         "font-aguafina-script",
         "font-alex-brush",
+        "font-eadui",
         "font-euphoria-script",
         "font-league-script"
       ],
