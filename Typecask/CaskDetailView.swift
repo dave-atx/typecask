@@ -21,6 +21,7 @@ struct CaskDetailView: View {
     @Namespace private var tryOutNamespace
     /// Whether the page's Install and Try It Out are on screen; once they aren't, the navigation bar has them.
     @State private var actionsVisible = true
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// Whether the full specimen was asked for, so VoiceOver hears when it's ready and the page goes to it; most
     /// load unasked.
     @State private var announcesSpecimen = false
@@ -63,19 +64,7 @@ struct CaskDetailView: View {
         .navigationTitle(cask.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                PageShortlistButton(token: cask.token)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                PageShareLink(url: SiteLink.cask(cask), title: cask.name)
-            }
-            if !actionsVisible {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    PageToolbarActions(cask: cask)
-                }
-                // Not into the overflow menu on a narrow bar, as on iPhone Duo's outer display.
-                .visibilityPriority(.high)
-            }
+            PageToolbar(cask: cask, actionsVisible: actionsVisible, isCompact: horizontalSizeClass == .compact)
         }
         // The bar holds Install and Try It Out while their own buttons are scrolled away, so it mustn't minimize
         // on scroll, which on iPhone Duo's outer display hid them until scrolling back up.

@@ -1,5 +1,39 @@
 import SwiftUI
 
+/// A font page's navigation bar: the heart and Share, and once the page's own Install and Try It Out have scrolled
+/// away, those.
+struct PageToolbar: ToolbarContent {
+    let cask: Cask
+    /// Whether the page's own Install and Try It Out are on screen.
+    let actionsVisible: Bool
+    let isCompact: Bool
+
+    var body: some ToolbarContent {
+        // Beside Install and Try It Out on an iPhone's bar, the heart and Share left too little for the font's name:
+        // the bar cuts its title short before it moves anything to the menu by itself.
+        if isCompact, !actionsVisible {
+            ToolbarOverflowMenu {
+                PageShortlistButton(token: cask.token)
+                PageShareLink(url: SiteLink.cask(cask), title: cask.name)
+            }
+        } else {
+            ToolbarItem(placement: .topBarTrailing) {
+                PageShortlistButton(token: cask.token)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                PageShareLink(url: SiteLink.cask(cask), title: cask.name)
+            }
+        }
+        if !actionsVisible {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                PageToolbarActions(cask: cask)
+            }
+            // Not into the overflow menu on a narrow bar, as on iPhone Duo's outer display.
+            .visibilityPriority(.high)
+        }
+    }
+}
+
 /// Try It Out and Install in the navigation bar, for once the page's own buttons have scrolled away, as the App
 /// Store keeps Get in sight. Homepage stays in the masthead: it's wanted once, not while reading the specimen.
 /// Identified apart from the page's buttons, which are still in the accessibility tree while scrolled off.

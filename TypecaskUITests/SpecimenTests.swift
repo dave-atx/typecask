@@ -104,6 +104,30 @@ final class SpecimenTests: XCTestCase {
         XCTAssertTrue(barButton.waitForNonExistence(timeout: 5), "the bar kept Try It Out with the page's in sight")
     }
 
+    /// On iPhone, the scrolled bar's menu has the heart and Share, which leaves its title room for the font's name.
+    @MainActor
+    func testScrolledBarKeepsTheHeartInItsMenu() throws {
+        let app = XCUIApplication.openFullSpecimen("font-roboto")
+        let heart = app.buttons["shortlistToggle"].firstMatch
+        XCTAssertTrue(heart.waitForExistence(timeout: 10))
+        let wasOn = heart.label == "Remove from Shortlist"
+        let pageButton = app.controls(for: "font-roboto").buttons["tryItOut"]
+        for _ in 0..<10 where pageButton.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(app.buttons["toolbarTryItOut"].waitForExistence(timeout: 5))
+        try XCTSkipIf(heart.exists, "iPad's bar has room for them all")
+        app.buttons["More"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Share"].waitForExistence(timeout: 5))
+        let item = app.buttons[wasOn ? "Remove from Shortlist" : "Add to Shortlist"].firstMatch
+        item.tap()
+        XCTAssertTrue(item.waitForNonExistence(timeout: 5))
+        app.buttons["More"].firstMatch.tap()
+        let undo = app.buttons[wasOn ? "Add to Shortlist" : "Remove from Shortlist"].firstMatch
+        XCTAssertTrue(undo.waitForExistence(timeout: 5))
+        undo.tap()
+    }
+
     /// On iPhone, Adjust puts the keyboard away so its half sheet shows over the text, and typing again closes it.
     @MainActor
     func testAdjustPutsTheKeyboardAway() throws {
