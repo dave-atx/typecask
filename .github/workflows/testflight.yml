@@ -104,6 +104,13 @@ jobs:
           BUILD: ${{ inputs.build || github.ref_name }}
         run: scripts/set-build-number.sh "${BUILD#testflight-}"
 
+      # The archive is signed ad hoc, with no profile to take $(TeamIdentifierPrefix) from, and the export keeps
+      # the entitlements it finds there. Without the team, the shortlist's iCloud storage isn't the profile's.
+      - name: Name the team in the entitlements
+        run: |
+          plutil -replace 'com\.apple\.developer\.ubiquity-kvstore-identifier' \
+            -string "$TEAM_ID.\$(CFBundleIdentifier)" Typecask/Typecask.entitlements
+
       - name: Unpack the fonts
         run: scripts/fetch-fonts-asset.sh
         env:

@@ -1,8 +1,9 @@
 import Foundation
 import Observation
 
-/// The fonts someone is choosing between, in the order they added them: kept on this device only, as the site keeps
-/// its own in a browser (site/assets/js/lib/shortlist.js). The two don't sync, but the site's address for a list,
+/// The fonts someone is choosing between, in the order they added them: kept on the device, and in their iCloud
+/// account's key-value storage for their other devices (`ShortlistRecord`). The site keeps its own in a browser
+/// (site/assets/js/lib/shortlist.js). The two don't sync, but the site's address for a list,
 /// typecask.app/shortlist/#inter,lexend, carries one either way.
 ///
 /// It holds catalog fonts only, since the site's list can't name one of Apple's or someone's own. A paired Nerd Font
@@ -14,21 +15,74 @@ final class Shortlist {
     /// The most fonts the site takes from a link.
     static let linkLimit = 200
     private static let key = "shortlist"
+    private static let recordKey = "shortlistRecord"
 
     /// The casks' tokens. One this catalog no longer has stays, unlisted, in case an update brings it back.
     private(set) var tokens: [Cask.ID] {
         didSet {
             if tokens != oldValue {
                 defaults.set(tokens, forKey: Self.key)
+                record.update(to: tokens)
+                save()
             }
         }
     }
 
+    @ObservationIgnored private var record: ShortlistRecord
     @ObservationIgnored private let defaults: UserDefaults
+    /// Nil for a list given as a launch argument, as the UI tests do, which stays out of iCloud.
+    @ObservationIgnored private let cloud: NSUbiquitousKeyValueStore?
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, cloud: NSUbiquitousKeyValueStore? = .default) {
         self.defaults = defaults
-        tokens = Self.unique(defaults.stringArray(forKey: Self.key) ?? [])
+        let isArgument = defaults.volatileDomain(forName: UserDefaults.argumentDomain)[Self.key] != nil
+        self.cloud = isArgument ? nil : cloud
+        let listed = Self.unique(defaults.stringArray(forKey: Self.key) ?? [])
+        let kept = isArgument ? nil : defaults.data(forKey: Self.recordKey).flatMap(Self.decoded)
+        tokens = listed
+        record = kept ?? ShortlistRecord(tokens: listed)
+        // As when the app was stopped between saving the one and the other.
+        record.update(to: listed)
+        guard let cloud = self.cloud else { return }
+        // The app's one list lives as long as it does, so nothing stops this.
+        NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.mergeFromCloud() }
+        }
+        cloud.synchronize()
+        mergeFromCloud()
+    }
+
+    /// Takes in what another device changed, and gives iCloud back anything it didn't have.
+    private func mergeFromCloud() {
+        guard let cloud else { return }
+        if let theirs = cloud.data(forKey: Self.recordKey).flatMap(Self.decoded) {
+            record = record.merged(with: theirs)
+        }
+        if tokens != record.tokens {
+            // Which finds the record already there, and saves both.
+            tokens = record.tokens
+        } else {
+            save()
+        }
+    }
+
+    /// Keeps the record here and in iCloud, writing to iCloud only what it doesn't have: two devices that answered
+    /// each other's every change would never stop.
+    private func save() {
+        guard let cloud else { return }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let data = try? encoder.encode(record) else { return }
+        defaults.set(data, forKey: Self.recordKey)
+        if cloud.data(forKey: Self.recordKey).flatMap(Self.decoded) != record, !record.changes.isEmpty {
+            cloud.set(data, forKey: Self.recordKey)
+        }
+    }
+
+    private static func decoded(_ data: Data) -> ShortlistRecord? {
+        try? JSONDecoder().decode(ShortlistRecord.self, from: data)
     }
 
     func contains(_ token: Cask.ID) -> Bool {

@@ -28,6 +28,8 @@ struct ShortlistView: View {
                     CompareRow(cask: cask, catalog: model.catalog, fonts: fonts, text: text, size: shownSize)
                 }
                 .caskActions(cask, nerdVersion: model.catalog.nerdVersions[cask.token])
+                // Beside the sidebar on iPad, a plain list's rows otherwise start at the very edge of the column.
+                .listRowInsets(.horizontal, 20)
                 .accessibilityIdentifier("shortlist.\(cask.token)")
             }
             .onDelete { offsets in
@@ -154,7 +156,7 @@ struct ShortlistView: View {
                             titleVisibility: .visible) {
             Button("Remove All", role: .destructive) { model.shortlist.removeAll() }
         } message: {
-            Text("Fonts you've installed stay installed.")
+            Text("They come off it on your other devices too. Fonts you've installed stay installed.")
         }
     }
 
