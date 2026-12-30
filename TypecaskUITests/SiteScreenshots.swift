@@ -73,6 +73,31 @@ final class SiteScreenshots: XCTestCase {
         snap("iphone-article")
     }
 
+    /// The shortlist, its fonts all in the same words. Only the App Store's images have it.
+    @MainActor
+    func testPhoneShortlist() throws {
+        try requireIdiom(.phone)
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SET"] == "app-store"
+            && duoDisplay == nil, "Only for the App Store's iPhone images")
+        let fonts = ["font-fraunces", "font-caveat", "font-bricolage-grotesque", "font-lobster", "font-special-elite",
+                     "font-instrument-serif", "font-basteleur", "font-dinish"]
+        let app = XCUIApplication()
+        app.launchEnvironment["TYPECASK_ALL_FONTS"] = "1"
+        // The list as a launch argument, which doesn't stay for the other shots.
+        let list = fonts.map { "\"\($0)\"" }.joined(separator: ",")
+        app.launchArguments = ["-lastPage", "shortlist", "-shortlist", "(\(list))"]
+        app.launch()
+        let field = app.textFields["compareText"]
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists { clear.tap() }
+        field.tap()
+        // Letters the previews have, so every font draws it without its download.
+        field.typeText("good morning\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        snap("iphone-shortlist")
+    }
+
     /// A font's page in landscape, at its styles, with On This Page beside it.
     @MainActor
     func testPadSpecimen() throws {
