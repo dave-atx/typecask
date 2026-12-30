@@ -43,8 +43,11 @@ final class GalleryModel {
     }
 
     let catalog: Catalog
+    let shortlist: Shortlist
     /// The styles present in the gallery, in `DesignStyle`'s own order.
     let styles: [DesignStyle]
+    /// The finer styles some font is in, under their design styles, in `FinerStyle`'s own order.
+    let finerStyles: [DesignStyle: [FinerStyle]]
     /// The holidays some cask suits, in `Holiday`'s own order.
     let holidays: [Holiday]
     /// The scripts enough fonts cover to list in the script menu itself: Latin, then the rest by name.
@@ -57,11 +60,12 @@ final class GalleryModel {
     }
 
     /// What the gallery's stack starts from: Start Here, a collection's fonts, the index of foundries or
-    /// designers, or the fonts added from someone's own files.
+    /// designers, the shortlist, or the fonts added from someone's own files.
     enum Root: Hashable {
         case start
         case collection(FontCollection)
         case makers(Maker.Kind)
+        case shortlist
         case myFonts
     }
 
@@ -155,14 +159,18 @@ final class GalleryModel {
     /// Each maker's cards, as `sortedItems`' indices, most popular first.
     let makerItems: [Maker: [Int]]
 
-    init(catalog: Catalog, articles: [Article] = Article.bundled) {
+    init(catalog: Catalog, articles: [Article] = Article.bundled, shortlist: Shortlist = Shortlist()) {
         self.catalog = catalog
+        self.shortlist = shortlist
         self.articles = articles
         // A paired Nerd Font version shares its plain cask's card rather than having its own.
         let casks = catalog.casks.filter { catalog.plainVersions[$0.token] == nil }
         let items = casks.map(GalleryItem.cask) + catalog.appleFonts.map(GalleryItem.apple)
         let presentStyles = Set(items.map(\.style))
         styles = DesignStyle.allCases.filter(presentStyles.contains)
+        let presentFinerStyles = Set(casks.flatMap { $0.finerStyles ?? [] })
+        finerStyles = Dictionary(grouping: FinerStyle.allCases.filter { presentFinerStyles.contains($0.rawValue) },
+                                 by: \.parent)
         let presentHolidays = Set(catalog.casks.flatMap { $0.holidays ?? [] })
         holidays = Holiday.allCases.filter { presentHolidays.contains($0.rawValue) }
         let allScripts = Self.scripts(of: items)
@@ -271,7 +279,8 @@ final class GalleryModel {
 
     /// Every collection the sidebar lists, in its order.
     var collections: [FontCollection] {
-        [.allFonts, .installed] + styles.map(FontCollection.style)
+        [.allFonts, .installed]
+            + styles.flatMap { [.style($0)] + (finerStyles[$0] ?? []).map(FontCollection.finerStyle) }
             + [.nerdFonts, .ligatures, .legibility, .symbols, .appleFonts]
             + holidays.map(FontCollection.holiday)
     }
@@ -333,14 +342,6 @@ final class GalleryModel {
     nonisolated private static func foldAll(_ texts: [String]) async -> [String] {
         texts.map { fold($0) }
     }
-}
-
-/// A page pushed over the gallery: an article, a font's, a foundry's or designer's, or a personal family's, by ID.
-enum GalleryPage: Hashable {
-    case article(Article)
-    case item(GalleryItem)
-    case maker(Maker)
-    case personal(String)
 }
 
 private extension Cask {

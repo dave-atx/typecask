@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// typecask.app's page for what the app is showing, which Share sends: a font's, an article's, a maker's or a
-/// collection's. Pages the site has no counterpart for, like Installed or Apple's fonts, have no link.
+/// collection's. `Shortlist.link(to:)` makes a shortlist's. Pages the site has no counterpart for, like Installed or
+/// Apple's fonts, have no link.
 enum SiteLink {
     static let site = URL(string: "https://typecask.app/")!
 
@@ -32,7 +33,7 @@ enum SiteLink {
         case .allFonts: page("fonts")
         case .style(let style): page("styles", style.siteSlug)
         case .nerdFonts: page("styles", "nerd-fonts")
-        case .installed, .ligatures, .legibility, .symbols, .appleFonts, .holiday: nil
+        case .installed, .finerStyle, .ligatures, .legibility, .symbols, .appleFonts, .holiday: nil
         }
     }
 

@@ -61,6 +61,7 @@ struct TypecaskCommands: Commands {
         go("All Fonts", to: .collection(.allFonts), key: "2")
         go("Installed", to: .collection(.installed), key: "3")
         go("My Fonts", to: .myFonts, key: "4")
+        go("Shortlist", to: .shortlist, key: "5")
         Divider()
         ForEach(Maker.Kind.allCases, id: \.self) { kind in
             if !model.makers(kind).isEmpty {

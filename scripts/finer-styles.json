@@ -1,0 +1,427 @@
+{
+  "about": "The finer styles under each of the app's design styles, by their names in Typecask/FinerStyle.swift. A font is in one when Google Fonts gives its family any of tags at 80 or more of 100, or the font is under add, which has the fonts Google doesn't list and those it leaves out, or its token starts with one of prefixes. leave has the fonts whose tag didn't fit once they were looked at. A font can be in several, and needn't have the design style they're under: Pixel has fixed-width fonts. Noto's fonts for other scripts are in none, since they share Noto Sans's and Noto Serif's Latin letters and would fill the lists. scripts/build-catalog.py reads this as it assembles the catalog, and its finer-styles command puts it into the catalog without a build.",
+  "styles": {
+    "geometric": {
+      "tags": [
+        "/Sans/Geometric"
+      ],
+      "add": [
+        "font-clarity-city",
+        "font-lineal",
+        "font-mattone",
+        "font-metropolis",
+        "font-montserrat-subrayada"
+      ],
+      "leave": [
+        "font-vina-sans"
+      ]
+    },
+    "grotesque": {
+      "tags": [
+        "/Sans/Grotesque",
+        "/Sans/Neo Grotesque"
+      ],
+      "add": [
+        "font-absans",
+        "font-adwaita",
+        "font-apfel-grotezk",
+        "font-big-shoulders-display",
+        "font-cooper-hewitt",
+        "font-dinish",
+        "font-gothic-a1",
+        "font-ibm-plex-sans-sc",
+        "font-ibm-plex-sans-tc",
+        "font-liberation",
+        "font-overused-grotesk",
+        "font-pretendard",
+        "font-pretendard-gov",
+        "font-pretendard-jp",
+        "font-pretendard-std",
+        "font-ronzino",
+        "font-sporting-grotesque"
+      ],
+      "leave": [
+        "font-bpmf-huninn",
+        "font-carlito",
+        "font-concert-one",
+        "font-huninn",
+        "font-londrina-outline",
+        "font-londrina-shadow",
+        "font-londrina-sketch",
+        "font-londrina-solid",
+        "font-nunito",
+        "font-squada-one",
+        "font-ubuntu",
+        "font-ubuntu-condensed",
+        "font-ubuntu-mono",
+        "font-ubuntu-sans-mono",
+        "font-zen-kurenaido",
+        "font-zen-maru-gothic"
+      ]
+    },
+    "humanist": {
+      "tags": [
+        "/Sans/Humanist"
+      ],
+      "add": [
+        "font-agane",
+        "font-agane-s",
+        "font-bitstream-vera",
+        "font-carlito",
+        "font-dejavu",
+        "font-firago",
+        "font-go",
+        "font-junction",
+        "font-linux-biolinum",
+        "font-luciole",
+        "font-selawik",
+        "font-ubuntu",
+        "font-ubuntu-condensed"
+      ],
+      "leave": [
+        "font-bjcree",
+        "font-candal",
+        "font-carter-one",
+        "font-chiron-goround-tc",
+        "font-contrail-one",
+        "font-frijole",
+        "font-gothic-a1",
+        "font-gurajada",
+        "font-kanit",
+        "font-lalezar",
+        "font-lilita-one",
+        "font-m-plus-rounded-1c",
+        "font-passion-one",
+        "font-poller-one",
+        "font-racing-sans-one",
+        "font-rammetto-one",
+        "font-rowdies",
+        "font-sansita",
+        "font-secular-one",
+        "font-sigmar",
+        "font-sigmar-one",
+        "font-timmana",
+        "font-titan-one",
+        "font-varela-round",
+        "font-wendy-one",
+        "font-winky-rough",
+        "font-winky-sans"
+      ]
+    },
+    "rounded": {
+      "tags": [
+        "/Sans/Rounded"
+      ],
+      "add": [
+        "font-jf-open-huninn",
+        "font-nova-round",
+        "font-rounded-mplus",
+        "font-zen-maru-gothic"
+      ],
+      "leave": [
+        "font-codystar",
+        "font-coming-soon",
+        "font-gruppo",
+        "font-jost",
+        "font-kite-one",
+        "font-marmelad",
+        "font-nunito-sans",
+        "font-sofadi-one",
+        "font-thasadith",
+        "font-zen-kurenaido"
+      ]
+    },
+    "oldStyle": {
+      "tags": [
+        "/Serif/Old Style Garalde",
+        "/Serif/Humanist Venetian"
+      ],
+      "add": [
+        "font-et-book",
+        "font-junicode",
+        "font-libre-caslon-condensed",
+        "font-mazius-display",
+        "font-tex-gyre-pagella-math"
+      ],
+      "leave": [
+        "font-girassol",
+        "font-jomhuria",
+        "font-metal",
+        "font-paprika",
+        "font-rakkas"
+      ]
+    },
+    "transitional": {
+      "tags": [
+        "/Serif/Transitional",
+        "/Serif/Scotch"
+      ],
+      "add": [
+        "font-charis",
+        "font-gentium",
+        "font-gentium-book",
+        "font-happy-times",
+        "font-libertinus",
+        "font-linux-libertine",
+        "font-redaction",
+        "font-sneaky-times",
+        "font-stix",
+        "font-tex-gyre-schola-math",
+        "font-tex-gyre-termes-math"
+      ],
+      "leave": [
+        "font-bitter",
+        "font-calistoga",
+        "font-caprasimo",
+        "font-coral-pixels",
+        "font-milonga",
+        "font-patua-one"
+      ]
+    },
+    "modern": {
+      "tags": [
+        "/Serif/Modern",
+        "/Serif/Didone",
+        "/Serif/Fat Face"
+      ],
+      "add": [
+        "font-computer-modern",
+        "font-latin-modern-math"
+      ],
+      "leave": [
+        "font-cactus-classical-serif",
+        "font-emilys-candy",
+        "font-forum",
+        "font-fredericka-the-great",
+        "font-niconne",
+        "font-uchen"
+      ]
+    },
+    "slab": {
+      "tags": [
+        "/Slab/Clarendon",
+        "/Slab/Geometric",
+        "/Slab/Humanist"
+      ],
+      "add": [
+        "font-alfa-slab-one",
+        "font-antic-slab",
+        "font-arbutus-slab",
+        "font-bevan",
+        "font-biorhyme",
+        "font-bitter",
+        "font-chunk",
+        "font-coustard",
+        "font-glegoo",
+        "font-iosevka-term-slab",
+        "font-kameron",
+        "font-monaspace-xenon",
+        "font-patua-one",
+        "font-port-lligat-slab",
+        "font-roboto-slab",
+        "font-zilla-slab",
+        "font-zilla-slab-highlight"
+      ],
+      "leave": [
+        "font-shafarik"
+      ]
+    },
+    "blackletter": {
+      "tags": [
+        "/Theme/Blackletter",
+        "/Theme/Medieval"
+      ],
+      "add": [
+        "font-basteleur",
+        "font-jacquarda-bastarda-9",
+        "font-jacquarda-bastarda-9-charted",
+        "font-sinistre",
+        "font-trickster"
+      ],
+      "leave": [
+        "font-macondo",
+        "font-macondo-swash-caps",
+        "font-metamorphous"
+      ]
+    },
+    "inline": {
+      "tags": [
+        "/Theme/Inline",
+        "/Theme/Shaded"
+      ],
+      "add": [
+        "font-alumni-sans-inline-one",
+        "font-big-shoulders-inline",
+        "font-bungee-shade"
+      ]
+    },
+    "pixel": {
+      "tags": [
+        "/Theme/Pixel"
+      ],
+      "add": [
+        "font-437-plus",
+        "font-ark-pixel-10px-monospaced",
+        "font-ark-pixel-12px-monospaced",
+        "font-ark-pixel-12px-proportional",
+        "font-departure-mono",
+        "font-gnu-unifont",
+        "font-gohufont",
+        "font-jgs",
+        "font-monocraft",
+        "font-pixel-code",
+        "font-proggy-clean-tt",
+        "font-scientifica",
+        "font-spleen",
+        "font-tamzen",
+        "font-terminus",
+        "font-tiny5-duo",
+        "font-vg5000"
+      ]
+    },
+    "stencil": {
+      "tags": [
+        "/Theme/Stencil"
+      ],
+      "add": [
+        "font-big-shoulders-stencil",
+        "font-black-ops-one",
+        "font-saira-stencil"
+      ],
+      "leave": [
+        "font-vast-shadow"
+      ]
+    },
+    "techno": {
+      "tags": [
+        "/Theme/Techno"
+      ],
+      "add": [
+        "font-digital-numbers"
+      ],
+      "leave": [
+        "font-rubik-doodle-triangles",
+        "font-rubik-iso",
+        "font-rubik-storm",
+        "font-science-gothic",
+        "font-syne-mono"
+      ]
+    },
+    "weathered": {
+      "tags": [
+        "/Theme/Distressed"
+      ],
+      "leave": [
+        "font-babylonica",
+        "font-darumadrop-one",
+        "font-estonia",
+        "font-palette-mosaic",
+        "font-rock-3d",
+        "font-rubik-gemstones",
+        "font-rubik-iso",
+        "font-rubik-vinyl",
+        "font-syne-mono"
+      ]
+    },
+    "woodtype": {
+      "tags": [
+        "/Theme/Woodtype",
+        "/Theme/Tuscan"
+      ],
+      "add": [
+        "font-diplomata",
+        "font-diplomata-sc",
+        "font-holtwood-one-sc",
+        "font-vast-shadow"
+      ],
+      "leave": [
+        "font-chango",
+        "font-emblema-one",
+        "font-erica-one",
+        "font-notable",
+        "font-plaster",
+        "font-rubik-dirt"
+      ]
+    },
+    "brush": {
+      "tags": [
+        "/Theme/Brush"
+      ],
+      "add": [
+        "font-caveat-brush",
+        "font-comforter-brush",
+        "font-damion",
+        "font-east-sea-dokdo",
+        "font-kaushan-script",
+        "font-liu-jian-mao-cao",
+        "font-pacifico",
+        "font-water-brush",
+        "font-yellowtail",
+        "font-zhi-mang-xing"
+      ],
+      "leave": [
+        "font-bpmf-iansui",
+        "font-chela-one",
+        "font-chewy",
+        "font-chilanka",
+        "font-crafty-girls",
+        "font-fuzzy-bubbles",
+        "font-gaegu",
+        "font-gamja-flower",
+        "font-hachi-maru-pop",
+        "font-handlee",
+        "font-happy-monkey",
+        "font-iansui",
+        "font-itim",
+        "font-kalam",
+        "font-lemonada",
+        "font-margarine",
+        "font-noto-serif-hentaigana",
+        "font-pangolin",
+        "font-protest-riot",
+        "font-ranchers",
+        "font-single-day",
+        "font-solitreo",
+        "font-tagesschrift"
+      ]
+    },
+    "casual": {
+      "tags": [
+        "/Script/Informal"
+      ],
+      "add": [
+        "font-interlope",
+        "font-xkcd",
+        "font-xkcd-script"
+      ],
+      "leave": [
+        "font-croissant-one"
+      ],
+      "leavePrefixes": [
+        "font-edu-",
+        "font-playwrite-"
+      ]
+    },
+    "formal": {
+      "tags": [
+        "/Script/Formal"
+      ],
+      "add": [
+        "font-aguafina-script",
+        "font-alex-brush",
+        "font-euphoria-script",
+        "font-league-script"
+      ],
+      "leave": [
+        "font-kings",
+        "font-manufacturing-consent"
+      ]
+    },
+    "school": {
+      "prefixes": [
+        "font-edu-",
+        "font-playwrite-"
+      ]
+    }
+  }
+}

@@ -16,6 +16,19 @@ extension FontInstaller {
         }
     }
 
+    /// Casks this size or smaller, nineteen in twenty, download their full fonts unasked.
+    static let unaskedLimit: Int64 = 10_000_000
+
+    /// Whether a page may load the cask's full fonts, to draw with, without being asked: an installed cask's, which
+    /// are on the device already, or a small one's, unless Low Data Mode is on. Not before the first scan says what's
+    /// installed: a page put back at launch otherwise downloaded fonts that were on the device.
+    func loadsUnasked(_ cask: Cask) -> Bool {
+        guard hasScanned else { return false }
+        let status = status(of: cask)
+        return status.isInstalled || cask.isBundled && status != .builtIn && cask.bytes <= Self.unaskedLimit
+            && LowDataMode.shared.isOn == false
+    }
+
     enum Action {
         case install
         case update
@@ -58,9 +71,9 @@ extension FontInstaller {
 }
 
 extension View {
-    /// Offers the cask's install, update or uninstall, and its homepage, without opening its page: in a
-    /// menu on a long press, and as actions to VoiceOver and Voice Control. A card that also stands for a Nerd
-    /// Font version offers that version's too.
+    /// Offers the cask's install, update or uninstall, a place on the shortlist, and its homepage, without opening
+    /// its page: in a menu on a long press, and as actions to VoiceOver and Voice Control. A card that also stands
+    /// for a Nerd Font version offers that version's too.
     func caskActions(_ cask: Cask, nerdVersion: Cask? = nil) -> some View {
         modifier(CaskActionsModifier(cask: cask, nerdVersion: nerdVersion))
     }
@@ -70,10 +83,11 @@ private struct CaskActionsModifier: ViewModifier {
     let cask: Cask
     let nerdVersion: Cask?
     @Environment(FontInstaller.self) private var installer
+    @Environment(Shortlist.self) private var shortlist: Shortlist?
 
     func body(content: Content) -> some View {
-        // The installer is passed in rather than read from the environment, which a context menu's content
-        // isn't sure to share.
+        // The installer and shortlist are passed in rather than read from the environment, which a context menu's
+        // content isn't sure to share.
         content
             .contextMenu { buttons }
             .accessibilityActions { buttons }
@@ -83,6 +97,9 @@ private struct CaskActionsModifier: ViewModifier {
         CaskActionButtons(cask: cask, installer: installer, isNerdVersion: false)
         if let nerdVersion {
             CaskActionButtons(cask: nerdVersion, installer: installer, isNerdVersion: true)
+        }
+        if let shortlist {
+            ShortlistButton(token: cask.token, shortlist: shortlist)
         }
     }
 }

@@ -111,6 +111,9 @@ struct Cask: Decodable, Identifiable, Hashable {
     /// `Holiday` raw values of the holidays the cask suits; absent for most casks. Kept as strings, so a
     /// holiday a newer catalog adds is ignored rather than failing the catalog.
     let holidays: [String]?
+    /// `FinerStyle` raw values of the finer styles the cask is in, from scripts/finer-styles.json; absent for about
+    /// half of them. Kept as strings for the same reason.
+    let finerStyles: [String]?
     /// Whether the cask is in the Legibility collection, from `LEGIBLE_CASKS` in scripts/build-catalog.py;
     /// absent for most casks.
     let legible: Bool?
@@ -207,6 +210,14 @@ enum PreviewFonts {
                 descriptor, [kCTFontFeatureSettingsAttribute: settings] as CFDictionary)
         }
         return Font(CTFontCreateWithFontDescriptor(descriptor, size, nil))
+    }
+
+    /// Whether the preview font has every character of `text` but its spaces: it holds only the few dozen its cask's
+    /// sample needs, and iOS draws any other in a font of its own.
+    static func covers(_ text: String, in file: String) -> Bool {
+        guard let descriptor = descriptor(file) else { return false }
+        let characters = CTFontCopyCharacterSet(CTFontCreateWithFontDescriptor(descriptor, 12, nil)) as CharacterSet
+        return text.unicodeScalars.allSatisfy { $0.properties.isWhitespace || characters.contains($0) }
     }
 
     private static func descriptor(_ file: String) -> CTFontDescriptor? {

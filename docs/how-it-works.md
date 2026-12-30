@@ -66,15 +66,15 @@ that came later doesn't make the font new.
 `typecask://font/TOKEN` opens a font's page, and so does its typecask.app page's URL (`DeepLink`). The token
 may leave off its `font-`. typecask.app's pages for what the app has open in it as universal links, from the
 Associated Domains entitlement (`applinks:typecask.app`) and the site's `apple-app-site-association`: a font,
-an article or Start Here, a design style or Nerd Fonts, All Fonts, and a foundry or designer and their
-indexes (`SitePage`). A font's page for a font this copy of the app doesn't have, which the site can list
+an article or Start Here, a design style or Nerd Fonts, All Fonts, a foundry or designer and their
+indexes, and a shortlist (`SitePage`). A font's page for a font this copy of the app doesn't have, which the site can list
 from a newer catalog, becomes a search for its name, and a maker it doesn't credit opens the index. iOS keeps
 a tap on typecask.app's own pages in Safari, so there the Smart App Banner opens the app instead, handing it
 the page's URL, which it opens the same way.
 
 Share, in the bar of every page the site has a counterpart for, sends that page's typecask.app link
 (`SiteLink`): a font, an article or Start Here, a foundry or designer and their indexes, All Fonts, a design
-style, and Nerd Fonts. Installed, Ligatures, Legibility, Symbols, the holidays, and Apple's fonts have no page
+style, Nerd Fonts, and a shortlist. Installed, the finer styles, Ligatures, Legibility, Symbols, the holidays, and Apple's fonts have no page
 on the site, so no Share. A maker's page on the site is at `Maker.slug(of:)`, the slug the articles link it
 by, which the site sets for each one (`site/layouts/_partials/maker-slug.html`); change one and change the
 other.
@@ -163,6 +163,26 @@ row of the icons.
 
 The sidebar's counts are of the fonts covering the writing systems picked in the filter, so they match
 what each collection then shows.
+
+## Finer styles
+
+Under each design style but Fixed Width are finer ones, like Geometric under Sans Serif and Blackletter under
+Display (`FinerStyle`): folded under the style in the sidebar on iPad, and a row of chips over the style's fonts on
+iPhone. They come from google/fonts' tags and are corrected by hand in `scripts/finer-styles.json`; [the font
+pipeline](font-pipeline.md#finer-styles) says how. A font can be in several, about half are in none, and one needn't have
+the design style it's listed under: Pixel has fixed-width fonts. The site has no pages for them, so they have no Share.
+
+## The shortlist
+
+A heart on a card, on a font's page, or in a card's menu puts the font on the shortlist (`Shortlist`), a list of
+tokens in `UserDefaults` that stays on the device. Its page (`ShortlistView`) sets every font on it in the same words
+at the same size, to choose between them, and installs them all. A font's preview has only its sample's few
+dozen characters, so typing one it lacks loads the full font for that row (`CompareFonts`), unasked only where the
+font's page would load it unasked (`FontInstaller.loadsUnasked`).
+
+Share sends the list as the site's own address for it, `typecask.app/shortlist/#inter,lexend`. Opening one shows it
+over your own list, which it leaves alone until it's saved, as on the site. The app's list and a browser's don't sync.
+Only catalog fonts can be on it, since the site can't name Apple's or someone's own.
 
 ## Holidays
 

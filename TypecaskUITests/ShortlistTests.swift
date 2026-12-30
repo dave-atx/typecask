@@ -1,0 +1,77 @@
+import XCTest
+
+final class ShortlistTests: XCTestCase {
+    /// The app on `page`, as `lastPage` spells it, with these fonts on the shortlist: a launch argument, so whatever
+    /// an earlier test left there doesn't show.
+    @MainActor
+    private func launch(_ page: String, shortlist: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication.typecask()
+        let list = shortlist.map { "\"\($0)\"" }.joined(separator: ",")
+        app.launchArguments = ["-lastPage", page, "-shortlist", "(\(list))"]
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    private func row(_ token: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any)["shortlist.\(token)"].firstMatch
+    }
+
+    /// A font's page puts it on the shortlist and takes it off, and the button says which it'll do.
+    @MainActor
+    func testFontPageTogglesTheShortlist() {
+        let app = launch("shortlist|font:font-lexend")
+        let toggle = app.buttons["shortlistToggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 30))
+        XCTAssertEqual(toggle.label, "Add to Shortlist")
+        toggle.tap()
+        XCTAssertTrue(app.buttons["Remove from Shortlist"].waitForExistence(timeout: 5))
+        app.buttons["BackButton"].firstMatch.tap()
+        XCTAssertTrue(row("font-lexend", in: app).waitForExistence(timeout: 10))
+    }
+
+    /// What's typed shows in every font on the list.
+    @MainActor
+    func testComparesTypedText() {
+        let app = launch("shortlist", shortlist: ["font-inter", "font-lexend"])
+        let field = app.textFields["compareText"]
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        field.tap()
+        field.typeText("jumps over")
+        let lines = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'jumps over'"))
+        XCTAssertTrue(lines.element(boundBy: 1).waitForExistence(timeout: 10))
+    }
+
+    /// A link's list shows over your own, which has none of its fonts until it's saved.
+    @MainActor
+    func testSharedListIsApartUntilSaved() {
+        let app = launch("shortlist", shortlist: ["font-inter"])
+        XCTAssertTrue(row("font-inter", in: app).waitForExistence(timeout: 30))
+        app.open(URL(string: "https://typecask.app/shortlist/#lexend,roboto")!)
+        let save = app.buttons["saveShortlist"]
+        XCTAssertTrue(save.waitForExistence(timeout: 10))
+        XCTAssertTrue(row("font-lexend", in: app).exists)
+        XCTAssertFalse(row("font-inter", in: app).exists)
+        save.tap()
+        XCTAssertTrue(save.waitForNonExistence(timeout: 10))
+        for token in ["font-inter", "font-lexend", "font-roboto"] {
+            XCTAssertTrue(row(token, in: app).waitForExistence(timeout: 5), token)
+        }
+    }
+
+    /// A finer style shows only its fonts, from its chip on iPhone or its row in the sidebar on iPad.
+    @MainActor
+    func testFinerStyle() {
+        let app = launch("collection:handwriting")
+        let formal = app.descendants(matching: .any)["finerStyle.formal"].firstMatch
+        if !formal.waitForExistence(timeout: 30) {
+            // Folded under Handwriting in the sidebar, which an iPad in portrait hides.
+            app.buttons["ToggleSidebar"].firstMatch.tap()
+            app.descendants(matching: .any)["Handwriting"].firstMatch.tap()
+        }
+        XCTAssertTrue(formal.waitForExistence(timeout: 10))
+        formal.tap()
+        XCTAssertTrue(app.navigationBars["Formal"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.card(for: "font-allura").waitForExistence(timeout: 10))
+    }
+}

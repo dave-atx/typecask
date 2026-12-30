@@ -974,7 +974,8 @@ GOOGLE_METADATA_URL = "https://fonts.google.com/metadata/fonts"
 GOOGLE_STATS_URL = "https://fonts.google.com/metadata/stats"
 GOOGLE_SPECIMEN = re.compile(r"fonts\.google\.com/specimen/([^/?#]+)")
 # google/fonts tags families by mood and use, each tag scored 0 - 100, including the holidays a family
-# suits under /Seasonal/. The lock keeps every family's seasonal tags; the build picks the holidays.
+# suits under /Seasonal/. The lock keeps every family's seasonal tags; the build picks the holidays. It reads
+# the finer styles' tags itself, at the commit the lock pins.
 GOOGLE_TAGS = "tags/all/families.csv"
 GOOGLE_SEASONAL_TAG = "/Seasonal/"
 # The app's holiday collections, by Google's seasonal tag, and the catalog's name for each.
@@ -987,6 +988,8 @@ HOLIDAYS = {
 }
 # Below this a seasonal tag is a stretch: Google tags Google Sans for Diwali at 60.
 HOLIDAY_MIN_SCORE = 80
+# And below this a style's.
+FINER_STYLE_MIN_SCORE = 80
 # Google tags only its own families, so casks from elsewhere are added by hand.
 HOLIDAY_CASKS = {
     "lunarNewYear": ["font-lxgw-wenkai", "font-smiley-sans"],
@@ -1385,6 +1388,8 @@ DRAFTED_DESCRIPTIONS = ROOT / "scripts" / "descriptions.json"
 MAKERS = ROOT / "scripts" / "makers.json"
 # The original projects' home pages for Google families, by token, reviewed by hand: see scripts/homepages.py.
 HOMEPAGES = ROOT / "scripts" / "homepages.json"
+# The app's finer styles under each design style: Google's tags for each, and the fonts to add and leave out, by eye.
+FINER_STYLES = ROOT / "scripts" / "finer-styles.json"
 # The releases that Google families build from instead of google/fonts, by token, each compared with Google's copy
 # and pinned by hand: see scripts/upstreams.py.
 UPSTREAMS = ROOT / "scripts" / "upstreams.json"
@@ -1583,14 +1588,72 @@ def google_trees(commit):
     return trees
 
 
-def google_seasons(commit):
-    """Each family's seasonal tags in google/fonts at `commit`, by holiday, with their scores. Rows
-    naming a location on the family's axes score one instance, which a holiday never does."""
-    seasons = {}
+def google_tags(commit):
+    """Each family's tags in google/fonts at `commit`, with their scores. Rows naming a location on the family's
+    axes score one instance, not the family, so they're left out."""
+    tags = {}
     for family, location, tag, score in csv.reader(git("show", f"{commit}:{GOOGLE_TAGS}").splitlines()):
-        if tag.startswith(GOOGLE_SEASONAL_TAG) and not location:
-            seasons.setdefault(family, {})[tag.removeprefix(GOOGLE_SEASONAL_TAG)] = round(float(score or 0))
-    return seasons
+        if not location:
+            tags.setdefault(family, {})[tag] = round(float(score or 0))
+    return tags
+
+
+def google_seasons(commit):
+    """Each family's seasonal tags in google/fonts at `commit`, by holiday, with their scores."""
+    return {
+        family: seasons
+        for family, tags in google_tags(commit).items()
+        if (
+            seasons := {
+                tag.removeprefix(GOOGLE_SEASONAL_TAG): score
+                for tag, score in tags.items()
+                if tag.startswith(GOOGLE_SEASONAL_TAG)
+            }
+        )
+    }
+
+
+def style_finely(catalog, commit):
+    """Puts each record's finer styles, like geometric and blackletter, into its `finerStyles`, in FINER_STYLES'
+    order: from Google's tags at `commit`, the one the lock pins, corrected by the lists there."""
+    # A build with nothing new to build hasn't fetched the commit.
+    update_clone(commit)
+    tags = google_tags(commit)
+    styles = json.loads(FINER_STYLES.read_text())["styles"]
+    for record in catalog:
+        token, scores = record["token"], tags.get(record.get("googleFamily"), {})
+        # Every Noto Sans has the same Latin letters, which its own script is the reason to pick over the others.
+        borrowed = token.startswith("font-noto-") and record["script"] != "Latn"
+        found = [
+            name
+            for name, style in styles.items()
+            if token in style.get("add", [])
+            or token.startswith(tuple(style.get("prefixes", [])))
+            or not borrowed
+            and any(scores.get(tag, 0) >= FINER_STYLE_MIN_SCORE for tag in style.get("tags", []))
+            and token not in style.get("leave", [])
+            and not token.startswith(tuple(style.get("leavePrefixes", [])))
+        ]
+        record.pop("finerStyles", None)
+        if found:
+            record["finerStyles"] = found
+    tokens = {record["token"] for record in catalog}
+    listed = {token for style in styles.values() for key in ("add", "leave") for token in style.get(key, [])}
+    if missing := sorted(listed - tokens):
+        print(f"warning: {FINER_STYLES.name} names casks not in the catalog: {', '.join(missing)}")
+
+
+def update_finer_styles():
+    """`finer-styles`: puts finer-styles.json's styles into Catalog.json, as a build would, without building."""
+    catalog = json.loads(CATALOG.read_text())
+    style_finely(catalog["casks"], json.loads(LOCK.read_text())["googleFonts"])
+    for record in catalog["casks"]:
+        # A build gives out packs last, so they come after the styles.
+        if "pack" in record:
+            record["pack"] = record.pop("pack")
+    write_json(CATALOG, catalog)
+    counts = Counter(name for record in catalog["casks"] for name in record.get("finerStyles", []))
+    print(f"put {len(counts)} finer styles in {CATALOG.name}: {', '.join(f'{k} {n}' for k, n in counts.items())}")
 
 
 def simplified(name):
@@ -3710,6 +3773,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
     pair_nerd_fonts(catalog)
     describe_patched(catalog)
     label_noncommercial(catalog)
+    style_finely(catalog, locked["googleFonts"])
     tokens = {record["token"] for record in catalog}
     if missing := sorted(token for casks in HOLIDAY_CASKS.values() for token in casks if token not in tokens):
         print(f"warning: HOLIDAY_CASKS names casks not in the catalog: {', '.join(missing)}")
@@ -3937,6 +4001,7 @@ def main():
         "apple-previews", help="subset Apple's downloadable fonts' previews; run right after ApplePreviewRenderer"
     )
     commands.add_parser("homepages", help="put scripts/homepages.json into Catalog.json, without building")
+    commands.add_parser("finer-styles", help="put scripts/finer-styles.json into Catalog.json, without building")
     commands.add_parser("check-licenses", help="check that every license is allowed and matches the bundle")
     arguments = parser.parse_args()
     if arguments.command == "lock":
@@ -3953,6 +4018,8 @@ def main():
         mirror()
     elif arguments.command == "homepages":
         update_homepages()
+    elif arguments.command == "finer-styles":
+        update_finer_styles()
     elif arguments.command == "check-licenses":
         return check_licenses()
     else:

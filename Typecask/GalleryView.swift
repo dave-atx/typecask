@@ -12,7 +12,7 @@ struct GalleryView: View {
         // — keeps the search text, the collection and the view mode.
         Group {
             NavigationSplitView {
-                CollectionSidebar(model: model)
+                CollectionSidebar(model: model, isCompact: horizontalSizeClass == .compact)
             } detail: {
                 NavigationStack(path: $model.path) {
                     Group {
@@ -20,6 +20,7 @@ struct GalleryView: View {
                         case .start: StartHereView(model: model)
                         case .collection: GalleryBrowser(model: model, showsCollectionMenu: false)
                         case .makers(let kind): MakerIndex(model: model, kind: kind)
+                        case .shortlist: ShortlistView(model: model)
                         case .myFonts: MyFontsView()
                         }
                     }
@@ -35,103 +36,10 @@ struct GalleryView: View {
     }
 }
 
-/// Font Book's collections: All Fonts and Installed, the design styles, then Nerd Fonts, Ligatures,
-/// Legibility, Symbols and Apple's, and the holidays.
-private struct CollectionSidebar: View {
-    @Bindable var model: GalleryModel
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(PersonalFonts.self) private var personalFonts
-
-    var body: some View {
-        List(selection: $model.selectedRoot) {
-            if !model.articles.isEmpty {
-                Label("Start Here", systemImage: "sparkles")
-                    .tag(GalleryModel.Root.start)
-                    .accessibilityIdentifier("startHere")
-            }
-            row(.allFonts)
-            row(.installed)
-            Label {
-                Text(PersonalFonts.title)
-            } icon: {
-                Image(systemName: PersonalFonts.symbol)
-            }
-            .badge(dynamicTypeSize.isAccessibilitySize ? 0 : personalFonts.families.count)
-            .tag(GalleryModel.Root.myFonts)
-            .accessibilityIdentifier("myFonts")
-            Section("Design Style") {
-                ForEach(model.styles, id: \.self) { style in
-                    row(.style(style))
-                }
-            }
-            Section("Collections") {
-                row(.nerdFonts)
-                row(.ligatures)
-                row(.legibility)
-                row(.symbols)
-                row(.appleFonts)
-            }
-            if !model.holidays.isEmpty {
-                Section("Holidays") {
-                    ForEach(model.holidays, id: \.self) { holiday in
-                        row(.holiday(holiday))
-                    }
-                }
-            }
-            Section("Made By") {
-                ForEach(Maker.Kind.allCases, id: \.self) { kind in
-                    if !model.makers(kind).isEmpty {
-                        Label {
-                            Text(kind.title)
-                        } icon: {
-                            Image(systemName: kind.symbol)
-                        }
-                        .badge(dynamicTypeSize.isAccessibilitySize ? 0 : model.makers(kind).count)
-                        .tag(GalleryModel.Root.makers(kind))
-                        .accessibilityIdentifier("makers-\(kind.rawValue)")
-                    }
-                }
-            }
-        }
-        .accessibilityIdentifier("sidebar")
-        .navigationTitle("Typecask")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("About Typecask", systemImage: "info.circle") {
-                    model.showsAbout = true
-                }
-                .accessibilityIdentifier("about")
-            }
-        }
-        .sheet(isPresented: $model.showsAbout) {
-            AboutView(catalog: model.catalog)
-        }
-    }
-
-    private func row(_ collection: FontCollection) -> some View {
-        Label {
-            Text(collection.name)
-        } icon: {
-            if collection == .style(.serif) {
-                // Serif's symbol, "Abc", is half again as wide as the others and overruns the icon column
-                // at accessibility sizes. Sans Serif's "Aa" set in New York pairs with it and fits.
-                Text(verbatim: "Aa")
-                    .fontDesign(.serif)
-                    .accessibilityHidden(true)
-            } else {
-                Image(systemName: collection.symbol)
-            }
-        }
-        // No count at accessibility sizes: in the sidebar's fixed width, it broke "All Fonts" into "A", "ll",
-        // "Font" and "s".
-        .badge(dynamicTypeSize.isAccessibilitySize ? 0 : model.count(of: collection))
-        .tag(GalleryModel.Root.collection(collection))
-    }
-}
-
 private struct GalleryBrowser: View {
     @Bindable var model: GalleryModel
     let showsCollectionMenu: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         ScrollView {
@@ -151,6 +59,13 @@ private struct GalleryBrowser: View {
                     GallerySampleList(items: model.visibleItems, catalog: model.catalog,
                                       summary: model.collection.summary)
                 }
+            }
+        }
+        .safeAreaBar(edge: .top) {
+            // On iPad they're in the sidebar.
+            if horizontalSizeClass == .compact, let style = model.collection.designStyle,
+               let finer = model.finerStyles[style] {
+                FinerStyleChips(model: model, style: style, finer: finer)
             }
         }
         .navigationTitle(Text(model.collection.name))
@@ -212,6 +127,9 @@ extension View {
             case .personal(let id):
                 PersonalFontPage(id: id)
                     .id(id)
+            case .sharedShortlist(let tokens):
+                ShortlistView(model: model, shared: tokens)
+                    .id(tokens)
             }
         }
     }
@@ -377,14 +295,4 @@ private struct CollectionMenu: View {
     }
     .environment(FontInstaller())
         .environment(PersonalFonts())
-}
-
-/// The sidebar slid over the gallery on iPhone Duo's exterior display in portrait, at AX1.
-#Preview("Sidebar, AX1", traits: .fixedLayout(width: 340, height: 1000)) {
-    NavigationStack {
-        CollectionSidebar(model: GalleryModel(catalog: .bundled))
-            .listStyle(.sidebar)
-    }
-    .environment(PersonalFonts())
-    .dynamicTypeSize(.accessibility1)
 }

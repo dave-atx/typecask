@@ -156,6 +156,16 @@ build reads the file as it assembles the catalog, so it costs no rebuild; `build
 `Catalog.json` alone. The fonts pull request lists new families under Home pages to review. The site links
 Google Fonts through `googleFamily`, whatever the home page.
 
+### Finer styles
+
+`scripts/finer-styles.json` says what's in each of the app's finer styles, like Geometric and Blackletter: the
+google/fonts tags that put a family there, at `FINER_STYLE_MIN_SCORE` or more of 100, then fonts to `add`, for those
+Google doesn't list or tag, and to `leave` out, whose tag didn't fit once they were looked at. Noto's fonts for other
+scripts are in none: they share Noto Sans's and Noto Serif's Latin letters, and would fill the lists. `build` reads
+the tags at the commit the lock pins, so there's nothing to lock and no rebuild; `build-catalog.py finer-styles` puts
+them into `Catalog.json` alone, and warns about any font the file names that the catalog doesn't have. A new style
+needs a case in `Typecask/FinerStyle.swift` too; the app ignores one it doesn't know.
+
 ### Foundries and designers
 
 Each cask's `foundries` and `designers`, which the app and the site browse by, come from `scripts/makers.json`

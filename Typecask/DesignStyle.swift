@@ -93,6 +93,8 @@ enum FontCollection: Hashable, Identifiable, Sendable {
     /// Casks this app has installed.
     case installed
     case style(DesignStyle)
+    /// One of the finer styles under a design style.
+    case finerStyle(FinerStyle)
     /// Casks patched with Nerd Fonts' icons.
     case nerdFonts
     /// Coding faces that join sequences like -> and != into ligatures, which the catalog marks `ligatures`.
@@ -112,6 +114,7 @@ enum FontCollection: Hashable, Identifiable, Sendable {
         case .allFonts: "All Fonts"
         case .installed: "Installed"
         case .style(let style): style.name
+        case .finerStyle(let style): style.name
         case .nerdFonts: "Nerd Fonts"
         case .ligatures: "Ligatures"
         case .legibility: "Legibility"
@@ -130,6 +133,8 @@ enum FontCollection: Hashable, Identifiable, Sendable {
         case .installed:
             "Fonts you've installed with Typecask. Remove one here, or in Settings › General › Fonts."
         case .style(let style):
+            style.summary
+        case .finerStyle(let style):
             style.summary
         case .nerdFonts:
             """
@@ -167,6 +172,7 @@ enum FontCollection: Hashable, Identifiable, Sendable {
         case .allFonts: "square.grid.2x2"
         case .installed: "checkmark.circle"
         case .style(let style): style.symbol
+        case .finerStyle(let style): style.parent.symbol
         case .nerdFonts: "terminal"
         case .ligatures: "link"
         case .legibility: "eyeglasses"
@@ -178,15 +184,15 @@ enum FontCollection: Hashable, Identifiable, Sendable {
 
     func contains(_ item: GalleryItem, installed: Set<Cask.ID>) -> Bool {
         switch (self, item) {
-        case (.allFonts, _): true
+        case (.allFonts, _), (.appleFonts, .apple): true
         case (.style(let style), _): item.style == style
+        case (.finerStyle(let style), .cask(let cask)): cask.finerStyles?.contains(style.rawValue) ?? false
         // A paired card stands for its Nerd Font version too.
         case (.installed, .cask(let cask)): installed.contains(cask.id) || cask.nerdFont.map(installed.contains) == true
         case (.nerdFonts, .cask(let cask)): cask.glyphs || cask.nerdFont != nil
         case (.ligatures, .cask(let cask)): cask.ligatures ?? false
         case (.legibility, .cask(let cask)): cask.legible ?? false
         case (.symbols, .cask(let cask)): cask.symbols ?? false
-        case (.appleFonts, .apple): true
         case (.holiday(let holiday), .cask(let cask)): cask.holidays?.contains(holiday.rawValue) ?? false
         default: false
         }
@@ -195,18 +201,28 @@ enum FontCollection: Hashable, Identifiable, Sendable {
 
 extension FontCollection {
     /// The collection's name in an article's links (collection:serif) and the remembered last page, spelled
-    /// as scripts/articles.py's COLLECTIONS spells them.
+    /// as scripts/articles.py's COLLECTIONS spells them. That has no finer styles, which the site has no pages for.
     var key: String {
         switch self {
         case .allFonts: "allFonts"
         case .installed: "installed"
         case .style(let style): style.rawValue
+        case .finerStyle(let style): style.rawValue
         case .nerdFonts: "nerdFonts"
         case .ligatures: "ligatures"
         case .legibility: "legibility"
         case .symbols: "symbols"
         case .appleFonts: "appleFonts"
         case .holiday(let holiday): holiday.rawValue
+        }
+    }
+
+    /// The design style whose fonts, or some of them, the collection holds, or nil for any other collection.
+    var designStyle: DesignStyle? {
+        switch self {
+        case .style(let style): style
+        case .finerStyle(let style): style.parent
+        default: nil
         }
     }
 
@@ -218,6 +234,8 @@ extension FontCollection {
             self = collection
         } else if let style = DesignStyle(rawValue: key) {
             self = .style(style)
+        } else if let style = FinerStyle(rawValue: key) {
+            self = .finerStyle(style)
         } else if let holiday = Holiday(rawValue: key) {
             self = .holiday(holiday)
         } else {
