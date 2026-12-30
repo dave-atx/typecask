@@ -51,12 +51,15 @@ nonisolated enum DeepLink {
 }
 
 /// The rest of typecask.app's pages the app has, which Share sends and the site's apple-app-site-association opens
-/// in the app, besides a font's and the articles (`DeepLink`): All Fonts, a style's or Nerd Fonts' page, and the
-/// foundries and designers.
+/// in the app, besides a font's and the articles (`DeepLink`): All Fonts, a design style's, a finer style's, or Nerd
+/// Fonts' page, the foundries and designers, and a shortlist.
 enum SitePage: Equatable {
     case collection(FontCollection)
     case makers(Maker.Kind)
     case maker(Maker)
+    /// The fonts of the shortlist a link carries, by token: none for the bare page, or if this copy of the app has
+    /// none of them.
+    case shortlist([Cask.ID])
     /// A font's page for a font this copy of the app doesn't have, as the site lists a newer catalog's: a search
     /// for its name.
     case search(String)
@@ -75,7 +78,12 @@ extension GalleryModel {
         case "styles":
             guard let slug else { return .collection(.allFonts) }
             if slug == "nerd-fonts" { return .collection(.nerdFonts) }
-            return DesignStyle.allCases.first { $0.siteSlug == slug }.map { .collection(.style($0)) }
+            if let style = DesignStyle.allCases.first(where: { $0.siteSlug == slug }) {
+                return .collection(.style(style))
+            }
+            return FinerStyle.allCases.first { $0.siteSlug == slug }.map { .collection(.finerStyle($0)) }
+        case "shortlist":
+            return .shortlist(Shortlist.tokens(inFragment: url.fragment(percentEncoded: false), of: catalog))
         case let first?:
             guard let kind = Maker.Kind.allCases.first(where: { $0.sitePath == first }) else { return nil }
             // A maker this catalog doesn't credit, as a newer one might, gets the index.
@@ -92,6 +100,10 @@ extension GalleryModel {
         case .collection(let collection): browse(collection)
         case .makers(let kind): show([], over: .makers(kind))
         case .maker(let maker): show([.maker(maker)], over: .makers(maker.kind))
+        case .shortlist(let tokens):
+            // Someone else's list goes over your own, which it leaves alone until it's saved, as on the site.
+            let isOwn = tokens.isEmpty || tokens == catalog.casks(shortlist.tokens).map(\.token)
+            show(isOwn ? [] : [.sharedShortlist(tokens)], over: .shortlist)
         case .search(let term): search(term)
         }
     }

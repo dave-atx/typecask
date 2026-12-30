@@ -164,21 +164,29 @@ COMPLETE_FAMILIES = {
     "font-alegreya",
     "font-alegreya-sans",
     "font-almarai",
+    "font-apfel-grotezk",
     "font-asap-condensed",
+    "font-aujournuit",
     "font-barlow",
     "font-barlow-condensed",
     "font-barlow-semi-condensed",
+    "font-basteleur",
     "font-be-vietnam-pro",
+    "font-coconat",
     "font-comic-neue",
+    "font-compagnon",
     "font-cormorant",
     "font-crimson-text",
     "font-dejavu",
     "font-dm-mono",
     "font-encode-sans-condensed",
+    "font-facade",
     "font-fira-mono",
     "font-fira-sans",
     "font-fira-sans-condensed",
     "font-fira-sans-extra-condensed",
+    "font-halibut",
+    "font-happy-times",
     "font-hasklig",
     "font-hind",
     "font-hind-colombo",
@@ -194,8 +202,12 @@ COMPLETE_FAMILIES = {
     "font-lato",
     "font-libertinus-serif",
     "font-libre-franklin",
+    "font-lineal",
     "font-m-plus-1p",
     "font-martian-mono",
+    "font-mattone",
+    "font-mazius-display",
+    "font-messapia",
     "font-mona-sans",
     "font-monaspace",
     "font-monaspace-argon",
@@ -205,6 +217,7 @@ COMPLETE_FAMILIES = {
     "font-monoid",
     "font-montserrat-alternates",
     "font-nordwand-mono",
+    "font-ortica-linear",
     "font-overpass",
     "font-oxygen",
     "font-passion-one",
@@ -212,10 +225,14 @@ COMPLETE_FAMILIES = {
     "font-pretendard",
     "font-prompt",
     "font-rajdhani",
+    "font-ribes",
+    "font-ronzino",
     "font-rowdies",
     "font-saira-condensed",
+    "font-sligoil",
     "font-space-grotesk",
     "font-spectral",
+    "font-sporting-grotesque",
     "font-tajawal",
     "font-titillium-web",
     "font-ubuntu",
@@ -302,6 +319,42 @@ ALWAYS_INCLUDED = [
     # The mainland China cut of LXGW WenKai, at 26 MB one install a year over what its size needs, so any slow
     # month would drop it.
     "font-lxgw-wenkai-gb",
+    # Collletttivo's and Velvetyne's fonts, from EXTRA_CASKS.
+    "font-absans",
+    "font-anthony",
+    "font-apfel-grotezk",
+    "font-aujournuit",
+    "font-backout",
+    "font-basteleur",
+    "font-bluu-next",
+    "font-cantique",
+    "font-coconat",
+    "font-compagnon",
+    "font-facade",
+    "font-format-1452",
+    "font-gulax",
+    "font-halibut",
+    "font-happy-times",
+    "font-interlope",
+    "font-jgs",
+    "font-le-murmure",
+    "font-lineal",
+    "font-mattone",
+    "font-mazius-display",
+    "font-messapia",
+    "font-mourier",
+    "font-necto-mono",
+    "font-ortica-angular",
+    "font-ortica-linear",
+    "font-ouroboros",
+    "font-ribes",
+    "font-ronzino",
+    "font-sinistre",
+    "font-sligoil",
+    "font-sneaky-times",
+    "font-sporting-grotesque",
+    "font-trickster",
+    "font-vg5000",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -317,6 +370,35 @@ def unpatched(token, name, homepage, directory, version, fonts):
         "url_specs": {"only_path": f"src/unpatched-fonts/{directory}"},
         "version": version,
         "artifacts": [{"font": [font]} for font in fonts],
+    }
+
+
+def collletttivo(token, name, repository, *fonts):
+    """An EXTRA_CASKS entry for a font of Collletttivo's, which revises its fonts in place and cuts no releases,
+    so lock follows the repository. Its page on the foundry's site has the repository's name."""
+    return {
+        "token": token,
+        "name": [name],
+        "homepage": f"https://www.collletttivo.it/typefaces/{repository}",
+        "url": f"https://github.com/collletttivo/{repository}.git",
+        "version": "latest",
+        "artifacts": [{"font": [f"fonts/{font}"]} for font in fonts],
+    }
+
+
+def velvetyne(token, name, repository, commit, sha256, *fonts):
+    """An EXTRA_CASKS entry for a font of Velvetyne's, from a commit's archive rather than the repository, so the
+    mirror keeps a copy: they're on GitLab. The homepage is the repository too, since velvetyne.fr has at times
+    sent every page of its site to a notice."""
+    url = f"https://gitlab.com/velvetyne/{repository}"
+    return {
+        "token": token,
+        "name": [name],
+        "homepage": url,
+        "url": f"{url}/-/archive/{commit}/{repository}-{commit}.tar.gz",
+        "version": "latest",
+        "sha256": sha256,
+        "artifacts": [{"font": [f"{repository}-{commit}/{font}"]} for font in fonts],
     }
 
 
@@ -518,6 +600,257 @@ EXTRA_CASKS = [
             for style in ("55 roman", "65 Bold", "75 Extra Bold")
         ],
     },
+    # Two open-source foundries, one Italian and one French, that Homebrew has no casks for.
+    collletttivo("font-absans", "Absans", "absans", "Absans-Regular.otf"),
+    collletttivo(
+        "font-apfel-grotezk",
+        "Apfel Grotezk",
+        "apfel-grotezk",
+        "ApfelGrotezk-Regular.otf",
+        "ApfelGrotezk-Mittel.otf",
+        "ApfelGrotezk-Satt.otf",
+        "ApfelGrotezk-Fett.otf",
+        "ApfelGrotezk-Brukt.otf",
+    ),
+    collletttivo(
+        "font-aujournuit",
+        "Aujournuit",
+        "aujournuit",
+        "Aujournuit-Regular.otf",
+        "Aujournuit-Condensed.otf",
+        "Aujournuit-Densed.otf",
+        "Aujournuit-Airy.otf",
+        "Aujournuit-Wide.otf",
+    ),
+    collletttivo("font-coconat", "Coconat", "coconat", "Coconat-Regular.otf", "Coconat-Demi.otf", "Coconat-Bold.otf"),
+    collletttivo(
+        "font-halibut",
+        "Halibut",
+        "halibut",
+        "Halibut-Regular.otf",
+        "Halibut-Thin.otf",
+        "Halibut-CondensedRegular.otf",
+        "Halibut-CondensedThin.otf",
+        "Halibut-ExpandedRegular.otf",
+        "Halibut-ExpandedThin.otf",
+    ),
+    collletttivo("font-mattone", "Mattone", "mattone", "Mattone-Regular.otf", "Mattone-Bold.otf", "Mattone-Black.otf"),
+    collletttivo(
+        "font-mazius-display",
+        "Mazius Display",
+        "mazius-display",
+        "MaziusDisplay-Regular.otf",
+        "MaziusDisplay-Extraitalic.otf",
+        "MaziusDisplay-Bold.otf",
+        "MaziusDisplay-ExtraItalicBold.otf",
+    ),
+    collletttivo("font-messapia", "Messapia", "messapia", "Messapia-Regular.otf", "Messapia-Bold.otf"),
+    collletttivo("font-necto-mono", "Necto Mono", "necto-mono", "NectoMono-Regular.otf"),
+    collletttivo("font-ortica-angular", "Ortica Angular", "ortica", "OrticaAngular-Bold.otf"),
+    collletttivo(
+        "font-ortica-linear",
+        "Ortica Linear",
+        "ortica",
+        "OrticaLinear-Regular.otf",
+        "OrticaLinear-Light.otf",
+        "OrticaLinear-Bold.otf",
+    ),
+    collletttivo("font-ribes", "Ribes", "ribes", "Ribes-Regular.otf", "Ribes-Light.otf", "Ribes-Black.otf"),
+    collletttivo(
+        "font-ronzino",
+        "Ronzino",
+        "ronzino",
+        "Ronzino-Regular.otf",
+        "Ronzino-Oblique.otf",
+        "Ronzino-Medium.otf",
+        "Ronzino-MediumOblique.otf",
+        "Ronzino-Bold.otf",
+        "Ronzino-BoldOblique.otf",
+    ),
+    collletttivo("font-sinistre", "Sinistre", "sinistre", "SinistreVF.ttf"),
+    collletttivo("font-sneaky-times", "Sneaky Times", "sneaky-times", "Sneaky-Times.otf"),
+    # Static files where there's a choice: the variable Lineal's weights run from 0 to 1500, and Sligoil's from 90 to 120.
+    velvetyne(
+        "font-anthony",
+        "Anthony",
+        "anthony",
+        "bf84739794cf48ff661f3ba6cee2dc38f3bc4710",
+        "1b2c89374fa027060f9ba488b3693a2da343b01a4588211375d96cda6fd3f071",
+        "fonts/Anthony.otf",
+    ),
+    velvetyne(
+        "font-backout",
+        "BackOut",
+        "backout",
+        "4f894ca0bf7d46e12a1e818d24a1234660e5848b",
+        "5b8352b2d53b1672c134c1f31186d48b230bf3570277d164514accee66759564",
+        "fonts/BackOut.otf",
+    ),
+    velvetyne(
+        "font-basteleur",
+        "Basteleur",
+        "basteleur",
+        "f32302d63d46e9b996f329648b0f2df01c9190f5",
+        "a2d5c45bdeb594d8bafa1485d912ada715cf78da7aa7b8e4189ec858a0ed607f",
+        "fonts/otf/Basteleur-Moonlight.otf",
+        "fonts/otf/Basteleur-Bold.otf",
+    ),
+    velvetyne(
+        "font-cantique",
+        "Cantique",
+        "cantique",
+        "ff74dccdf7af6c3c4d1af70f44732ef87d75ce61",
+        "a2cd88ffe7b504af17e40d80175be22c8f2581838f5819e6e5450f193ca0af9f",
+        "fonts/Cantique-Normal.otf",
+    ),
+    velvetyne(
+        "font-compagnon",
+        "Compagnon",
+        "compagnon",
+        "4f2344df5adb6eaf9ffd9215c5406c0729fb7aa1",
+        "e135bd3649c83fb9c89b610fa2cd3c151e04b443742ece57ea8d0f718c6ef1af",
+        "fonts/Compagnon-Roman.otf",
+        "fonts/Compagnon-Light.otf",
+        "fonts/Compagnon-LightItalic.otf",
+        "fonts/Compagnon-Medium.otf",
+        "fonts/Compagnon-Bold.otf",
+    ),
+    velvetyne(
+        "font-facade",
+        "Façade",
+        "Facade-font",
+        "ee8aec96787b070239419632c8eecbf822df74eb",
+        "adc37a68f99d1730c38f3e7979d151e9f87237833cdf07a3de831afb63371ffa",
+        "fonts/Static/OTF/Facade-Sud-Ouest.otf",
+        "fonts/Static/OTF/Facade-Ouest.otf",
+        "fonts/Static/OTF/Facade-Sud.otf",
+        "fonts/Static/OTF/Facade-Est.otf",
+    ),
+    velvetyne(
+        "font-format-1452",
+        "Format 1452",
+        "format-1452",
+        "4af715b8a873139975d2651f0e316604508635ff",
+        "b0630207e8856f510f12d0abf121b7b4295fc172ccde5694961293f4cf55e192",
+        "fonts/otf/Format_1452.otf",
+    ),
+    velvetyne(
+        "font-gulax",
+        "Gulax",
+        "Gulax",
+        "25ad92e48c142ad0f50c70f4fbaed3a44d93e37a",
+        "316b6071fdf5c617ab4fbc6514301284acff8c9ea6ae61ea711c71bbabc763da",
+        "fonts/otf/Gulax-Regular.otf",
+    ),
+    velvetyne(
+        "font-happy-times",
+        "Happy Times at the IKOB",
+        "Happy-Times-at-the-IKOB",
+        "0fc4cf5da8c67bd19c3b88b20f233a3564516427",
+        "9e56c48b7f1b36f4a110c9fee4215490ae9a9b83c8a82b24bd9a7c8dff3db301",
+        "fonts/otf/happy-times-NG_regular_master.otf",
+        "fonts/otf/happy-times-NG_italic_master.otf",
+        "fonts/otf/happy-times-NG_bold_master.otf",
+    ),
+    velvetyne(
+        "font-interlope",
+        "Interlope",
+        "interlope",
+        "1b7c0ef818ae62620c749de80ac35a05b04ba9bc",
+        "715ee3c6bf8887ef6b2c920292596ab829ff03ebb0683577e11c2a1928d06214",
+        "font/otf/Interlope-Regular.otf",
+    ),
+    velvetyne(
+        "font-jgs",
+        "Jgs Font",
+        "jgs",
+        "b1fe344c6ab4cb97aa9ceb09ba3b6056f826b040",
+        "93ee920e0e5c80188103b6eaea3addf916175dc7f9c910dcc9d3a95180a069fa",
+        "fonts/jgs_Font.ttf",
+    ),
+    velvetyne(
+        "font-le-murmure",
+        "Le Murmure",
+        "murmure",
+        "7cfa8faf6ce6fe8d030410913b6147931cdc2ecb",
+        "0ab259174f9f89fc55dcc04d990fb585968716de41e93e0831bf5822623a24ec",
+        "fonts/le-murmure.otf",
+    ),
+    velvetyne(
+        "font-lineal",
+        "Lineal",
+        "lineal",
+        "8dfea6601fdb5022ec38fc6d83de3cc44cb1bffa",
+        "f6e3edbc246acf18cdad1bfb6bd9d70757ccd392f7f436b676d36a6c4b82a477",
+        "fonts/Static/OTF/Lineal-Regular.otf",
+        "fonts/Static/OTF/Lineal-Thin.otf",
+        "fonts/Static/OTF/Lineal-Light.otf",
+        "fonts/Static/OTF/Lineal-Medium.otf",
+        "fonts/Static/OTF/Lineal-Bold.otf",
+        "fonts/Static/OTF/Lineal-Black.otf",
+        "fonts/Static/OTF/Lineal-Heavy.otf",
+    ),
+    velvetyne(
+        "font-mourier",
+        "Mourier",
+        "mourier",
+        "02c6e2d3aa23b3b8b625f50b7a912baa02e055f5",
+        "e73fa248fc3389ee60e3c207869a4e40c5247ec13756cf2c4b5ae45c9372c51c",
+        "fonts/Mourier-Regular.otf",
+    ),
+    velvetyne(
+        "font-ouroboros",
+        "Ouroboros",
+        "ouroboros",
+        "660bf83a5c6c5f3d500173e80fe51f74c046fdc2",
+        "65e8acff7938de8c22c8bcd289ebe7bf29c5fd35c903303b32e55ac00da32ba7",
+        "fonts/Ouroboros-Regular.otf",
+    ),
+    velvetyne(
+        "font-sligoil",
+        "Sligoil",
+        "sligoil",
+        "d6d999088dff79d3fab81c5661e52f2caa2c479d",
+        "935e8282853764b7bf0043010d84bd8e1cd8e4025ef8bbc6544da4ff443b5607",
+        "fonts/otf/Sligoil-Micro.otf",
+        "fonts/otf/Sligoil-MicroMedium.otf",
+        "fonts/otf/Sligoil-MicroBold.otf",
+    ),
+    velvetyne(
+        "font-sporting-grotesque",
+        "Sporting Grotesque",
+        "Sporting-Grotesque",
+        "cf0a5a6350d61f9d299ca1c82f42f4c92dc2ff8c",
+        "0e61bbe79a9480ce06e9357799671ea107084c2558503430e2870b14dda26562",
+        "fonts/SportingGrotesque-Regular.otf",
+        "fonts/SportingGrotesque-Bold.otf",
+    ),
+    velvetyne(
+        "font-trickster",
+        "Trickster",
+        "Trickster",
+        "751b1fa5fd5293614d0eb4df4962ec195fa243ab",
+        "0e39370e265376c163ee53b9862fee173165b78c237b1795303ce7df4322942b",
+        "fonts/Trickster-Reg.otf",
+    ),
+    velvetyne(
+        "font-vg5000",
+        "VG5000",
+        "vg5000",
+        "e4eeaed973f75fd5bafe2c69de60e8ad0f710f58",
+        "bbe85411422b0e85449bd8c323967ff1d3166e42527828a5674e572111d1e078",
+        "fonts/VG5000-Regular.otf",
+    ),
+    {
+        # Only on Velvetyne's GitHub. Its license is UTF-16, which find_license can't read, so scripts/licenses/casks
+        # has it. Its Titling is left out: the lighter of the two, it became the face the gallery shows.
+        "token": "font-bluu-next",
+        "name": ["Bluu Next"],
+        "homepage": "https://github.com/velvetyne/BluuNext",
+        "url": "https://github.com/velvetyne/BluuNext.git",
+        "version": "latest",
+        "artifacts": [{"font": [f"Fonts/BluuNext-{style}.otf"]} for style in ("Bold", "Bolditalic")],
+    },
 ]
 
 
@@ -641,7 +974,8 @@ GOOGLE_METADATA_URL = "https://fonts.google.com/metadata/fonts"
 GOOGLE_STATS_URL = "https://fonts.google.com/metadata/stats"
 GOOGLE_SPECIMEN = re.compile(r"fonts\.google\.com/specimen/([^/?#]+)")
 # google/fonts tags families by mood and use, each tag scored 0 - 100, including the holidays a family
-# suits under /Seasonal/. The lock keeps every family's seasonal tags; the build picks the holidays.
+# suits under /Seasonal/. The lock keeps every family's seasonal tags; the build picks the holidays. It reads
+# the finer styles' tags itself, at the commit the lock pins.
 GOOGLE_TAGS = "tags/all/families.csv"
 GOOGLE_SEASONAL_TAG = "/Seasonal/"
 # The app's holiday collections, by Google's seasonal tag, and the catalog's name for each.
@@ -654,6 +988,8 @@ HOLIDAYS = {
 }
 # Below this a seasonal tag is a stretch: Google tags Google Sans for Diwali at 60.
 HOLIDAY_MIN_SCORE = 80
+# And below this a style's.
+FINER_STYLE_MIN_SCORE = 80
 # Google tags only its own families, so casks from elsewhere are added by hand.
 HOLIDAY_CASKS = {
     "lunarNewYear": ["font-lxgw-wenkai", "font-smiley-sans"],
@@ -906,6 +1242,33 @@ CASK_STYLES = {
     "font-iosevka-etoile": "serif",
     # PANOSE says serif, as of 2.001.
     "font-luciole": "sansSerif",
+    # Collletttivo's and Velvetyne's, which leave PANOSE empty: by eye.
+    "font-aujournuit": "serif",
+    "font-bluu-next": "serif",
+    "font-coconat": "serif",
+    "font-halibut": "serif",
+    "font-happy-times": "serif",
+    "font-mazius-display": "serif",
+    "font-messapia": "serif",
+    "font-ortica-angular": "serif",
+    "font-ortica-linear": "serif",
+    "font-sneaky-times": "serif",
+    "font-anthony": "display",
+    "font-backout": "display",
+    "font-basteleur": "display",
+    "font-cantique": "display",
+    "font-facade": "display",
+    "font-format-1452": "display",
+    "font-gulax": "display",
+    "font-le-murmure": "display",
+    "font-mourier": "display",
+    "font-ouroboros": "display",
+    "font-sinistre": "display",
+    "font-trickster": "display",
+    "font-vg5000": "display",
+    "font-interlope": "handwriting",
+    "font-compagnon": "monospaced",
+    "font-sligoil": "monospaced",
 }
 # Apple's fonts, from AppleFonts.json, whose style the generator's PANOSE reading gets wrong: older
 # script and decorative faces leave PANOSE empty, and CJK faces often claim fixed pitch. Families
@@ -1025,6 +1388,8 @@ DRAFTED_DESCRIPTIONS = ROOT / "scripts" / "descriptions.json"
 MAKERS = ROOT / "scripts" / "makers.json"
 # The original projects' home pages for Google families, by token, reviewed by hand: see scripts/homepages.py.
 HOMEPAGES = ROOT / "scripts" / "homepages.json"
+# The app's finer styles under each design style: Google's tags for each, and the fonts to add and leave out, by eye.
+FINER_STYLES = ROOT / "scripts" / "finer-styles.json"
 # The releases that Google families build from instead of google/fonts, by token, each compared with Google's copy
 # and pinned by hand: see scripts/upstreams.py.
 UPSTREAMS = ROOT / "scripts" / "upstreams.json"
@@ -1223,14 +1588,72 @@ def google_trees(commit):
     return trees
 
 
-def google_seasons(commit):
-    """Each family's seasonal tags in google/fonts at `commit`, by holiday, with their scores. Rows
-    naming a location on the family's axes score one instance, which a holiday never does."""
-    seasons = {}
+def google_tags(commit):
+    """Each family's tags in google/fonts at `commit`, with their scores. Rows naming a location on the family's
+    axes score one instance, not the family, so they're left out."""
+    tags = {}
     for family, location, tag, score in csv.reader(git("show", f"{commit}:{GOOGLE_TAGS}").splitlines()):
-        if tag.startswith(GOOGLE_SEASONAL_TAG) and not location:
-            seasons.setdefault(family, {})[tag.removeprefix(GOOGLE_SEASONAL_TAG)] = round(float(score or 0))
-    return seasons
+        if not location:
+            tags.setdefault(family, {})[tag] = round(float(score or 0))
+    return tags
+
+
+def google_seasons(commit):
+    """Each family's seasonal tags in google/fonts at `commit`, by holiday, with their scores."""
+    return {
+        family: seasons
+        for family, tags in google_tags(commit).items()
+        if (
+            seasons := {
+                tag.removeprefix(GOOGLE_SEASONAL_TAG): score
+                for tag, score in tags.items()
+                if tag.startswith(GOOGLE_SEASONAL_TAG)
+            }
+        )
+    }
+
+
+def style_finely(catalog, commit):
+    """Puts each record's finer styles, like geometric and blackletter, into its `finerStyles`, in FINER_STYLES'
+    order: from Google's tags at `commit`, the one the lock pins, corrected by the lists there."""
+    # A build with nothing new to build hasn't fetched the commit.
+    update_clone(commit)
+    tags = google_tags(commit)
+    styles = json.loads(FINER_STYLES.read_text())["styles"]
+    for record in catalog:
+        token, scores = record["token"], tags.get(record.get("googleFamily"), {})
+        # Every Noto Sans has the same Latin letters, which its own script is the reason to pick over the others.
+        borrowed = token.startswith("font-noto-") and record["script"] != "Latn"
+        found = [
+            name
+            for name, style in styles.items()
+            if token in style.get("add", [])
+            or token.startswith(tuple(style.get("prefixes", [])))
+            or not borrowed
+            and any(scores.get(tag, 0) >= FINER_STYLE_MIN_SCORE for tag in style.get("tags", []))
+            and token not in style.get("leave", [])
+            and not token.startswith(tuple(style.get("leavePrefixes", [])))
+        ]
+        record.pop("finerStyles", None)
+        if found:
+            record["finerStyles"] = found
+    tokens = {record["token"] for record in catalog}
+    listed = {token for style in styles.values() for key in ("add", "leave") for token in style.get(key, [])}
+    if missing := sorted(listed - tokens):
+        print(f"warning: {FINER_STYLES.name} names casks not in the catalog: {', '.join(missing)}")
+
+
+def update_finer_styles():
+    """`finer-styles`: puts finer-styles.json's styles into Catalog.json, as a build would, without building."""
+    catalog = json.loads(CATALOG.read_text())
+    style_finely(catalog["casks"], json.loads(LOCK.read_text())["googleFonts"])
+    for record in catalog["casks"]:
+        # A build gives out packs last, so they come after the styles.
+        if "pack" in record:
+            record["pack"] = record.pop("pack")
+    write_json(CATALOG, catalog)
+    counts = Counter(name for record in catalog["casks"] for name in record.get("finerStyles", []))
+    print(f"put {len(counts)} finer styles in {CATALOG.name}: {', '.join(f'{k} {n}' for k, n in counts.items())}")
 
 
 def simplified(name):
@@ -2980,7 +3403,8 @@ def try_casks(tokens, apply=False):
     locked = json.loads(LOCK.read_text())
     by_token = {entry["token"]: entry for entry in locked["casks"]}
     for cask in EXTRA_CASKS:
-        by_token.setdefault(cask["token"], extra_entry(cask))
+        if cask["token"] in tokens and cask["token"] not in by_token:
+            by_token[cask["token"]] = extra_entry(cask)
     # A FAMILY_CASKS cask the lock doesn't have yet, from the lock's entry for the cask it comes from.
     for token in set(tokens) & FAMILY_CASKS.keys() - by_token.keys():
         family = FAMILY_CASKS[token]
@@ -3349,6 +3773,7 @@ def build(only=None, max_mb_per_install=None, jobs=1):
     pair_nerd_fonts(catalog)
     describe_patched(catalog)
     label_noncommercial(catalog)
+    style_finely(catalog, locked["googleFonts"])
     tokens = {record["token"] for record in catalog}
     if missing := sorted(token for casks in HOLIDAY_CASKS.values() for token in casks if token not in tokens):
         print(f"warning: HOLIDAY_CASKS names casks not in the catalog: {', '.join(missing)}")
@@ -3576,6 +4001,7 @@ def main():
         "apple-previews", help="subset Apple's downloadable fonts' previews; run right after ApplePreviewRenderer"
     )
     commands.add_parser("homepages", help="put scripts/homepages.json into Catalog.json, without building")
+    commands.add_parser("finer-styles", help="put scripts/finer-styles.json into Catalog.json, without building")
     commands.add_parser("check-licenses", help="check that every license is allowed and matches the bundle")
     arguments = parser.parse_args()
     if arguments.command == "lock":
@@ -3592,6 +4018,8 @@ def main():
         mirror()
     elif arguments.command == "homepages":
         update_homepages()
+    elif arguments.command == "finer-styles":
+        update_finer_styles()
     elif arguments.command == "check-licenses":
         return check_licenses()
     else:

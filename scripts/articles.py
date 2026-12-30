@@ -76,11 +76,15 @@ XCASSETS = ROOT / "Typecask" / "Fonts.xcassets"
 APPLE_FONTS = ROOT / "Typecask" / "AppleFonts.json"
 FONT_SUFFIXES = (".ttf", ".otf")
 
-# FontCollection's cases, by the raw values of DesignStyle and Holiday for the ones that take them.
+# FontCollection's cases, by the raw values of DesignStyle, FinerStyle, and Holiday for the ones that take them.
 STYLES = {"monospaced", "serif", "sansSerif", "display", "handwriting"}
+FINER_STYLES = set(json.loads((ROOT / "scripts" / "finer-styles.json").read_text(encoding="utf-8"))["styles"])
 HOLIDAYS = {"lunarNewYear", "valentinesDay", "halloween", "diwali", "christmas"}
 COLLECTIONS = (
-    {"allFonts", "installed", "nerdFonts", "ligatures", "legibility", "symbols", "appleFonts"} | STYLES | HOLIDAYS
+    {"allFonts", "installed", "nerdFonts", "ligatures", "legibility", "symbols", "appleFonts"}
+    | STYLES
+    | FINER_STYLES
+    | HOLIDAYS
 )
 
 FRONT_MATTER = {"title", "summary", "order"}

@@ -131,6 +131,9 @@
         <dl>
           <dt>Design style</dt>
           <dd><a href="{{ (printf "/styles/%s/" (urlize $p.styleName)) | relURL }}">{{ $p.styleName }}</a></dd>
+          {{- with $p.finerStyles }}<dt>{{ cond (eq (len .) 1) "Finer style" "Finer styles" }}</dt>
+            <dd>{{ range $index, $name := . }}{{ if $index }}, {{ end }}<a href="{{ (printf "/styles/%s/" (urlize $name)) | relURL }}">{{ $name }}</a>{{ end }}</dd>
+          {{- end }}
           {{- with $p.version }}<dt>Version</dt><dd>{{ . }}</dd>{{ end }}
           {{- with $p.foundries }}<dt>{{ cond (eq (len .) 1) "Foundry" "Foundries" }}</dt>
             <dd>{{ partial "maker-links.html" (dict "taxonomy" "foundries" "names" .) }}</dd>

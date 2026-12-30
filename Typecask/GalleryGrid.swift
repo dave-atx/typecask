@@ -33,6 +33,11 @@ struct GalleryGrid: View {
             .buttonStyle(.card)
             .galleryItemAccessibility(item, catalog: catalog)
             .accessibilityIdentifier(item.accessibilityIdentifier)
+            .overlay(alignment: .bottomTrailing) {
+                if case .cask(let cask) = item {
+                    CardHeart(token: cask.token)
+                }
+            }
         }
     }
 }
@@ -87,6 +92,7 @@ private struct CaskCard: View {
             CardFooter(title: cask.name, status: installer.cardStatus(of: cask, in: catalog)) {
                 CaskCardDetail(cask: cask)
             }
+            .padding(.trailing, CardHeart.width)
         }
     }
 }

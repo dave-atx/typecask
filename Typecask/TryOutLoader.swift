@@ -75,21 +75,13 @@ final class TryOutLoader {
             prepared = await Self.prepare(Self.installed(cask), sample: sample, glyphs: cask.glyphs,
                                           primaryFont: cask.primaryFont)
         } else {
-            let request: NSBundleResourceRequest
+            let data: [Data]
             do {
-                request = try await access(cask.pack ?? cask.token)
+                data = try await PackFonts.data(cask.assets, of: cask) { [weak self] in self?.progress = $0 }
             } catch {
                 phase = .failed(error.localizedDescription)
                 return
             }
-            // Copied out of the tag's pack, which the data assets map: ending access unmaps it, and the fonts made
-            // from the mapping then read freed memory whenever anything draws them. Keeping the request while the
-            // editor was open wasn't enough: UIKit lays out a text view's selection after its sheet has gone, and
-            // build 17 crashed doing so in the background.
-            let data = cask.assets.compactMap { name in
-                NSDataAsset(name: name)?.data.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: $0.count) }
-            }
-            request.endAccessingResources()
             prepared = await Self.prepare(.files(data), sample: sample, glyphs: cask.glyphs,
                                           primaryFont: cask.primaryFont)
         }
@@ -98,24 +90,6 @@ final class TryOutLoader {
             return
         }
         phase = .loaded(prepared)
-    }
-
-    /// Downloads the tag, trying once more if iOS loses its own download: just after an update of the app, it can fail
-    /// to move the pack into place, saying it doesn't exist, and the next try works.
-    private func access(_ tag: String, retries: Int = 1) async throws -> NSBundleResourceRequest {
-        let request = NSBundleResourceRequest(tags: [tag])
-        let observation = request.progress.observe(\.fractionCompleted) { @Sendable [weak self] progress, _ in
-            let fraction = progress.fractionCompleted
-            Task { @MainActor in self?.progress = fraction }
-        }
-        defer { observation.invalidate() }
-        do {
-            try await request.beginAccessingResources()
-            return request
-        } catch CocoaError.fileNoSuchFile where retries > 0 {
-            try await Task.sleep(for: .seconds(1))
-            return try await access(tag, retries: retries - 1)
-        }
     }
 
     /// A family built into iOS, whose faces are on the device already. Never one from Settings' More Fonts: resolving

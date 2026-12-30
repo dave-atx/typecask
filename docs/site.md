@@ -88,6 +88,15 @@ browser. `/shortlist/` sets the fonts in the visitor's own text and gets them al
 command, or a Brewfile. The zip is made in the browser (`assets/js/lib/zip.js`) by copying the already compressed
 files out of each family's zip, so nothing's unpacked. The page keeps the list in its address after the #, for a
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
+The app has a shortlist of its own, and from 1.3 opens such a link itself.
+
+### The finer styles
+
+`/styles/geometric/` and the rest list the fonts in each of the app's finer styles, and a design style's page links
+the ones under it. They're terms of the `styles` taxonomy, from the catalog's `finerStyles`, so they appear with the
+first App Store version whose catalog has it, 1.3, and need no version check. `_partials/finer-styles.html` has their
+names, order, and words, which match `Typecask/FinerStyle.swift`. Hugo makes the address from the name, as
+`FinerStyle.siteSlug` spells it.
 
 Its fonts' names, previews and downloads come from one file, `js/fonts.HASH.json`, about 230 KB compressed, that no
 other page loads.
@@ -299,8 +308,9 @@ typecask.app.
 - `_partials/app-site-association.html` writes `/.well-known/apple-app-site-association`, which opens
   the pages the app has in it as universal links (see [how it works](how-it-works.md#links)), with the team
   from `HUGO_PARAMS_APPLETEAMID`, which `site.yml` sets from the `APPLE_TEAM_ID` variable. A build without
-  it, like a local one, writes no file. It needs no version gate: iOS reads it only for an app that claims
-  typecask.app in its entitlements, which 1.1 doesn't. `static/_headers` serves it as JSON. It leaves out All
+  it, like a local one, writes no file. It needs no version gate for what 1.2 opens: iOS reads it only for an app
+  that claims typecask.app in its entitlements, which 1.1 doesn't. A path a later version learns to open is gated
+  on that version, as `/shortlist/` with a list after its # is on 1.3. `static/_headers` serves it as JSON. It leaves out All
   Fonts with a query, like `/fonts/?style=serif`, which the app would open without the filter. Within the
   site, the Smart App Banner does the same job, with the page's URL as `app-argument`.
 - Cloudflare Web Analytics is turned on in Cloudflare's dashboard, which adds its script to typecask.app's

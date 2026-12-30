@@ -1,0 +1,7 @@
+{{/*
+  Inline & Shaded's page at /styles/inline-shaded/, as urlize spells it in every link to it. Hugo's own address for
+  the term keeps a hyphen for the &. Only for a catalog with the finer styles, or the page would be there empty.
+*/}}
+{{ range first 1 (where hugo.Data.catalog.casks "finerStyles" "intersect" (slice "inline")) }}
+  {{ $.AddPage (dict "kind" "term" "path" "Inline & Shaded" "title" "Inline & Shaded" "url" "/styles/inline-shaded/") }}
+{{ end }}

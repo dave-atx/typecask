@@ -80,8 +80,8 @@ render_store() {
         echo "screenshots.sh: the App Store images need Google Chrome in /Applications." >&2
         exit 1
     fi
-    for shot in iphone-samples iphone-detail iphone-specimen iphone-article ipad-gallery ipad-specimen \
-        duo-outer-samples duo-outer-detail duo-inner-samples duo-inner-detail; do
+    for shot in iphone-samples iphone-detail iphone-specimen iphone-article iphone-shortlist \
+        ipad-gallery ipad-specimen duo-outer-samples duo-outer-detail duo-inner-samples duo-inner-detail; do
         if [ ! -f "$out/$shot.png" ]; then
             echo "screenshots.sh: no $out/$shot.png; run scripts/screenshots.sh app-store." >&2
             exit 1
@@ -111,16 +111,18 @@ iphone-large/1-free iphone-1-free 440 956 3 1
 iphone-large/2-specimen iphone-2-specimen 440 956 3 1
 iphone-large/3-start-here iphone-3-start-here 440 956 3 1
 iphone-large/4-preview iphone-4-preview 440 956 3 1
-iphone-large/5-any-app iphone-5-any-app 440 956 3 1
-iphone-large/6-styles iphone-6-styles 440 956 3 1
-iphone-large/7-more iphone-7-more 440 956 3 1
+iphone-large/5-shortlist iphone-5-shortlist 440 956 3 1
+iphone-large/6-any-app iphone-6-any-app 440 956 3 1
+iphone-large/7-styles iphone-7-styles 440 956 3 1
+iphone-large/8-more iphone-8-more 440 956 3 1
 iphone-medium/1-free iphone-1-free 402 874 3 0.913636
 iphone-medium/2-specimen iphone-2-specimen 402 874 3 0.913636
 iphone-medium/3-start-here iphone-3-start-here 402 874 3 0.913636
 iphone-medium/4-preview iphone-4-preview 402 874 3 0.913636
-iphone-medium/5-any-app iphone-5-any-app 402 874 3 0.913636
-iphone-medium/6-styles iphone-6-styles 402 874 3 0.913636
-iphone-medium/7-more iphone-7-more 402 874 3 0.913636
+iphone-medium/5-shortlist iphone-5-shortlist 402 874 3 0.913636
+iphone-medium/6-any-app iphone-6-any-app 402 874 3 0.913636
+iphone-medium/7-styles iphone-7-styles 402 874 3 0.913636
+iphone-medium/8-more iphone-8-more 402 874 3 0.913636
 ipad/1-gallery ipad-1-gallery 1376 1032 2 1.50055
 ipad/2-specimen ipad-2-specimen 1376 1032 2 1.50055
 ipad/3-any-app ipad-3-any-app 1376 1032 2 1.50055
@@ -207,7 +209,7 @@ test_once() {
     result=$1
     display=$2
     shift 2
-    TEST_RUNNER_TYPECASK_SCREENSHOT_DISPLAY=$display xcodebuild test-without-building \
+    TEST_RUNNER_TYPECASK_SCREENSHOT_DISPLAY=$display TEST_RUNNER_TYPECASK_SCREENSHOT_SET=$mode xcodebuild test-without-building \
         -project "$work/src/Typecask.xcodeproj" -scheme Typecask "$@" \
         -only-testing:TypecaskUITests/SiteScreenshots -derivedDataPath "$work/DerivedData" \
         -resultBundlePath "$result" -quiet

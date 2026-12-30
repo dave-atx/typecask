@@ -57,6 +57,7 @@ struct TypecaskApp: App {
                 }
                 .environment(installer)
                 .environment(personalFonts)
+                .environment(model.shortlist)
                 .task {
                     await personalFonts.refresh()
                     #if DEBUG

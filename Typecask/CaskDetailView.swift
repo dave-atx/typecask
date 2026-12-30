@@ -64,6 +64,9 @@ struct CaskDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                PageShortlistButton(token: cask.token)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 PageShareLink(url: SiteLink.cask(cask), title: cask.name)
             }
             if !actionsVisible {
@@ -262,18 +265,10 @@ struct CaskDetailView: View {
         return sections + [.license]
     }
 
-    /// Casks this size or smaller, nineteen in twenty, download their full specimen as their page opens.
-    static let unaskedSpecimenLimit: Int64 = 10_000_000
-
-    /// Whether the full specimen loads as the page opens: an installed cask's, whose fonts are on the device
-    /// already, or a small one's, unless Low Data Mode is on. A bigger one's waits for the actions row's button,
-    /// which says how much it downloads. Not before the installer knows what's installed: a page put back at launch
-    /// otherwise downloaded fonts that were on the device.
+    /// Whether the full specimen loads as the page opens. A cask's that doesn't waits for the actions row's button,
+    /// which says how much it downloads.
     private var loadsSpecimenUnasked: Bool {
-        guard installer.hasScanned else { return false }
-        let status = installer.status(of: cask)
-        return status.isInstalled || cask.isBundled && status != .builtIn && cask.bytes <= Self.unaskedSpecimenLimit
-            && LowDataMode.shared.isOn == false
+        installer.loadsUnasked(cask)
     }
 
     /// Whether the actions row offers the full specimen: for a cask this build carries, until it's loading.

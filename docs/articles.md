@@ -126,6 +126,6 @@ link in the header appear with the first App Store version that has them, and Op
 version check of its own.
 
 `layouts/_markup/render-link.html` turns the articles' links into the site's: `font:` to the font's page,
-`article:` to another article, `collection:` to a design style's page or Nerd Fonts (the app's other
+`article:` to another article, `collection:` to a design style's page, a finer style's, or Nerd Fonts (the app's other
 collections, like Legibility, have no page, so their words stay plain), and `term:` to an `<abbr>` whose
 title is the definition, which `assets/js/terms.js` shows in a popover on a tap.

@@ -51,6 +51,12 @@ extension GalleryModel {
         items(by: maker).isEmpty ? nil : .maker(maker)
     }
 
+    /// Someone else's shortlist, if the catalog still has any of its fonts.
+    private func sharedShortlist(_ tokens: [Cask.ID]) -> GalleryPage? {
+        let known = catalog.casks(tokens).map(\.token)
+        return known.isEmpty ? nil : .sharedShortlist(known)
+    }
+
     // MARK: The last page
 
     /// Where the app was, as a launch argument can set it too: the root, then each page over it, joined by |,
@@ -59,12 +65,6 @@ extension GalleryModel {
 
     func remember() {
         guard !isRestoring else { return }
-        let root = switch root {
-        case .start: "start"
-        case .collection(let collection): "collection:\(collection.key)"
-        case .makers(let kind): "makers:\(kind.rawValue)"
-        case .myFonts: "myFonts"
-        }
         let pages = path.map { page in
             switch page {
             case .article(let article): "article:\(article.slug)"
@@ -72,9 +72,20 @@ extension GalleryModel {
             case .item(.apple(let family)): "apple:\(family.name)"
             case .maker(let maker): "\(maker.kind.rawValue):\(maker.name)"
             case .personal(let id): "personal:\(id)"
+            case .sharedShortlist(let tokens): "sharedShortlist:\(tokens.joined(separator: ","))"
             }
         }
-        UserDefaults.standard.set(([root] + pages).joined(separator: "|"), forKey: Self.lastPageKey)
+        UserDefaults.standard.set(([rememberedRoot] + pages).joined(separator: "|"), forKey: Self.lastPageKey)
+    }
+
+    private var rememberedRoot: String {
+        switch root {
+        case .start: "start"
+        case .collection(let collection): "collection:\(collection.key)"
+        case .makers(let kind): "makers:\(kind.rawValue)"
+        case .shortlist: "shortlist"
+        case .myFonts: "myFonts"
+        }
     }
 
     /// The root a remembered page starts from, or Start Here for one gone, like a collection no longer there.
@@ -84,10 +95,25 @@ extension GalleryModel {
             .collection(collection)
         } else if key.hasPrefix("makers:"), let kind = Maker.Kind(rawValue: String(key.dropFirst("makers:".count))) {
             .makers(kind)
+        } else if key == "shortlist" {
+            .shortlist
         } else if key == "myFonts" {
             .myFonts
         } else {
             .start
+        }
+    }
+
+    /// The page remembered as "kind:name", if the app can still find it.
+    private func page(_ kind: String, named name: String) -> GalleryPage? {
+        switch kind {
+        case "article": articles.first { $0.slug == name }.map(GalleryPage.article)
+        case "font": catalog.casks.first { $0.token == name }.map { .item(.cask($0)) }
+        case "apple": catalog.appleFonts.first { $0.name == name }.map { .item(.apple($0)) }
+        case "foundry", "designer": maker(Maker(kind: Maker.Kind(rawValue: kind) ?? .foundry, name: name))
+        case "personal": PersonalFonts.exists(name) ? .personal(name) : nil
+        case "sharedShortlist": sharedShortlist(name.split(separator: ",").map(String.init))
+        default: nil
         }
     }
 
@@ -102,16 +128,7 @@ extension GalleryModel {
         var pages: [GalleryPage] = []
         for part in parts.dropFirst() {
             let (kind, name) = (part.prefix { $0 != ":" }, part.drop { $0 != ":" }.dropFirst())
-            let page: GalleryPage? = switch kind {
-            case "article": articles.first { $0.slug == name }.map(GalleryPage.article)
-            case "font": catalog.casks.first { $0.token == name }.map { .item(.cask($0)) }
-            case "apple": catalog.appleFonts.first { $0.name == name }.map { .item(.apple($0)) }
-            case "foundry", "designer": maker(Maker(kind: Maker.Kind(rawValue: String(kind)) ?? .foundry,
-                                                    name: String(name)))
-            case "personal": PersonalFonts.exists(String(name)) ? .personal(String(name)) : nil
-            default: nil
-            }
-            guard let page else { break }
+            guard let page = page(String(kind), named: String(name)) else { break }
             pages.append(page)
         }
         path = pages

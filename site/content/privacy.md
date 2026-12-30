@@ -1,10 +1,10 @@
 ---
 title: Privacy
-updated: 2026-12-27
+updated: 2026-12-29
 description: Typecask collects nothing. The website counts page views and downloads without cookies.
 ---
 
-Typecask collects nothing about you, and the app has no way to send anything anywhere.
+Typecask collects nothing about you, and nothing the app keeps is ever sent to us.
 
 ## The app
 
@@ -23,6 +23,15 @@ you've installed and notes the last version of the app that asked you for an App
 asks no more than once per version. All of that lives on your device. It isn't sent anywhere and
 isn't readable by us.
 
+{{% since "1.3" %}}
+
+**Your shortlist in the app syncs through your iCloud.** The fonts you put a heart on in the app, and the
+words and size you compare them in, are kept on your device and in your own iCloud account, so your other
+devices have them. Apple carries them; they never reach us. To keep them on one device, turn Typecask off
+under iCloud in Settings.
+
+{{% /since %}}
+
 **Fonts you install become system fonts.** They appear in
 Settings&nbsp;&rsaquo;&nbsp;General&nbsp;&rsaquo;&nbsp;Fonts and in any app that can use installed
 fonts. You can remove them from Typecask or from Settings.
@@ -40,7 +49,7 @@ describes what it collects.
 code, the site adds one to that font's count. It keeps which font it was and which of the three you did,
 and nothing about you: no IP address, browser or identifier.
 
-**Your shortlist stays in your browser.** The fonts you put a heart on are kept in your browser's local
+**Your shortlist on this site stays in your browser.** The fonts you put a heart on here are kept in your browser's local
 storage, and Clear on the [Shortlist](/shortlist/) page removes them. A link to a shortlist has its fonts
 after the # in the address, a part browsers don't send to the site.
 

@@ -1,0 +1,27 @@
+{{- /*
+  The finer styles under each design style, like Geometric under Sans Serif: each one's key in the catalog, its name,
+  the design style it's under, and what its page says. In the app's order, names and words, from
+  Typecask/FinerStyle.swift; change one and change the other. A page is made only for those the catalog has, so
+  none for a release from before 1.3.
+*/ -}}
+{{- return slice
+    (dict "key" "geometric" "name" "Geometric" "parent" "Sans Serif" "blurb" "Sans serifs built from circles and straight lines, with a round o and little change in stroke.")
+    (dict "key" "grotesque" "name" "Grotesque" "parent" "Sans Serif" "blurb" "Plain, even sans serifs in the line of the first ones, from 19th-century posters to Helvetica.")
+    (dict "key" "humanist" "name" "Humanist" "parent" "Sans Serif" "blurb" "Sans serifs with the proportions of handwriting and old book faces, open and easy to read.")
+    (dict "key" "rounded" "name" "Rounded" "parent" "Sans Serif" "blurb" "Sans serifs whose strokes end in curves, for a softer, friendlier look.")
+    (dict "key" "oldStyle" "name" "Old Style" "parent" "Serif" "blurb" "Serifs after the first roman types of the 1400s to 1600s, with slanted, pen-like contrast.")
+    (dict "key" "transitional" "name" "Transitional" "parent" "Serif" "blurb" "Serifs in the line of Baskerville: more upright and sharper than old style, and at home in long text.")
+    (dict "key" "modern" "name" "Modern" "parent" "Serif" "blurb" "Serifs after Bodoni and Didot, with thick stems, hairline serifs, and strong contrast.")
+    (dict "key" "slab" "name" "Slab" "parent" "Serif" "blurb" "Serifs as sturdy as the strokes they finish, from typewriters to posters.")
+    (dict "key" "blackletter" "name" "Blackletter" "parent" "Display" "blurb" "The dense, broken strokes of medieval scribes and the first printed books.")
+    (dict "key" "inline" "name" "Inline & Shaded" "parent" "Display" "blurb" "Letters with a line cut through them, an outline around them, or a shadow behind.")
+    (dict "key" "pixel" "name" "Pixel" "parent" "Display" "blurb" "Letters drawn on a grid of dots, like those of early screens and games.")
+    (dict "key" "stencil" "name" "Stencil" "parent" "Display" "blurb" "Letters with gaps in their strokes, as if cut from a sheet to paint through.")
+    (dict "key" "techno" "name" "Techno" "parent" "Display" "blurb" "Squared, engineered letters that call up machines, screens, and science fiction.")
+    (dict "key" "weathered" "name" "Weathered" "parent" "Display" "blurb" "Letters that look scratched, sketched, worn, or dripping.")
+    (dict "key" "woodtype" "name" "Wood Type" "parent" "Display" "blurb" "Wide, heavy, and ornate letters like those cut in wood for 19th-century posters.")
+    (dict "key" "brush" "name" "Brush" "parent" "Handwriting" "blurb" "Letters painted with a brush or a broad marker, from sign writing to quick strokes.")
+    (dict "key" "casual" "name" "Casual" "parent" "Handwriting" "blurb" "Everyday handwriting, from neat notes to quick scrawls.")
+    (dict "key" "formal" "name" "Formal" "parent" "Handwriting" "blurb" "Flowing scripts after the pen, for invitations and certificates.")
+    (dict "key" "school" "name" "School" "parent" "Handwriting" "blurb" "The handwriting children are taught, country by country, some with guides to trace.")
+-}}

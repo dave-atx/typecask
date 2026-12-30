@@ -56,6 +56,7 @@ final class SiteScreenshots: XCTestCase {
     @MainActor
     func testPhoneSpecimen() throws {
         try requireIdiom(.phone)
+        try XCTSkipIf(duoDisplay == "inner", "No image uses it, and drags don't reach the inner display")
         let app = launch()
         app.open(URL(string: "typecask://font/\(specimenToken)")!)
         waitForSpecimen(in: app)
@@ -67,10 +68,36 @@ final class SiteScreenshots: XCTestCase {
     @MainActor
     func testPhoneArticle() throws {
         try requireIdiom(.phone)
+        try XCTSkipIf(duoDisplay == "inner", "No image uses it")
         let app = launch()
         app.open(URL(string: "typecask://start/inspired-by-the-classics")!)
         XCTAssertTrue(app.descendants(matching: .any)["specimen-font-eb-garamond"].waitForExistence(timeout: 10))
         snap("iphone-article")
+    }
+
+    /// The shortlist, its fonts all in the same words. Only the App Store's images have it.
+    @MainActor
+    func testPhoneShortlist() throws {
+        try requireIdiom(.phone)
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SET"] == "app-store"
+            && duoDisplay == nil, "Only for the App Store's iPhone images")
+        let fonts = ["font-fraunces", "font-caveat", "font-bricolage-grotesque", "font-lobster", "font-special-elite",
+                     "font-instrument-serif", "font-basteleur", "font-dinish"]
+        let app = XCUIApplication()
+        app.launchEnvironment["TYPECASK_ALL_FONTS"] = "1"
+        // The list as a launch argument, which doesn't stay for the other shots.
+        let list = fonts.map { "\"\($0)\"" }.joined(separator: ",")
+        app.launchArguments = ["-lastPage", "shortlist", "-shortlist", "(\(list))"]
+        app.launch()
+        let field = app.textFields["compareText"]
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists { clear.tap() }
+        field.tap()
+        // Letters the previews have, so every font draws it without its download.
+        field.typeText("good morning\n")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        snap("iphone-shortlist")
     }
 
     /// A font's page in landscape, at its styles, with On This Page beside it.
@@ -217,27 +244,17 @@ final class SiteScreenshots: XCTestCase {
         XCTAssertTrue(app.buttons["install"].waitForExistence(timeout: 10))
     }
 
-    /// The screen the app is on. Unfolded, an iPhone Duo draws on its inner display, which isn't the main screen;
-    /// the main one, the outer display, is off and comes out black. The inner display is the larger.
-    @MainActor
-    private var screen: XCUIScreen {
-        guard duoDisplay == "inner" else {
-            return XCUIScreen.main
-        }
-        return XCUIScreen.screens.max { pixels($0) < pixels($1) } ?? XCUIScreen.main
-    }
-
-    @MainActor
-    private func pixels(_ screen: XCUIScreen) -> CGFloat {
-        let image = screen.screenshot().image
-        return image.size.width * image.size.height * image.scale * image.scale
-    }
-
     /// Waits out the transition and the cards' fonts loading, then attaches the whole screen.
     @MainActor
     private func snap(_ name: String) {
         Thread.sleep(forTimeInterval: 2)
-        let attachment = XCTAttachment(image: upright(screen.screenshot().image))
+        // Unfolded, an iPhone Duo's main screen is its inner display since iOS 27.3; before, it was the outer one,
+        // which is off then and comes out black. The inner is the larger, over 2,000 pixels each way.
+        let image = XCUIScreen.main.screenshot().image
+        if duoDisplay == "inner" {
+            XCTAssertGreaterThan(min(image.size.width, image.size.height) * image.scale, 2000, "not the inner display")
+        }
+        let attachment = XCTAttachment(image: upright(image))
         if let duoDisplay, name.hasPrefix("iphone-") {
             attachment.name = "duo-\(duoDisplay)-" + name.dropFirst("iphone-".count)
         } else {

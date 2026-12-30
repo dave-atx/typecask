@@ -272,6 +272,14 @@
         "VileR"
       ]
     },
+    "font-absans": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Valerio Monopoli"
+      ]
+    },
     "font-adwaita": {
       "foundries": [
         "GNOME"
@@ -315,6 +323,22 @@
         "Qwerasd"
       ]
     },
+    "font-anthony": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Sun Young Oh"
+      ]
+    },
+    "font-apfel-grotezk": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Luigi Gorlero"
+      ]
+    },
     "font-aporetic": {
       "designers": [
         "Protesilaos Stavrou"
@@ -335,6 +359,14 @@
         "TakWolf"
       ]
     },
+    "font-aujournuit": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Teo Gaudet"
+      ]
+    },
     "font-aurulent-sans-mono": {
       "designers": [
         "Stephen G. Hartke"
@@ -352,6 +384,24 @@
       "designers": [
         "Paul D. Hunt",
         "Gabriele Lana"
+      ]
+    },
+    "font-backout": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Frank Adebiaye",
+        "Ariel Martín Pérez"
+      ]
+    },
+    "font-basteleur": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Keussel",
+        "George Triantafyllakos"
       ]
     },
     "font-batang": {
@@ -409,6 +459,14 @@
         "Tyler Finck"
       ]
     },
+    "font-bluu-next": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Jean-Baptiste Morizot"
+      ]
+    },
     "font-bm": {
       "foundries": [
         "Woowahan Brothers"
@@ -417,6 +475,15 @@
     "font-brass-mono": {
       "designers": [
         "Peter Fonseca"
+      ]
+    },
+    "font-cantique": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Sébastien Hayez",
+        "Ariel Martín Pérez"
       ]
     },
     "font-charis": {
@@ -435,6 +502,14 @@
     "font-cica": {
       "designers": [
         "miiton"
+      ]
+    },
+    "font-coconat": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Sara Lavazza"
       ]
     },
     "font-code-new-roman": {
@@ -462,6 +537,18 @@
     "font-commit-mono": {
       "designers": [
         "Eigil Nikolajsen"
+      ]
+    },
+    "font-compagnon": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Juliette Duhé",
+        "Léa Pradine",
+        "Valentin Papon",
+        "Sébastien Riollier",
+        "Chloé Lozano"
       ]
     },
     "font-computer-modern": {
@@ -587,6 +674,15 @@
         "Edward Tufte"
       ]
     },
+    "font-facade": {
+      "foundries": [
+        "Velvetyne Type Foundry",
+        "LevType"
+      ],
+      "designers": [
+        "Éléonore Fines"
+      ]
+    },
     "font-fairfax-hd": {
       "foundries": [
         "Kreative Software"
@@ -618,6 +714,15 @@
     "font-firge": {
       "designers": [
         "Yuko Otawara"
+      ]
+    },
+    "font-format-1452": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Frank Adebiaye",
+        "Anton Moglia"
       ]
     },
     "font-geist-serif": {
@@ -692,6 +797,15 @@
         "Hugo Chargois"
       ]
     },
+    "font-gulax": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Morgan Gilbert",
+        "Anton Moglia"
+      ]
+    },
     "font-gulim": {
       "foundries": [
         "HanYang I&C"
@@ -713,6 +827,22 @@
     "font-hackgen-nerd": {
       "designers": [
         "Yuko Otawara"
+      ]
+    },
+    "font-halibut": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Matteo Maggi"
+      ]
+    },
+    "font-happy-times": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Lucas Le Bihan"
       ]
     },
     "font-hasklig": {
@@ -828,6 +958,14 @@
         "MihailJP"
       ]
     },
+    "font-interlope": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Gabriel Dubourg"
+      ]
+    },
     "font-iosevka": {
       "designers": [
         "Renzhi Li"
@@ -898,6 +1036,14 @@
         "justfont"
       ]
     },
+    "font-jgs": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Adel Faure"
+      ]
+    },
     "font-juliamono": {
       "designers": [
         "cormullion"
@@ -924,6 +1070,16 @@
     "font-latin-modern-math": {
       "foundries": [
         "GUST e-foundry"
+      ]
+    },
+    "font-le-murmure": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Jérémy Landes",
+        "Alex Slobzheninov",
+        "George Triantafyllakos"
       ]
     },
     "font-league-mono": {
@@ -965,6 +1121,16 @@
       "designers": [
         "Shannon Miwa",
         "dtinth"
+      ]
+    },
+    "font-lineal": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Frank Adebiaye",
+        "Anton Moglia",
+        "Ariel Martín Pérez"
       ]
     },
     "font-linux-biolinum": {
@@ -1038,6 +1204,24 @@
         "subframe7536"
       ]
     },
+    "font-mattone": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Nunzio Mazzaferro"
+      ]
+    },
+    "font-mazius-display": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Alberto Casagrande",
+        "Luigi Gorlero",
+        "Nunzio Mazzaferro"
+      ]
+    },
     "font-meslo-lg": {
       "designers": [
         "André Berg"
@@ -1051,6 +1235,14 @@
     "font-meslo-lg-nerd-font": {
       "designers": [
         "André Berg"
+      ]
+    },
+    "font-messapia": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Luca Marsano"
       ]
     },
     "font-metropolis": {
@@ -1161,10 +1353,29 @@
         "Yuko Otawara"
       ]
     },
+    "font-mourier": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Eric Mourier",
+        "Sébastien Hayez",
+        "Alexander Kondratenko",
+        "Ariel Martín Pérez"
+      ]
+    },
     "font-myna": {},
     "font-nats": {
       "foundries": [
         "Silicon Andhra"
+      ]
+    },
+    "font-necto-mono": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Marco Condello"
       ]
     },
     "font-nordwand-mono": {
@@ -1981,12 +2192,36 @@
         "Abbie Gonzalez"
       ]
     },
+    "font-ortica-angular": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Ben Bovani"
+      ]
+    },
+    "font-ortica-linear": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Ben Bovani"
+      ]
+    },
     "font-ostrich-sans": {
       "foundries": [
         "The League of Moveable Type"
       ],
       "designers": [
         "Tyler Finck"
+      ]
+    },
+    "font-ouroboros": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Ariel Martín Pérez"
       ]
     },
     "font-overused-grotesk": {
@@ -2097,9 +2332,26 @@
         "Jeremy Mickel"
       ]
     },
+    "font-ribes": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Luigi Gorlero"
+      ]
+    },
     "font-ricty-diminished": {
       "designers": [
         "Yasunori Yusa"
+      ]
+    },
+    "font-ronzino": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Luigi Gorlero",
+        "Nunzio Mazzaferro"
       ]
     },
     "font-rounded-mplus": {
@@ -2131,9 +2383,35 @@
         "Matthieu Salvaggio"
       ]
     },
+    "font-sinistre": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Jules Durand",
+        "Varya Goncharova"
+      ]
+    },
+    "font-sligoil": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Ariel Martín Pérez",
+        "Đông Trúc Nguyễn"
+      ]
+    },
     "font-smiley-sans": {
       "foundries": [
         "atelierAnchor"
+      ]
+    },
+    "font-sneaky-times": {
+      "foundries": [
+        "Collletttivo"
+      ],
+      "designers": [
+        "Jules Durand"
       ]
     },
     "font-source-han-code-jp": {
@@ -2154,6 +2432,16 @@
     "font-spleen": {
       "designers": [
         "Frederic Cambus"
+      ]
+    },
+    "font-sporting-grotesque": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Lucas Le Bihan",
+        "George Triantafyllakos",
+        "Maciej Połczyński"
       ]
     },
     "font-stix": {
@@ -2202,6 +2490,14 @@
         "GUST e-foundry"
       ]
     },
+    "font-trickster": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Jean-Baptiste Morizot"
+      ]
+    },
     "font-tt2020": {
       "designers": [
         "Fredrick Brennan"
@@ -2216,6 +2512,14 @@
     "font-udev-gothic": {
       "designers": [
         "Yuko Otawara"
+      ]
+    },
+    "font-vg5000": {
+      "foundries": [
+        "Velvetyne Type Foundry"
+      ],
+      "designers": [
+        "Justin Bihan"
       ]
     },
     "font-xkcd": {
