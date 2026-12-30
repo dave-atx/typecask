@@ -56,6 +56,7 @@ final class SiteScreenshots: XCTestCase {
     @MainActor
     func testPhoneSpecimen() throws {
         try requireIdiom(.phone)
+        try XCTSkipIf(duoDisplay == "inner", "No image uses it, and drags don't reach the inner display")
         let app = launch()
         app.open(URL(string: "typecask://font/\(specimenToken)")!)
         waitForSpecimen(in: app)
@@ -67,6 +68,7 @@ final class SiteScreenshots: XCTestCase {
     @MainActor
     func testPhoneArticle() throws {
         try requireIdiom(.phone)
+        try XCTSkipIf(duoDisplay == "inner", "No image uses it")
         let app = launch()
         app.open(URL(string: "typecask://start/inspired-by-the-classics")!)
         XCTAssertTrue(app.descendants(matching: .any)["specimen-font-eb-garamond"].waitForExistence(timeout: 10))
@@ -242,27 +244,17 @@ final class SiteScreenshots: XCTestCase {
         XCTAssertTrue(app.buttons["install"].waitForExistence(timeout: 10))
     }
 
-    /// The screen the app is on. Unfolded, an iPhone Duo draws on its inner display, which isn't the main screen;
-    /// the main one, the outer display, is off and comes out black. The inner display is the larger.
-    @MainActor
-    private var screen: XCUIScreen {
-        guard duoDisplay == "inner" else {
-            return XCUIScreen.main
-        }
-        return XCUIScreen.screens.max { pixels($0) < pixels($1) } ?? XCUIScreen.main
-    }
-
-    @MainActor
-    private func pixels(_ screen: XCUIScreen) -> CGFloat {
-        let image = screen.screenshot().image
-        return image.size.width * image.size.height * image.scale * image.scale
-    }
-
     /// Waits out the transition and the cards' fonts loading, then attaches the whole screen.
     @MainActor
     private func snap(_ name: String) {
         Thread.sleep(forTimeInterval: 2)
-        let attachment = XCTAttachment(image: upright(screen.screenshot().image))
+        // Unfolded, an iPhone Duo's main screen is its inner display since iOS 27.3; before, it was the outer one,
+        // which is off then and comes out black. The inner is the larger, over 2,000 pixels each way.
+        let image = XCUIScreen.main.screenshot().image
+        if duoDisplay == "inner" {
+            XCTAssertGreaterThan(min(image.size.width, image.size.height) * image.scale, 2000, "not the inner display")
+        }
+        let attachment = XCTAttachment(image: upright(image))
         if let duoDisplay, name.hasPrefix("iphone-") {
             attachment.name = "duo-\(duoDisplay)-" + name.dropFirst("iphone-".count)
         } else {
