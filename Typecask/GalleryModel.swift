@@ -79,6 +79,7 @@ final class GalleryModel {
 
     var root: Root = .start {
         didSet {
+            isAtSidebar = false
             if case .collection(let collection) = root, collection != self.collection { self.collection = collection }
             if root != oldValue { remember() }
         }
@@ -89,15 +90,22 @@ final class GalleryModel {
     /// which an iPhone's back button to the sidebar does. That keeps the root: taking nil for Start Here
     /// changed the selection, and the split view pushed Start Here straight back over the sidebar. Picking a row
     /// shows its page, not what was pushed over it: Start Here, picked from a font opened in an article, left
-    /// the font showing, since the root was already Start Here.
+    /// the font showing, since the root was already Start Here. The row is deselected all the same: tapping one
+    /// still selected did nothing, so there was no way back into the collection just left.
     var selectedRoot: Root? {
-        get { root }
+        get { isAtSidebar ? nil : root }
         set {
-            guard let newValue else { return }
+            guard let newValue else {
+                isAtSidebar = true
+                return
+            }
             root = newValue
             path = []
         }
     }
+
+    /// Whether an iPhone has gone back to the sidebar, with no page showing.
+    var isAtSidebar = false
 
     let articles: [Article]
     /// While the last page is being put back, which mustn't save the half-restored page over it.
@@ -229,6 +237,7 @@ final class GalleryModel {
     /// open, it covered the page and the install's progress.
     func show(_ cask: Cask) {
         showsAbout = false
+        isAtSidebar = false
         path = [.item(.cask(catalog.shown(cask)))]
     }
 
@@ -236,6 +245,7 @@ final class GalleryModel {
     /// actions do.
     func browse(_ collection: FontCollection, sortedBy order: SortOrder? = nil) {
         showsAbout = false
+        isAtSidebar = false
         path = []
         // The whole collection, not what an earlier search left of it: Installed after a search for Roboto
         // showed "No Results for Roboto", under a search bar that hid the collection's name.
@@ -257,6 +267,7 @@ final class GalleryModel {
     /// so they wait in `pendingPages` for the gallery to push them once the root's view has appeared.
     func show(_ pages: [GalleryPage], over root: Root) {
         showsAbout = false
+        isAtSidebar = false
         guard root != self.root else {
             path = pages
             return
@@ -359,35 +370,5 @@ private extension Cask {
 
     private func newestFirst(_ date: String?) -> Int? {
         date.flatMap { Int($0.filter(\.isNumber)) }.map { -$0 }
-    }
-}
-
-extension GalleryModel {
-    /// Searches every font for `term`, from the gallery itself, as a search from Siri or Shortcuts does.
-    func search(_ term: String) {
-        showsAbout = false
-        uncoverGallery()
-        collection = .allFonts
-        selectedScripts = []
-        isSearchPresented = true
-        searchText = term
-        SearchField.openOnceShown()
-    }
-
-    /// Puts the keyboard in the showing page's search field, as ⌘F does, or from a page with none, the collection's
-    /// it's over, or All Fonts'.
-    func beginSearch() {
-        guard !SearchField.open() else { return }
-        uncoverGallery()
-        if case .collection = root {} else { collection = .allFonts }
-        SearchField.openOnceShown()
-    }
-
-    /// Takes away the pages over the gallery at once, for its search field to open. Sliding them away moved the
-    /// toolbar's buttons and the field twice: into place, then aside as the field grew to take the keyboard.
-    private func uncoverGallery() {
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { path = [] }
     }
 }

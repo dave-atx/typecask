@@ -27,11 +27,12 @@ struct PageShortlistButton: View {
     }
 }
 
-/// A card's heart, in its corner, over the card's link rather than in it, which would open the font instead. Hidden
+/// A card's heart, in its corner, or a sample row's, over the link rather than in it, which would open the font
+/// instead. Hidden
 /// from VoiceOver, where it would double the stops on the way through two thousand fonts: the card's own actions
 /// have it.
 struct CardHeart: View {
-    /// What a card's footer leaves clear for it.
+    /// What a card's footer or a sample row's name line leaves clear for it.
     static let width: CGFloat = 32
     let token: Cask.ID
     @Environment(Shortlist.self) private var shortlist: Shortlist?
@@ -47,6 +48,8 @@ struct CardHeart: View {
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            // As large as fits its 44 points: past this it ran over the card's corner.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .hoverEffect(.highlight)
             .sensoryFeedback(.selection, trigger: isOn)
             .padding(4)

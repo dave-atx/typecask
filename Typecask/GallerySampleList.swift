@@ -30,6 +30,13 @@ struct GallerySampleList: View {
                 .buttonStyle(.plain)
                 .galleryItemAccessibility(item, catalog: catalog)
                 .accessibilityIdentifier(item.accessibilityIdentifier)
+                .overlay(alignment: .topTrailing) {
+                    if case .cask(let cask) = item {
+                        CardHeart(token: cask.token)
+                            // Level with the name line.
+                            .padding(.top, -3)
+                    }
+                }
                 Divider()
             }
         }
@@ -89,6 +96,7 @@ private struct CaskSampleRow: View {
             SampleRowHeader(title: cask.name, status: installer.cardStatus(of: cask, in: catalog)) {
                 CaskCardDetail(cask: cask)
             }
+            .padding(.trailing, CardHeart.width)
             // Two lines: one line truncates after about "The quick".
             CaskSpecimen(cask: cask, catalog: catalog, size: sampleSize(horizontalSizeClass), relativeTo: .largeTitle,
                          lineLimit: 2)

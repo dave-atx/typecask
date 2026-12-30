@@ -92,36 +92,74 @@ struct CollectionSidebar: View {
         }
     }
 
-    /// The row picked. On iPhone a finer style, which has no row there, picks its design style's.
+    /// The row picked: on iPad always the page beside the sidebar's. On iPhone a finer style, which has no row there,
+    /// picks its design style's.
     private var selection: Binding<GalleryModel.Root?> {
-        guard isCompact, case .collection(.finerStyle(let style)) = model.root else { return $model.selectedRoot }
-        return Binding { .collection(.style(style.parent)) } set: { model.selectedRoot = $0 }
+        Binding {
+            guard isCompact else { return model.root }
+            if case .collection(.finerStyle(let style)) = model.selectedRoot {
+                return .collection(.style(style.parent))
+            }
+            return model.selectedRoot
+        } set: { model.selectedRoot = $0 }
     }
 
-    /// A design style, with its finer styles folded under it where it has any.
+    /// A design style, with its finer styles folded under it where it has any. Rows of the list's own, not a
+    /// `DisclosureGroup`, where a tap anywhere on the style unfolded it and nothing picked it.
     @ViewBuilder private func styleRow(_ style: DesignStyle) -> some View {
         let finer = model.finerStyles[style] ?? []
         if isCompact || finer.isEmpty {
             row(.style(style))
         } else {
-            DisclosureGroup(isExpanded: Binding {
-                unfolded.contains(style)
-            } set: { isUnfolded in
-                if isUnfolded { unfolded.insert(style) } else { unfolded.remove(style) }
-            }) {
+            HStack(spacing: 4) {
+                label(.style(style))
+                Spacer(minLength: 0)
+                // Not a badge, which would go after the chevron.
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Text(model.count(of: .style(style)), format: .number)
+                        .foregroundStyle(.secondary)
+                }
+                foldButton(style)
+            }
+            .tag(GalleryModel.Root.collection(.style(style)))
+            if unfolded.contains(style) {
                 ForEach(finer, id: \.self) { finerStyle in
                     Text(finerStyle.name)
+                        .padding(.leading, 34)
                         .badge(dynamicTypeSize.isAccessibilitySize ? 0 : model.count(of: .finerStyle(finerStyle)))
                         .tag(GalleryModel.Root.collection(.finerStyle(finerStyle)))
                         .accessibilityIdentifier("finerStyle.\(finerStyle.rawValue)")
                 }
-            } label: {
-                row(.style(style))
             }
         }
     }
 
-    private func row(_ collection: FontCollection) -> some View {
+    /// Unfolds the style's finer styles and folds them away, without picking the style.
+    private func foldButton(_ style: DesignStyle) -> some View {
+        let isUnfolded = unfolded.contains(style)
+        return Button {
+            withAnimation {
+                if isUnfolded { unfolded.remove(style) } else { unfolded.insert(style) }
+            }
+        } label: {
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .rotationEffect(.degrees(isUnfolded ? 90 : 0))
+                .frame(width: 44, height: 44)
+                .contentShape(.rect)
+        }
+        // Borderless, or a tap anywhere on the row presses it.
+        .buttonStyle(.borderless)
+        .foregroundStyle(.primary)
+        // As wide to the finger as it should be, without making the row taller or the chevron stand in from the edge.
+        .padding(.vertical, -12)
+        .padding(.trailing, -16)
+        .accessibilityLabel(isUnfolded
+            ? Text("Hide \(Text(style.name)) Styles") : Text("Show \(Text(style.name)) Styles"))
+        .accessibilityIdentifier("unfold.\(style.rawValue)")
+    }
+
+    private func label(_ collection: FontCollection) -> some View {
         Label {
             Text(collection.name)
         } icon: {
@@ -135,6 +173,10 @@ struct CollectionSidebar: View {
                 Image(systemName: collection.symbol)
             }
         }
+    }
+
+    private func row(_ collection: FontCollection) -> some View {
+        label(collection)
         // No count at accessibility sizes: in the sidebar's fixed width, it broke "All Fonts" into "A", "ll",
         // "Font" and "s".
         .badge(dynamicTypeSize.isAccessibilitySize ? 0 : model.count(of: collection))
