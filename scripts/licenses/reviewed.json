@@ -302,6 +302,15 @@
       ],
       "why": "The repository is the fonts' own project. The MIT license after it covers its scripts."
     },
+    "309487484622d32b78c2fe1af640709a": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-29",
+      "casks": [
+        "font-format-1452"
+      ],
+      "why": "The OFL twice, the second a template with its blanks unfilled."
+    },
     "44283c267e28920561429b03f2c7e261": {
       "license": "OFL-1.1",
       "decision": "allow",
@@ -595,6 +604,15 @@
         "font-liga-comic-mono"
       ],
       "why": "The GPL it mentions covers only the tool that added the ligatures."
+    },
+    "f65cac9ebc0290454c6c3e33826bb8f6": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-29",
+      "casks": [
+        "font-lineal"
+      ],
+      "why": "Frank Adebiaye's own font, updated by Velvetyne. All its license adds to the OFL is a note to get the latest version from velvetyne.fr."
     },
     "6d7dc5e8c6c705f7c5042db557fa44f7": {
       "license": "OFL-1.1 OR GPL-2.0-or-later",
@@ -1018,6 +1036,15 @@
         "font-simonetta"
       ]
     },
+    "52b5381be6b9aeb7c2063b5f3453eedd": {
+      "license": "OFL-1.1",
+      "decision": "allow",
+      "read": "2026-12-29",
+      "casks": [
+        "font-sligoil"
+      ],
+      "why": "Ariel Martín Pérez's own font. All its license adds to the OFL is a note that other sites' copies may be out of date."
+    },
     "b87629705c0f36d119e3ab40d5492165": {
       "license": "OFL-1.1",
       "decision": "allow",
@@ -1352,6 +1379,16 @@
     },
     {
       "casks": [
+        "font-anthony"
+      ],
+      "names": [
+        "Anthony"
+      ],
+      "read": "2026-12-29",
+      "why": "Sun Young Oh's own font."
+    },
+    {
+      "casks": [
         "font-atkinson-hyperlegible"
       ],
       "names": [
@@ -1370,6 +1407,16 @@
       ],
       "read": "2026-12-28",
       "why": "Stephen G. Hartke's own font, from the unpatched copy Nerd Fonts keeps."
+    },
+    {
+      "casks": [
+        "font-basteleur"
+      ],
+      "names": [
+        "Basteleur"
+      ],
+      "read": "2026-12-29",
+      "why": "Keussel's own font."
     },
     {
       "casks": [
@@ -1404,6 +1451,16 @@
       ],
       "read": "2026-12-28",
       "why": "The League of Moveable Type's own releases, with their designers."
+    },
+    {
+      "casks": [
+        "font-bluu-next"
+      ],
+      "names": [
+        "BluuNext"
+      ],
+      "read": "2026-12-29",
+      "why": "Jean-Baptiste Morizot's own font, from Velvetyne, which released it."
     },
     {
       "casks": [
@@ -1510,6 +1567,16 @@
     },
     {
       "casks": [
+        "font-gulax"
+      ],
+      "names": [
+        "GULAX"
+      ],
+      "read": "2026-12-29",
+      "why": "Morgan Gilbert's own font, from Velvetyne, which released it and its update."
+    },
+    {
+      "casks": [
         "font-hermit"
       ],
       "names": [
@@ -1580,6 +1647,16 @@
     },
     {
       "casks": [
+        "font-interlope"
+      ],
+      "names": [
+        "Interlope"
+      ],
+      "read": "2026-12-29",
+      "why": "Gabriel Dubourg's own font."
+    },
+    {
+      "casks": [
         "font-ipafont"
       ],
       "names": [
@@ -1614,6 +1691,17 @@
     },
     {
       "casks": [
+        "font-le-murmure"
+      ],
+      "names": [
+        "Le Murmure",
+        "Murmure"
+      ],
+      "read": "2026-12-29",
+      "why": "Jérémy Landes's own font, from Velvetyne, which released it."
+    },
+    {
+      "casks": [
         "font-liberation"
       ],
       "names": [
@@ -1631,6 +1719,16 @@
       ],
       "read": "2026-12-28",
       "why": "Nico Verbruggen's own font."
+    },
+    {
+      "casks": [
+        "font-lineal"
+      ],
+      "names": [
+        "Lineal"
+      ],
+      "read": "2026-12-29",
+      "why": "Frank Adebiaye's own font, updated by Velvetyne. All its license adds to the OFL is a note to get the latest version from velvetyne.fr."
     },
     {
       "casks": [
@@ -1723,6 +1821,16 @@
     },
     {
       "casks": [
+        "font-mourier"
+      ],
+      "names": [
+        "Mourier"
+      ],
+      "read": "2026-12-29",
+      "why": "Eric Mourier's own font, made digital with his approval."
+    },
+    {
+      "casks": [
         "font-opendyslexic"
       ],
       "names": [
@@ -1740,6 +1848,16 @@
       ],
       "read": "2026-12-28",
       "why": "Made from a version before the name was reserved. Its license reserves only Bitstream and Vera."
+    },
+    {
+      "casks": [
+        "font-ouroboros"
+      ],
+      "names": [
+        "Ouroboros"
+      ],
+      "read": "2026-12-29",
+      "why": "Ariel Martín Pérez's own font."
     },
     {
       "casks": [
@@ -1788,6 +1906,16 @@
     },
     {
       "casks": [
+        "font-sligoil"
+      ],
+      "names": [
+        "Sligoil"
+      ],
+      "read": "2026-12-29",
+      "why": "Ariel Martín Pérez's own font. All its license adds to the OFL is a note that other sites' copies may be out of date."
+    },
+    {
+      "casks": [
         "font-smiley-sans"
       ],
       "names": [
@@ -1818,6 +1946,16 @@
       ],
       "read": "2026-12-28",
       "why": "Adobe's own fonts."
+    },
+    {
+      "casks": [
+        "font-sporting-grotesque"
+      ],
+      "names": [
+        "Sporting Grotesque"
+      ],
+      "read": "2026-12-29",
+      "why": "Lucas Le Bihan's own font."
     },
     {
       "casks": [

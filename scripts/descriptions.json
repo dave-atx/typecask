@@ -17,6 +17,12 @@
       "https://int10h.org/oldschool-pc-fonts/"
     ]
   },
+  "font-absans": {
+    "description": "Absans is a sans serif by Valerio Monopoli for Collletttivo. It started from the need for a plain, universal typeface, and keeps the quirks of the grotesques of the early 20th century.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/absans"
+    ]
+  },
   "font-adwaita": {
     "description": null,
     "sources": [
@@ -60,6 +66,18 @@
       "https://qwerasd205.github.io/AnnotationMono/"
     ]
   },
+  "font-anthony": {
+    "description": "Anthony is a display typeface by Sun Young Oh, inspired by the sculptor Anthony Caro. Its shapes come from Caro's sculptures, whose parts lean against each other.",
+    "sources": [
+      "https://gitlab.com/velvetyne/anthony"
+    ]
+  },
+  "font-apfel-grotezk": {
+    "description": "Apfel Grotezk is a round, airy sans serif by Luigi Gorlero for Collletttivo, drawn from neo-grotesque and geometric typefaces, with easy curves and an exaggerated x-height. It comes in four weights, and a fifth style, Brukt, has pieces cut out of its letters to use less ink in print.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/apfel-grotezk"
+    ]
+  },
   "font-aporetic": {
     "description": "Aporetic is a customised build of the Iosevka typeface with a consistent rounded style, created by Protesilaos Stavrou as the successor to his Iosevka Comfy. It has overrides for almost all individual glyphs in both upright (roman) and slanted (italic) variants. The design optimises for consistency between glyphs and styles while remaining usable at small point sizes, with mostly round shapes chosen to keep characters distinct, and the italics are made slightly sturdier by reducing roundness so they do not feel more rounded than the upright.",
     "sources": [
@@ -84,6 +102,12 @@
       "https://github.com/TakWolf/ark-pixel-font"
     ]
   },
+  "font-aujournuit": {
+    "description": "Aujournuit is a display typeface by Teo Gaudet for Collletttivo, with calligraphic strokes, organic shapes, and the look of running ink. It was inspired by the title of a 1956 magazine, Chemins Perdus, and its name joins the French for today, aujourd'hui, and night, nuit. Its five styles run from very condensed to very wide, and it includes the signs of the zodiac.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/aujournuit"
+    ]
+  },
   "font-aurulent-sans-mono": {
     "description": "Aurulent Sans Mono is a monospaced sans serif by Stephen G. Hartke, who also drew Verily Serif. It comes in a single Regular style.",
     "sources": [
@@ -94,6 +118,18 @@
     "description": "Awesome Terminal Fonts is a collection of symbol fonts meant to be used alongside a monospace font in a terminal, adding icons for prompts and status lines. It bundles Font Awesome, Devicons, Octicons, and Pomicons symbol fonts, and it provides font maps that let scripts refer to glyphs by name rather than by codepoint. The project was heavily inspired by a patch script from Kim Silkebækken and is maintained by Gabriele Lana.",
     "sources": [
       "https://github.com/gabrielelana/awesome-terminal-fonts"
+    ]
+  },
+  "font-backout": {
+    "description": "BackOut is a display typeface that Frank Adebiaye drew in 2012, inspired by humanist typefaces such as Albertus and named after a song by Bob Marley and the Wailers. Ariel Martín Pérez reworked it in 2019, with new lowercase letters, corrected contrast, and support for more languages.",
+    "sources": [
+      "https://gitlab.com/velvetyne/backout"
+    ]
+  },
+  "font-basteleur": {
+    "description": "Basteleur is a display typeface by Keussel, designed with the Tarot of Marseille in mind, that crosses medieval lettering with Cooper Black. It comes in a bold and a light style, Moonlight. George Triantafyllakos contributed to it.",
+    "sources": [
+      "https://gitlab.com/velvetyne/basteleur"
     ]
   },
   "font-bitstream-vera": {
@@ -115,10 +151,22 @@
       "https://www.theleagueofmoveabletype.com/blackout"
     ]
   },
+  "font-bluu-next": {
+    "description": "Bluu Next is a bold serif with a strong flavor by Jean-Baptiste Morizot, published by Velvetyne. It comes in bold and bold italic.",
+    "sources": [
+      "https://github.com/velvetyne/BluuNext"
+    ]
+  },
   "font-brass-mono": {
     "description": "Brass Mono is a retro monospaced typeface inspired by 20th century electrical and mechanical design, such as typewritten service manuals, stamped electrical components, molded steel, and concrete. The font was built by tracing and modifying other typefaces, and it comes in two versions: Brass Mono, without ligatures, and Brass Mono Code, which adds code ligatures.",
     "sources": [
       "https://github.com/fonsecapeter/brass_mono"
+    ]
+  },
+  "font-cantique": {
+    "description": "Cantique is an ornamental display typeface by Sébastien Hayez and Ariel Martín Pérez, named after the Song of Songs. It joins calligraphy to circles, triangles, and squares, and some capitals, such as B, R, and T, are built on two levels. Its main inspiration is the hand-carved titles of French bookplates.",
+    "sources": [
+      "https://gitlab.com/velvetyne/cantique"
     ]
   },
   "font-charis": {
@@ -138,6 +186,12 @@
     "description": "Cica is a monospaced Japanese typeface for programming, composed from Hack and DejaVu Sans Mono for Latin letters, numerals, and symbols, Rounded Mgen+ for other characters, and Nerd Fonts, Noto Emoji, and Icons for Devs glyphs, with adjustments forked from the Ricty generator. Its distinctive letterform detail is a shortened middle bar on the lowercase m, which makes it easier to tell apart from \"rn.\" The design also considers the legibility of subscript and superscript characters, with JuliaLang use in mind.",
     "sources": [
       "https://github.com/miiton/Cica"
+    ]
+  },
+  "font-coconat": {
+    "description": "Coconat is a flared typeface by Sara Lavazza for Collletttivo. Its regular has fair, classical proportions, and as it gets bolder it widens and its slanted stress becomes extreme, so the bold is for display only.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/coconat"
     ]
   },
   "font-code-new-roman": {
@@ -164,6 +218,12 @@
     "sources": [
       "https://github.com/eigilnikolajsen/commit-mono",
       "https://commitmono.com/"
+    ]
+  },
+  "font-compagnon": {
+    "description": "Compagnon is a monospaced family of five styles, each drawn from a different period of typewriter faces in the specimens of the Typewriter Database. Juliette Duhé, Léa Pradine, Valentin Papon, Sébastien Riollier, and Chloé Lozano designed it in 2018 at the EESAB art school in Rennes. The bold is a script.",
+    "sources": [
+      "https://gitlab.com/velvetyne/compagnon"
     ]
   },
   "font-computer-modern": {
@@ -251,6 +311,12 @@
       "https://edwardtufte.github.io/et-book/"
     ]
   },
+  "font-facade": {
+    "description": "Façade is a display typeface by Éléonore Fines, built on the architectural grid of the front of the ÉSAD Orléans art school, first for the school's 2020 open days. Its styles are named after points of the compass: Sud keeps to the building, while Ouest, Est, and Sud-Ouest move away from it. LevType added its Ukrainian Cyrillic.",
+    "sources": [
+      "https://gitlab.com/velvetyne/Facade-font"
+    ]
+  },
   "font-fairfax-hd": {
     "description": "Fairfax HD is a halfwidth scalable monospace typeface from Kreative Software, designed for terminals, text editors, and IDEs. It supports many scripts, a large number of Unicode blocks, constructed scripts encoded in the Under-ConScript Unicode Registry, pseudographics, semigraphics, and many private use characters. It includes variants with transcription features for sitelen pona and titi pula, programming ligatures, and a version for software that judges monospacing by advance widths.",
     "sources": [
@@ -274,6 +340,12 @@
     "description": "Firge is a programming font that combines Fira Mono and Genshin Gothic (源真ゴシック). It uses Fira Mono letterforms for ASCII alphanumerics and symbols, and Genshin Gothic for other symbols, kana, and kanji, with a 1:2 half-width to full-width ratio. The family also includes Console variants that prioritize Fira Mono glyphs so many symbols such as arrows display at half width, and Firge35 variants that use a 3:5 width ratio for larger alphanumerics.",
     "sources": [
       "https://github.com/yuru7/Firge"
+    ]
+  },
+  "font-format-1452": {
+    "description": "Format 1452 is a typeface in the manner of DIN, built from modules without any optical corrections. Frank Adebiaye made it in 2010, and Anton Moglia later improved its spacing and added diacritics, old-style figures, and small capitals.",
+    "sources": [
+      "https://gitlab.com/velvetyne/format-1452"
     ]
   },
   "font-geist-serif": {
@@ -322,6 +394,12 @@
       "https://font.gohu.org/"
     ]
   },
+  "font-gulax": {
+    "description": "Gulax is an experimental sans serif drawn with a line of one width. Morgan Gilbert designed it in 2014, and Anton Moglia updated it in 2021 with a larger character set, a new x-height, and new spacing.",
+    "sources": [
+      "https://gitlab.com/velvetyne/Gulax"
+    ]
+  },
   "font-hack": {
     "description": "Hack is a monospaced typeface designed as a workhorse for source code, with a large x-height, wide apertures, and low contrast for legibility at common code text sizes of roughly 8 to 14. It draws on the Bitstream Vera and DejaVu projects and has been redesigned with an expanded glyph set, Powerline glyphs included in the regular style, and a regular, bold, italic, and bold italic family. Distinctive details include an oval-filled zero, serifs on narrow characters such as lowercase l and the number 1, and semi-bold punctuation.",
     "sources": [
@@ -333,6 +411,18 @@
     "description": "HackGen is a monospaced programming typeface created as a composite of Hack, which supplies the Latin letters and digits, and GenJyuu Gothic, a derivative of Source Han Sans (Source Han Sans / Noto Sans CJK) that supplies the kana and kanji. The font uses a half-width to full-width ratio of 1:2, with a 3:5 variant also provided, and includes visible full-width spaces, broken-line pipe glyphs, and accents on the long vowel mark and the katakana ヘ to aid readability.",
     "sources": [
       "https://github.com/yuru7/HackGen"
+    ]
+  },
+  "font-halibut": {
+    "description": "Halibut is a serif by Matteo Maggi for Collletttivo, with slanted stress, large open counters, rounded curves, and long, spiky serifs. It comes in condensed, normal, and expanded widths, each in regular and thin.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/halibut"
+    ]
+  },
+  "font-happy-times": {
+    "description": "Happy Times at the IKOB is a contemporary take on Times New Roman by Lucas Le Bihan. The graphic designer Matthias Hübner commissioned it for the identity of the IKOB, a museum of contemporary art in Eupen, Belgium, which began in Times New Roman and swapped in the new letters as they were drawn.",
+    "sources": [
+      "https://gitlab.com/velvetyne/Happy-Times-at-the-IKOB"
     ]
   },
   "font-hasklig": {
@@ -395,6 +485,12 @@
       "https://github.com/MihailJP/Inconsolata-LGC"
     ]
   },
+  "font-interlope": {
+    "description": "Interlope is a script typeface by Gabriel Dubourg, after the lettering on the cover of the first issue of Interlopes, a magazine that Lyon's Homosexual Liberation Group published from 1977 to 1979. It keeps the original's amateur calligraphy, with many ligatures and ornamental alternates.",
+    "sources": [
+      "https://gitlab.com/velvetyne/interlope"
+    ]
+  },
   "font-iosevka": {
     "description": "Iosevka is a narrow monospaced typeface for code and terminals by Renzhi Li, who draws its letters in code so that anyone can choose among their alternates and build a version of their own; this is the standard build. Its Italic is a true cursive italic, with a single-storey a and an f that descends below the baseline, and its Oblique slants the upright letters instead. Ligatures join sequences such as -> and != for programming.",
     "sources": [
@@ -451,6 +547,12 @@
       "https://justfont.com/huninn/"
     ]
   },
+  "font-jgs": {
+    "description": "Jgs Font is Adel Faure's tribute to Joan G. Stark, the ASCII artist who signed her work jgs. Its characters join from one to the next and from line to line, so they can draw continuous lines, frames, and patterns.",
+    "sources": [
+      "https://gitlab.com/velvetyne/jgs"
+    ]
+  },
   "font-juliamono": {
     "description": "JuliaMono is a monospaced typeface designed for programming and other text editing environments that need a wide range of specialist and technical Unicode characters. It was presented at the 2020 JuliaCon conference and covers mathematical scripts, blackboard and calligraphic letters, box drawing, arrows, Braille, and many other Unicode areas. It comes in multiple weights, each with a matching italic, and all of them share the same character width.",
     "sources": [
@@ -481,6 +583,12 @@
     "description": "Latin Modern Math is a math typeface that completes the modernization of the Computer Modern family designed and programmed by Donald E. Knuth. It was made to supply the math fonts that were a main reason for Computer Modern's widespread use, and it works with the Latin Modern text fonts to form a full descendant of Computer Modern. The font is published by GUST, the Polish TeX users group, through its e-foundry.",
     "sources": [
       "https://www.gust.org.pl/projects/e-foundry/lm-math"
+    ]
+  },
+  "font-le-murmure": {
+    "description": "Le Murmure is a highly condensed sans serif for titles, designed by Jérémy Landes for the French design agency Murmure. It draws on magazine headlines, sets deliberately mismatched letters side by side, and has many alternates. Alex Slobzheninov added its Cyrillic, and George Triantafyllakos its Greek.",
+    "sources": [
+      "https://gitlab.com/velvetyne/murmure"
     ]
   },
   "font-league-mono": {
@@ -520,6 +628,12 @@
     "description": "Liga Comic Mono is a comic-style monospaced typeface with programming ligatures. It is based on Comic Mono and was ligaturized using the Ligaturizer tool.",
     "sources": [
       "https://github.com/wayou/comic-mono-font"
+    ]
+  },
+  "font-lineal": {
+    "description": "Lineal is a geometric sans serif, something like Futura built from modules without optical corrections. Frank Adebiaye drew it in 2010, inspired by Gérard Manset's song \"2870\". Anton Moglia redrew its capitals and added the lowercase and weights from Thin to Heavy, and Ariel Martín Pérez extended its languages.",
+    "sources": [
+      "https://gitlab.com/velvetyne/lineal"
     ]
   },
   "font-linux-biolinum": {
@@ -599,6 +713,18 @@
       "https://font.subf.dev/en/"
     ]
   },
+  "font-mattone": {
+    "description": "Mattone is a wide sans serif by Nunzio Mazzaferro for Collletttivo, with curves as round as they can be. It began in 2017 as a display face and was redrawn from scratch in 2021 to set longer text at smaller sizes too. It comes in regular, bold, and black.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/mattone"
+    ]
+  },
+  "font-mazius-display": {
+    "description": "Mazius Display is a high-contrast serif with old-style proportions and a strong calligraphic feel, for headlines at large sizes. Alberto Casagrande designed it for Collletttivo, where Luigi Gorlero and Nunzio Mazzaferro later redrew it and added the bolds. Its Extra Italic takes after chancery handwriting.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/mazius-display"
+    ]
+  },
   "font-meslo-lg": {
     "description": "Meslo LG is a monospaced typeface by André Berg, a customized version of Apple's Menlo-Regular, which itself is derived from Bitstream Vera Sans Mono. It comes in three line gap variants, small, medium, and large, that let users adjust vertical line spacing, and the font also tweaks the asterisk's baseline alignment and adds slanted italic and bold italic styles. Meslo LG DZ is the same design with a dotted zero.",
     "sources": [
@@ -609,6 +735,12 @@
     "description": "Meslo LG DZ is André Berg's Meslo LG with a dotted zero in place of the slashed one. Like Meslo LG, a customized version of Apple's Menlo, it comes in small, medium, and large line gaps, with regular, bold, italic, and bold italic styles.",
     "sources": [
       "https://github.com/andreberg/Meslo-Font"
+    ]
+  },
+  "font-messapia": {
+    "description": "Messapia is an experimental family by Luca Marsano for Collletttivo, of two styles that seem unrelated. The regular is a wide, light serif inspired by a 19th-century typeface, and the bold is a heavy, extended humanist sans serif.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/messapia"
     ]
   },
   "font-metropolis": {
@@ -717,10 +849,22 @@
       "https://github.com/yuru7/moralerspace"
     ]
   },
+  "font-mourier": {
+    "description": "Mourier is an alphabet of mazes. Eric Mourier designed it in 1971 to strict rules: each letter is made of unclosed lines on a square of seven units by seven, and looks as much like an ordinary letter as that allows. Sébastien Hayez made it a digital font with the designer's approval, and Alexander Kondratenko and Ariel Martín Pérez added Cyrillic and the lowercase.",
+    "sources": [
+      "https://gitlab.com/velvetyne/mourier"
+    ]
+  },
   "font-myna": {
     "description": "Myna is a monospace typeface by Irfan Ali (sayyadirfanali) that treats symbols as first-class glyphs alongside letters and numerals. It was designed so that multi-character symbols such as -> and >>= align cleanly and so that ASCII punctuation has visual weight matching the code around it. Its geometric quotes and commas and its clear distinctions between characters like 1, l, and I, and 0, O, and o, are among its notable letterform choices.",
     "sources": [
       "https://github.com/sayyadirfanali/Myna"
+    ]
+  },
+  "font-necto-mono": {
+    "description": "Necto Mono is a monospaced sans serif by Marco Condello for Collletttivo, with low contrast, medium apertures, and slanted terminals.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/necto-mono"
     ]
   },
   "font-nordwand-mono": {
@@ -796,11 +940,29 @@
       "https://opendyslexic.org/"
     ]
   },
+  "font-ortica-angular": {
+    "description": "Ortica Angular is a bold calligraphic serif made only of straight segments, by Ben Bovani for Collletttivo. It takes after Preissig Antiqua, by the Czech designer Vojtěch Preissig. Ortica Linear is its curved companion.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/ortica"
+    ]
+  },
+  "font-ortica-linear": {
+    "description": "Ortica Linear is a calligraphic serif by Ben Bovani for Collletttivo, with smooth curves and sharp, spiky serifs. It shows its construction at large sizes and stays readable at smaller ones, and comes in light, regular, and bold. Ortica Angular is its companion, made only of straight segments.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/ortica"
+    ]
+  },
   "font-ostrich-sans": {
     "description": "Ostrich Sans is a modern sans-serif typeface designed by Tyler Finck and published by The League of Moveable Type. It comes in many styles and weights, including dashed, rounded, ultra light, bold with race-track style double lines, black, heavy, and an inline version with italics. Its distinctive feature is a very long neck.",
     "sources": [
       "https://github.com/theleagueof/ostrich-sans",
       "https://www.theleagueofmoveabletype.com/ostrich-sans"
+    ]
+  },
+  "font-ouroboros": {
+    "description": "Ouroboros is a display typeface by Ariel Martín Pérez, named after the serpent that eats its own tail. It's inspired by early Art Nouveau, which was often used for magical themes, and comes with alchemical, astronomical, and zodiac symbols, and over a hundred ligatures. It covers Cyrillic and Vietnamese.",
+    "sources": [
+      "https://gitlab.com/velvetyne/ouroboros"
     ]
   },
   "font-overused-grotesk": {
@@ -901,10 +1063,22 @@
       "https://github.com/RedHatOfficial/RedHatFont"
     ]
   },
+  "font-ribes": {
+    "description": "Ribes is a decorative typeface by Luigi Gorlero for Collletttivo, meant for display sizes. It borrows from the 1950s and from funk, and its black weight has reversed stress, heavier across than down. It comes in light, regular, and black.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/ribes"
+    ]
+  },
   "font-ricty-diminished": {
     "description": "Ricty Diminished is a programming font intended for research and development in Linux environments, suited to text editors, terminal emulators, and programming and markup languages. It combines Inconsolata for Latin characters with Circle M+ 1m for other characters, with several tunings for programming use, and adjusts the width ratio of half-width to full-width characters to 1:2. Distinctive details include a visible full-width space and en and em dashes that appear broken, which helps prevent LaTeX input mistakes.",
     "sources": [
       "https://rictyfonts.github.io/diminished"
+    ]
+  },
+  "font-ronzino": {
+    "description": "Ronzino is a sans serif by Luigi Gorlero and Nunzio Mazzaferro, drawn to replace Arial as Collletttivo's own typeface. It keeps Arial's anonymous, informational feel and sets out to fix its drawbacks. It comes in regular, medium, and bold, each with an oblique.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/ronzino"
     ]
   },
   "font-rounded-mplus": {
@@ -938,11 +1112,29 @@
       "https://servermono.com/"
     ]
   },
+  "font-sinistre": {
+    "description": "Sinistre is a display typeface by Jules Durand for Collletttivo that combines uncial letters, Roman proportions, and hints of Fraktur, with soft shapes and sharp endings. It sets out to revive the insular script of the Book of Kells, and borrows from Gaelic stone carving, Celtic calligraphy, and Elzevir types. Varya Goncharova added its Cyrillic.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/sinistre"
+    ]
+  },
+  "font-sligoil": {
+    "description": "Sligoil is a monospaced typeface that Ariel Martín Pérez designed for the interface of the video game Unknown Number, and named after an evil company in it. It takes after Matthew Carter's work, signs on Irish whiskey distilleries, and the keys of MIT's Space Cadet keyboard. Đông Trúc Nguyễn developed its Vietnamese, and it comes in three weights.",
+    "sources": [
+      "https://gitlab.com/velvetyne/sligoil"
+    ]
+  },
   "font-smiley-sans": {
     "description": "Smiley Sans is a condensed, oblique Chinese sans-serif (黑体) that seeks a visual balance between humanist and geometric qualities. Its details draw on hand-drawn display lettering, so some strokes and structures depart from standard mainland Chinese character forms. The typeface also covers Latin, Cyrillic, Greek, Japanese kana, and Arabic numerals, and it was designed by atelierAnchor with designers including Doooooohmygosh, Nagisa Chen, Janine Sui, Heda Shi, and Jian Li.",
     "sources": [
       "https://github.com/atelier-anchor/smiley-sans",
       "https://atelier-anchor.com/typefaces/smiley-sans/"
+    ]
+  },
+  "font-sneaky-times": {
+    "description": "Sneaky Times is Jules Durand's joke for Collletttivo: a reworked Times New Roman with a tiny hand hidden in it, making the circle of the Circle Game.",
+    "sources": [
+      "https://www.collletttivo.it/typefaces/sneaky-times"
     ]
   },
   "font-source-han-code-jp": {
@@ -967,6 +1159,12 @@
     "description": "Spleen is a monospaced bitmap typeface designed by Frederic Cambus in six pixel sizes, from 5x8 to 32x64. The larger sizes cover ISO/IEC 8859-1, Latin Extended-A, box drawing, block elements, Braille patterns, and Code page 437, while the smallest sizes are limited to printable ASCII, light box drawing, and Braille patterns. The font also includes Powerline symbols.",
     "sources": [
       "https://github.com/fcambus/spleen"
+    ]
+  },
+  "font-sporting-grotesque": {
+    "description": "Sporting Grotesque is a grotesque sans serif by Lucas Le Bihan, with small capitals, old-style figures, and alternate letters for titles. It comes in regular and bold. George Triantafyllakos drew its Greek, and Maciej Połczyński its Polish diacritics.",
+    "sources": [
+      "https://gitlab.com/velvetyne/Sporting-Grotesque"
     ]
   },
   "font-stix": {
@@ -1026,6 +1224,12 @@
       "https://www.gust.org.pl/projects/e-foundry/tg-math"
     ]
   },
+  "font-trickster": {
+    "description": "Trickster is a bold display typeface by Jean-Baptiste Morizot, a sans serif with calligraphic influence and strong contrast. It borrows shapes from Merovingian writing and the construction of blackletter, and its tight spacing and many alternates are made for headlines.",
+    "sources": [
+      "https://gitlab.com/velvetyne/Trickster"
+    ]
+  },
   "font-tt2020": {
     "description": "TT2020 is a typewriter typeface described by its creator as hyperrealistic, meaning it aims to closely imitate the look of real typewritten text. It is also multilingual, covering the writing systems of several languages.",
     "sources": [
@@ -1042,6 +1246,12 @@
     "description": "UDEV Gothic is a programming typeface that combines the Japanese characters of BIZ UD Gothic, a universal design font by Morisawa, with the Latin letters of JetBrains Mono, a developer typeface by JetBrains. The Latin glyphs are adjusted to harmonize with BIZ UD Gothic, and the zero is slashed rather than dotted. Full-width spaces are displayed visibly, and variants are offered with ligatures, Nerd Font symbols, or a 3:5 half-to-full width ratio.",
     "sources": [
       "https://github.com/yuru7/udev-gothic"
+    ]
+  },
+  "font-vg5000": {
+    "description": "VG5000 is a typeface by Justin Bihan, named after a computer Philips released in 1984, whose characters sat on a grid of 8 by 10 dots. This one uses a grid four times finer, so curves mix with leftover right angles. It has pictograms from the computer's games and the history of emoji, and characters for gender-inclusive French.",
+    "sources": [
+      "https://gitlab.com/velvetyne/vg5000"
     ]
   },
   "font-xkcd": {
