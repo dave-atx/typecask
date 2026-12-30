@@ -18,7 +18,7 @@ struct GalleryView: View {
                     Group {
                         switch model.root {
                         case .start: StartHereView(model: model)
-                        case .collection: GalleryBrowser(model: model, showsCollectionMenu: false)
+                        case .collection: GalleryBrowser(model: model)
                         case .makers(let kind): MakerIndex(model: model, kind: kind)
                         case .shortlist: ShortlistView(model: model)
                         case .myFonts: MyFontsView()
@@ -38,7 +38,6 @@ struct GalleryView: View {
 
 private struct GalleryBrowser: View {
     @Bindable var model: GalleryModel
-    let showsCollectionMenu: Bool
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
@@ -72,11 +71,6 @@ private struct GalleryBrowser: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $model.searchText, isPresented: $model.isSearchPresented, prompt: Text("Search Fonts"))
         .toolbar {
-            if showsCollectionMenu {
-                ToolbarItem(placement: .topBarLeading) {
-                    CollectionMenu(model: model)
-                }
-            }
             ToolbarItem(placement: .primaryAction) {
                 SortMenu(model: model)
             }
@@ -235,43 +229,6 @@ private struct ScriptMenu: View {
     }
 }
 
-/// The compact-width stand-in for the sidebar.
-private struct CollectionMenu: View {
-    @Bindable var model: GalleryModel
-
-    var body: some View {
-        Menu {
-            Picker("Collection", selection: $model.collection) {
-                Text(FontCollection.allFonts.name).tag(FontCollection.allFonts)
-                Text(FontCollection.installed.name).tag(FontCollection.installed)
-                Section("Design Style") {
-                    ForEach(model.styles, id: \.self) { style in
-                        Text(style.name).tag(FontCollection.style(style))
-                    }
-                }
-                Section("Collections") {
-                    Text(FontCollection.nerdFonts.name).tag(FontCollection.nerdFonts)
-                    Text(FontCollection.ligatures.name).tag(FontCollection.ligatures)
-                    Text(FontCollection.legibility.name).tag(FontCollection.legibility)
-                    Text(FontCollection.symbols.name).tag(FontCollection.symbols)
-                    Text(FontCollection.appleFonts.name).tag(FontCollection.appleFonts)
-                }
-                if !model.holidays.isEmpty {
-                    Section("Holidays") {
-                        ForEach(model.holidays, id: \.self) { holiday in
-                            Text(holiday.name).tag(FontCollection.holiday(holiday))
-                        }
-                    }
-                }
-            }
-        } label: {
-            Label("Collection", systemImage: model.collection == .allFonts
-                ? "line.3.horizontal.decrease.circle"
-                : "line.3.horizontal.decrease.circle.fill")
-        }
-        .accessibilityIdentifier("designStyle")
-    }
-}
 #Preview {
     GalleryView(model: GalleryModel(catalog: .bundled))
         .environment(FontInstaller())
@@ -290,7 +247,7 @@ private struct CollectionMenu: View {
     let model = GalleryModel(catalog: .bundled)
     model.selectedScripts = ["Arab", "Hebr"]
     return NavigationStack {
-        GalleryBrowser(model: model, showsCollectionMenu: false)
+        GalleryBrowser(model: model)
             .galleryDestinations(model: model)
     }
     .environment(FontInstaller())

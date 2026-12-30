@@ -26,7 +26,7 @@ final class CompareFonts {
             phases[cask.token] = .loaded(Self.regular(descriptor))
             return
         }
-        guard cask.isBundled, let data = try? await Self.data(cask) else {
+        guard cask.isBundled, let data = try? await PackFonts.data([cask.primaryFont], of: cask).first else {
             phases[cask.token] = .failed
             return
         }
@@ -34,22 +34,6 @@ final class CompareFonts {
         // A collection holds several faces.
         let primary = descriptors.first { Self.name($0) == cask.primaryFont } ?? descriptors.first
         phases[cask.token] = primary.map { .loaded(Self.regular($0)) } ?? .failed
-    }
-
-    /// The primary face's file, copied out of the pack before letting go of it, which unmaps it: see `TryOutLoader`,
-    /// whose second try for a download iOS loses this has too.
-    private static func data(_ cask: Cask, retries: Int = 1) async throws -> Data? {
-        let request = NSBundleResourceRequest(tags: [cask.pack ?? cask.token])
-        do {
-            try await request.beginAccessingResources()
-        } catch CocoaError.fileNoSuchFile where retries > 0 {
-            try await Task.sleep(for: .seconds(1))
-            return try await data(cask, retries: retries - 1)
-        }
-        defer { request.endAccessingResources() }
-        return NSDataAsset(name: cask.primaryFont)?.data.withUnsafeBytes { bytes in
-            bytes.baseAddress.map { Data(bytes: $0, count: bytes.count) }
-        }
     }
 
     /// The primary face as this app installed it, among the fonts it registered: a name alone could find iOS's own.
