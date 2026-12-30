@@ -191,6 +191,10 @@ change to each font winning, and the order is the last one given. A font taken o
 device that had been away would put it back. Without iCloud, or with it off for Typecask in Settings, the list stays
 on the device. The UI tests give the list as a launch argument, which keeps it out of iCloud.
 
+The words and the size the fonts are compared in sync the same way (`CompareSample`), each apart from the other, the
+later change winning. They go to iCloud a second after the typing or the slider pauses, or as someone leaves the app,
+since iCloud holds back an app that writes with every letter. Text over 20 kB stays on the device.
+
 ## Holidays
 
 The Holidays collections, Lunar New Year, Valentine's Day, Halloween, Diwali and Christmas, come from the

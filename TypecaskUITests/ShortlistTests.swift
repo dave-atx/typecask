@@ -36,10 +36,60 @@ final class ShortlistTests: XCTestCase {
         let app = launch("shortlist", shortlist: ["font-inter", "font-lexend"])
         let field = app.textFields["compareText"]
         XCTAssertTrue(field.waitForExistence(timeout: 30))
-        field.tap()
-        field.typeText("jumps over")
+        type("jumps over", into: field, in: app)
         let lines = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'jumps over'"))
         XCTAssertTrue(lines.element(boundBy: 1).waitForExistence(timeout: 10))
+    }
+
+    /// The words and the size are still there after another page, and after a relaunch.
+    @MainActor
+    func testRemembersTextAndSize() {
+        let app = launch("shortlist", shortlist: ["font-inter", "font-lexend"])
+        let field = app.textFields["compareText"]
+        let slider = app.sliders["compareSize"]
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        // Two places, so that whatever size an earlier run left, this one changes it.
+        slider.adjust(toNormalizedSliderPosition: 0.1)
+        slider.adjust(toNormalizedSliderPosition: 0.6)
+        type("jumps over", into: field, in: app)
+        field.typeText("\n")
+        let size = slider.value as? String
+        let allFonts = app.staticTexts["All Fonts"].firstMatch
+        if !allFonts.exists {
+            // iPhone's way back to the sidebar, or an iPad's in portrait, which hides it.
+            let back = app.buttons["BackButton"].firstMatch
+            (back.exists ? back : app.buttons["ToggleSidebar"].firstMatch).tap()
+        }
+        XCTAssertTrue(allFonts.waitForExistence(timeout: 10))
+        allFonts.tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 10))
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(field.waitForExistence(timeout: 30))
+        XCTAssertEqual(field.value as? String, "jumps over")
+        XCTAssertEqual(slider.value as? String, size)
+        app.buttons["Clear"].firstMatch.tap()
+    }
+
+    /// The question before installing them all counts the fonts in words, with none of the plural's markup.
+    @MainActor
+    func testInstallAllAsksInWords() {
+        let app = launch("shortlist", shortlist: ["font-inter", "font-lexend"])
+        let menu = app.buttons["shortlistMenu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 30))
+        menu.tap()
+        app.buttons["Install All"].firstMatch.tap()
+        let question = app.staticTexts.matching(NSPredicate(format: "label MATCHES 'Install [0-9]+ Fonts?\\\\?'"))
+        XCTAssertTrue(question.firstMatch.waitForExistence(timeout: 10))
+    }
+
+    /// Types over whatever an earlier test left in the field, which the app remembers.
+    @MainActor
+    private func type(_ text: String, into field: XCUIElement, in app: XCUIApplication) {
+        let clear = app.buttons["Clear"].firstMatch
+        if clear.exists { clear.tap() }
+        field.tap()
+        field.typeText(text)
     }
 
     /// A link's list shows over your own, which has none of its fonts until it's saved.

@@ -25,9 +25,10 @@ isn't readable by us.
 
 {{% since "1.3" %}}
 
-**Your shortlist in the app syncs through your iCloud.** The fonts you put a heart on in the app are kept on
-your device and in your own iCloud account, so your other devices have them. Apple carries them; they never
-reach us. To keep them on one device, turn Typecask off under iCloud in Settings.
+**Your shortlist in the app syncs through your iCloud.** The fonts you put a heart on in the app, and the
+words and size you compare them in, are kept on your device and in your own iCloud account, so your other
+devices have them. Apple carries them; they never reach us. To keep them on one device, turn Typecask off
+under iCloud in Settings.
 
 {{% /since %}}
 

@@ -28,6 +28,8 @@ final class Shortlist {
         }
     }
 
+    /// The words and size the fonts are compared in, which sync as the list does.
+    let sample: CompareSample
     @ObservationIgnored private var record: ShortlistRecord
     @ObservationIgnored private let defaults: UserDefaults
     /// Nil for a list given as a launch argument, as the UI tests do, which stays out of iCloud.
@@ -37,6 +39,7 @@ final class Shortlist {
         self.defaults = defaults
         let isArgument = defaults.volatileDomain(forName: UserDefaults.argumentDomain)[Self.key] != nil
         self.cloud = isArgument ? nil : cloud
+        sample = CompareSample(defaults: defaults, cloud: isArgument ? nil : cloud)
         let listed = Self.unique(defaults.stringArray(forKey: Self.key) ?? [])
         let kept = isArgument ? nil : defaults.data(forKey: Self.recordKey).flatMap(Self.decoded)
         tokens = listed
@@ -57,6 +60,7 @@ final class Shortlist {
     /// Takes in what another device changed, and gives iCloud back anything it didn't have.
     private func mergeFromCloud() {
         guard let cloud else { return }
+        sample.mergeFromCloud()
         if let theirs = cloud.data(forKey: Self.recordKey).flatMap(Self.decoded) {
             record = record.merged(with: theirs)
         }

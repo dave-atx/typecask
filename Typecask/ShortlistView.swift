@@ -9,10 +9,6 @@ struct ShortlistView: View {
     @Environment(FontInstaller.self) private var installer
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var fonts = CompareFonts()
-    /// What's typed to compare the fonts in; empty for each one's own sample.
-    @State private var text = ""
-    /// The size picked, or nil for the sample view's.
-    @State private var size: CGFloat?
     @State private var confirmsInstall = false
     @State private var confirmsRemoval = false
     @FocusState private var isTyping: Bool
@@ -25,7 +21,7 @@ struct ShortlistView: View {
             }
             ForEach(casks) { cask in
                 NavigationLink(value: GalleryPage.item(.cask(cask))) {
-                    CompareRow(cask: cask, catalog: model.catalog, fonts: fonts, text: text, size: shownSize)
+                    CompareRow(cask: cask, catalog: model.catalog, fonts: fonts, text: sample.text, size: shownSize)
                 }
                 .caskActions(cask, nerdVersion: model.catalog.nerdVersions[cask.token])
                 // Beside the sidebar on iPad, a plain list's rows otherwise start at the very edge of the column.
@@ -65,7 +61,10 @@ struct ShortlistView: View {
         .toolbar { toolbar(casks) }
     }
 
-    private var shownSize: CGFloat { size ?? sampleSize(horizontalSizeClass) }
+    /// The words and size, kept with the list: another page in the sidebar takes this one's state with it.
+    private var sample: CompareSample { model.shortlist.sample }
+
+    private var shownSize: CGFloat { sample.size > 0 ? sample.size : sampleSize(horizontalSizeClass) }
 
     private func banner(_ casks: [Cask]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -84,17 +83,18 @@ struct ShortlistView: View {
     }
 
     private var controls: some View {
-        VStack(spacing: 10) {
+        @Bindable var sample = sample
+        return VStack(spacing: 10) {
             HStack {
-                TextField("Type something to compare", text: $text)
+                TextField("Type something to compare", text: $sample.text)
                     .textFieldStyle(.plain)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .submitLabel(.done)
                     .focused($isTyping)
                     .accessibilityIdentifier("compareText")
-                if !text.isEmpty {
-                    Button("Clear", systemImage: "xmark.circle.fill") { text = "" }
+                if !sample.text.isEmpty {
+                    Button("Clear", systemImage: "xmark.circle.fill") { sample.text = "" }
                         .labelStyle(.iconOnly)
                         .buttonStyle(.plain)
                         .foregroundStyle(Color(.captionText))
@@ -103,7 +103,7 @@ struct ShortlistView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .glassEffect(in: .capsule)
-            Slider(value: Binding { shownSize } set: { size = $0 }, in: 14...96) {
+            Slider(value: Binding { shownSize } set: { sample.size = $0 }, in: 14...96) {
                 Text("Size")
             } minimumValueLabel: {
                 Image(systemName: "textformat.size.smaller")
@@ -138,6 +138,8 @@ struct ShortlistView: View {
     private func menu(_ casks: [Cask]) -> some View {
         let waiting = casks.filter { $0.isBundled && installer.status(of: $0) == .available }
         let bytes = waiting.reduce(0) { $0 + $1.bytes }
+        // A dialog's title is drawn as a plain string, which would show the inflection's markup.
+        let question = AttributedString(localized: "Install ^[\(waiting.count) Font](inflect: true)?")
         return Menu("More", systemImage: "ellipsis") {
             Button("Install All", systemImage: "arrow.down.circle") { confirmsInstall = true }
                 .disabled(!installer.hasScanned || waiting.isEmpty)
@@ -146,8 +148,7 @@ struct ShortlistView: View {
             }
         }
         .accessibilityIdentifier("shortlistMenu")
-        .confirmationDialog("Install ^[\(waiting.count) Font](inflect: true)?", isPresented: $confirmsInstall,
-                            titleVisibility: .visible) {
+        .confirmationDialog(String(question.characters), isPresented: $confirmsInstall, titleVisibility: .visible) {
             Button("Install All") { install(waiting) }
         } message: {
             Text("They download \(bytes, format: .byteCount(style: .file)) in all.")
