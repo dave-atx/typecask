@@ -51,8 +51,8 @@ nonisolated enum DeepLink {
 }
 
 /// The rest of typecask.app's pages the app has, which Share sends and the site's apple-app-site-association opens
-/// in the app, besides a font's and the articles (`DeepLink`): All Fonts, a style's or Nerd Fonts' page, the
-/// foundries and designers, and a shortlist.
+/// in the app, besides a font's and the articles (`DeepLink`): All Fonts, a design style's, a finer style's, or Nerd
+/// Fonts' page, the foundries and designers, and a shortlist.
 enum SitePage: Equatable {
     case collection(FontCollection)
     case makers(Maker.Kind)
@@ -78,7 +78,10 @@ extension GalleryModel {
         case "styles":
             guard let slug else { return .collection(.allFonts) }
             if slug == "nerd-fonts" { return .collection(.nerdFonts) }
-            return DesignStyle.allCases.first { $0.siteSlug == slug }.map { .collection(.style($0)) }
+            if let style = DesignStyle.allCases.first(where: { $0.siteSlug == slug }) {
+                return .collection(.style(style))
+            }
+            return FinerStyle.allCases.first { $0.siteSlug == slug }.map { .collection(.finerStyle($0)) }
         case "shortlist":
             return .shortlist(Shortlist.tokens(inFragment: url.fragment(percentEncoded: false), of: catalog))
         case let first?:

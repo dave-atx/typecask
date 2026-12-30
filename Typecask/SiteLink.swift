@@ -27,13 +27,15 @@ enum SiteLink {
         page(kind.sitePath)
     }
 
-    /// All fonts, and the collections the site has a page for: the design styles and Nerd Fonts.
+    /// All fonts, and the collections the site has a page for: the design styles, their finer styles, and Nerd
+    /// Fonts.
     static func collection(_ collection: FontCollection) -> URL? {
         switch collection {
         case .allFonts: page("fonts")
         case .style(let style): page("styles", style.siteSlug)
+        case .finerStyle(let style): page("styles", style.siteSlug)
         case .nerdFonts: page("styles", "nerd-fonts")
-        case .installed, .finerStyle, .ligatures, .legibility, .symbols, .appleFonts, .holiday: nil
+        case .installed, .ligatures, .legibility, .symbols, .appleFonts, .holiday: nil
         }
     }
 
@@ -61,6 +63,20 @@ extension DesignStyle {
         case .sansSerif: "sans-serif"
         case .display: "display"
         case .handwriting: "handwriting"
+        }
+    }
+}
+
+extension FinerStyle {
+    /// The finer style's page on the site, as Hugo urlizes the names in site/layouts/_partials/finer-styles.html.
+    var siteSlug: String {
+        switch self {
+        case .oldStyle: "old-style"
+        case .inline: "inline-shaded"
+        case .woodtype: "wood-type"
+        case .geometric, .grotesque, .humanist, .rounded, .transitional, .modern, .slab, .blackletter, .pixel,
+             .stencil, .techno, .weathered, .brush, .casual, .formal, .school:
+            rawValue
         }
     }
 }

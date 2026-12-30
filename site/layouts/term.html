@@ -13,11 +13,32 @@
   {{- $catalog := hugo.Data.catalog -}}
   {{- $pages := sort .Pages "Params.popularity" -}}
 
+  {{- $finerStyles := partial "finer-styles.html" . -}}
+  {{- $own := index (where $finerStyles "name" .Title) 0 -}}
+
   <div class="bar catalog-head" id="style-head">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/fonts/" | relURL }}">Fonts</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ "/fonts/" | relURL }}">Fonts</a>
+      {{- with $own }}
+        <span aria-hidden="true">/</span>
+        <a href="{{ (printf "/styles/%s/" (urlize .parent)) | relURL }}">{{ .parent }}</a>
+      {{- end }}
+    </nav>
     <h1>{{ .Title }}</h1>
     <p class="lede">{{ partial "style-blurb.html" .Title }}</p>
     <p class="fine">{{ lang.FormatNumber 0 (len $pages) }} families, ordered by popularity across Homebrew and Google Fonts.</p>
+    {{- /* A design style's finer styles, once the catalog has them. By title: GetPage can't find Inline & Shaded. */}}
+    {{- $under := slice }}
+    {{- range where $finerStyles "parent" .Title }}
+      {{- range where (site.GetPage "/styles").Pages "Title" .name }}{{ $under = $under | append . }}{{ end }}
+    {{- end }}
+    {{- with $under }}
+      <nav class="style-links" aria-label="Finer styles">
+        {{- range . }}
+          <a href="{{ .RelPermalink }}">{{ .Title }} <b>{{ lang.FormatNumber 0 (len .Pages) }}</b></a>
+        {{- end }}
+      </nav>
+    {{- end }}
   </div>
 
   <div class="wall">

@@ -54,10 +54,18 @@
   ) -}}
 
 {{- else if eq .Kind "term" -}}
+  {{- $crumbs := slice $fonts (dict "@type" "ListItem" "position" 2 "name" .Title) -}}
+  {{- if eq .Data.Plural "styles" -}}
+    {{- with index (where (partial "finer-styles.html" .) "name" .Title) 0 -}}
+      {{- $crumbs = slice $fonts
+          (dict "@type" "ListItem" "position" 2 "name" .parent "item" ((printf "/styles/%s/" (urlize .parent)) | absURL))
+          (dict "@type" "ListItem" "position" 3 "name" .name) -}}
+    {{- end -}}
+  {{- end -}}
   {{- $data = $data | append (dict
     "@context" "https://schema.org"
     "@type" "BreadcrumbList"
-    "itemListElement" (slice $fonts (dict "@type" "ListItem" "position" 2 "name" .Title))
+    "itemListElement" $crumbs
   ) -}}
 {{- end -}}
 

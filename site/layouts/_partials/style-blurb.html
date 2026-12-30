@@ -1,9 +1,13 @@
-{{- $blurbs := dict
+{{- $blurbs := dict -}}
+{{- range partial "finer-styles.html" . -}}
+  {{- $blurbs = merge $blurbs (dict .name .blurb) -}}
+{{- end -}}
+{{- $blurbs = merge $blurbs (dict
     "Fixed Width" "Every character is the same width, which is what terminals and code editors expect. The most-installed fonts in the catalog are here."
     "Serif" "Letters with small finishing strokes. Most books are set in a serif, and they're comfortable for long stretches of text."
     "Sans Serif" "Letters without the finishing strokes. It's the biggest group in the catalog, and where you'll find most fonts for interfaces and body text."
     "Display" "Fonts made for headlines and posters. Use them big."
     "Handwriting" "Script and hand-drawn fonts, from formal copperplate to marker pen."
     "Nerd Fonts" "Fixed-width fonts patched with Nerd Fonts' icons, so your shell prompt and file tree look the way they do on a desktop."
--}}
+) -}}
 {{- index $blurbs . | default "Fonts in this collection." -}}

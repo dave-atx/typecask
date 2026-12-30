@@ -38,6 +38,8 @@ final class DeepLinkTests: XCTestCase {
             ("https://typecask.app/start/workhorses/", "Workhorses"),
             ("https://typecask.app/styles/fixed-width/", "Fixed Width"),
             ("https://typecask.app/styles/nerd-fonts/", "Nerd Fonts"),
+            ("https://typecask.app/styles/old-style/", "Old Style"),
+            ("https://typecask.app/styles/inline-shaded/", "Inline & Shaded"),
             ("https://typecask.app/foundries/impallari-type/", "Impallari Type"),
             ("https://typecask.app/designers/", "Designers"),
             ("https://typecask.app/fonts/", "All Fonts")

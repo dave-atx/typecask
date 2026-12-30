@@ -26,6 +26,12 @@
   {{ if .foundries }}{{ $sorted = true }}{{ end }}
 {{ end }}
 
+{{/* The finer styles' names, by their keys in the catalog. */}}
+{{ $finerNames := dict }}
+{{ range partial "finer-styles.html" . }}
+  {{ $finerNames = merge $finerNames (dict .key .name) }}
+{{ end }}
+
 {{ range $catalog.casks }}
   {{ $slug := partial "cask-slug.html" .token }}
   {{/* A style the catalog knows and this build doesn't falls in with sans serif, as the app does. */}}
@@ -34,12 +40,21 @@
   {{ if .glyphs }}
     {{ $terms = $terms | append "Nerd Fonts" }}
   {{ end }}
+  {{/* One the catalog knows and this build doesn't is left out, as in the app. */}}
+  {{ $finer := slice }}
+  {{ range .finerStyles }}
+    {{ with index $finerNames . }}
+      {{ $finer = $finer | append . }}
+      {{ $terms = $terms | append . }}
+    {{ end }}
+  {{ end }}
 
   {{ $params := dict
       "token" .token
       "slug" $slug
       "styleKey" .style
       "styleName" $styleName
+      "finerStyles" $finer
       "sample" (.sample | default $catalog.sampleText)
       "line" (index (split (.sample | default $catalog.sampleText) "\n") 0)
       "preview" .previewFile

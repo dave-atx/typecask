@@ -90,6 +90,14 @@ files out of each family's zip, so nothing's unpacked. The page keeps the list i
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
+### The finer styles
+
+`/styles/geometric/` and the rest list the fonts in each of the app's finer styles, and a design style's page links
+the ones under it. They're terms of the `styles` taxonomy, from the catalog's `finerStyles`, so they appear with the
+first App Store version whose catalog has it, 1.3, and need no version check. `_partials/finer-styles.html` has their
+names, order, and words, which match `Typecask/FinerStyle.swift`. Hugo makes the address from the name, as
+`FinerStyle.siteSlug` spells it.
+
 Its fonts' names, previews and downloads come from one file, `js/fonts.HASH.json`, about 230 KB compressed, that no
 other page loads.
 

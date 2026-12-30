@@ -4,7 +4,7 @@
     font:TOKEN        the font's page
     apple:NAME        plain words: Apple's fonts have no pages here
     article:SLUG      another article, under /start/
-    collection:KEY    a design style's page, or Nerd Fonts; the app's other collections, like Legibility,
+    collection:KEY    a design style's page, a finer style's, or Nerd Fonts; the app's other collections, like Legibility,
                       have no page here, so the words stay plain
     foundry:SLUG      a foundry's page, and designer:SLUG a designer's, once the catalog has them; until
                       then the words stay plain
@@ -35,6 +35,12 @@
       "handwriting" "Handwriting"
       "nerdFonts" "Nerd Fonts"
   -}}
+  {{- /* A finer style's page is there only once the catalog has them. By title: GetPage can't find Inline & Shaded. */ -}}
+  {{- range partial "finer-styles.html" . -}}
+    {{- if where (site.GetPage "/styles").Pages "Title" .name -}}
+      {{- $names = merge $names (dict .key .name) -}}
+    {{- end -}}
+  {{- end -}}
   {{- with index $names $rest -}}
     <a href="{{ (printf "/styles/%s/" (urlize .)) | relURL }}">{{ $.Text }}</a>
   {{- else -}}

@@ -201,7 +201,7 @@ enum FontCollection: Hashable, Identifiable, Sendable {
 
 extension FontCollection {
     /// The collection's name in an article's links (collection:serif) and the remembered last page, spelled
-    /// as scripts/articles.py's COLLECTIONS spells them. That has no finer styles, which the site has no pages for.
+    /// as scripts/articles.py's COLLECTIONS spells them.
     var key: String {
         switch self {
         case .allFonts: "allFonts"
