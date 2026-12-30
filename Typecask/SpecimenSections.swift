@@ -18,6 +18,7 @@ struct SpecimenTypefaces: View {
                         HStack {
                             Text(typeface.name)
                                 .font(font(typeface))
+                                .showsOverhang(size)
                                 .multilineTextAlignment(.leading)
                                 // A line each, shrunk to fit, but at the sizes where that cut names off, wrapped.
                                 .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
@@ -72,6 +73,7 @@ struct SpecimenStyles: View {
                                 .foregroundStyle(Color(.captionText))
                             Text(line(style))
                                 .font(Font(font(style)))
+                                .showsOverhang(size)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.5)
                                 .accessibilityHidden(true)

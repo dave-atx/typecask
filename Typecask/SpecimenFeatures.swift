@@ -231,11 +231,13 @@ struct SpecimenFeatures: View {
     @ViewBuilder private func comparison(_ feature: SpecimenFeature) -> some View {
         text(feature, isOn: false)
             .foregroundStyle(Color(.captionText))
+            .showsOverhang(size)
         Image(systemName: "arrow.right")
             .font(.body)
             .foregroundStyle(Color(.captionText))
             .accessibilityHidden(true)
         text(feature, isOn: true)
+            .showsOverhang(size)
     }
 
     private func text(_ feature: SpecimenFeature, isOn: Bool) -> Text {

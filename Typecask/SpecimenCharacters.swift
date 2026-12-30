@@ -102,6 +102,7 @@ struct SpecimenCharacters: View {
         HStack(alignment: .center, spacing: 16) {
             Text(String(scalar))
                 .font(Font(font(size: 64)))
+                .showsOverhang(64)
                 .frame(width: 96, height: 96)
                 .background(.fill.quaternary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .accessibilityHidden(true)

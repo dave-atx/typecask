@@ -50,6 +50,7 @@ struct SpecimenMasthead: View {
             // Drawn from the preview, which has only the sample's letters, so the poster is made of those.
             Text(poster)
                 .font(PreviewFonts.font(cask.previewFile, size: 144))
+                .showsOverhang(144)
                 .lineLimit(1)
                 .minimumScaleFactor(0.25)
                 .accessibilityHidden(true)

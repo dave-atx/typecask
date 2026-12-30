@@ -228,6 +228,7 @@ private struct CompareRow: View {
     private func line(_ font: Font) -> some View {
         Text(words)
             .font(font)
+            .showsOverhang(size)
             .accessibilityIdentifier("compareLine")
     }
 

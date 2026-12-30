@@ -222,6 +222,7 @@ private struct PersonalFontDetail: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(poster)
                 .font(Font(family.font(size: 144)))
+                .showsOverhang(144)
                 .lineLimit(1)
                 .minimumScaleFactor(0.25)
                 .accessibilityHidden(true)
