@@ -108,7 +108,8 @@ iPad it's the sidebar's first row. After that the app reopens where it was, the 
 pushed over it, saved as `lastPage` in user defaults (`start|article:start-here|font:font-inter`), as
 far as it can still find them. The UI tests pass `-lastPage collection:allFonts` so they begin on All Fonts.
 
-A specimen line sits in a shaded box with the font's name inside it, above the line, and the box opens the font's page.
+A specimen line sits in a shaded box with the font's name inside it, above the line, and the box opens the font's page. The
+heart in the box's corner puts the font on the shortlist, as a card's does (`CardHeart`); one of Apple's families has none.
 So does the font's first mention in the paragraph after it, which `build` links by itself (`font:` link,
 bold kept outside it, since SwiftUI drops bold inside a link), unless the paragraph already links the font. A `collection:` link shows that collection, a `font:` or `article:` link pushes
 that page over the article, and an https:// link is plain text. `typecask://start/SLUG` and
@@ -120,7 +121,8 @@ typecask.app/start/SLUG/, which the Smart App Banner hands the app, open an arti
 `scripts/site-catalog.sh` copies `Articles.json` and `ArticleFonts/` from the release tag, as it does the
 catalog, into `site/data/articles.json` and `site/static/a/`. `content/start/_content.gotmpl` makes
 `/start/` and a page per article from them, and `layouts/start/` lays them out as the app does: shaded
-boxes, the font's name above its line and a link to its page, and the translation under it. The cut fonts
+boxes, the font's name above its line and a link to its page, a heart for the shortlist (from `site.js`), and the
+translation under it. The cut fonts
 are served as WOFF2, which `articles.py web` makes of the release's cuts, a few KB each. A release from before the articles has none, so `/start/` and its
 link in the header appear with the first App Store version that has them, and Open in Typecask needs no
 version check of its own.

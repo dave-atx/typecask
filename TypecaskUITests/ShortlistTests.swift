@@ -30,6 +30,20 @@ final class ShortlistTests: XCTestCase {
         XCTAssertTrue(row("font-lexend", in: app).waitForExistence(timeout: 10))
     }
 
+    /// A heart on a font's line in an article adds the font, without opening its page as the rest of the box does.
+    @MainActor
+    func testArticleLineHasAHeart() {
+        let app = launch("shortlist|article:start-here")
+        let line = app.descendants(matching: .any)["specimen-font-inter"].firstMatch
+        XCTAssertTrue(line.waitForExistence(timeout: 30))
+        // By its place: the heart is hidden from accessibility, where it's one of the line's actions.
+        line.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0))
+            .withOffset(CGVector(dx: -26, dy: 26)).tap()
+        XCTAssertFalse(app.navigationBars["Inter"].waitForExistence(timeout: 3))
+        app.buttons["BackButton"].firstMatch.tap()
+        XCTAssertTrue(row("font-inter", in: app).waitForExistence(timeout: 10))
+    }
+
     /// What's typed shows in every font on the list.
     @MainActor
     func testComparesTypedText() {

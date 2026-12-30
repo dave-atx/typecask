@@ -9,6 +9,8 @@ if (title) addHeart(title, title.dataset.heart, title.dataset.name);
 near(document.querySelectorAll(".spec-row[data-f], .related-cell[data-f]"), (row) =>
   addHeart(row, row.dataset.f, row.querySelector("b").textContent),
 );
+// An article's lines, each in a box of its own.
+for (const line of document.querySelectorAll(".art-spec[data-f]")) addHeart(line, line.dataset.f, line.dataset.name);
 
 const counter = document.getElementById("shortlist-count");
 watch(() => {

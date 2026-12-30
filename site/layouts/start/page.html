@@ -42,17 +42,20 @@
           {{- range $tag, $on := .features }}
             {{- $features = $features | append (printf "%q %d" $tag (cond $on 1 0)) }}
           {{- end }}
-          {{- /* The box opens the font's page, as it does in the app, with the font's name above its line. */}}
-          <a class="art-spec-box" href="{{ (printf "/fonts/%s/" (partial "cask-slug.html" .token)) | relURL }}">
-            <span class="art-spec-name">{{ $cask.name }} <span aria-hidden="true">→</span></span>
-            {{- $colrv1 := partial "colrv1.html" $cask.previewFile }}
-            <span class="art-spec-line{{ if $colrv1 }} colrv1{{ end }}" dir="auto" style="font-family:'tc-a{{ $index }}',var(--ui)
-              {{- with $features }};font-feature-settings:{{ delimit . ", " | safeCSS }}{{ end }}">{{ .text }}</span>
-            {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
-            {{- with .gloss }}
-              <span class="art-spec-gloss">{{ . }}</span>
-            {{- end }}
-          </a>
+          {{- /* The box opens the font's page, as it does in the app, with the font's name above its line, and a heart that
+            assets/js/site.js adds. */}}
+          <div class="art-spec" data-f="{{ partial "cask-slug.html" .token }}" data-name="{{ $cask.name }}">
+            <a class="art-spec-box" href="{{ (printf "/fonts/%s/" (partial "cask-slug.html" .token)) | relURL }}">
+              <span class="art-spec-name">{{ $cask.name }} <span aria-hidden="true">→</span></span>
+              {{- $colrv1 := partial "colrv1.html" $cask.previewFile }}
+              <span class="art-spec-line{{ if $colrv1 }} colrv1{{ end }}" dir="auto" style="font-family:'tc-a{{ $index }}',var(--ui)
+                {{- with $features }};font-feature-settings:{{ delimit . ", " | safeCSS }}{{ end }}">{{ .text }}</span>
+              {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
+              {{- with .gloss }}
+                <span class="art-spec-gloss">{{ . }}</span>
+              {{- end }}
+            </a>
+          </div>
         {{- end }}
       {{- end }}
     </div>
