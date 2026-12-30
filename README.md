@@ -12,8 +12,9 @@ system prompt, and the font appears in Settings › General › Fonts and in app
 
 - **Start Here**: short guides to the catalog, from everyday workhorses to pixel fonts and type beyond
   Latin, each font set in its own face.
-- **Browse** by design style (Serif, Sans Serif, Fixed Width, Display, and Handwriting), by foundry or
-  designer, or open the Nerd Fonts, Ligatures, Symbols, Legibility, Apple Fonts, and holiday collections.
+- **Browse** by design style (Serif, Sans Serif, Fixed Width, Display, and Handwriting) and the finer
+  styles under them, like Geometric and Blackletter, by foundry or designer, or open the Nerd Fonts,
+  Ligatures, Symbols, Legibility, Apple Fonts, and holiday collections.
   Sort by name, popularity, what's trending, or what's recently updated or added, and search by name, maker,
   or description.
 - **Preview** every font in the gallery before you download anything. Each font's page is a type
@@ -21,6 +22,8 @@ system prompt, and the font appears in Settings › General › Fonts and in app
   languages it can write.
 - **Try It Out**: type in any font before you install it, in any style, with a switch for each OpenType
   feature.
+- **Shortlist** the fonts you're choosing between, compare them in your own words at one size, and
+  install them all at once. The list syncs through iCloud and can be shared as a link.
 - **Install and uninstall** fonts system-wide. Installed fonts get their own collection.
 - **My Fonts**: add fonts that aren't in the catalog, like ones you've bought from a foundry, from Files,
   another app, or a zip archive, and install them for every app through a profile you approve in
@@ -40,7 +43,8 @@ iOS or iPadOS 27 or later, on iPhone or iPad.
 ## Privacy
 
 Typecask collects no data. It has no accounts or analytics, and makes no network requests
-of its own: fonts are downloaded from Apple's App Store servers when you install them.
+of its own: fonts are downloaded from Apple's App Store servers when you install them, and your
+shortlist syncs through your own iCloud account.
 
 ## Help and feedback
 
