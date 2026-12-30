@@ -4,8 +4,8 @@ import SwiftUI
 /// then Nerd Fonts, Ligatures, Legibility, Symbols and Apple's, and the holidays.
 struct CollectionSidebar: View {
     @Bindable var model: GalleryModel
-    /// Whether the sidebar is a page of its own, as on iPhone, which lists only the design styles: each one's page
-    /// has its finer styles as chips. From the window, since a split view's sidebar column is always compact.
+    /// Whether the sidebar is a page of its own, as on iPhone. From the window, since a split view's sidebar column
+    /// is always compact.
     let isCompact: Bool
     /// The design styles unfolded.
     @State private var unfolded: Set<DesignStyle> = []
@@ -92,23 +92,16 @@ struct CollectionSidebar: View {
         }
     }
 
-    /// The row picked: on iPad always the page beside the sidebar's. On iPhone a finer style, which has no row there,
-    /// picks its design style's.
+    /// The row picked: on iPad always the page beside the sidebar's, and on iPhone none once back at the sidebar.
     private var selection: Binding<GalleryModel.Root?> {
-        Binding {
-            guard isCompact else { return model.root }
-            if case .collection(.finerStyle(let style)) = model.selectedRoot {
-                return .collection(.style(style.parent))
-            }
-            return model.selectedRoot
-        } set: { model.selectedRoot = $0 }
+        Binding { isCompact ? model.selectedRoot : model.root } set: { model.selectedRoot = $0 }
     }
 
     /// A design style, with its finer styles folded under it where it has any. Rows of the list's own, not a
     /// `DisclosureGroup`, where a tap anywhere on the style unfolded it and nothing picked it.
     @ViewBuilder private func styleRow(_ style: DesignStyle) -> some View {
         let finer = model.finerStyles[style] ?? []
-        if isCompact || finer.isEmpty {
+        if finer.isEmpty {
             row(.style(style))
         } else {
             HStack(spacing: 4) {
@@ -124,8 +117,14 @@ struct CollectionSidebar: View {
             .tag(GalleryModel.Root.collection(.style(style)))
             if unfolded.contains(style) {
                 ForEach(finer, id: \.self) { finerStyle in
-                    Text(finerStyle.name)
-                        .padding(.leading, 34)
+                    // An unseen icon, so the name stands in from the design style's at every text size.
+                    Label {
+                        Text(finerStyle.name)
+                            .padding(.leading, 12)
+                    } icon: {
+                        Image(systemName: style.symbol)
+                            .hidden()
+                    }
                         .badge(dynamicTypeSize.isAccessibilitySize ? 0 : model.count(of: .finerStyle(finerStyle)))
                         .tag(GalleryModel.Root.collection(.finerStyle(finerStyle)))
                         .accessibilityIdentifier("finerStyle.\(finerStyle.rawValue)")

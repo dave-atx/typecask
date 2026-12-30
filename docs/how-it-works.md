@@ -167,8 +167,8 @@ what each collection then shows.
 ## Finer styles
 
 Under each design style but Fixed Width are finer ones, like Geometric under Sans Serif and Blackletter under
-Display (`FinerStyle`): folded under the style in the sidebar on iPad, and a row of chips over the style's fonts on
-iPhone. They come from google/fonts' tags and are corrected by hand in `scripts/finer-styles.json`; [the font
+Display (`FinerStyle`): folded under the style in the sidebar, and in a menu on the title of the style's page. They
+come from google/fonts' tags and are corrected by hand in `scripts/finer-styles.json`; [the font
 pipeline](font-pipeline.md#finer-styles) says how. A font can be in several, about half are in none, and one needn't have
 the design style it's listed under: Pixel has fixed-width fonts. The site has a page for each at
 `FinerStyle.siteSlug`, made from the same catalog field.

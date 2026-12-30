@@ -60,17 +60,16 @@ private struct GalleryBrowser: View {
                 }
             }
         }
-        .safeAreaBar(edge: .top) {
-            // On iPad they're in the sidebar.
-            if horizontalSizeClass == .compact, let style = model.collection.designStyle,
-               let finer = model.finerStyles[style] {
-                FinerStyleChips(model: model, style: style, finer: finer)
-            }
-        }
         .navigationTitle(Text(model.collection.name))
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $model.searchText, isPresented: $model.isSearchPresented, prompt: Text("Search Fonts"))
         .toolbar {
+            // Only here: an empty menu still puts a chevron on the title.
+            if let style = model.collection.designStyle, let finer = model.finerStyles[style] {
+                ToolbarTitleMenu {
+                    FinerStylePicker(model: model, style: style, finer: finer)
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 SortMenu(model: model)
             }

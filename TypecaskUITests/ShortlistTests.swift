@@ -54,14 +54,8 @@ final class ShortlistTests: XCTestCase {
         type("jumps over", into: field, in: app)
         field.typeText("\n")
         let size = slider.value as? String
-        let allFonts = app.staticTexts["All Fonts"].firstMatch
-        if !allFonts.exists {
-            // iPhone's way back to the sidebar, or an iPad's in portrait, which hides it.
-            let back = app.buttons["BackButton"].firstMatch
-            (back.exists ? back : app.buttons["ToggleSidebar"].firstMatch).tap()
-        }
-        XCTAssertTrue(allFonts.waitForExistence(timeout: 10))
-        allFonts.tap()
+        showSidebar(in: app)
+        app.staticTexts["All Fonts"].firstMatch.tap()
         XCTAssertTrue(field.waitForNonExistence(timeout: 10))
         app.terminate()
         app.launch()
@@ -109,57 +103,82 @@ final class ShortlistTests: XCTestCase {
         }
     }
 
-    /// A finer style shows only its fonts, from its chip on iPhone or its row in the sidebar on iPad.
+    /// The sidebar, from a page that covers it, as on iPhone and an iPad in portrait.
+    @MainActor
+    private func showSidebar(in app: XCUIApplication) {
+        guard !app.staticTexts["All Fonts"].firstMatch.exists else { return }
+        let back = app.buttons["BackButton"].firstMatch
+        (back.exists ? back : app.buttons["ToggleSidebar"].firstMatch).tap()
+        XCTAssertTrue(app.staticTexts["All Fonts"].firstMatch.waitForExistence(timeout: 10))
+    }
+
+    /// Scrolls the sidebar to a row that's below it, as on iPhone Duo's short outer display.
+    @MainActor
+    private func reach(_ row: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<4 where !(row.waitForExistence(timeout: 3) && row.isHittable) {
+            app.descendants(matching: .any)["sidebar"].firstMatch.swipeUp(velocity: .slow)
+        }
+    }
+
+    /// A finer style shows only its fonts, from its row in the sidebar, folded under its design style until then.
     @MainActor
     func testFinerStyle() {
-        let app = launch("collection:handwriting")
+        let app = launch("shortlist", shortlist: ["font-lexend"])
+        XCTAssertTrue(row("font-lexend", in: app).waitForExistence(timeout: 30))
+        showSidebar(in: app)
         let formal = app.descendants(matching: .any)["finerStyle.formal"].firstMatch
-        if !formal.waitForExistence(timeout: 30) {
-            // Folded under Handwriting in the sidebar, which an iPad in portrait hides.
-            if !app.buttons["unfold.handwriting"].firstMatch.exists {
-                app.buttons["ToggleSidebar"].firstMatch.tap()
-            }
-            app.buttons["unfold.handwriting"].firstMatch.tap()
-        }
-        XCTAssertTrue(formal.waitForExistence(timeout: 10))
+        XCTAssertFalse(formal.exists)
+        let chevron = app.buttons["unfold.handwriting"].firstMatch
+        reach(chevron, in: app)
+        chevron.tap()
+        reach(formal, in: app)
         formal.tap()
         XCTAssertTrue(app.navigationBars["Formal"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.card(for: "font-allura").waitForExistence(timeout: 10))
     }
 
-    /// On iPad a tap on a design style's row picks it, and its chevron unfolds its finer styles without picking it.
+    /// The menu on the title goes from a design style to one of its finer styles, and back to all of it.
     @MainActor
-    func testDesignStyleRowPicksAndItsChevronUnfolds() throws {
-        let app = launch("shortlist", shortlist: ["font-lexend"])
-        XCTAssertTrue(row("font-lexend", in: app).waitForExistence(timeout: 30))
-        let chevron = app.buttons["unfold.sansSerif"].firstMatch
-        if !chevron.exists, app.buttons["ToggleSidebar"].firstMatch.exists {
-            app.buttons["ToggleSidebar"].firstMatch.tap()
+    func testTitleMenuSwitchesStyles() {
+        let app = launch("collection:handwriting")
+        for (shown, picked) in [("Handwriting", "Formal"), ("Formal", "Handwriting")] {
+            let bar = app.navigationBars[shown]
+            XCTAssertTrue(bar.waitForExistence(timeout: 30))
+            let title = bar.buttons[shown].firstMatch
+            (title.exists ? title : bar.staticTexts[shown].firstMatch).tap()
+            let item = app.buttons[picked == "Handwriting" ? "All Handwriting" : picked].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 10), picked)
+            item.tap()
+            XCTAssertTrue(app.navigationBars[picked].waitForExistence(timeout: 10), picked)
         }
-        try XCTSkipUnless(chevron.waitForExistence(timeout: 5), "iPhone has chips instead")
-        let geometric = app.descendants(matching: .any)["finerStyle.geometric"].firstMatch
-        chevron.tap()
-        XCTAssertTrue(geometric.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.navigationBars["Shortlist"].exists)
-        app.staticTexts["Sans Serif"].firstMatch.tap()
-        XCTAssertTrue(app.navigationBars["Sans Serif"].waitForExistence(timeout: 10))
-        XCTAssertTrue(geometric.exists)
     }
 
-    /// On iPhone, back at the sidebar from a finer style, its design style's row opens all of the style's fonts,
-    /// though it's the row just left.
+    /// A tap on a design style's row picks it, and its chevron unfolds its finer styles without picking it.
+    @MainActor
+    func testDesignStyleRowPicksAndItsChevronUnfolds() {
+        let app = launch("shortlist", shortlist: ["font-lexend"])
+        XCTAssertTrue(row("font-lexend", in: app).waitForExistence(timeout: 30))
+        showSidebar(in: app)
+        let geometric = app.descendants(matching: .any)["finerStyle.geometric"].firstMatch
+        app.buttons["unfold.sansSerif"].firstMatch.tap()
+        XCTAssertTrue(geometric.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.navigationBars["Sans Serif"].exists)
+        app.staticTexts["Sans Serif"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Sans Serif"].waitForExistence(timeout: 10))
+    }
+
+    /// On iPhone, back at the sidebar from a collection, its row opens it again, though it's the row just left.
     @MainActor
     func testStyleOpensAgainAfterGoingBack() throws {
         let app = launch("collection:formal")
-        try XCTSkipUnless(app.descendants(matching: .any)["finerStyle.formal"].firstMatch
-            .waitForExistence(timeout: 30) && !app.buttons["unfold.handwriting"].firstMatch.exists,
-            "iPad's sidebar stays beside its page")
+        XCTAssertTrue(app.card(for: "font-allura").waitForExistence(timeout: 30))
+        let back = app.buttons["BackButton"].firstMatch
+        try XCTSkipUnless(back.exists, "iPad's sidebar stays beside its page")
+        back.tap()
+        let formal = app.descendants(matching: .any)["finerStyle.formal"].firstMatch
+        reach(formal, in: app)
+        formal.tap()
+        XCTAssertTrue(app.navigationBars["Formal"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.card(for: "font-allura").waitForExistence(timeout: 10))
-        app.buttons["BackButton"].firstMatch.tap()
-        let style = app.staticTexts["Handwriting"].firstMatch
-        XCTAssertTrue(style.waitForExistence(timeout: 10))
-        style.tap()
-        XCTAssertTrue(app.navigationBars["Handwriting"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.card(for: "font-agrave-pro").waitForExistence(timeout: 10))
     }
 }
