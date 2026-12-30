@@ -71,6 +71,9 @@ struct CollectionSidebar: View {
                 }
             }
         }
+        // A new list when iPhone Duo folds. The one from the inner display showed its page again as going back
+        // deselected its row, so it took two swipes to reach the sidebar.
+        .id(isCompact)
         .accessibilityIdentifier("sidebar")
         .navigationTitle("Typecask")
         .toolbar {

@@ -90,6 +90,8 @@ Read [site/AGENTS.md](site/AGENTS.md) before changing the site.
   (`SpecimenCharacters`). In a `LazyVStack`, `scrollTo` landed by estimated heights of rows not yet
   built, negative padding left too few rows built, and ids repeated across groups mixed up their rows.
 - `ScrollViewReader.scrollTo` finds a view only by an `.id` that's its outermost modifier.
+- A sidebar `List` that was showing beside its page when iPhone Duo folded brings the page back once its selection
+  goes nil. `CollectionSidebar` makes a new list on the fold. No UI test can fold the Duo: check it with `idb hinge`.
 - Don't write `@State` on every frame of a scroll: it rebuilt the page as it moved, and the scroll
   jumped back. `PageGeometry` is a plain class for that reason.
 - `ScrollPosition.scrollTo(y:)` measures from under the navigation bar; `ScrollGeometry.contentOffset`
