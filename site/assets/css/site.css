@@ -815,8 +815,22 @@ img {
     font-size: clamp(1.5rem, 0.4rem + 4.4vw, 3rem);
     line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
+    overflow-x: clip;  /* cut at the right edge only: many fonts reach well past the line above and below */
     color: var(--ink);
+}
+
+/* Fonts that reach past the room around the line too, into the name above or out of the row below. Google's
+   school handwriting is most of them, and five of its countries write taller still. */
+.spec-row:is([data-f^="playwrite-"], [data-f="amiri-quran"], [data-f="bad-script"], [data-f="beth-ellen"],
+    [data-f="borel"], [data-f="butcherman"], [data-f="fasthand"], [data-f="freehand"], [data-f="gloria-hallelujah"],
+    [data-f="henny-penny"], [data-f="homemade-apple"], [data-f="meddon"], [data-f="metal"], [data-f="moulpali"],
+    [data-f="noto-serif-tibetan"], [data-f="over-the-rainbow"], [data-f="playpen-sans-deva"],
+    [data-f="taprom"]) .spec-line {
+    line-height: 1.7;
+}
+.spec-row:is([data-f^="playwrite-be-wal"], [data-f^="playwrite-fr-trad"], [data-f^="playwrite-id"],
+    [data-f^="playwrite-nl"], [data-f^="playwrite-vn"]) .spec-line {
+    line-height: 2.1;
 }
 
 /* ---------- catalog filters ---------- */
