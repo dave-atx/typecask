@@ -1996,11 +1996,7 @@
       "blocks": [
         {
           "kind": "paragraph",
-          "text": "Most fonts have a job. They set the report, label the button, or keep the code lined up. The ones here began with somebody wondering what would happen if. What if an alphabet were a maze? What if you played a prank with Times New Roman?"
-        },
-        {
-          "kind": "paragraph",
-          "text": "None of that makes them useless. A few are for one perfect poster, and a couple could quietly take over your everyday documents."
+          "text": "Most fonts have a job. They set the report, label the button, or keep the code lined up. The ones here began with somebody wondering what would happen *if*. What if an alphabet were a maze? What if you played a prank with Times New Roman?"
         },
         {
           "kind": "heading",
@@ -2077,7 +2073,8 @@
           "kind": "specimen",
           "token": "font-mourier",
           "text": "dead end turn left",
-          "font": "TypecaskArticle-1a410c681e26.otf"
+          "font": "TypecaskArticle-1a410c681e26.otf",
+          "gloss": "Dead end, turn left"
         },
         {
           "kind": "paragraph",
@@ -2096,7 +2093,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "**[Basteleur](font:font-basteleur)**, by [Keussel](designer:keussel), was designed with the [Tarot of Marseille](https://en.wikipedia.org/wiki/Tarot_of_Marseilles) in mind, and came out as what its notes call a funny blend of “medieval-ish and cooperblack-ish.” (Cooper Black is the soft, heavy one on 1970s album covers.) Le Bateleur is card number one, the Magician. Here he stands for new beginnings, having fun, and having a hard time finishing projects. There’s a light style too, called Moonlight."
+          "text": "**[Basteleur](font:font-basteleur)**, by [Keussel](designer:keussel), was designed with the [Tarot of Marseille](https://en.wikipedia.org/wiki/Tarot_of_Marseilles) in mind, and came out as what its notes call a funny blend of “medieval-ish and cooperblack-ish.” (Cooper Black is the soft, heavy font on 1970s album covers.) Le Bateleur is card number one, the Magician. Here he stands for new beginnings, having fun, and having a hard time finishing projects. There’s a light style too, called Moonlight."
         },
         {
           "kind": "heading",
@@ -2110,7 +2107,7 @@
         },
         {
           "kind": "paragraph",
-          "text": "**[Ouroboros](font:font-ouroboros)** is named for the snake that eats its own tail. [Ariel Martín Pérez](designer:ariel-martín-pérez) made it for “alchemists, witches, heretics, outsiders and curious people in general,” starting from early Art Nouveau. It has more than a hundred [ligatures](term:ligature), a full zodiac, and a set of alchemical symbols. The one above is sulfur, so please don’t."
+          "text": "**[Ouroboros](font:font-ouroboros)** is named for the snake that eats its own tail. [Ariel Martín Pérez](designer:ariel-martín-pérez) made it for “alchemists, witches, heretics, outsiders and curious people in general,” starting from early Art Nouveau. It has more than a hundred [ligatures](term:ligature), a full zodiac, and a set of alchemical symbols. The one above is sulfur, so please don’t try the recipe."
         },
         {
           "kind": "heading",

@@ -5,11 +5,8 @@ order: 15
 ---
 
 Most fonts have a job. They set the report, label the button, or keep the code lined up. The ones here began
-with somebody wondering what would happen if. What if an alphabet were a maze? What if you played a prank with
+with somebody wondering what would happen *if*. What if an alphabet were a maze? What if you played a prank with
 Times New Roman?
-
-None of that makes them useless. A few are for one perfect poster, and a couple could quietly take over your
-everyday documents.
 
 ## The prank
 
@@ -58,6 +55,7 @@ straight parts propped against each other. Set it large, and don’t bump the ta
 ## The maze
 
 @font-mourier: dead end turn left
+= Dead end, turn left
 
 It does say that. [Eric Mourier](designer:eric-mourier) drew **Mourier** in 1971 under strict rules: every letter
 sits on a grid of seven squares by seven, no shape may close, and it should still look as much like an ordinary
@@ -71,7 +69,7 @@ Mourier’s approval.
 
 **Basteleur**, by [Keussel](designer:keussel), was designed with the
 [Tarot of Marseille](https://en.wikipedia.org/wiki/Tarot_of_Marseilles) in mind, and came out as what its notes
-call a funny blend of “medieval-ish and cooperblack-ish.” (Cooper Black is the soft, heavy one on 1970s album
+call a funny blend of “medieval-ish and cooperblack-ish.” (Cooper Black is the soft, heavy font on 1970s album
 covers.) Le Bateleur is card number one, the Magician. Here he stands for new beginnings, having fun, and having
 a hard time finishing projects. There’s a light style too, called Moonlight.
 
@@ -82,7 +80,7 @@ a hard time finishing projects. There’s a light style too, called Moonlight.
 **Ouroboros** is named for the snake that eats its own tail. [Ariel Martín Pérez](designer:ariel-martín-pérez)
 made it for “alchemists, witches, heretics, outsiders and curious people in general,” starting from early Art
 Nouveau. It has more than a hundred [ligatures](term:ligature), a full zodiac, and a set of alchemical symbols.
-The one above is sulfur, so please don’t.
+The one above is sulfur, so please don’t try the recipe.
 
 ## The monastery
 
