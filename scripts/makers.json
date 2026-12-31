@@ -414,6 +414,14 @@
         "HanYang I&C"
       ]
     },
+    "font-beon": {
+      "foundries": [
+        "Noir Blanc Rouge"
+      ],
+      "designers": [
+        "Bastien Sozeau"
+      ]
+    },
     "font-big-shoulders-display": {
       "foundries": [
         "XO Type Co"
@@ -489,6 +497,11 @@
     "font-charis": {
       "foundries": [
         "SIL Global"
+      ]
+    },
+    "font-chomsky": {
+      "designers": [
+        "Fredrick Brennan"
       ]
     },
     "font-chunk": {
@@ -657,6 +670,11 @@
         "Steve Matteson"
       ]
     },
+    "font-eadui": {
+      "designers": [
+        "Peter S. Baker"
+      ]
+    },
     "font-envy-code-r": {
       "designers": [
         "Damien Guard"
@@ -723,6 +741,14 @@
       "designers": [
         "Frank Adebiaye",
         "Anton Moglia"
+      ]
+    },
+    "font-formera": {
+      "foundries": [
+        "Noir Blanc Rouge"
+      ],
+      "designers": [
+        "Bastien Sozeau"
       ]
     },
     "font-geist-serif": {
@@ -1067,6 +1093,11 @@
         "Abdullah Arif"
       ]
     },
+    "font-kjv1611": {
+      "designers": [
+        "Fredrick Brennan"
+      ]
+    },
     "font-latin-modern-math": {
       "foundries": [
         "GUST e-foundry"
@@ -1121,6 +1152,14 @@
       "designers": [
         "Shannon Miwa",
         "dtinth"
+      ]
+    },
+    "font-lil-grotesk": {
+      "foundries": [
+        "Noir Blanc Rouge"
+      ],
+      "designers": [
+        "Bastien Sozeau"
       ]
     },
     "font-lineal": {
@@ -1255,6 +1294,11 @@
         "itouhiro"
       ]
     },
+    "font-minipax": {
+      "designers": [
+        "Raphaël Ronot"
+      ]
+    },
     "font-miracode": {
       "designers": [
         "Idrees Hassan"
@@ -1376,6 +1420,14 @@
       ],
       "designers": [
         "Marco Condello"
+      ]
+    },
+    "font-nemoy": {
+      "foundries": [
+        "Noir Blanc Rouge"
+      ],
+      "designers": [
+        "Bastien Sozeau"
       ]
     },
     "font-nordwand-mono": {
@@ -2227,6 +2279,14 @@
     "font-overused-grotesk": {
       "designers": [
         "Bao Nguyen"
+      ]
+    },
+    "font-panamera": {
+      "foundries": [
+        "Noir Blanc Rouge"
+      ],
+      "designers": [
+        "Bastien Sozeau"
       ]
     },
     "font-paper-mono": {

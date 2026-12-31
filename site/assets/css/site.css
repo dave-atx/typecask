@@ -1627,6 +1627,21 @@ img {
     text-decoration: none !important;
 }
 
+/* The heart is beside the link, not in it, level with the font's name. */
+.art-spec {
+    position: relative;
+}
+
+.art-spec > .heart {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+}
+
+.art-spec .art-spec-name {
+    padding-right: 36px;
+}
+
 .art-spec-box:hover {
     border-color: var(--hot);
 }

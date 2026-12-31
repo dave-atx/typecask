@@ -175,7 +175,7 @@ the design style it's listed under: Pixel has fixed-width fonts. The site has a 
 
 ## The shortlist
 
-A heart on a card, on a font's page, or in a card's menu puts the font on the shortlist (`Shortlist`), a list of
+A heart on a card, on a font's page, on its line in an article, or in a card's menu puts the font on the shortlist (`Shortlist`), a list of
 tokens in `UserDefaults`. Its page (`ShortlistView`) sets every font on it in the same words
 at the same size, to choose between them, and installs them all. A font's preview has only its sample's few
 dozen characters, so typing one it lacks loads the full font for that row (`CompareFonts`), unasked only where the

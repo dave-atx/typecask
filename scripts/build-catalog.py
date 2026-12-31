@@ -185,6 +185,7 @@ COMPLETE_FAMILIES = {
     "font-fira-sans",
     "font-fira-sans-condensed",
     "font-fira-sans-extra-condensed",
+    "font-formera",
     "font-halibut",
     "font-happy-times",
     "font-hasklig",
@@ -355,6 +356,17 @@ ALWAYS_INCLUDED = [
     "font-sporting-grotesque",
     "font-trickster",
     "font-vg5000",
+    # Noir Blanc Rouge's fonts, from EXTRA_CASKS. Google has its Young Serif.
+    "font-beon",
+    "font-formera",
+    "font-lil-grotesk",
+    "font-nemoy",
+    "font-panamera",
+    # Four with a story, all but Homebrew's Chomsky from EXTRA_CASKS.
+    "font-chomsky",
+    "font-eadui",
+    "font-kjv1611",
+    "font-minipax",
 ]
 NERD_FONTS_GIT = "https://github.com/ryanoasis/nerd-fonts.git"
 
@@ -399,6 +411,20 @@ def velvetyne(token, name, repository, commit, sha256, *fonts):
         "version": "latest",
         "sha256": sha256,
         "artifacts": [{"font": [f"{repository}-{commit}/{font}"]} for font in fonts],
+    }
+
+
+def noir_blanc_rouge(token, name, repository, *fonts):
+    """An EXTRA_CASKS entry for a font of Noir Blanc Rouge's, which revises its fonts in place, so lock follows the
+    repository."""
+    url = f"https://github.com/noirblancrouge/{repository}"
+    return {
+        "token": token,
+        "name": [name],
+        "homepage": url,
+        "url": f"{url}.git",
+        "version": "latest",
+        "artifacts": [{"font": [f"fonts/{font}"]} for font in fonts],
     }
 
 
@@ -851,6 +877,40 @@ EXTRA_CASKS = [
         "version": "latest",
         "artifacts": [{"font": [f"Fonts/BluuNext-{style}.otf"]} for style in ("Bold", "Bolditalic")],
     },
+    noir_blanc_rouge("font-beon", "Beon", "Beon", "otf/Beon-Regular.otf"),
+    noir_blanc_rouge("font-formera", "Formera", "Formera", "otf/Formera-Regular.otf", "otf/Formera-Light.otf"),
+    noir_blanc_rouge("font-lil-grotesk", "Lil Grotesk", "LilGrotesk", "variable/LilGrotesk[wght].ttf"),
+    noir_blanc_rouge("font-nemoy", "Nemoy", "Nemoy", "variable/Nemoy[wght].ttf"),
+    noir_blanc_rouge("font-panamera", "Panamera", "Panamera", "variable/Panamera[wght].ttf"),
+    {
+        # Version 2, in the text's own color. Version 3 is a color font in dark brown ink, too dark to read on black.
+        "token": "font-eadui",
+        "name": ["Eadui"],
+        "homepage": "https://github.com/psb1558/Eadui-Font",
+        "url": "https://github.com/psb1558/Eadui-Font.git",
+        "version": "latest",
+        "artifacts": [{"font": ["font/Eadui-v2.ttf"]}],
+    },
+    {
+        # The font alone, since its repository is large and slow to clone. scripts/licenses/casks has its license.
+        "token": "font-kjv1611",
+        "name": ["KJV1611"],
+        "homepage": "https://github.com/ctrlcctrlv/kjv1611",
+        "url": "https://github.com/ctrlcctrlv/kjv1611/raw/f957694f8eef31f997ae3ff17880c76292441774/KJV1611.otf",
+        "version": "3.6.1",
+        "sha256": "cff7f1a9c81ec59c09a3b3e3d36a01c8a494e4d7843143e1c0e89ac867ffbf48",
+        "artifacts": [{"font": ["KJV1611.otf"]}],
+    },
+    {
+        "token": "font-minipax",
+        "name": ["Minipax"],
+        "homepage": "https://github.com/ronotypo/Minipax",
+        "url": "https://github.com/ronotypo/Minipax.git",
+        "version": "latest",
+        "artifacts": [
+            {"font": [f"fonts/otf/Minipax-{style}.otf"]} for style in ("Regular", "Medium", "SemiBold", "Bold")
+        ],
+    },
 ]
 
 
@@ -1269,6 +1329,16 @@ CASK_STYLES = {
     "font-interlope": "handwriting",
     "font-compagnon": "monospaced",
     "font-sligoil": "monospaced",
+    # Noir Blanc Rouge's, and the four added with them: by eye too.
+    "font-formera": "sansSerif",
+    "font-lil-grotesk": "sansSerif",
+    "font-panamera": "sansSerif",
+    "font-minipax": "serif",
+    "font-beon": "display",
+    "font-chomsky": "display",
+    "font-kjv1611": "display",
+    "font-nemoy": "display",
+    "font-eadui": "handwriting",
 }
 # Apple's fonts, from AppleFonts.json, whose style the generator's PANOSE reading gets wrong: older
 # script and decorative faces leave PANOSE empty, and CJK faces often claim fixed pitch. Families

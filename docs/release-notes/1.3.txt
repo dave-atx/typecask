@@ -5,5 +5,6 @@
 • Shortlist: tap the heart on any font to save it before installing. Compare several fonts in your own words, at the same size, to choose between them. Install them all at once when you've decided.
 • Your shortlist syncs across all your devices with iCloud.
 • Share a shortlist as a typecask.app link. It opens in the app or a browser, and leaves the other person's own list alone until they save it.
-• 19 finer style categories to filter by, from Geometric and Old Style to Blackletter, Pixel, and Formal. They're folded under each design style in the sidebar, and in the menu on its title.
+• 19 more granular style categories to filter by, from Geometric and Old Style to Blackletter, Pixel, and Formal. They're folded under each design style in the sidebar, and in the menu on its title.
+• A new guide in Start Here, Letters with an idea: ten fonts that began as a maze, a tarot deck, a prank on Times New Roman, and other odd starting points. You can also add fonts to your shortlist from the guides.
 • {fonts}

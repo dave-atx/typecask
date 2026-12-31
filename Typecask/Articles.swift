@@ -219,12 +219,16 @@ struct ArticleView: View {
         if let name = line.apple, let family = model.catalog.appleFonts.first(where: { $0.name == name }) {
             specimenBox(line, name: family.name, page: .item(.apple(family)), font: family.font(size: size))
         } else if let cask = model.catalog.casks.first(where: { $0.token == line.token }), let font = line.font {
-            specimenBox(line, name: cask.name, page: .item(.cask(model.catalog.shown(cask))),
-                        font: PreviewFonts.font(font, size: size, features: line.features ?? [:]))
+            let shown = model.catalog.shown(cask)
+            specimenBox(line, name: cask.name, page: .item(.cask(shown)),
+                        font: PreviewFonts.font(font, size: size, features: line.features ?? [:]),
+                        token: shown.token)
         }
     }
 
-    private func specimenBox(_ line: Article.SpecimenLine, name: String, page: GalleryPage, font: Font) -> some View {
+    /// The line's box, with a heart for a font the shortlist can hold, named by `token`: not one of Apple's.
+    private func specimenBox(_ line: Article.SpecimenLine, name: String, page: GalleryPage, font: Font,
+                             token: Cask.ID? = nil) -> some View {
         NavigationLink(value: page) {
             // A shaded box, as the cards in the gallery, with the font's name inside it above the line.
             VStack(alignment: .leading, spacing: 12) {
@@ -235,6 +239,7 @@ struct ArticleView: View {
                 }
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(Color(.captionText))
+                .padding(.trailing, token == nil ? 0 : CardHeart.width)
                 Text(line.text)
                     .font(font)
                     .multilineTextAlignment(.leading)
@@ -249,12 +254,23 @@ struct ArticleView: View {
             .padding(4)
         }
         .buttonStyle(CardButtonStyle(minHeight: 0))
-        .padding(.vertical, 6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(line.text), set in \(name)" + (line.gloss.map { ". \($0)" } ?? "")))
         .accessibilityHint(Text("Opens the font's page"))
         .accessibilityAddTraits(.isLink)
+        .accessibilityActions {
+            if let token {
+                PageShortlistButton(token: token)
+            }
+        }
         .accessibilityIdentifier("specimen-\(line.token)")
+        // Over the link rather than in it, as on the gallery's cards.
+        .overlay(alignment: .topTrailing) {
+            if let token {
+                CardHeart(token: token)
+            }
+        }
+        .padding(.vertical, 6)
     }
 }
 

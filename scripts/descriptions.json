@@ -132,6 +132,12 @@
       "https://gitlab.com/velvetyne/basteleur"
     ]
   },
+  "font-beon": {
+    "description": "Beon is a stencil typeface drawn like neon tubing, by Bastien Sozeau of Noir Blanc Rouge. It was made for the film BangBang, by Raphael L. Lungo, to show the actors' names, and it comes in one weight.",
+    "sources": [
+      "https://github.com/noirblancrouge/Beon"
+    ]
+  },
   "font-bitstream-vera": {
     "description": "Bitstream Vera is a family of sans and serif typefaces with monospace variants, released by Bitstream and distributed through the GNOME Foundation. The sans and monospace faces come in normal, oblique, bold, and bold oblique styles, while the serif faces come in normal and bold. Jim Lyles redesigned the accents of the family to tighten its line spacing to match other fonts, and the release was intended to be used as default system fonts in fontconfig-based desktops.",
     "sources": [
@@ -173,6 +179,12 @@
     "description": "Charis is a Unicode-based, extended Latin font family from SIL that also supports Cyrillic script, covering the many languages that use these scripts. It was designed to make long texts pleasant and easy to read, even in less than ideal reproduction and display conditions, and it has an extended Latin inventory of letter variants with hooks, diacritics, or 180° rotations that act as separate letters. The family also includes alternate letterforms for certain language communities and OpenType features suited to multilingual publishing.",
     "sources": [
       "https://software.sil.org/charis/"
+    ]
+  },
+  "font-chomsky": {
+    "description": "Chomsky is a blackletter in the style of the New York Times masthead, by Fredrick Brennan. It fills out the few letters of the masthead into a full font, with slightly heavier stems so that it can set running text too.",
+    "sources": [
+      "https://github.com/ctrlcctrlv/chomsky"
     ]
   },
   "font-chunk": {
@@ -298,6 +310,12 @@
       "https://github.com/ryanoasis/nerd-fonts/tree/master/src/unpatched-fonts/DroidSansMono"
     ]
   },
+  "font-eadui": {
+    "description": "Eadui is a script typeface by Peter S. Baker, based on the handwriting of the 11th-century scribe Eadui Basan.",
+    "sources": [
+      "https://github.com/psb1558/Eadui-Font"
+    ]
+  },
   "font-envy-code-r": {
     "description": "Envy Code R is a monospaced coding font by Damien Guard, with an italic. Its box-drawing, block element, and symbol characters suit the Windows command prompt. It covers the DOS, Windows, and Mac code pages for US, Western, Central European, Turkish, Baltic, Icelandic, and Nordic text.",
     "sources": [
@@ -346,6 +364,12 @@
     "description": "Format 1452 is a typeface in the manner of DIN, built from modules without any optical corrections. Frank Adebiaye made it in 2010, and Anton Moglia later improved its spacing and added diacritics, old-style figures, and small capitals.",
     "sources": [
       "https://gitlab.com/velvetyne/format-1452"
+    ]
+  },
+  "font-formera": {
+    "description": "Formera, also called Futura Renner, is a digital version of a set of lead type at La Cambre, an art school in Brussels, that its makers believe is probably the first draft of Futura, from 1927. Its m and n are completely straight, and its r is a bar followed by a dot. Noir Blanc Rouge printed the type and traced the prints, which is why its outlines are irregular. It comes in light and regular.",
+    "sources": [
+      "https://github.com/noirblancrouge/Formera"
     ]
   },
   "font-geist-serif": {
@@ -579,6 +603,12 @@
       "https://github.com/aiaf/kawkab-mono"
     ]
   },
+  "font-kjv1611": {
+    "description": "KJV1611 is a restoration of the blackletter typeface of the 1611 King James Bible, by Fredrick Brennan, who traced its letters from a facsimile of the book under a microscope. It has historical forms, such as the long s, among its OpenType features.",
+    "sources": [
+      "https://github.com/ctrlcctrlv/kjv1611"
+    ]
+  },
   "font-latin-modern-math": {
     "description": "Latin Modern Math is a math typeface that completes the modernization of the Computer Modern family designed and programmed by Donald E. Knuth. It was made to supply the math fonts that were a main reason for Computer Modern's widespread use, and it works with the Latin Modern text fonts to form a full descendant of Computer Modern. The font is published by GUST, the Polish TeX users group, through its e-foundry.",
     "sources": [
@@ -628,6 +658,12 @@
     "description": "Liga Comic Mono is a comic-style monospaced typeface with programming ligatures. It is based on Comic Mono and was ligaturized using the Ligaturizer tool.",
     "sources": [
       "https://github.com/wayou/comic-mono-font"
+    ]
+  },
+  "font-lil-grotesk": {
+    "description": "Lil Grotesk is a geometric sans serif by Bastien Sozeau of Noir Blanc Rouge, circular in style and a little naive in appearance. It's a variable font, with weights from Thin to Black.",
+    "sources": [
+      "https://github.com/noirblancrouge/LilGrotesk"
     ]
   },
   "font-lineal": {
@@ -756,6 +792,12 @@
       "https://itouhiro.github.io/mixfont-mplus-ipa/migu/"
     ]
   },
+  "font-minipax": {
+    "description": "Minipax is a serif by Raphaël Ronot, inspired by George Orwell's 1984 and loosely by the type in a copy of the book printed in 1984. It stays plain enough for text, with details meant to suit the novel's dusty, gritty world. It comes in four weights, with small capitals and old-style figures.",
+    "sources": [
+      "https://github.com/ronotypo/Minipax"
+    ]
+  },
   "font-miracode": {
     "description": "Miracode is a monospaced typeface derived from Monocraft, which is itself based on the typeface used in the Minecraft user interface. Its more than 1,500 glyphs were redesigned to work in a monospaced setting, with thin characters such as \"i\" and \"l\" given tails and serifs, and its pixel-based shapes are converted into angular lines and curves. The font also includes programming ligatures for arrows, comparison operators, and markers such as \"TODO:\" and \"NOTE:\".",
     "sources": [
@@ -867,6 +909,12 @@
       "https://www.collletttivo.it/typefaces/necto-mono"
     ]
   },
+  "font-nemoy": {
+    "description": "Nemoy is a geometric display typeface by Bastien Sozeau of Noir Blanc Rouge, first made for a student project of book covers for Philip K. Dick. It's a variable font, with weights from Light to Black.",
+    "sources": [
+      "https://github.com/noirblancrouge/Nemoy"
+    ]
+  },
   "font-nordwand-mono": {
     "description": "Nordwand Mono is a compact neo-grotesk monospaced typeface designed for programming. It combines elements of Adrian Frutiger's Univers with the proportions of JetBrains Mono, and its name refers to the north faces of the Swiss Alps and the Swiss typographic tradition it draws on. Its glyphs are drawn procedurally in Python, and it offers stylistic sets with a classic l and m, arrow ligatures, and wide-angled brackets and arrowheads.",
     "sources": [
@@ -969,6 +1017,12 @@
     "description": "Overused Grotesk is a quirky grotesque sans-serif that began as a playful parody of overused Swiss-style type and imitates the most distinctive features of Helvetica. It is designed as a multipurpose, multilingual workhorse, with Vietnamese and Cyrillic letters including localised forms, and it spans weights from ExtraLight to Black. Its stylistic sets, character variants, and alternate figures add further detail to its otherwise Helvetica-like letterforms.",
     "sources": [
       "https://github.com/RandomMaerks/Overused-Grotesk"
+    ]
+  },
+  "font-panamera": {
+    "description": "Panamera is a modern sans serif by Bastien Sozeau of Noir Blanc Rouge, made for both text and titles. It's a variable font, with weights from Thin to Black.",
+    "sources": [
+      "https://github.com/noirblancrouge/Panamera"
     ]
   },
   "font-paper-mono": {
