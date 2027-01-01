@@ -20,6 +20,7 @@
       {{- with site.GetPage "/whats-new" }}
         <a href="{{ .RelPermalink }}">What&rsquo;s new</a>
       {{- end }}
+      <a href="{{ "/data/" | relURL }}">Public data</a>
       <a href="{{ site.Params.repoURL }}">Source on GitHub</a>
     </nav>
   </div>

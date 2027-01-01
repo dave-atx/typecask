@@ -1112,10 +1112,6 @@ img {
     border-bottom: 0;
 }
 
-.font-page .get {
-    margin-bottom: 36px;
-}
-
 .btn:disabled {
     opacity: 0.5;
     cursor: default;
@@ -1180,13 +1176,6 @@ img {
     text-underline-offset: 3px;
 }
 
-/* On a phone the app is the way to install it, and the files are for another computer. */
-[data-device="ios"] [data-way="download"] .btn {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--rule-2);
-}
-
 @media (min-width: 820px) {
     .ways {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1197,7 +1186,82 @@ img {
     }
 }
 
-.app-links {
+/* The Get button beside a font's name, and the panel it opens over the page. */
+.title-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+}
+
+.font-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.get-font > summary {
+    list-style: none;
+}
+
+.get-font > summary::-webkit-details-marker {
+    display: none;
+}
+
+.get-panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(460px, 100%);
+    padding: 20px;
+    border: 1px solid var(--rule-2);
+    border-radius: 14px;
+    background: var(--ground-3);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 60%);
+}
+
+.get-panel h2 {
+    font-size: 1.1rem;
+}
+
+.get-panel .fine {
+    color: var(--ink-2);
+}
+
+/* One way under another, with a rule between them. */
+.get-panel .ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.get-panel .way {
+    gap: 10px;
+}
+
+.get-panel .btn-big {
+    padding-inline: 16px;
+}
+
+.get-panel .way + .way,
+.get-panel .license-line {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-2);
+}
+
+.get-panel .license-line {
+    margin-top: 20px;
+}
+
+/* On a phone the app is the way to install it, and the files are for another computer. */
+[data-device="ios"] [data-way="computer"] .btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule-2);
+}
+
+.get-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1409,6 +1473,34 @@ img {
 
 .doc > * {
     max-width: 68ch;
+}
+
+/* Reference rather than reading, so it takes the page's width, with each name beside what it means. */
+.doc-wide > * {
+    max-width: none;
+}
+
+.doc dl {
+    display: grid;
+    gap: 4px 32px;
+    margin: 0;
+}
+
+.doc dd {
+    margin: 0 0 12px;
+}
+
+@media (min-width: 700px) {
+    .doc dl {
+        grid-template-columns: minmax(150px, 1fr) 3fr;
+    }
+
+    .doc dt,
+    .doc dd {
+        margin: 0;
+        padding-block: 10px;
+        border-top: 1px solid var(--rule);
+    }
 }
 
 .doc .prose {

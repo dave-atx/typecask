@@ -443,6 +443,17 @@ reads the lock and catalog from the commit that pins the release, wherever that 
 `release-*` tag, or main. Like the web fonts it keeps what each cask made (`cache/`), so a later run makes only what
 changed. The bucket only grows; past `R2_DOWNLOADS_MAX_GB`, 40 unless the variable says otherwise, uploads fail.
 
+### Font data
+
+The workflow's third job runs `scripts/font-data.py` on those zips, for what a catalog entry doesn't have: every style's
+names as documents spell them, axes, features, languages, a few measures of the letters, and the 12 fonts whose letters
+look most like its own. It draws each font's letters and digits at one x-height and compares the drawings. A family's own
+variants are left out, and so are fonts with the same letters under another name. The results go under `data/` in the
+downloads bucket, with a manifest per release, and a later run reads only the families that changed. All of them take
+about five minutes on four cores.
+
+The drawings are kept in each cask's cache entry, for finding a font from a picture of it later.
+
 ### The download mirror
 
 Downloads from hosts other than GitHub are kept as assets of the `font-sources` release, named by

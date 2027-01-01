@@ -31,3 +31,10 @@
 # The app's association file has no extension, and Apple expects JSON.
 /.well-known/apple-app-site-association
   Content-Type: application/json
+
+# The public data, for any page's scripts to read. /data/ says what's in it.
+/data/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/opensearch.xml
+  Content-Type: application/opensearchdescription+xml

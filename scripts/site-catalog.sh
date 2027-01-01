@@ -99,6 +99,7 @@ git archive "$tag" Typecask/Catalog.json Typecask/Previews Licenses "$icon" | ta
 
 rm -rf site/data/catalog.json site/data/release.json site/data/notes.json site/data/webfonts.json \
     site/data/articles.json site/data/colrv1.json site/data/filters.json site/data/downloads.json \
+    site/data/fontdata.json \
     site/static/release.json site/static/p site/static/a site/static/licenses site/licenses \
     site/assets/icon.png
 mkdir -p site/data site/static site/licenses site/assets
@@ -191,6 +192,16 @@ if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/downloads.json \
 else
     echo '{}' > site/data/downloads.json
     echo "site-catalog.sh: no family downloads for ${fonts_tag:-this tag}; pages link the fonts' makers" >&2
+fi
+
+# What's in each family, and the fonts that look most like it: what scripts/font-data.py published for the same
+# release. Without it, More like this falls back on popularity, and the public data leaves out what only it knows.
+if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/fontdata.json \
+    "https://downloads.typecask.app/data/manifests/v1/$fonts_tag.json" 2> /dev/null; then
+    echo "site-catalog.sh: font data from $fonts_tag"
+else
+    echo '{}' > site/data/fontdata.json
+    echo "site-catalog.sh: no font data for ${fonts_tag:-this tag}; fonts are related by popularity" >&2
 fi
 
 # Served too, as typecask.app/release.json, so the Site workflow can tell when a deploy moves the site to

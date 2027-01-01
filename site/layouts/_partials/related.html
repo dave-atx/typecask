@@ -1,23 +1,35 @@
 {{- /*
-  Four more of the same design style: the two just above this font in popularity and the two just below,
-  going around at the ends. Gives every font page a way out that isn't the back button, and links every page
-  from four others. The four most popular would be the same four on every page.
+  Four more like this font. With the release's font data, the ones whose letters look most like its own
+  (scripts/font-data.py), nearest first. For a font without any, one with no Latin letters, or a release with no font
+  data, four of the same design style: the two just above it in popularity and the two just below, going around at
+  the ends. The four most popular would be the same four on every page.
 */ -}}
 {{- $catalog := hugo.Data.catalog -}}
 {{- $me := .Params.token -}}
-{{- $order := partialCached "style-order.html" .Params.styleKey .Params.styleKey -}}
-{{- $count := len $order -}}
-{{- $at := 0 -}}
-{{- range $index, $cask := $order -}}
-  {{- if eq $cask.token $me -}}{{- $at = $index -}}{{- end -}}
-{{- end -}}
-{{- $shown := slice $me -}}
 {{- $out := slice -}}
-{{- range $step := slice -2 -1 1 2 -}}
-  {{- with index $order (mod (add $at $step $count $count) $count) -}}
-    {{- if not (in $shown .token) -}}
-      {{- $shown = $shown | append .token -}}
-      {{- $out = $out | append (partial "cask-view.html" (dict "cask" . "sampleText" $catalog.sampleText)) -}}
+{{- with (index ((hugo.Data.fontdata | default dict).casks | default dict) $me).similar -}}
+  {{- $casks := partialCached "casks-by-token.html" "all" -}}
+  {{- range . -}}
+    {{- $cask := index $casks . -}}
+    {{- if and $cask (lt (len $out) 4) -}}
+      {{- $out = $out | append (partial "cask-view.html" (dict "cask" $cask "sampleText" $catalog.sampleText)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $out -}}
+  {{- $order := partialCached "style-order.html" .Params.styleKey .Params.styleKey -}}
+  {{- $count := len $order -}}
+  {{- $at := 0 -}}
+  {{- range $index, $cask := $order -}}
+    {{- if eq $cask.token $me -}}{{- $at = $index -}}{{- end -}}
+  {{- end -}}
+  {{- $shown := slice $me -}}
+  {{- range $step := slice -2 -1 1 2 -}}
+    {{- with index $order (mod (add $at $step $count $count) $count) -}}
+      {{- if not (in $shown .token) -}}
+        {{- $shown = $shown | append .token -}}
+        {{- $out = $out | append (partial "cask-view.html" (dict "cask" . "sampleText" $catalog.sampleText)) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

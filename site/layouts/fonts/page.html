@@ -24,7 +24,10 @@
         <a href="{{ (printf "/styles/%s/" (urlize $p.styleName)) | relURL }}">{{ $p.styleName }}</a>
       </nav>
 
-      <div class="font-title" data-heart="{{ $p.slug }}" data-name="{{ .Title }}"><h1>{{ .Title }}</h1></div>
+      <div class="title-row">
+        <div class="font-title" data-heart="{{ $p.slug }}" data-name="{{ .Title }}"><h1>{{ .Title }}</h1></div>
+        {{ partial "get.html" . }}
+      </div>
 
       <div class="specimen{{ if $colrv1 }} colrv1{{ end }}" id="specimen">
         <p class="specimen-big" style="font-family:'tc-specimen',var(--ui)">{{ $p.sample }}</p>
@@ -37,8 +40,6 @@
       {{- if $colrv1 }}{{ partial "colrv1-note.html" (dict "name" .Title "page" .) }}{{ end }}
     </div>
 
-    {{ partial "get.html" . }}
-
     {{- /* Try It Out, from the release's web fonts on R2 (data/webfonts.json, which site-catalog.sh fetches),
       loaded only when asked for: the full fonts, not the preview's few dozen glyphs. assets/js/try.js. */}}
     {{- with index ((hugo.Data.webfonts | default dict).casks | default dict) $p.token }}
@@ -46,12 +47,12 @@
       {{- range .faces }}{{ $bytes = add $bytes .bytes }}{{ end }}
       <section class="bar try{{ if $colrv1 }} colrv1{{ end }}" aria-labelledby="try-title">
         <h2 id="try-title">Try it out</h2>
-        <p class="fine">Type in {{ $.Title }}, in every face it ships{{ if .ligatures }}, with its
+        <p class="fine">Type in {{ $.Title }}, in every style{{ if .ligatures }}, with its
           ligatures{{ end }}. Loads {{ partial "bytes.html" $bytes }} of fonts.</p>
         <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
         <div class="try-editor" hidden>
           <div class="try-controls">
-            <label class="try-style"{{ if eq (len .faces) 1 }} hidden{{ end }}>Style <select></select></label>
+            <label class="try-style">Style <select></select></label>
             <label>Size <input class="try-size" type="range" min="10" max="96" value="28"></label>
             <span class="try-axes"></span>
             {{- if .ligatures }}
@@ -120,7 +121,7 @@
               <pre>{{ os.ReadFile $path }}</pre>
             </details>
           {{- else }}
-            <p class="fine">The license text didn't make it into this build. It's in
+            <p class="fine">Read it in
               <a href="{{ site.Params.repoURL }}/blob/main/Licenses/{{ $p.token }}.txt">the
               repository</a>.</p>
           {{- end }}

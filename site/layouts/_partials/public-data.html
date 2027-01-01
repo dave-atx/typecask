@@ -1,0 +1,55 @@
+{{- /*
+  Publishes the catalog as data, for other people's tools: /data/v1/fonts.json, a line on every font, and
+  /data/v1/fonts/SLUG.json, all there is on one. /data/ says what's in them, and promises v1 keeps its fields:
+  add to it freely, and rename or drop something only in a v2. Descriptions stay out, since most are someone
+  else's writing and the rest of this is CC0, and so do the web fonts, which aren't for hosting.
+*/ -}}
+{{- $casks := hugo.Data.catalog.casks -}}
+{{- $downloads := (hugo.Data.downloads | default dict).casks | default dict -}}
+{{- $known := (hugo.Data.fontdata | default dict).casks | default dict -}}
+{{- $byToken := partialCached "casks-by-token.html" "all" -}}
+{{- $release := dict "version" hugo.Data.release.version "fonts" hugo.Data.release.fontsTag "date" hugo.Data.release.date -}}
+{{- $all := slice -}}
+{{- range sort $casks "token" -}}
+  {{- $slug := partial "cask-slug.html" .token -}}
+  {{- $short := dict
+    "slug" $slug
+    "name" .name
+    "style" .style
+    "finerStyles" (.finerStyles | default slice)
+    "scripts" (.scripts | default slice)
+    "popularity" (cond (lt (int .popularity) 99999) .popularity nil)
+    "added" .added
+    "updated" .updated
+    "page" (printf "/fonts/%s/" $slug | absURL)
+    "data" (printf "/data/v1/fonts/%s.json" $slug | absURL) -}}
+  {{- $all = $all | append $short -}}
+  {{- $full := merge $short (dict
+    "release" $release
+    "version" .version
+    "designers" (.designers | default slice)
+    "foundries" (.foundries | default slice)
+    "homepage" .homepage
+    "homebrew" (cond (ne .homebrew false) .token nil)
+    "nerdFont" (cond (ne .nerdFont nil) (partial "cask-slug.html" (.nerdFont | default "")) nil)
+    "license" (dict "name" .licenseName "summary" .licenseSummary "text" (printf "/licenses/text/%s.txt" $slug | absURL))
+  ) -}}
+  {{- with index $downloads .token -}}
+    {{- if .zip -}}
+      {{- $url := print site.Params.downloadsURL (partial "download-path.html" .zip) -}}
+      {{- $full = merge $full (dict "download" (dict "url" $url "bytes" (int .bytes) "files" (int .files))) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with index $known .token -}}
+    {{- $styles := slice -}}
+    {{- range .styles -}}
+      {{- $styles = $styles | append (dict "name" .name "family" .family "weight" .weight "width" .width "italic" .italic "postScript" .postScript) -}}
+    {{- end -}}
+    {{- $similar := slice -}}
+    {{- range .similar }}{{ if index $byToken . }}{{ $similar = $similar | append (partial "cask-slug.html" .) }}{{ end }}{{ end -}}
+    {{- $full = merge $full (dict "styles" $styles "axes" .axes "features" .features "languages" .languages
+      "characters" .characters "measures" .measures "similar" $similar) -}}
+  {{- end -}}
+  {{- (resources.FromString (printf "/data/v1/fonts/%s.json" $slug) ($full | jsonify)).Publish -}}
+{{- end -}}
+{{- (resources.FromString "/data/v1/fonts.json" (dict "release" $release "fonts" $all | jsonify)).Publish -}}

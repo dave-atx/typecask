@@ -1,5 +1,7 @@
 // Try It Out on a font page: a text box set in the font's own faces, loaded from the release's web fonts
-// on R2 only once someone asks, with each face, a slider for each axis and the ligatures switchable.
+// on R2 only once someone asks, with every named style, a slider for each axis and the ligatures switchable.
+import { fontStyles, regular } from "./lib/font-styles.js";
+
 (() => {
   const section = document.querySelector(".try");
   if (!section) return;
@@ -13,15 +15,13 @@
   const axes = section.querySelector(".try-axes");
   const ligatures = section.querySelector(".try-liga");
   const loads = new Map();
+  const styles = fontStyles(data.faces);
+  let picked = regular(styles);
+  let face = picked.file;
   let variations = {};
 
-  // The face nearest regular to start with: upright, weight closest to 400.
-  let face = data.faces.reduce((best, f, i) => {
-    const score = (g) => (g.italic ? 1000 : 0) + Math.abs(g.weight - 400);
-    return score(f) < score(data.faces[best]) ? i : best;
-  }, 0);
-
-  data.faces.forEach((f, i) => style.add(new Option(f.name, String(i), i === face, i === face)));
+  styles.forEach((s, i) => style.add(new Option(s.name, String(i), s === picked, s === picked)));
+  style.parentElement.hidden = styles.length < 2;
 
   const load = (i) => {
     if (!loads.has(i)) {
@@ -41,22 +41,24 @@
 
   const showAxes = () => {
     axes.replaceChildren();
-    variations = {};
+    variations = { ...picked.axes };
     for (const axis of data.faces[face].axes) {
       const label = document.createElement("label");
       const input = document.createElement("input");
+      const value = document.createElement("output");
       Object.assign(input, {
         type: "range",
         min: axis.min,
         max: axis.max,
         step: axis.max - axis.min > 20 ? 1 : 0.1,
-        value: axis.default,
+        value: picked.axes[axis.tag] ?? axis.default,
       });
+      value.textContent = input.value;
       input.addEventListener("input", () => {
-        variations[axis.tag] = input.value;
+        variations[axis.tag] = value.textContent = input.value;
         apply();
       });
-      label.append(`${axis.name} `, input);
+      label.append(`${axis.name} `, input, value);
       axes.append(label);
     }
   };
@@ -81,7 +83,8 @@
     text.focus({ preventScroll: true });
   });
   style.addEventListener("change", () => {
-    face = Number(style.value);
+    picked = styles[Number(style.value)];
+    face = picked.file;
     show();
   });
   size.addEventListener("input", apply);

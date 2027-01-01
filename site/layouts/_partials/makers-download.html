@@ -1,9 +1,0 @@
-{{- /* Where a font's makers offer it: Google Fonts, the archive or file the cask installs, or its home page. */ -}}
-{{- $p := .page.Params -}}
-{{- if .google -}}
-  <a href="{{ .google }}" rel="noopener">Google Fonts</a>
-{{- else if $p.download -}}
-  <a href="{{ $p.download }}" rel="noopener">{{ path.Base $p.download }}</a>
-{{- else -}}
-  <a href="{{ $p.homepage }}" rel="noopener">its home page</a>
-{{- end -}}

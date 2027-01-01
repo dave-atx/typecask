@@ -15,6 +15,7 @@
 
 {{ define "main" }}
   {{- partial "app-site-association.html" . -}}
+  {{- partial "public-data.html" . -}}
   {{- $catalog := hugo.Data.catalog -}}
   {{- $picks := partial "home-picks.html" . -}}
   {{- $count := len $catalog.casks -}}
