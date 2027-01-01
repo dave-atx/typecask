@@ -13,4 +13,7 @@ Each font has the names a document may have for it (`aliases`), a few lines abou
 | `look` | Similar look | A similar design, with spacing of its own |
 
 The first two need a `source` that says so. `scripts/alternatives.py check` holds the file to that, and CI runs it.
+A catalog font an entry's text names has to be one of its matches, or the check fails. `mentions` lists the names that
+are there for another reason, like the Oswald who drew Cooper Black.
+
 The font itself is named and never shown: its makers haven't licensed it to us.

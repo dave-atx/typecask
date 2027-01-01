@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks site/data/alternatives.toml, the free alternatives: run check before committing a change to it.
 
-Every match has to be in the catalog, and one that promises a document's spacing has to link the source that says so.
+Every match has to be in the catalog, a catalog font the text names has to be a match, and one that promises a document's spacing has to link the source that says so.
 """
 
 import json
@@ -12,6 +12,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KINDS = {"spacing", "close", "look"}
+
+
+def named(font, catalog):
+    """Catalog fonts an entry's text names and doesn't offer. Its mentions are the ones that's right for."""
+    matches = font.get("matches", [])
+    text = " ".join([font.get("about", ""), *(match.get("why", "") for match in matches)])
+    offered = [catalog[match["token"]] for match in matches if match.get("token") in catalog]
+    offered += [font.get("name", ""), *font.get("mentions", [])]
+    for name in sorted(set(catalog.values())):
+        if len(name) < 4 or any(name in other for other in offered):
+            continue
+        if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+            yield name
 
 
 def problems(fonts, tokens, guides):
@@ -42,6 +55,8 @@ def problems(fonts, tokens, guides):
                 yield f"{where}: {token} promises spacing and has no source"
             if not match.get("why"):
                 yield f"{where}: {token} has no why"
+        for name in named(font, tokens):
+            yield f"{where}: names {name} and doesn't offer it. Add it as a match, or to mentions"
 
 
 def main():
@@ -50,7 +65,7 @@ def main():
     fonts = tomllib.loads((ROOT / "site/data/alternatives.toml").read_text())["fonts"]
     catalog = json.loads((ROOT / "Typecask/Catalog.json").read_text())
     guides = {path.stem for path in (ROOT / "articles").glob("*.md")}
-    found = list(problems(fonts, {cask["token"] for cask in catalog["casks"]}, guides))
+    found = list(problems(fonts, {cask["token"]: cask["name"] for cask in catalog["casks"]}, guides))
     for problem in found:
         print(problem, file=sys.stderr)
     if found:
