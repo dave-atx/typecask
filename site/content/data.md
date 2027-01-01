@@ -1,5 +1,6 @@
 ---
 title: Public data
+wide: true
 description: Every font in Typecask as JSON, to build on. Names, styles, axes, languages, licenses, and downloads, free to use for anything.
 ---
 
@@ -12,15 +13,31 @@ There's no key and no sign-up, and a page's own scripts can read it.
 
 One font's file also has:
 
-- `styles`: every style its makers released, with its weight, width, and PostScript name.
-- `axes`, `features`, `languages`, and `characters`: what's in it. Languages are codes like `vi` and `sr-Latn`, and a
-  language counts only when the font has every letter it needs.
-- `measures`: of its regular style. `xHeight` and `capHeight` are parts of the em. `width` and `weight` are
-  parts of the x-height, so fonts drawn at different sizes compare. `slant` is how far it leans for each unit up. `contrast` is how many times thicker its thick
-  strokes are than its thin ones.
-- `similar`: the fonts whose letters look most like its own, nearest first.
-- `license`, `designers`, `foundries`, and `homepage`.
-- `download`: a zip of the whole family. `homebrew` is the name to give `brew install --cask`.
+`styles`
+: Every style its makers released, with its weight, width, and PostScript name.
+
+`axes`, `features`, `characters`
+: A variable font's axes, its OpenType features, and how many characters it has.
+
+`languages`
+: Codes like `vi` and `sr-Latn`. A language counts only when the font has every letter it needs.
+
+`measures`
+: Of its regular style. `xHeight` and `capHeight` are parts of the em. `width` and `weight` are parts of the x-height, so
+  fonts drawn at different sizes compare. `slant` is how far it leans for each unit up. `contrast` is how many times
+  thicker its thick strokes are than its thin ones.
+
+`similar`
+: The fonts whose letters look most like its own, nearest first.
+
+`license`, `designers`, `foundries`, `homepage`
+: Who made it, and the terms it comes under.
+
+`download`
+: A zip of the whole family.
+
+`homebrew`
+: The name to give `brew install --cask`.
 
 A field that doesn't apply is null, or not there.
 
