@@ -34,13 +34,11 @@
         <p>With the same spacing, lines and pages break where they did before. With a similar look, expect text to
           take up a little more or less room.</p>
       {{- else }}
-        <p>We can't promise that any of these keeps {{ $name }}'s spacing, so check where your lines and pages break after you
-          switch.</p>
+        <p>Check where your lines and pages break after you switch.</p>
       {{- end }}
       <p>{{ with .Params.guide }}{{ with site.GetPage (printf "/start/%s" .) }}There's more about fonts like these in
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ end }}{{ end }}If a document says other fonts are missing too,
         <a href="{{ "/missing-fonts/" | relURL }}">check it here</a>.</p>
-      <p class="fine">{{ $name }} belongs to its owner, and isn't shown or offered here.</p>
     </div>
   </div>
   {{ partial "script.html" "catalog.js" }}

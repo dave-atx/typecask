@@ -70,13 +70,13 @@ const show = async (names, source) => {
       element("div", { className: "bar missing-for" }, element("h4", { text: asked.join(", ") }), element("a", { className: "more", href: entry.u, text: "How they compare →" })),
       element("div", { className: "wall" }, ...entry.m.map(({ f, k }) => row(data, f, null, k))),
     ]);
-    groups.push(group("Free stand-ins", "These belong to someone, and many come with Windows, Office, or a Mac. If yours are missing, use one of these instead.", ...walls));
+    groups.push(group("Free stand-ins", "Many of these come with Windows, Office, or a Mac. If yours are missing, use one of these instead.", ...walls));
   }
   if (unknown.size) {
     groups.push(
       group(
         "Not found",
-        "These aren't in the catalog, and there's no stand-in picked for them yet. They may be for sale, made for one company, or come with an app.",
+        "These may be for sale, made for one company, or come with an app.",
         element("ul", { className: "bar missing-unknown" }, ...[...unknown].sort().map((name) => element("li", { text: name }))),
       ),
     );
