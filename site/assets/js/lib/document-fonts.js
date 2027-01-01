@@ -240,7 +240,7 @@ export const documentFonts = async (buffer) => {
     return { ...found, used: found.used.filter((name) => !carried.has(name)) };
   }
   if (office.named(/^Index\/.*\.iwa$|^Index\.zip$/).length) {
-    throw new Unreadable("Pages, Keynote, and Numbers files can't be read here yet. Open it, and type in the names from its missing-font warning.");
+    throw new Unreadable("For Pages, Keynote, and Numbers, open the file and type in the names from its missing-font warning.");
   }
   throw new Unreadable("This isn't a Word, PowerPoint, Excel, or PDF file.");
 };
