@@ -1,0 +1,8 @@
+{{- /*
+  The line a font is set in beside others, from its sample (.sample) and scripts (.scripts). A font for another script
+  has a line in that one first, then the Latin. One that's listed as Latin too, like Poppins, goes by the Latin.
+*/ -}}
+{{- $lines := split .sample "\n" -}}
+{{- $line := index $lines 0 -}}
+{{- if and (gt (len $lines) 1) (in (.scripts | default slice) "Latn") -}}{{- $line = index $lines 1 -}}{{- end -}}
+{{- return $line -}}
