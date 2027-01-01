@@ -1,0 +1,6 @@
+{{- /* When an app was tried and on what, from its tested table in data/works_in.toml. */ -}}
+{{- with .tested -}}
+  Tested {{ time.Format "January 2006" .date }}{{ with .device }} on {{ . }}{{ end }}{{ with .ios }} with iOS {{ . }}{{ end }}{{ with .app }}, version {{ . }}{{ end }}.
+{{- else -}}
+  Not tested yet.
+{{- end -}}

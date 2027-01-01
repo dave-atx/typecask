@@ -17,6 +17,9 @@
       <a href="{{ "/new/" | relURL }}">New fonts</a>
       <a href="{{ "/alternatives/" | relURL }}">Free alternatives</a>
       <a href="{{ "/shortlist/" | relURL }}">Your shortlist</a>
+      {{- with site.GetPage "/works-in" }}
+        <a href="{{ .RelPermalink }}">Apps that show them</a>
+      {{- end }}
     </nav>
     <nav class="foot-col" aria-label="About">
       <h2>About</h2>

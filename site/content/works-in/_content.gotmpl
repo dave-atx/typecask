@@ -1,0 +1,28 @@
+{{/* A page for each app in data/works_in.toml that someone has tested. With none, there's no /works-in/ either. */}}
+{{ $apps := slice }}
+{{ range hugo.Data.works_in.apps }}
+  {{ if or .tested $.Site.Params.showUntested }}{{ $apps = $apps | append . }}{{ end }}
+{{ end }}
+{{ if $apps }}
+  {{ $.AddPage (dict
+      "path" "."
+      "kind" "section"
+      "title" "Works in"
+      "params" (dict "description" "Which iPhone and iPad apps show the fonts you install, each tried on a real device.")
+  ) }}
+{{ end }}
+{{ range $index, $app := $apps }}
+  {{ $title := printf "Use your own fonts in %s" .name }}
+  {{ if not .shows }}{{ $title = printf "Can you use your own fonts in %s?" .name }}{{ end }}
+  {{ $.AddPage (dict
+      "path" .slug
+      "kind" "page"
+      "title" $title
+      "weight" (add $index 1)
+      "params" (dict
+          "app" .
+          "private" (not .tested)
+          "description" (printf "%s How to choose a font in %s on an iPhone or iPad." .about .name)
+      )
+  ) }}
+{{ end }}

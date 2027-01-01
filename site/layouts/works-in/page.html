@@ -1,0 +1,46 @@
+{{ define "head" }}
+  {{- $casks := partialCached "casks-by-token.html" "all" }}
+  <style>
+    {{- range .Params.app.fonts }}{{ with index $casks . }}
+      {{ printf "@font-face{font-family:\"tc-%s\";src:url(\"%s\");font-display:swap}" (partial "cask-slug.html" .token) ((printf "/p/%s" .previewFile) | relURL) | safeCSS }}
+    {{- end }}{{ end }}
+  </style>
+{{ end }}
+
+{{ define "main" }}
+  {{- $casks := partialCached "casks-by-token.html" "all" }}
+  {{- $app := .Params.app }}
+  <div class="bar catalog-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/works-in/" | relURL }}">Works in</a></nav>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ $app.about }}</p>
+    <p class="fine">{{ partial "tested.html" $app }}</p>
+  </div>
+  <div class="bar doc">
+    <div class="prose">
+      <h2>{{ if $app.shows }}How to find your font{{ else }}What to do instead{{ end }}</h2>
+      <ol>
+        {{- if $app.shows }}<li>Install the font with Typecask. If {{ $app.name }} was open, close it and open it again.</li>{{ end }}
+        {{- range $app.steps }}<li>{{ . }}</li>{{ end }}
+      </ol>
+      {{- with $app.notes }}<p>{{ . }}</p>{{ end }}
+      <h2>Fonts to start with</h2>
+    </div>
+  </div>
+  <div class="wall">
+    {{- range $app.fonts }}
+      {{- with index $casks . }}
+        {{- $v := partial "cask-view.html" (dict "cask" . "sampleText" hugo.Data.catalog.sampleText) }}
+        {{ partial "spec-row.html" (dict "view" $v "url" ((printf "/fonts/%s/" $v.slug) | relURL)) }}
+      {{- end }}
+    {{- end }}
+  </div>
+  <div class="bar doc">
+    <div class="prose">
+      {{- with site.GetPage (printf "/start/%s" $app.guide) }}
+        <p>There are more in <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+      {{- end }}
+    </div>
+  </div>
+  {{ partial "script.html" "catalog.js" }}
+{{ end }}

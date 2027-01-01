@@ -115,6 +115,10 @@ The app has a shortlist of its own, and from 1.3 opens such a link itself.
 `articles/glossary.md` with links to the guides and styles that go with each term. A guide's Shortlist all adds every
 font it shows.
 
+### Works in
+
+`/works-in/` has the apps that show installed fonts, each once it's been [tested on a device](works-in.md).
+
 ### The home page
 
 The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
