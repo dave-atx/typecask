@@ -15,6 +15,24 @@ download?.addEventListener("click", () => {
   if (device() !== "ios") document.getElementById("steps").open = true;
 });
 
+// The Get panel: open for a link to it, as the shortlist has, and closed by Escape or a press outside it.
+const get = document.getElementById("get");
+const openLinked = () => {
+  if (location.hash === "#get") get.open = true;
+};
+openLinked();
+addEventListener("hashchange", openLinked);
+// Safari on a phone sends no click for a tap on plain page.
+document.addEventListener("pointerdown", (event) => {
+  if (!get.contains(event.target)) get.open = false;
+});
+get.querySelector('a[href="#license"]')?.addEventListener("click", () => (get.open = false));
+get.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  get.open = false;
+  get.querySelector("summary").focus();
+});
+
 const send = document.getElementById("send");
 if (send && device() !== "ios") {
   const code = document.getElementById("send-code");
