@@ -1,11 +1,12 @@
 {{- /*
   The fields a template needs to render one cask, from a raw entry in data/catalog.json. Keeps the
   style-name mapping and the sample fallback in one place instead of in every layout. A font for
-  another script has a line in it and then the Latin sample on a second line; `line` is the first,
-  for rows of one line.
+  another script has a line in it and then the Latin sample on a second line; `line` is the one for
+  rows of one line (sample-line.html), and `card` what a card shows: both, or that line for a Latin font.
 */ -}}
 {{- $c := .cask -}}
 {{- $sample := $c.sample | default .sampleText -}}
+{{- $line := partial "sample-line.html" (dict "sample" $sample "scripts" $c.scripts) -}}
 {{- $styleNames := dict
     "monospaced" "Fixed Width"
     "serif" "Serif"
@@ -18,7 +19,8 @@
     "token" $c.token
     "name" $c.name
     "sample" $sample
-    "line" (index (split $sample "\n") 0)
+    "line" $line
+    "card" (cond (in ($c.scripts | default slice) "Latn") $line $sample)
     "styleKey" $c.style
     "styleName" (index $styleNames $c.style | default "Sans Serif")
     "glyphs" $c.glyphs

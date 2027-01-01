@@ -619,7 +619,7 @@ why = "Full circles and a one-story a, like Century Gothic's. It has one weight 
 [[fonts.matches]]
 token = "font-poppins"
 kind = "look"
-why = "The same circles and one-story a, a little sturdier, in nine weights with italics."
+why = "The same circles and one-story a, a little sturdier, in nine weights with italics. It has Devanagari letters as well as Latin."
 
 [[fonts.matches]]
 token = "font-didact-gothic"
