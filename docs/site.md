@@ -215,6 +215,7 @@ it under the name the page uses:
 - `iphone-detail`: Caveat's page. A handwriting font, the style least like the rest.
 - `iphone-specimen`: DINish's character grid, from its full specimen.
 - `iphone-article`: the Inspired by the classics guide in Start Here.
+- `iphone-shortlist`: eight fonts on the shortlist, all in the same words.
 - `ipad-gallery`: All Fonts by Trending, in landscape.
 - `ipad-specimen`: DINish's page in landscape at its styles, with On This Page beside it.
 
