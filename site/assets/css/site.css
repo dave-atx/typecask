@@ -1411,6 +1411,34 @@ img {
     max-width: 68ch;
 }
 
+/* Reference rather than reading, so it takes the page's width, with each name beside what it means. */
+.doc-wide > * {
+    max-width: none;
+}
+
+.doc dl {
+    display: grid;
+    gap: 4px 32px;
+    margin: 0;
+}
+
+.doc dd {
+    margin: 0 0 12px;
+}
+
+@media (min-width: 700px) {
+    .doc dl {
+        grid-template-columns: minmax(150px, 1fr) 3fr;
+    }
+
+    .doc dt,
+    .doc dd {
+        margin: 0;
+        padding-block: 10px;
+        border-top: 1px solid var(--rule);
+    }
+}
+
 .doc .prose {
     font-size: 1rem;
     color: var(--ink-2);
