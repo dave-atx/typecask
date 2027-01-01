@@ -65,6 +65,7 @@ import json
 import pathlib
 import re
 import sys
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "articles"
@@ -512,6 +513,8 @@ def check(articles, catalog):
                 f"{catalog[item['token']].get('fontVersion')!r}: run scripts/articles.py fonts on the pinned fonts"
             )
     problems += [f"{path.name} isn't any line's font" for path in sorted(FONTS.glob("*")) if path.name not in wanted]
+    dates = tomllib.loads((ROOT / "site/data/guides.toml").read_text(encoding="utf-8"))
+    problems += [f"{a['slug']} has no date in site/data/guides.toml" for a in articles if a["slug"] not in dates]
     if problems:
         raise ArticleError("\n".join(problems))
 

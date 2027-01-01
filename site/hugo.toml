@@ -6,7 +6,7 @@ locale = "en-us"
 title = "Typecask"
 enableRobotsTXT = true
 
-# No blog, so no feeds, and the catalog's own pages are the index people want.
+# Hugo's feeds would list every page. The two worth following come from _partials/feeds.html.
 disableKinds = ["rss"]
 
 # 2,193 font pages, each carrying a licence text. Hugo warns past its default.

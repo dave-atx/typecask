@@ -1,7 +1,7 @@
 // On every page: a heart on each font, and how many are on the shortlist beside its link in the header.
 import { addHeart } from "./lib/heart.js";
 import { near } from "./lib/near.js";
-import { read, watch } from "./lib/shortlist.js";
+import { read, watch, write } from "./lib/shortlist.js";
 
 const title = document.querySelector("[data-heart]");
 if (title) addHeart(title, title.dataset.heart, title.dataset.name);
@@ -18,3 +18,16 @@ watch(() => {
   counter.hidden = !length;
   counter.textContent = length;
 });
+
+// Every font in an article at once. Pressed again, it changes nothing that's on the list already.
+const all = document.getElementById("shortlist-all");
+const shown = [...new Set([...document.querySelectorAll(".art-spec[data-f]")].map((line) => line.dataset.f))];
+if (all && shown.length > 1) {
+  all.hidden = false;
+  all.addEventListener("click", () => write([...read(), ...shown]));
+  watch(() => {
+    const list = new Set(read());
+    all.disabled = shown.every((slug) => list.has(slug));
+    all.textContent = all.disabled ? "All on your shortlist" : `Shortlist all ${shown.length} fonts`;
+  });
+}

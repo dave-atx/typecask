@@ -60,6 +60,9 @@
       {{- end }}
     </div>
 
+    {{- /* assets/js/site.js shows it, with how many. */}}
+    <p class="save-guide"><button type="button" class="btn btn-small btn-quiet" id="shortlist-all" hidden></button></p>
+
     <div class="get">
       {{ partial "download-button.html" (dict "page" . "small" false) }}
     </div>

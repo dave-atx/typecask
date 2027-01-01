@@ -1,0 +1,33 @@
+{{- /*
+  Publishes the Atom feeds: /new/feed.xml, an entry for each day fonts were added, and /start/feed.xml, one for each
+  guide. Hugo's own feeds would be a list of every page, so they stay off. An entry's id is its address and has to
+  stay the same, or a reader shows it again.
+*/ -}}
+{{- $entries := slice -}}
+{{- range partialCached "new-fonts.html" "all" -}}
+  {{- $names := slice -}}
+  {{- $list := slice -}}
+  {{- range .pages -}}
+    {{- $names = $names | append .Title -}}
+    {{- $list = $list | append (printf "<li><a href=\"%s\">%s</a>, %s</li>" .Permalink (.Title | transform.HTMLEscape) .Params.styleName) -}}
+  {{- end -}}
+  {{- $count := len $names -}}
+  {{- $title := delimit $names ", " " and " -}}
+  {{- if gt $count 3 }}{{ $title = printf "%s, and %d more fonts" (delimit (first 2 $names) ", ") (sub $count 2) }}{{ end -}}
+  {{- $entries = $entries | append (dict "title" (printf "New: %s" $title) "url" (printf "/new/#%s" .date | absURL)
+    "date" .date "html" (printf "<ul>%s</ul>" (delimit $list ""))) -}}
+{{- end -}}
+{{- partial "feed.html" (dict "path" "/new/feed.xml" "title" "New fonts on Typecask" "page" "/new/" "entries" $entries) -}}
+
+{{- with site.GetPage "/start" -}}
+  {{- $entries := slice -}}
+  {{- range .Pages -}}
+    {{- $date := index hugo.Data.guides .Params.slug -}}
+    {{- if $date -}}
+      {{- $entries = $entries | append (dict "title" .Title "url" .Permalink "date" $date "html" (printf "<p>%s</p>" (.Params.summary | markdownify))) -}}
+    {{- else -}}
+      {{- warnf "%s has no date in data/guides.toml, so it isn't in the feed" .Params.slug -}}
+    {{- end -}}
+  {{- end -}}
+  {{- partial "feed.html" (dict "path" "/start/feed.xml" "title" "Typecask guides" "page" "/start/" "entries" (sort $entries "date" "desc")) -}}
+{{- end -}}

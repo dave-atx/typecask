@@ -1,0 +1,14 @@
+{{- /* Publishes an Atom feed at path, of entries with a title, url, date and html, newest first. */ -}}
+{{- $line := `<entry><title>%s</title><link href="%s"/><id>%s</id><updated>%sT00:00:00Z</updated><content type="html">%s</content></entry>` -}}
+{{- $out := slice
+  `<?xml version="1.0" encoding="utf-8"?>`
+  `<feed xmlns="http://www.w3.org/2005/Atom">`
+  (printf `<title>%s</title><id>%s</id><link href="%s"/><link rel="self" href="%s"/>` .title (absURL .path) (absURL .page) (absURL .path))
+  `<author><name>Typecask</name></author>`
+-}}
+{{- with .entries }}{{ $out = $out | append (printf "<updated>%sT00:00:00Z</updated>" (index . 0).date) }}{{ end -}}
+{{- range first 50 .entries -}}
+  {{- $url := .url | transform.HTMLEscape -}}
+  {{- $out = $out | append (printf $line (.title | transform.HTMLEscape) $url $url .date (.html | transform.HTMLEscape)) -}}
+{{- end -}}
+{{- (resources.FromString .path (delimit ($out | append "</feed>\n") "\n")).Publish -}}

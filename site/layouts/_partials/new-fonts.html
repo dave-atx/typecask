@@ -1,0 +1,14 @@
+{{- /*
+  The fonts added since Typecask came out, as a list of days, newest first: {date, pages}, each day's most popular
+  first. The catalog's first day is the one it came out with, and nothing on it was new.
+*/ -}}
+{{- $pages := (site.GetPage "/fonts").Pages -}}
+{{- $first := "9999" -}}
+{{- range $pages }}{{ with .Params.added }}{{ if lt . $first }}{{ $first = . }}{{ end }}{{ end }}{{ end -}}
+{{- $byDay := newScratch -}}
+{{- range sort $pages "Params.popularity" -}}
+  {{- if gt (.Params.added | default "") $first }}{{ $byDay.Set .Params.added (($byDay.Get .Params.added | default slice) | append .) }}{{ end -}}
+{{- end -}}
+{{- $days := slice -}}
+{{- range $day, $added := $byDay.Values }}{{ $days = $days | append (dict "date" $day "pages" $added) }}{{ end -}}
+{{- return sort $days "date" "desc" -}}

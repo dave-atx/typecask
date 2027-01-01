@@ -2083,3 +2083,44 @@ abbr.term {
     text-decoration: underline;
     text-underline-offset: 2px;
 }
+
+/* ---------- new fonts, and the glossary ---------- */
+
+.new-day {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    padding-block: 34px 12px;
+    scroll-margin-top: 20px;
+}
+
+.save-guide {
+    margin-top: 28px;
+}
+
+.glossary {
+    margin: 0;
+}
+
+.glossary > div {
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+}
+
+.glossary > div:target dt {
+    color: var(--hot);
+}
+
+.glossary dt {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.glossary dd {
+    margin: 4px 0 0;
+}
+
+.glossary .fine {
+    margin-top: 6px;
+}

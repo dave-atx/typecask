@@ -14,6 +14,7 @@
     </nav>
     <nav class="foot-col" aria-label="Find a font">
       <h2>Find a font</h2>
+      <a href="{{ "/new/" | relURL }}">New fonts</a>
       <a href="{{ "/alternatives/" | relURL }}">Free alternatives</a>
       <a href="{{ "/shortlist/" | relURL }}">Your shortlist</a>
     </nav>
@@ -24,6 +25,9 @@
       <a href="{{ "/licenses/" | relURL }}">Font licenses</a>
       {{- with site.GetPage "/whats-new" }}
         <a href="{{ .RelPermalink }}">What&rsquo;s new</a>
+      {{- end }}
+      {{- if (hugo.Data.articles | default dict).terms }}
+        <a href="{{ "/glossary/" | relURL }}">Glossary</a>
       {{- end }}
       <a href="{{ "/data/" | relURL }}">Public data</a>
       <a href="{{ site.Params.repoURL }}">Source on GitHub</a>
