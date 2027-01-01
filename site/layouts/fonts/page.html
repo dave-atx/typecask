@@ -24,7 +24,10 @@
         <a href="{{ (printf "/styles/%s/" (urlize $p.styleName)) | relURL }}">{{ $p.styleName }}</a>
       </nav>
 
-      <div class="font-title" data-heart="{{ $p.slug }}" data-name="{{ .Title }}"><h1>{{ .Title }}</h1></div>
+      <div class="title-row">
+        <div class="font-title" data-heart="{{ $p.slug }}" data-name="{{ .Title }}"><h1>{{ .Title }}</h1></div>
+        {{ partial "get.html" . }}
+      </div>
 
       <div class="specimen{{ if $colrv1 }} colrv1{{ end }}" id="specimen">
         <p class="specimen-big" style="font-family:'tc-specimen',var(--ui)">{{ $p.sample }}</p>
@@ -36,8 +39,6 @@
       </div>
       {{- if $colrv1 }}{{ partial "colrv1-note.html" (dict "name" .Title "page" .) }}{{ end }}
     </div>
-
-    {{ partial "get.html" . }}
 
     {{- /* Try It Out, from the release's web fonts on R2 (data/webfonts.json, which site-catalog.sh fetches),
       loaded only when asked for: the full fonts, not the preview's few dozen glyphs. assets/js/try.js. */}}
