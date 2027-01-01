@@ -1,6 +1,6 @@
 ---
 title: Privacy
-updated: 2026-12-29
+updated: 2027-01-01
 description: Typecask collects nothing. The website counts page views and downloads without cookies.
 ---
 
@@ -52,6 +52,9 @@ and nothing about you: no IP address, browser or identifier.
 **Your shortlist on this site stays in your browser.** The fonts you put a heart on here are kept in your browser's local
 storage, and Clear on the [Shortlist](/shortlist/) page removes them. A link to a shortlist has its fonts
 after the # in the address, a part browsers don't send to the site.
+
+**A document you check for missing fonts stays on your device.** [That page](/missing-fonts/) reads the file in your
+browser. Neither the file nor the names of its fonts are sent anywhere.
 
 **There are no other trackers.** No advertising, no session recording, no third-party embeds. Fonts,
 styles, scripts and downloads are served from typecask.app and its own subdomains, so loading a page makes

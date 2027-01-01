@@ -1,0 +1,46 @@
+{{ define "head" }}
+  {{- $casks := partialCached "casks-by-token.html" "all" }}
+  <style>
+    {{- range .Params.matches }}{{ with index $casks .token }}
+{{ printf "@font-face{font-family:\"tc-%s\";src:url(\"%s\");font-display:swap}" (partial "cask-slug.html" .token) ((printf "/p/%s" .previewFile) | relURL) | safeCSS }}
+    {{- end }}{{ end }}
+  </style>
+{{ end }}
+
+{{ define "main" }}
+  {{- $casks := partialCached "casks-by-token.html" "all" }}
+  {{- $name := .Params.name }}
+  <div class="bar catalog-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ "/alternatives/" | relURL }}">Free alternatives</a></nav>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Params.about }}</p>
+  </div>
+  <div class="wall">
+    {{- range .Params.matches }}
+      {{- $v := partial "cask-view.html" (dict "cask" (index $casks .token) "sampleText" hugo.Data.catalog.sampleText) }}
+      {{ partial "spec-row.html" (dict "view" $v "url" ((printf "/fonts/%s/" $v.slug) | relURL)) }}
+      <div class="bar alt-why">
+        <span class="alt-kind alt-{{ .kind }}">{{ partial "match-kind.html" .kind }}</span>
+        <p>{{ .why }}{{ with .source }} <a href="{{ . }}">Source</a>{{ end }}</p>
+      </div>
+    {{- end }}
+  </div>
+  <div class="bar doc">
+    <div class="prose">
+      <h2>How to use one</h2>
+      <p>Open a font above. On a Mac or PC, download the family and install it. On an iPhone or iPad, install it with the
+        free Typecask app. Then pick it in your document in place of {{ $name }}.</p>
+      {{- if where .Params.matches "kind" "spacing" }}
+        <p>With the same spacing, lines and pages break where they did before. With a similar look, expect text to
+          take up a little more or less room.</p>
+      {{- else }}
+        <p>None of these has exactly {{ $name }}'s spacing, so check where your lines and pages break after you switch.</p>
+      {{- end }}
+      <p>{{ with .Params.guide }}{{ with site.GetPage (printf "/start/%s" .) }}There's more about fonts like these in
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ end }}{{ end }}If a document says other fonts are missing too,
+        <a href="{{ "/missing-fonts/" | relURL }}">check it here</a>.</p>
+      <p class="fine">{{ $name }} belongs to its owner, and isn't shown or offered here.</p>
+    </div>
+  </div>
+  {{ partial "script.html" "catalog.js" }}
+{{ end }}

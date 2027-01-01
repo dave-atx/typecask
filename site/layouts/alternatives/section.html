@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <div class="bar catalog-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">Free fonts to use in place of ones that cost money, or that don't come with your device.</p>
+    <p class="fine">Have a document that's missing fonts? <a href="{{ "/missing-fonts/" | relURL }}">Check it here</a>.</p>
+  </div>
+  {{- $casks := partialCached "casks-by-token.html" "all" }}
+  <ul class="bar alt-list">
+    {{- range sort .Pages "Params.name" }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <b>{{ .Params.name }}</b>
+          <span>{{ range $i, $m := .Params.matches }}{{ if $i }}, {{ end }}{{ (index $casks $m.token).name }}{{ end }}</span>
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+{{ end }}

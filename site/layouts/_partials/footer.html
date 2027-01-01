@@ -12,6 +12,12 @@
         <a href="{{ (printf "/styles/%s/" (urlize .)) | relURL }}">{{ . }}</a>
       {{- end }}
     </nav>
+    <nav class="foot-col" aria-label="Find a font">
+      <h2>Find a font</h2>
+      <a href="{{ "/alternatives/" | relURL }}">Free alternatives</a>
+      <a href="{{ "/missing-fonts/" | relURL }}">Missing fonts</a>
+      <a href="{{ "/shortlist/" | relURL }}">Your shortlist</a>
+    </nav>
     <nav class="foot-col" aria-label="About">
       <h2>About</h2>
       <a href="{{ "/privacy/" | relURL }}">Privacy</a>
