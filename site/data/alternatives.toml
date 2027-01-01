@@ -48,7 +48,7 @@ source = "https://fonts.google.com/specimen/Arimo/about"
 token = "font-liberation"
 kind = "spacing"
 why = "A set of three: Liberation Sans stands in for Arial, with partners for Times New Roman and Courier New."
-source = "https://github.com/liberationfonts/liberation-fonts"
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
 token = "font-ronzino"
@@ -72,7 +72,7 @@ source = "https://fonts.google.com/specimen/Tinos/about"
 token = "font-liberation"
 kind = "spacing"
 why = "Liberation Serif is the one that matches Times New Roman."
-source = "https://github.com/liberationfonts/liberation-fonts"
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
 token = "font-gupter"
@@ -101,7 +101,7 @@ source = "https://fonts.google.com/specimen/Cousine/about"
 token = "font-liberation"
 kind = "spacing"
 why = "Liberation Mono is the one that matches Courier New."
-source = "https://github.com/liberationfonts/liberation-fonts"
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
 token = "font-courier-prime"
