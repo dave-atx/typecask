@@ -103,9 +103,9 @@ files out of each family's zip, so nothing's unpacked. The page keeps the list i
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
-### Free alternatives
+### Free alternatives and missing fonts
 
-`/alternatives/` has [a page of its own](alternatives.md).
+`/alternatives/` and `/missing-fonts/` have [a page of their own](missing-fonts.md).
 
 ### New fonts, feeds, and the glossary
 

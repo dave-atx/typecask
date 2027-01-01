@@ -40,6 +40,7 @@
       {{- with site.GetPage (printf "/start/%s" $app.guide) }}
         <p>There are more in <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
       {{- end }}
+      <p>Opening a file that's missing fonts? <a href="{{ "/missing-fonts/" | relURL }}">Check it here</a>.</p>
     </div>
   </div>
   {{ partial "script.html" "catalog.js" }}

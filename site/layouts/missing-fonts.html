@@ -1,0 +1,41 @@
+{{ define "main" }}
+  <div id="missing" data-names="{{ (partialCached "missing-index.html" .).RelPermalink }}">
+    <div class="bar catalog-head">
+      <h1>{{ .Title }}</h1>
+      <p class="lede">Open a file to see which fonts it uses and get free ones for it. It's read right here in your
+        browser, and never sent anywhere.</p>
+    </div>
+    <div class="bar missing-ways">
+      <div class="drop" id="drop">
+        <label class="btn btn-big" for="file">Choose a file</label>
+        <input class="vh" type="file" id="file" aria-describedby="file-kinds"
+          accept=".docx,.dotx,.docm,.pptx,.potx,.ppsx,.pptm,.xlsx,.xltx,.xlsm,.pdf">
+        <p class="fine" id="file-kinds">Word, PowerPoint, Excel, or PDF. You can also drop it here.</p>
+      </div>
+      <form id="names-form">
+        <label for="names">Or type the fonts an app says are missing</label>
+        <textarea id="names" rows="3" placeholder="Calibri, Open Sans SemiBold" spellcheck="false" autocapitalize="off"></textarea>
+        <button class="btn btn-small btn-quiet" type="submit">Find them</button>
+      </form>
+    </div>
+    <noscript><p class="bar note">This needs JavaScript.</p></noscript>
+    <p class="bar missing-status" id="missing-status" role="status"></p>
+    <div id="results" hidden>
+      <div class="bar list-bar">
+        <h2 id="results-title" tabindex="-1"></h2>
+        <button type="button" class="btn btn-small" id="save-all" hidden>Add all to my shortlist</button>
+      </div>
+      <div id="groups"></div>
+    </div>
+    <div class="bar doc">
+      <div class="prose">
+        <h2>Good to know</h2>
+        <p>The list has every font the file's text is in, except any stored inside the file.</p>
+        <p>For Pages, Keynote, and Numbers, open the file and type in the names from its missing-font warning.</p>
+        <p>Looking for a font like one you can't get? See all the <a href="{{ "/alternatives/" | relURL }}">free
+          alternatives</a>.</p>
+      </div>
+    </div>
+  </div>
+  {{ partial "script.html" "missing-fonts.js" }}
+{{ end }}

@@ -36,9 +36,9 @@
       {{- else }}
         <p>Check where your lines and pages break after you switch.</p>
       {{- end }}
-      {{- with .Params.guide }}{{ with site.GetPage (printf "/start/%s" .) }}
-        <p>There's more about fonts like these in <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
-      {{- end }}{{ end }}
+      <p>{{ with .Params.guide }}{{ with site.GetPage (printf "/start/%s" .) }}There's more about fonts like these in
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>. {{ end }}{{ end }}If a document says other fonts are missing too,
+        <a href="{{ "/missing-fonts/" | relURL }}">check it here</a>.</p>
     </div>
   </div>
   {{ partial "script.html" "catalog.js" }}
