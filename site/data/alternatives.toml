@@ -20,6 +20,11 @@ kind = "spacing"
 why = "Every letter takes up as much room as Calibri's, so lines and pages break where they did. It's drawn from Lato, so it looks a little different up close. There's no Light, so headings in Calibri Light come out heavier."
 source = "https://fonts.google.com/specimen/Carlito/about"
 
+[[fonts.matches]]
+token = "font-lato"
+kind = "look"
+why = "The font Carlito is drawn from, in more weights, Light included. It's larger on the page, so text takes up more room."
+
 [[fonts]]
 slug = "cambria"
 name = "Cambria"
@@ -83,6 +88,11 @@ why = "A condensed serif inspired by early 20th-century English fonts like Times
 token = "font-happy-times"
 kind = "look"
 why = "Lucas Le Bihan's contemporary take, drawn for a museum that had been using the original."
+
+[[fonts.matches]]
+token = "font-stix"
+kind = "look"
+why = "Based on Times Roman and made for scientific papers, with a full set of math symbols."
 
 [[fonts]]
 slug = "courier-new"
@@ -153,7 +163,12 @@ about = "Luc(as) de Groot's coding font for Microsoft comes with Windows and Off
 [[fonts.matches]]
 token = "font-cascadia-code"
 kind = "look"
-why = "Microsoft's newer coding font, which started out as a replacement for Consolas. It has ligatures; Cascadia Mono is the same without them."
+why = "Microsoft's newer coding font, which started out as a replacement for Consolas. It has ligatures."
+
+[[fonts.matches]]
+token = "font-cascadia-mono"
+kind = "look"
+why = "The same font without the ligatures."
 
 [[fonts.matches]]
 token = "font-inconsolata"
@@ -372,6 +387,7 @@ slug = "berkeley-mono"
 name = "Berkeley Mono"
 aliases = ["BerkeleyMono"]
 guide = "inspired-by-the-classics"
+mentions = ["Iosevka"]
 about = "Berkeley Mono is a commercial coding font from U.S. Graphics Company, compact, geometric, and slightly retro-technical."
 
 [[fonts.matches]]
@@ -390,6 +406,11 @@ about = "PragmataPro is Fabrizio Schiavi's condensed coding font, sold by its de
 token = "font-pragmasevka"
 kind = "look"
 why = "Oleksii Shytikov's build of Iosevka, made to look as much like PragmataPro as Iosevka can."
+
+[[fonts.matches]]
+token = "font-iosevka"
+kind = "look"
+why = "The font Pragmasevka is built from: just as narrow, with its own shapes for the letters."
 
 [[fonts]]
 slug = "interstate"
@@ -435,6 +456,7 @@ slug = "cooper-black"
 name = "Cooper Black"
 aliases = ["CooperBlack", "Cooper Std"]
 guide = "just-for-fun"
+mentions = ["Oswald"]
 about = "Oswald Cooper's soft, heavy letters are on a lot of album covers from the 1970s. Cooper Black comes with Office."
 
 [[fonts.matches]]
@@ -756,14 +778,24 @@ guide = "for-the-terminal"
 about = "Menlo has been the Mac's coding font since 2009, and Apple based it on Bitstream Vera, which is free. Macs and iPhones include it. Windows doesn't."
 
 [[fonts.matches]]
+token = "font-bitstream-vera-sans-mono"
+kind = "look"
+why = "The one Apple started from, and still very close. Regular and bold, each with an oblique."
+
+[[fonts.matches]]
+token = "font-dejavu-sans-mono"
+kind = "look"
+why = "Bitstream Vera with many more characters, so it covers more languages and symbols."
+
+[[fonts.matches]]
 token = "font-meslo-lg"
 kind = "look"
 why = "André Berg's customized Menlo, with a choice of three line spacings."
 
 [[fonts.matches]]
-token = "font-dejavu-sans-mono"
+token = "font-hack"
 kind = "look"
-why = "Grew out of the same free font Menlo did, and covers many more characters."
+why = "Drawn from Vera and DejaVu too, and reworked for code at small sizes."
 
 [[fonts]]
 slug = "arial-narrow"
