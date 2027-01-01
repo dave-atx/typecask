@@ -27,7 +27,4 @@ Then add what you tested with, under the app's `fonts`, with the app's version f
 tested = { date = "2027-01-15", device = "iPad Pro", ios = "27.2", app = "14.4" }
 ```
 
-Word and PowerPoint need the most care: posts on Microsoft's forum say fonts installed by other apps haven't shown up
-since iOS 14. If that's still so, the home page's list of apps (`site/layouts/home.html`) has to lose Word too.
-
 Try them all again after each major iOS release.
