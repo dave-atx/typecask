@@ -31,3 +31,7 @@ if (all && shown.length > 1) {
     all.textContent = all.disabled ? "All on your shortlist" : `Shortlist all ${shown.length} fonts`;
   });
 }
+
+// On a narrow phone the tabs scroll, so start with the page's own in view.
+const tab = document.querySelector(".tabs [aria-current]");
+if (tab) tab.parentElement.scrollLeft = tab.offsetLeft + tab.offsetWidth - tab.parentElement.clientWidth;
