@@ -119,9 +119,16 @@ font it shows.
 
 `/works-in/` has the apps that show installed fonts, each once it's been [tested on a device](works-in.md).
 
+### The header
+
+The header has Fonts, Guides, and the shortlist. Every page about fonts has a row of tabs under it: Browse, New, Free
+alternatives, Missing fonts, and Works in once it has a page. A new way to find a font goes there, in `header.html`'s
+`$tabs`, and everything else in the footer.
+
 ### The home page
 
-The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
+The home page leads with links to missing fonts, free alternatives, and the guides
+(`_partials/home-tasks.html`), then fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
 each as a cover with its title set in a font from the guide (`_partials/guide-covers.html`). The app comes next, with the
 newest version's headline feature in a paragraph under its specimen.
 

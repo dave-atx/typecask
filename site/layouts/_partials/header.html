@@ -1,19 +1,37 @@
+{{- $path := .RelPermalink }}
+{{- $browse := or (hasPrefix $path "/fonts/") (hasPrefix $path "/styles/") }}
+{{- $tabs := slice
+  (dict "url" "/fonts/" "name" "Browse" "here" $browse)
+  (dict "url" "/new/" "name" "New" "here" (eq $path "/new/"))
+  (dict "url" "/alternatives/" "name" "Free alternatives" "here" (hasPrefix $path "/alternatives/"))
+  (dict "url" "/missing-fonts/" "name" "Missing fonts" "here" (eq $path "/missing-fonts/")) }}
+{{- with site.GetPage "/works-in" }}
+  {{- $tabs = $tabs | append (dict "url" .RelPermalink "name" "Works in" "here" (hasPrefix $path .RelPermalink)) }}
+{{- end }}
+{{- $fonts := gt (len (where $tabs "here" true)) 0 }}
 <header class="site-head">
   <div class="bar">
     <a class="mark" href="{{ "/" | relURL }}">
       type<em>cask</em>
     </a>
     <nav aria-label="Primary">
-      {{- /* Only once the App Store's version has the articles: content/start/_content.gotmpl. */}}
+      <a href="/fonts/"{{ if $fonts }} aria-current="true"{{ end }}>Fonts</a>
       {{- with site.GetPage "/start" }}
-      <a href="{{ .RelPermalink }}"{{ if hasPrefix $.RelPermalink "/start/" }} aria-current="true"{{ end }}>Start here</a>
+        <a href="{{ .RelPermalink }}"{{ if hasPrefix $path "/start/" }} aria-current="true"{{ end }}>Guides</a>
       {{- end }}
-      <a href="{{ "/fonts/" | relURL }}"{{ if hasPrefix .RelPermalink "/fonts/" }} aria-current="true"{{ end }}>Fonts</a>
-      <a href="{{ "/shortlist/" | relURL }}"{{ if eq .RelPermalink "/shortlist/" }} aria-current="true"{{ end }}>Shortlist
+      <a class="nav-heart" href="/shortlist/"{{ if eq $path "/shortlist/" }} aria-current="true"{{ end }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" role="img" aria-label="Shortlist"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.5 2.9c0 6.3-8.5 11.2-8.5 11.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <span class="shortlist-count" id="shortlist-count" hidden></span></a>
-      <a href="{{ "/support/" | relURL }}"{{ if eq .RelPermalink "/support/" }} aria-current="true"{{ end }}>Support</a>
-      <a href="{{ site.Params.repoURL }}">GitHub</a>
     </nav>
     {{ partial "download-button.html" (dict "page" . "small" true) }}
   </div>
 </header>
+{{- if $fonts }}
+  <nav class="tabs" aria-label="Fonts">
+    <div class="bar">
+      {{- range $tabs }}
+        <a href="{{ .url }}"{{ if .here }} aria-current="true"{{ end }}>{{ .name }}</a>
+      {{- end }}
+    </div>
+  </nav>
+{{- end }}

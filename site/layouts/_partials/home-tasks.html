@@ -1,0 +1,9 @@
+<section class="tasks" aria-label="Find the right font">
+  <div class="bar tasks-grid">
+    <a href="/missing-fonts/"><b>Missing a font?</b><span>Open a Word, PowerPoint, Excel, or PDF file to see which fonts it needs, and get free ones.</span></a>
+    <a href="/alternatives/"><b>Need a free Helvetica?</b><span>Or Calibri, Futura, Gotham: the closest free fonts to {{ len (site.GetPage "/alternatives").Pages }} you may not have.</span></a>
+    {{- with site.GetPage "/start" }}
+      <a href="{{ .RelPermalink }}"><b>Not sure where to start?</b><span>Short guides to fonts for a mood, a job, or an era.</span></a>
+    {{- end }}
+  </div>
+</section>
