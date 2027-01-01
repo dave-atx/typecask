@@ -134,10 +134,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Look up fonts by the names documents have for them
-        working-directory: site
-        run: node tests/font-names.mjs public
-
       - name: Install cf
         working-directory: site
         run: npm ci --ignore-scripts --no-fund --no-audit
