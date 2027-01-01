@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <div class="bar catalog-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">Installed fonts show up in many iPhone and iPad apps, and not in others. We tried these ourselves.</p>
+  </div>
+  {{- range $shows, $heading := dict "1" "They show your fonts" "2" "They don't" }}
+    {{- $pages := where $.Pages.ByWeight "Params.app.shows" (eq $shows "1") }}
+    {{- with $pages }}
+      <div class="bar new-day"><h2>{{ $heading }}</h2></div>
+      <ul class="bar alt-list">
+        {{- range . }}
+          <li><a href="{{ .RelPermalink }}"><b>{{ .Params.app.name }}</b>
+            <span>{{ partial "tested.html" .Params.app }}</span></a></li>
+        {{- end }}
+      </ul>
+    {{- end }}
+  {{- end }}
+{{ end }}
