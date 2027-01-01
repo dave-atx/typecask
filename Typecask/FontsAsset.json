@@ -1,7 +1,7 @@
 {
-  "tag": "fonts-20261230-72",
-  "url": "https://api.github.com/repos/dave-atx/typecask/releases/assets/974868970",
-  "sha256": "aad19bb109add53242c4f8a503b72ed97e28f946596a81de475e2914a41038a9",
-  "bytes": 1564875611,
-  "casks": 2190
+  "tag": "fonts-20270101-73",
+  "url": "https://api.github.com/repos/dave-atx/typecask/releases/assets/986247294",
+  "sha256": "1e9d169bd84e167577dc5058a5744da45616d21416cf96f1d83bdec887246d98",
+  "bytes": 1643539412,
+  "casks": 2198
 }

@@ -1098,6 +1098,23 @@
       ],
       "why": "Use, copy, modify and distribute as you see fit."
     },
+    "88849dd3e85ce64883451fc6a17e1b89": {
+      "license": "GUST Font License",
+      "decision": "allow",
+      "read": "2027-01-01",
+      "casks": [
+        "font-tex-gyre-adventor",
+        "font-tex-gyre-bonum",
+        "font-tex-gyre-chorus",
+        "font-tex-gyre-cursor",
+        "font-tex-gyre-heros",
+        "font-tex-gyre-heros-cn",
+        "font-tex-gyre-pagella",
+        "font-tex-gyre-schola",
+        "font-tex-gyre-termes"
+      ],
+      "why": "The LPPL 1.3c, with a request, not a condition, that changed fonts get new names."
+    },
     "3e1b852e0a858802551e5a0382811ff6": {
       "license": "Apache-2.0",
       "decision": "allow",
@@ -1702,7 +1719,9 @@
     },
     {
       "casks": [
-        "font-liberation"
+        "font-liberation",
+        "font-liberation-mono",
+        "font-liberation-serif"
       ],
       "names": [
         "Liberation"

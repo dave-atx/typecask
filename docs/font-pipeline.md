@@ -217,7 +217,7 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   its families, Sarasa Mono SC. One whose files have moved since Homebrew's cask named them, as Luciole's have,
   is there too. A cask's other families ship only as
   casks of their own, from `FAMILY_CASKS`: DejaVu Sans Mono, Bitstream Vera Sans Mono, Adwaita Mono,
-  Iosevka Term and Term Slab, Monaspace's Argon, Krypton, Radon, and Xenon, and the Nerd Font versions of its
+  Liberation Mono and its Nerd Font, Liberation Serif, TeX Gyre Heros Cn, Iosevka Term and Term Slab, Monaspace's Argon, Krypton, Radon, and Xenon, and the Nerd Font versions of its
   Krypton, Radon, and Xenon. A cask Homebrew names after the
   whole, like Monaspace, which ships Neon, or Sarasa Gothic, gets its family's name from `CASK_NAMES`.
 - **Complete families.** A cask in `COMPLETE_FAMILIES` with no variable font ships every style of the primary
@@ -266,8 +266,8 @@ explicit tie-break, don't let set iteration order reach the output, open fonts w
   [the policy](#which-licenses-ship). A download with no license file `build` can find, or without the whole
   license, takes one kept by hand in `scripts/licenses/casks/TOKEN.txt`, copied from the font's own project and
   saying where from, ahead of the download's own, google/fonts and the GitHub API: Meslo LG and Meslo LG DZ,
-  Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, and Pragmasevka
-  and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, Nordwand Mono and
+  Monoid, Envy Code R, Monofur, Zed Mono and Zed Sans, Droid Sans Mono, Luciole, Aganè, Aganè S, the TeX Gyre
+  text fonts, and Pragmasevka and its Nerd Font. Droid Sans Mono's and Meslo LG's Nerd Fonts came with only Apache's notice, Nordwand Mono and
   Plangothic with the MIT license of their code, for fonts under the OFL, and I.Ming with its license eleven times.
   `EXCLUDED` holds Heavy Data's Nerd Font too, freeware that doesn't say it may be redistributed, and three changed
   copies that kept [a name their originals' licenses reserve](#which-licenses-ship): Awesome Terminal Fonts,

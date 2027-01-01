@@ -52,7 +52,7 @@ source = "https://fonts.google.com/specimen/Arimo/about"
 [[fonts.matches]]
 token = "font-liberation"
 kind = "spacing"
-why = "A set of three: Liberation Sans stands in for Arial, with partners for Times New Roman and Courier New."
+why = "Red Hat's stand-in for Arial, drawn to the same widths."
 source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
@@ -74,10 +74,16 @@ why = "Steve Matteson drew it to Times New Roman's exact widths, so a ten-page p
 source = "https://fonts.google.com/specimen/Tinos/about"
 
 [[fonts.matches]]
-token = "font-liberation"
+token = "font-liberation-serif"
 kind = "spacing"
-why = "Liberation Serif is the one that matches Times New Roman."
+why = "Red Hat's stand-in for Times New Roman, drawn to the same widths."
 source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
+
+[[fonts.matches]]
+token = "font-tex-gyre-termes"
+kind = "close"
+why = "Closer to the original Times. Letters and numbers take up the same room, and brackets and math signs a little more."
+source = "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
 
 [[fonts.matches]]
 token = "font-gupter"
@@ -108,15 +114,15 @@ why = "The same widths as Courier New, in a cleaner design without the slab seri
 source = "https://fonts.google.com/specimen/Cousine/about"
 
 [[fonts.matches]]
-token = "font-liberation"
+token = "font-liberation-mono"
 kind = "spacing"
-why = "Liberation Mono is the one that matches Courier New."
+why = "Red Hat's stand-in for Courier New. Every letter is as wide, and heavier on the page."
 source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
 token = "font-courier-prime"
 kind = "look"
-why = "Keeps the typewriter serifs the other two lose, and it's darker on the page. Made for screenplays."
+why = "Keeps Courier's typewriter serifs, and it's darker on the page. Made for screenplays."
 
 [[fonts]]
 slug = "courier"
@@ -124,6 +130,12 @@ name = "Courier"
 aliases = ["Courier Std", "CourierStd"]
 guide = "inspired-by-the-classics"
 about = "Howard Kettler designed Courier for IBM's typewriters in the mid-1950s, and screenplays are still set in it, at about a page a minute."
+
+[[fonts.matches]]
+token = "font-tex-gyre-cursor"
+kind = "spacing"
+why = "The thin strokes and wide serifs of Courier itself, with every letter as wide."
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
 
 [[fonts.matches]]
 token = "font-courier-prime"
@@ -206,6 +218,12 @@ guide = "inspired-by-the-classics"
 about = "Max Miedinger and Eduard Hoffmann drew it in Switzerland in 1957, and it became the face of corporate logos and transit signs. Macs and iPhones include Helvetica and Helvetica Neue. Windows doesn't."
 
 [[fonts.matches]]
+token = "font-tex-gyre-heros"
+kind = "spacing"
+why = "The closest to Helvetica itself, made to its widths, so a document keeps its lines. Only a few characters, like ø and ł, differ. It has Regular and Bold, with italics."
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
+
+[[fonts.matches]]
 token = "font-inter"
 kind = "look"
 why = "The usual answer. It has Helvetica's plain, even shapes, drawn for screens with a taller x-height and more open spacing, in every weight from Thin to Black. Text runs a little longer."
@@ -219,11 +237,6 @@ why = "Arial was drawn to Helvetica's widths, and Arimo shares them, so a docume
 token = "font-nata-sans"
 kind = "look"
 why = "Made as an alternative to Helvetica: a little wider and warmer, from Thin to Black."
-
-[[fonts.matches]]
-token = "font-overused-grotesk"
-kind = "look"
-why = "Began as a parody of overused Swiss type, and imitates Helvetica's most distinctive features."
 
 [[fonts.matches]]
 token = "font-fragment-mono"
@@ -608,8 +621,12 @@ why = "Danilo De Marco's tribute to Adrian Frutiger, inspired by Avenir and Frut
 [[fonts]]
 slug = "century-gothic"
 name = "Century Gothic"
-aliases = ["ITC Avant Garde Gothic", "ITC Avant Garde Gothic Std", "ITC Avant Garde Gothic Pro", "Avant Garde"]
 about = "Century Gothic is Monotype's round, open geometric sans serif, drawn to the same widths as ITC Avant Garde Gothic. It comes with Office."
+
+[[fonts.matches]]
+token = "font-tex-gyre-adventor"
+kind = "look"
+why = "Drawn to ITC Avant Garde Gothic's widths, as Century Gothic was, so a document should keep most of its lines. It has Regular and Bold, with italics."
 
 [[fonts.matches]]
 token = "font-questrial"
@@ -804,6 +821,12 @@ aliases = ["ArialNarrow"]
 about = "Arial Narrow is Arial squeezed to fit more on a line, and it turns up in a lot of spreadsheets and forms. It comes with Office and Macs."
 
 [[fonts.matches]]
+token = "font-tex-gyre-heros-cn"
+kind = "spacing"
+why = "Shaped like a narrow Helvetica, with Arial Narrow's widths for all but a few characters, like ł."
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
+
+[[fonts.matches]]
 token = "font-archivo-narrow"
 kind = "look"
 why = "Nearly as narrow, so text takes up about the same room across the page. Lines sit a little farther apart."
@@ -818,3 +841,56 @@ about = "Robert Besley's foundry brought out Clarendon in London in 1845, a stur
 token = "font-besley"
 kind = "look"
 why = "Owen Earl's revival is named for Besley and based on his Clarendon, in a range of weights with italics."
+
+[[fonts]]
+slug = "avant-garde"
+name = "ITC Avant Garde Gothic"
+aliases = ["ITC Avant Garde Gothic Std", "ITC Avant Garde Gothic Pro", "Avant Garde", "Avant Garde Gothic"]
+about = "Herb Lubalin and Tom Carnase turned their logo for Avant Garde magazine into a typeface in 1970. It doesn't come with any device."
+
+[[fonts.matches]]
+token = "font-tex-gyre-adventor"
+kind = "close"
+why = "Made to replace it. Letters and numbers take up the same room, and math signs and brackets a little more. It has Regular and Bold, with italics."
+source = "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+
+[[fonts.matches]]
+token = "font-questrial"
+kind = "look"
+why = "Full circles and a one-story a, in one weight."
+
+[[fonts]]
+slug = "palatino"
+name = "Palatino"
+aliases = ["Palatino Linotype", "Palatino LT Std"]
+about = "Hermann Zapf drew Palatino in the 1940s, with the strokes of a broad pen. Macs and iPhones come with it, and Windows with Palatino Linotype."
+
+[[fonts.matches]]
+token = "font-tex-gyre-pagella"
+kind = "close"
+why = "Made to replace it. Letters and numbers take up the same room, and brackets and math signs a little more."
+source = "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+
+[[fonts]]
+slug = "bookman"
+name = "Bookman"
+aliases = ["ITC Bookman", "Bookman Old Style", "ITC Bookman Std"]
+about = "Bookman is a wide, sturdy serif from the 1860s. Edward Benguiat redrew it for ITC in 1975, and Bookman Old Style comes with Office."
+
+[[fonts.matches]]
+token = "font-tex-gyre-bonum"
+kind = "spacing"
+why = "Made to replace ITC Bookman, with the same widths, so lines and pages break where they did. It has Regular and Bold, with italics."
+source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.d/30-metric-aliases.conf"
+
+[[fonts]]
+slug = "century-schoolbook"
+name = "Century Schoolbook"
+aliases = ["New Century Schoolbook", "Century Schoolbook Std", "New Century Schoolbook LT Std"]
+about = "Morris Fuller Benton drew it for American Type Founders in 1919, and a lot of people learned to read from it. It comes with Office."
+
+[[fonts.matches]]
+token = "font-tex-gyre-schola"
+kind = "close"
+why = "Made to replace it. Letters and numbers take up the same room, and brackets and math signs a little more."
+source = "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
