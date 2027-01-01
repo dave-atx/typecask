@@ -13,7 +13,8 @@
         "font-mattone",
         "font-metropolis",
         "font-montserrat-subrayada",
-        "font-nemoy"
+        "font-nemoy",
+        "font-tex-gyre-adventor"
       ],
       "leave": [
         "font-vina-sans"
@@ -41,7 +42,9 @@
         "font-pretendard-jp",
         "font-pretendard-std",
         "font-ronzino",
-        "font-sporting-grotesque"
+        "font-sporting-grotesque",
+        "font-tex-gyre-heros",
+        "font-tex-gyre-heros-cn"
       ],
       "leave": [
         "font-bpmf-huninn",
@@ -144,6 +147,7 @@
         "font-junicode",
         "font-libre-caslon-condensed",
         "font-mazius-display",
+        "font-tex-gyre-pagella",
         "font-tex-gyre-pagella-math"
       ],
       "leave": [
@@ -164,13 +168,17 @@
         "font-gentium",
         "font-gentium-book",
         "font-happy-times",
+        "font-liberation-serif",
         "font-libertinus",
         "font-linux-libertine",
         "font-minipax",
         "font-redaction",
         "font-sneaky-times",
         "font-stix",
+        "font-tex-gyre-bonum",
+        "font-tex-gyre-schola",
         "font-tex-gyre-schola-math",
+        "font-tex-gyre-termes",
         "font-tex-gyre-termes-math"
       ],
       "leave": [
@@ -223,6 +231,7 @@
         "font-patua-one",
         "font-port-lligat-slab",
         "font-roboto-slab",
+        "font-tex-gyre-cursor",
         "font-zilla-slab",
         "font-zilla-slab-highlight"
       ],

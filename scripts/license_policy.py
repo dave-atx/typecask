@@ -98,6 +98,7 @@ FAMILIES = {
     "Creative Commons": r"creative ?commons|\bcc[ -]by\b",
     "MIT": r"\bmit licen[sc]e|permission is hereby granted, free of charge",
     "BSD": r"redistribution and use in source and binary forms",
+    "GUST": r"gust font licen[sc]e",
     "GPL": r"general public licen[sc]e|\bgpl|gnu\.org/",
 }
 # Licenses that keep a font's name, or any part of it, off a changed copy, its file name included. OFL 1.1 asks
