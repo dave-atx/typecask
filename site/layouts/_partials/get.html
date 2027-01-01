@@ -25,11 +25,6 @@
         <h2 id="get-computer">On a computer</h2>
         <p class="fine">For a Mac, a Windows PC, or Linux.
           <span data-on="ios">These files won't install on an iPhone or iPad.</span></p>
-        {{- if not $family.zip }}
-          <p class="fine">
-            {{- if gt (int ($family.bytes | default 0)) 0 }}The whole family is {{ partial "bytes.html" $family.bytes }}, too large to keep a copy of here.
-            {{- else }}Its makers have the files.{{ end }}</p>
-        {{- end }}
         <div class="get-links">
           {{- if $family.zip }}
             <a class="btn btn-big" id="download" data-count="{{ $p.token }}" download
