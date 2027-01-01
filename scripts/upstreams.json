@@ -332,12 +332,12 @@
     "googleTree": "a3bd21d6a6a16f9d0fc228a34e342476c1d6547c"
   },
   "font-pliant": {
-    "tag": "1.200",
-    "url": "https://github.com/TheJonassss/Pliant/releases/download/1.200/Pliant-1.200.zip",
-    "sha256": "3e1d5ffe4f21dc4a45d36d92f3cbfe70b06a81f281ea69dad58476d2ee3c8b86",
+    "tag": "1.201",
+    "url": "https://github.com/TheJonassss/Pliant/releases/download/1.201/Pliant-1.201.zip",
+    "sha256": "097b397a3c8f2f9d0a7f24a77e3895019d57891fb82ebb77ccc48df8916758e4",
     "artifacts": [
-      "Pliant-1.200/fonts/variable/Pliant-Italic[wdth,wght].ttf",
-      "Pliant-1.200/fonts/variable/Pliant[wdth,wght].ttf"
+      "Pliant-1.201/fonts/variable/Pliant-Italic[wdth,wght].ttf",
+      "Pliant-1.201/fonts/variable/Pliant[wdth,wght].ttf"
     ],
     "googleTree": "533be34204d6a23a273d6482687d2b3836924b08"
   },
