@@ -103,6 +103,10 @@ files out of each family's zip, so nothing's unpacked. The page keeps the list i
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
+### Free alternatives
+
+`/alternatives/` has [a page of its own](alternatives.md).
+
 ### The home page
 
 The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,

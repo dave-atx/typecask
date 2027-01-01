@@ -5,7 +5,7 @@
     <div class="related-cell" data-f="{{ .slug }}" data-p="{{ .previewFile }}">
       <a class="related-card" href="{{ (printf "/fonts/%s/" .slug) | relURL }}">
         <span class="related-spec{{ if $colrv1 }} colrv1{{ end }}"
-          style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .sample }}</span>
+          style="font-family:'tc-{{ .slug }}',var(--ui)">{{ .card }}</span>
         {{- if $colrv1 }}{{ partial "colrv1-note.html" dict }}{{ end }}
         <b class="related-name">{{ .name }}</b>
       </a>

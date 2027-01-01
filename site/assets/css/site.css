@@ -2013,3 +2013,73 @@ abbr.term {
         display: flex;
     }
 }
+
+/* ---------- free alternatives ---------- */
+
+.alt-list {
+    list-style: none;
+    margin-block: 0 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    column-gap: 32px;
+}
+
+.alt-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 14px;
+    border-top: 1px solid var(--rule);
+}
+
+.alt-list a:hover b {
+    color: var(--hot);
+}
+
+.alt-list span {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+}
+
+/* What a stand-in promises. Filled when it keeps a document's layout. */
+.alt-kind {
+    flex: none;
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+
+.alt-spacing {
+    background: var(--hot);
+    border-color: var(--hot);
+    color: var(--hot-ink);
+}
+
+.alt-close {
+    border-color: var(--hot);
+    color: var(--hot);
+}
+
+.alt-why {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+    padding-block: 14px 30px;
+}
+
+.alt-why p {
+    flex: 1 1 300px;
+    max-width: 65ch;
+    color: var(--ink-2);
+}
+
+.alt-why p a {
+    color: var(--hot);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}

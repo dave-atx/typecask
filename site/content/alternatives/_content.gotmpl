@@ -1,0 +1,28 @@
+{{/* A page for each font in data/alternatives.toml that the App Store's version has a match for. */}}
+{{ $casks := newScratch }}
+{{ range hugo.Data.catalog.casks }}{{ $casks.SetInMap "all" .token true }}{{ end }}
+{{ $.AddPage (dict
+    "path" "."
+    "kind" "section"
+    "title" "Free alternatives"
+    "params" (dict "description" "Free fonts to use in place of Calibri, Helvetica, Futura, and other fonts that cost money or don't come with your device.")
+) }}
+{{ range hugo.Data.alternatives.fonts }}
+  {{ $matches := slice }}
+  {{ range .matches }}
+    {{ if index ($casks.Get "all") .token }}{{ $matches = $matches | append . }}{{ end }}
+  {{ end }}
+  {{ with $matches }}{{ else }}{{ continue }}{{ end }}
+  {{ $.AddPage (dict
+      "path" .slug
+      "kind" "page"
+      "title" (printf "A free alternative to %s" .name)
+      "params" (dict
+          "name" .name
+          "about" .about
+          "guide" .guide
+          "matches" $matches
+          "description" (printf "Free fonts to use in place of %s on an iPhone, iPad, Mac, or PC, and how close each one is." .name)
+      )
+  ) }}
+{{ end }}

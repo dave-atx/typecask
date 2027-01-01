@@ -52,6 +52,9 @@ jobs:
       - name: Every cask has a description
         run: scripts/descriptions.py check
 
+      - name: Every free alternative is in the catalog, and a promise about spacing has a source
+        run: scripts/alternatives.py check
+
   swift:
     # SwiftLint's own Linux image, which starts in seconds where a macOS runner takes minutes to get.
     runs-on: ubuntu-26.04
