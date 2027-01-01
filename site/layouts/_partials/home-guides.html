@@ -1,24 +1,26 @@
 {{- /*
-  The guides data/home.toml picks for the home page, as the pages and the specimen lines to show of each: six of the
-  first one's, one of each other's. A line's font is what scripts/articles.py cut for it, a few KB, so only lines
-  with a file count: one of Apple's fonts has none. A guide the App Store's version doesn't have is left out.
+  The guides data/home.toml picks for the home page: each one's page, the font its cover's title is set in, how many
+  fonts it covers, and about how many minutes it takes to read. A guide the App Store's version doesn't have is left
+  out, and a cover whose font has no web font keeps the site's own face.
 */ -}}
 {{- $guides := slice -}}
-{{- range $index, $slug := hugo.Data.home.guides -}}
-  {{- $page := site.GetPage (printf "/start/%s" $slug) -}}
+{{- range hugo.Data.home.guides -}}
+  {{- $page := site.GetPage (printf "/start/%s" .slug) -}}
   {{- if $page -}}
-    {{- $lines := slice -}}
-    {{- range where $page.Params.blocks "kind" "specimen" -}}
-      {{- if and .font (lt (len $lines) (cond (eq $index 0) 6 1)) -}}
-        {{- $lines = $lines | append (dict
-          "family" (printf "tc-g%d-%d" $index (len $lines))
-          "file" (printf "/a/%s" (replaceRE `\.(ttf|otf)$` ".woff2" .font) | relURL)
-          "text" .text) -}}
-      {{- end -}}
+    {{- $words := 0 -}}
+    {{- $fonts := slice -}}
+    {{- range $page.Params.blocks -}}
+      {{- $words = add $words (len (split .text " ")) -}}
+      {{- if eq .kind "specimen" }}{{ $fonts = $fonts | append .token }}{{ end -}}
     {{- end -}}
-    {{- $guides = $guides | append (dict "page" $page "lines" $lines) -}}
+    {{- $guides = $guides | append (dict
+      "page" $page
+      "family" (printf "tc-guide-%s" .slug)
+      "face" (partialCached "typed-face.html" .font .font)
+      "fonts" (len (uniq $fonts))
+      "minutes" (int (math.Ceil (div (float $words) 230)))) -}}
   {{- else -}}
-    {{- warnf "data/home.toml: no guide called %s in this version" $slug -}}
+    {{- warnf "data/home.toml: no guide called %s in this version" .slug -}}
   {{- end -}}
 {{- end -}}
 {{- return $guides -}}

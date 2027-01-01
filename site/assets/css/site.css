@@ -521,6 +521,11 @@ img {
     text-wrap: pretty;
 }
 
+/* Words alone, with no screenshots under them. */
+.showcase-only {
+    padding-bottom: clamp(40px, 6vw, 68px);
+}
+
 .showcase-head + .tour-grid {
     padding-top: 32px;
 }
@@ -1739,57 +1744,85 @@ abbr.term {
     background: var(--ground-2);
 }
 
-/* The home page's guides: the first large, with the rest stacked beside it on a wide screen. */
+/* The home page's guides, as magazine covers: four across, two on a tablet, and one on a phone, where they're wide. */
 .guides {
     border-top: 1px solid var(--rule);
     padding-bottom: clamp(40px, 6vw, 68px);
 }
 
-.guide-cards {
+.covers {
     list-style: none;
     margin-block: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    gap: 32px 20px;
 }
 
-@media (min-width: 880px) {
-    .guide-cards {
+.cover-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cover {
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 6px;
+    padding: 20px;
+    border-radius: 6px;
+    background: var(--hot);
+    color: var(--hot-ink);
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.covers li:nth-child(4n + 2) .cover {
+    background: var(--ink);
+    color: var(--ground);
+}
+
+.covers li:nth-child(4n + 3) .cover {
+    background: #1f5d50;
+    color: var(--ink);
+}
+
+.covers li:nth-child(4n + 4) .cover {
+    background: #8f2635;
+    color: var(--ink);
+}
+
+.cover-link:hover .cover-summary {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cover-summary {
+    color: var(--ink);
+}
+
+.cover-facts {
+    color: var(--ink-3);
+    font-size: 0.88rem;
+}
+
+@media (min-width: 620px) {
+    .covers {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .guide-cards li:first-child {
-        grid-row: span 3;
-    }
 }
 
-/* On a phone a line wraps, and the large card shows three. Beside the others it's one line, clipped at the card's
-   edge, with room above and below for letters that reach past it, and the lines fill the height the three make. */
-.guide-line {
-    font-size: 1.35rem;
-    line-height: 1.4;
-    padding-block: 0.2em;
-}
-
-@media (max-width: 879.98px) {
-    .guide-line:nth-of-type(n + 5) {
-        display: none;
-    }
-}
-
-@media (min-width: 880px) {
-    .guide-line {
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+@media (min-width: 980px) {
+    .covers {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .guide-cards li:first-child .start-card {
-        justify-content: space-between;
-    }
-
-    .guide-cards li:first-child .start-card-title {
-        margin-bottom: -6px;
+    .cover {
+        aspect-ratio: 4 / 5;
+        font-size: 2.3rem;
     }
 }
 

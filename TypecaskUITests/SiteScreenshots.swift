@@ -75,11 +75,12 @@ final class SiteScreenshots: XCTestCase {
         snap("iphone-article")
     }
 
-    /// The shortlist, its fonts all in the same words.
+    /// The shortlist, its fonts all in the same words. Only the App Store's images have it.
     @MainActor
     func testPhoneShortlist() throws {
         try requireIdiom(.phone)
-        try XCTSkipUnless(duoDisplay == nil, "No image uses it")
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["TYPECASK_SCREENSHOT_SET"] == "app-store"
+            && duoDisplay == nil, "Only for the App Store's iPhone images")
         let fonts = ["font-fraunces", "font-caveat", "font-bricolage-grotesque", "font-lobster", "font-special-elite",
                      "font-instrument-serif", "font-basteleur", "font-dinish"]
         let app = XCUIApplication()

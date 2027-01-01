@@ -93,8 +93,8 @@ The app has a shortlist of its own, and from 1.3 opens such a link itself.
 ### The home page
 
 The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
-the first of them large, each with specimen lines in the fonts `scripts/articles.py` cut for it
-(`_partials/home-guides.html`). The newest version's headline feature comes next, and then the app.
+each as a cover with its title set in a font from the guide (`_partials/guide-covers.html`). The app comes next, with the
+newest version's headline feature in a paragraph under its specimen.
 
 ### The finer styles
 
@@ -224,7 +224,6 @@ it under the name the page uses:
 - `iphone-detail`: Caveat's page. A handwriting font, the style least like the rest.
 - `iphone-specimen`: DINish's character grid, from its full specimen.
 - `iphone-article`: the Inspired by the classics guide in Start Here.
-- `iphone-shortlist`: the shortlist, its first fonts in view, all in the same words.
 - `ipad-gallery`: All Fonts by Trending, in landscape.
 - `ipad-specimen`: DINish's page in landscape at its styles, with On This Page beside it.
 

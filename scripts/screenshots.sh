@@ -209,7 +209,7 @@ test_once() {
     result=$1
     display=$2
     shift 2
-    TEST_RUNNER_TYPECASK_SCREENSHOT_DISPLAY=$display xcodebuild test-without-building \
+    TEST_RUNNER_TYPECASK_SCREENSHOT_DISPLAY=$display TEST_RUNNER_TYPECASK_SCREENSHOT_SET=$mode xcodebuild test-without-building \
         -project "$work/src/Typecask.xcodeproj" -scheme Typecask "$@" \
         -only-testing:TypecaskUITests/SiteScreenshots -derivedDataPath "$work/DerivedData" \
         -resultBundlePath "$result" -quiet

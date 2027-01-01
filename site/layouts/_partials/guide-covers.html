@@ -1,0 +1,20 @@
+{{- /* The home page's guides as magazine covers, each title set in a font from its guide, with what it's about under it. */ -}}
+{{- with partial "home-guides.html" . }}
+  <section class="guides">
+    <div class="bar strip-head">
+      <h2>Guides to good fonts</h2>
+      <a class="more" href="{{ "/start/" | relURL }}">All {{ len (site.GetPage "/start").Pages }} guides →</a>
+    </div>
+    <ul class="bar covers">
+      {{- range . }}
+        <li>
+          <a class="cover-link" href="{{ .page.RelPermalink }}">
+            <h3 class="cover" style="font-family:'{{ .family }}',var(--ui)"><span>{{ .page.Title }}</span></h3>
+            <span class="cover-summary">{{ .page.Params.summary | markdownify | plainify }}</span>
+            <span class="cover-facts">{{ .fonts }} fonts · {{ .minutes }} min read</span>
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+  </section>
+{{- end }}
