@@ -1,8 +1,8 @@
 # Works in
 
 `/works-in/` says which iPhone and iPad apps show installed fonts, with the steps for each, from
-`site/data/works_in.toml`. An app's page exists only once someone has tried it on a device. The steps there now were
-written from the makers' help pages, not from the apps.
+`site/data/works_in.toml`. An app's page exists only once someone has tried it on a device. Dave confirmed all
+seven on January 1, 2027, without noting devices or versions. The steps were written from the makers' help pages.
 
 To see the untested pages, build with `HUGO_PARAMS_SHOWUNTESTED=true`. They say they're untested, and search engines
 are told to skip them.
@@ -21,7 +21,8 @@ styles). Then for each app:
 
 If step 3 fails, set `shows = false`, and rewrite `about`, `steps` and `notes` to say what to do instead.
 
-Then add what you tested with, under the app's `fonts`, with the app's version from its App Store page:
+Then add the date, under the app's `fonts`, and what you tested with if you have it, with the app's version from its App
+Store page:
 
 ```toml
 tested = { date = "2027-01-15", device = "iPad Pro", ios = "27.2", app = "14.4" }

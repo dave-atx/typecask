@@ -2,7 +2,8 @@
 #
 # An app gets its page only once someone has tried it on a device and filled in tested. Until then it's left out,
 # except from a build with HUGO_PARAMS_SHOWUNTESTED=true, whose pages say they're untested. Steps are as the app's makers
-# describe them: correct them to what the screen says when testing. shows = false is for an app that doesn't.
+# describe them: correct them to what the screen says when testing. tested needs a date, the day someone confirmed the
+# app, and can have the device, ios and app versions. shows = false is for an app that doesn't.
 
 [[apps]]
 slug = "pages"
@@ -13,6 +14,7 @@ steps = ["Open a document and select some text.", "Tap the paintbrush, then Text
 notes = "Someone you send the document to needs the font too. Send them a PDF, which brings its fonts along."
 guide = "workhorses"
 fonts = ["font-eb-garamond", "font-source-serif-4", "font-inter"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "keynote"
@@ -23,6 +25,7 @@ steps = ["Open a presentation and select a text box.", "Tap the paintbrush, then
 notes = "If you present from another device, install the font there as well, or export a PDF."
 guide = "headline-acts"
 fonts = ["font-bebas-neue", "font-playfair-display", "font-league-gothic"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "word"
@@ -33,6 +36,7 @@ steps = ["Open a document and select some text.", "On the Home tab, tap the font
 notes = "If a document says a font is missing, check it for free stand-ins."
 guide = "workhorses"
 fonts = ["font-carlito", "font-caladea", "font-source-serif-4"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "powerpoint"
@@ -43,6 +47,7 @@ steps = ["Open a presentation and select a text box.", "On the Home tab, tap the
 notes = "If you present from another device, install the font there as well."
 guide = "headline-acts"
 fonts = ["font-bebas-neue", "font-libre-franklin", "font-carlito"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "procreate"
@@ -53,6 +58,7 @@ steps = ["Tap the wrench, then Add, then Add text.", "Type your text, then tap E
 notes = "Text stays editable until you rasterize its layer. After that it's a picture, and the font can't be changed."
 guide = "just-for-fun"
 fonts = ["font-lobster", "font-caveat", "font-bungee"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "goodnotes"
@@ -63,6 +69,7 @@ steps = ["Choose the text tool and tap the page.", "Tap the font's name in the t
 notes = "Goodnotes on Android, Windows, and the web doesn't offer other fonts."
 guide = "easy-on-the-eyes"
 fonts = ["font-caveat", "font-patrick-hand", "font-atkinson-hyperlegible-next"]
+tested = { date = "2027-01-01" }
 
 [[apps]]
 slug = "google-docs"
@@ -73,3 +80,4 @@ steps = ["On a computer, open a document and the font menu.", "Choose More fonts
 notes = "Much of Typecask's catalog is on Google Fonts too, so the font you want may be there."
 guide = "workhorses"
 fonts = ["font-inter", "font-eb-garamond", "font-lora"]
+tested = { date = "2027-01-01" }
