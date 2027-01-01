@@ -1,0 +1,4 @@
+# What the home page shows that someone picks, by hand.
+
+# Start Here guides, by slug (articles/SLUG.md). The first is the large one; the other three sit beside it.
+guides = ["start-here", "inspired-by-the-classics", "fonts-with-a-backstory", "as-seen-on-screen"]

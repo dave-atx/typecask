@@ -26,7 +26,7 @@
     </nav>
     <h1>{{ .Title }}</h1>
     <p class="lede">{{ partial "style-blurb.html" .Title }}</p>
-    <p class="fine">{{ lang.FormatNumber 0 (len $pages) }} families, ordered by popularity across Homebrew and Google Fonts.</p>
+    <p class="fine">{{ lang.FormatNumber 0 (len $pages) }} families. Popularity is across Homebrew and Google Fonts.</p>
     {{- /* A design style's finer styles, once the catalog has them. By title: GetPage can't find Inline & Shaded. */}}
     {{- $under := slice }}
     {{- range where $finerStyles "parent" .Title }}
@@ -41,13 +41,5 @@
     {{- end }}
   </div>
 
-  <div class="wall">
-    {{- range $pages }}
-      {{ partial "spec-row.html" (dict "url" .RelPermalink "rank" .Params.popularity "view" (dict
-        "slug" .Params.slug "previewFile" .Params.preview "name" .Title "styleName" .Params.styleName
-        "glyphs" .Params.glyphs "line" .Params.line)) }}
-    {{- end }}
-  </div>
-
-  {{ partial "script.html" "catalog.js" }}
+  {{ partial "page-wall.html" $pages }}
 {{ end }}

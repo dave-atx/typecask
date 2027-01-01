@@ -40,7 +40,7 @@
   <div class="bar catalog-head">
     <h1>{{ lang.FormatNumber 0 $count }} fonts</h1>
     <p class="lede">Every one free to download for your computer, or to install on your iPhone or iPad, and set in
-      its own face. Ordered by popularity, across Homebrew and Google Fonts.</p>
+      its own face. Popularity is across Homebrew and Google Fonts.</p>
     {{- $foundries := site.GetPage "/foundries" }}
     {{- $designers := site.GetPage "/designers" }}
     {{- if and $foundries $designers $foundries.Pages $designers.Pages }}
@@ -68,12 +68,7 @@
       <label class="sort">
         <span class="vh">Sort</span>
         <select id="sort">
-          <option value="popularity">Most popular</option>
-          <option value="trending">Climbing</option>
-          <option value="newest">Newest</option>
-          <option value="updated">Recently updated</option>
-          <option value="name">Name</option>
-          <option value="bytes">Smallest</option>
+          {{ partial "sort-options.html" . }}
         </select>
       </label>
     </div>

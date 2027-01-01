@@ -1739,6 +1739,79 @@ abbr.term {
     background: var(--ground-2);
 }
 
+/* The home page's guides: the first large, with the rest stacked beside it on a wide screen. */
+.guides {
+    border-top: 1px solid var(--rule);
+    padding-bottom: clamp(40px, 6vw, 68px);
+}
+
+.guide-cards {
+    list-style: none;
+    margin-block: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+@media (min-width: 880px) {
+    .guide-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .guide-cards li:first-child {
+        grid-row: span 3;
+    }
+}
+
+/* On a phone a line wraps, and the large card shows three. Beside the others it's one line, clipped at the card's
+   edge, with room above and below for letters that reach past it, and the lines fill the height the three make. */
+.guide-line {
+    font-size: 1.35rem;
+    line-height: 1.4;
+    padding-block: 0.2em;
+}
+
+@media (max-width: 879.98px) {
+    .guide-line:nth-of-type(n + 5) {
+        display: none;
+    }
+}
+
+@media (min-width: 880px) {
+    .guide-line {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .guide-cards li:first-child .start-card {
+        justify-content: space-between;
+    }
+
+    .guide-cards li:first-child .start-card-title {
+        margin-bottom: -6px;
+    }
+}
+
+.page-sort {
+    padding-block: 0 14px;
+}
+
+.finer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-size: 0.92rem;
+}
+
+.finer-links a {
+    color: var(--ink-2);
+}
+
+.finer-links a:hover {
+    color: var(--ink);
+}
+
 .start-card:hover {
     border-color: var(--hot);
 }

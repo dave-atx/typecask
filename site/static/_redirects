@@ -18,3 +18,8 @@
 /fonts/roboto-mono-for-powerline/ /fonts/roboto-mono-nerd-font/ 301
 /fonts/source-code-pro-for-powerline/ /fonts/sauce-code-pro-nerd-font/ 301
 /fonts/ubuntu-mono-derivative-powerline/ /fonts/ubuntu-mono-nerd-font/ 301
+
+# Fonts 1.3 dropped because their license reserves the name they had, each to the nearest one it has.
+/fonts/awesome-terminal-fonts/ /fonts/sauce-code-pro-nerd-font/ 301
+/fonts/aurulent-sans-mono-nerd-font/ /fonts/aurulent-sans-mono/ 301
+/fonts/moralerspace/ /fonts/ 301
