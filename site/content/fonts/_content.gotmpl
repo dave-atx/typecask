@@ -66,6 +66,8 @@
       "fontVersion" .fontVersion
       "popularity" .popularity
       "trending" .trending
+      "added" .added
+      "updated" .updated
       "credits" (.descriptionBy | default (cond $sorted slice (.designers | default slice)))
       "madeBy" (cond $sorted slice (.designers | default slice))
       "homepage" .homepage

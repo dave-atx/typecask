@@ -1,0 +1,32 @@
+{{- /*
+  The fonts of a style's, foundry's, or designer's page, most popular first, with a menu to sort them once there are
+  enough to. Takes their pages. The menu waits for assets/js/lib/sort-wall.js, which shows it.
+*/ -}}
+{{- if gt (len .) 2 }}
+  <div class="bar page-sort">
+    <label class="sort" hidden>
+      <span class="vh">Sort</span>
+      <select id="page-sort" autocomplete="off">
+        {{ partial "sort-options.html" . }}
+      </select>
+    </label>
+    <p class="vh" id="sort-status" role="status"></p>
+  </div>
+{{- end }}
+<div class="wall">
+  {{- range . }}
+    {{ partial "spec-row.html" (dict "url" .RelPermalink "rank" .Params.popularity
+      "attributes" (dict
+        "name" (lower .Title)
+        "bytes" (int .Params.bytes)
+        "popularity" .Params.popularity
+        "trending" (.Params.trending | default 99999)
+        "added" (.Params.added | default "")
+        "updated" (.Params.updated | default ""))
+      "view" (dict
+        "slug" .Params.slug "previewFile" .Params.preview "name" .Title "styleName" .Params.styleName
+        "glyphs" .Params.glyphs "line" .Params.line)) }}
+  {{- end }}
+</div>
+
+{{ partial "script.html" "catalog.js" }}

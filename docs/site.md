@@ -90,6 +90,12 @@ files out of each family's zip, so nothing's unpacked. The page keeps the list i
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
+### The home page
+
+The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
+each as a cover with its title set in a font from the guide (`_partials/guide-covers.html`). The app comes next, with the
+newest version's headline feature in a paragraph under its specimen.
+
 ### The finer styles
 
 `/styles/geometric/` and the rest list the fonts in each of the app's finer styles, and a design style's page links
@@ -164,6 +170,9 @@ with the state in the query string. Words in a search are alternatives, so `rubi
 and search reads descriptions too, from `fonts/search.*.json`: each description's distinct words, about
 1.3 MB (280 KB compressed), which the page fetches the first time someone searches rather than carrying
 it. Names that match come before descriptions that do.
+
+A style's, foundry's, or designer's page has the same sorts as the catalog (`_partials/page-wall.html`), once it has
+three fonts. `assets/js/lib/order.js` has the orders for both. Recently added is `?sort=newest`, its first name.
 
 The filters combine: one design style, one writing system, and any number of tags and collections, each showing how
 many fonts it would leave and off when that's none. A search for words that name filters, like "rounded", offers

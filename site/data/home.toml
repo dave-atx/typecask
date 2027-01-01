@@ -1,0 +1,19 @@
+# What the home page shows that someone picks, by hand.
+
+# Start Here guides, by slug (articles/SLUG.md), in order. Each one's cover has its title set in a font from the guide,
+# which loads whole from the web fonts: pick a small one, under 100 KB, with the title's letters.
+[[guides]]
+slug = "start-here"
+font = "font-bebas-neue"
+
+[[guides]]
+slug = "inspired-by-the-classics"
+font = "font-bodoni-moda"
+
+[[guides]]
+slug = "fonts-with-a-backstory"
+font = "font-special-elite"
+
+[[guides]]
+slug = "as-seen-on-screen"
+font = "font-grand-hotel"

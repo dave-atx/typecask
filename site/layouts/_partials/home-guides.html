@@ -1,0 +1,26 @@
+{{- /*
+  The guides data/home.toml picks for the home page: each one's page, the font its cover's title is set in, how many
+  fonts it covers, and about how many minutes it takes to read. A guide the App Store's version doesn't have is left
+  out, and a cover whose font has no web font keeps the site's own face.
+*/ -}}
+{{- $guides := slice -}}
+{{- range hugo.Data.home.guides -}}
+  {{- $page := site.GetPage (printf "/start/%s" .slug) -}}
+  {{- if $page -}}
+    {{- $words := 0 -}}
+    {{- $fonts := slice -}}
+    {{- range $page.Params.blocks -}}
+      {{- $words = add $words (len (split .text " ")) -}}
+      {{- if eq .kind "specimen" }}{{ $fonts = $fonts | append .token }}{{ end -}}
+    {{- end -}}
+    {{- $guides = $guides | append (dict
+      "page" $page
+      "family" (printf "tc-guide-%s" .slug)
+      "face" (partialCached "typed-face.html" .font .font)
+      "fonts" (len (uniq $fonts))
+      "minutes" (int (math.Ceil (div (float $words) 230)))) -}}
+  {{- else -}}
+    {{- warnf "data/home.toml: no guide called %s in this version" .slug -}}
+  {{- end -}}
+{{- end -}}
+{{- return $guides -}}

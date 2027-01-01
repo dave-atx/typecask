@@ -1,5 +1,8 @@
 // The specimen wall: load each row's face when it comes near the viewport, and filter and sort in
 // place. 2,193 rows is far too many to download 2,193 fonts for, and far too few to need a server.
+import { orders } from "./lib/order.js";
+import { sortWall } from "./lib/sort-wall.js";
+
 (function () {
 
     // Each row carries the file its face lives in. A FontFace is added once and never again, so a
@@ -40,6 +43,9 @@
     } else {
         rows.forEach(loadFace);
     }
+
+    var pageSort = document.getElementById("page-sort");
+    if (pageSort) sortWall(pageSort);
 
     // ---- filtering and sorting, catalog page only ----
 
@@ -116,16 +122,6 @@
         });
     }
 
-    // What the status line says the order is, when a change of sort is what happened.
-    var orderNames = {
-        popularity: "Most popular first",
-        trending: "Climbing fastest first",
-        newest: "Newest first",
-        updated: "Most recently updated first",
-        name: "By name",
-        bytes: "Smallest first"
-    };
-
     function format(n) {
         return n.toLocaleString();
     }
@@ -150,24 +146,6 @@
             }
         }
         return -1;
-    }
-
-    function compare(a, b) {
-        switch (state.sort) {
-            case "name":
-                return a.dataset.name < b.dataset.name ? -1 : a.dataset.name > b.dataset.name ? 1 : 0;
-            // Dates are YYYY-MM-DD, which sort as text. A stable sort leaves a day's fonts by popularity.
-            case "newest":
-                return a.dataset.added < b.dataset.added ? 1 : a.dataset.added > b.dataset.added ? -1 : 0;
-            case "updated":
-                return a.dataset.updated < b.dataset.updated ? 1 : a.dataset.updated > b.dataset.updated ? -1 : 0;
-            case "trending":
-                return Number(a.dataset.trending) - Number(b.dataset.trending);
-            case "bytes":
-                return Number(a.dataset.bytes) - Number(b.dataset.bytes);
-            default:
-                return Number(a.dataset.popularity || 0) - Number(b.dataset.popularity || 0);
-        }
     }
 
     // The wall arrives in popularity order, and stays in the chosen sort's order but for the rows a
@@ -224,7 +202,7 @@
         var i;
         var resorted = state.sort !== sortedBy;
         if (resorted) {
-            sorted = all.toSorted(compare);
+            sorted = all.toSorted(orders[state.sort].compare);
             sortedBy = state.sort;
             above = [];
             below = [];
@@ -295,8 +273,8 @@
             : format(shown) + " of " + format(total) + " fonts";
         countEl.textContent = count;
         if (announce && statusEl) {
-            statusEl.textContent = resorted && orderNames[state.sort]
-                ? orderNames[state.sort] + ". " + count + "."
+            statusEl.textContent = resorted
+                ? orders[state.sort].said + ". " + count + "."
                 : count + ".";
         }
         emptyEl.hidden = shown !== 0;
@@ -453,7 +431,7 @@
         });
         // As links to the Nerd Fonts were before there were other collections.
         if (params.get("nerd") === "1") turn("has:nerd", true);
-        state.sort = orderNames[params.get("sort")] ? params.get("sort") : "popularity";
+        state.sort = Object.hasOwn(orders, params.get("sort") || "") ? params.get("sort") : "popularity";
         q.value = params.get("q") || "";
         if (sortSelect) sortSelect.value = state.sort;
     }

@@ -15,8 +15,7 @@
     <a href="{{ $page.Parent.RelPermalink }}">{{ $page.Parent.Title }}</a>
   </nav>
   <h1>{{ $page.Title }}</h1>
-  <p class="fine">{{ .kind }} · {{ lang.FormatNumber 0 (len $pages) }} {{ cond (eq (len $pages) 1) "family" "families" }},
-    ordered by popularity across Homebrew and Google Fonts.</p>
+  <p class="fine">{{ .kind }} · {{ lang.FormatNumber 0 (len $pages) }} {{ cond (eq (len $pages) 1) "family" "families" }}</p>
   {{- $links := slice }}
   {{- range $key, $count := $related }}
     {{- if ne $key $self }}
@@ -33,12 +32,4 @@
   {{- end }}
 </div>
 
-<div class="wall">
-  {{- range $pages }}
-    {{ partial "spec-row.html" (dict "url" .RelPermalink "rank" .Params.popularity "view" (dict
-        "slug" .Params.slug "previewFile" .Params.preview "name" .Title "styleName" .Params.styleName
-        "glyphs" .Params.glyphs "line" .Params.line)) }}
-  {{- end }}
-</div>
-
-{{ partial "script.html" "catalog.js" }}
+{{ partial "page-wall.html" $pages }}
