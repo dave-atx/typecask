@@ -69,9 +69,10 @@ fields and never loses or renames one. Descriptions stay out, since most are the
 
 ## Getting a font
 
-A font page's Get it box (`_partials/get.html`) has every way to get the font: the whole family to download,
-`brew install --cask`, the app, and a QR code that opens the page on a phone. A small inline script
-(`assets/js/order.js`) puts what suits the visitor's device first and takes out what can't work there, before the
+The Get button beside a font's name (`_partials/get.html`) opens a panel with every way to get it, in two parts. On a
+computer: the whole family to download, its makers' page, and `brew install --cask`. On an iPhone or iPad: the app, and a
+QR code that opens the page on a phone. The downloads say they won't install on a phone. A small inline script
+(`assets/js/order.js`) puts the part for the visitor's device first and leaves out steps for other computers, before the
 page is drawn. An iPad says it's a Mac, so a Mac with a touchscreen counts as an iPad. Without JavaScript, all of
 it shows. The site can't know what a visitor has installed, and doesn't guess.
 
@@ -81,6 +82,9 @@ for a family that's one. A cask with none, because it's too large or a file in i
 makers' instead: a Google family's Google Fonts page, from `googleFamily`, else the cask's own archive or font
 file, from `download`. `build-catalog.py` sets that only for a zip, a tarball, or a font file, not an installer, a
 disk image, or a 7-Zip archive. Anything else gets the font's home page.
+
+Our copy comes before the makers' link because it's the fonts and their license in one press, at the version the page
+shows. A Google Fonts page is a few more, and an archive can hold sources and web fonts too.
 
 The command shows unless the catalog marks the cask `homebrew: false` (the `EXTRA_CASKS` Homebrew doesn't have).
 A font whose Nerd Font (`nerdFont`) is in Homebrew offers that one's command too.
