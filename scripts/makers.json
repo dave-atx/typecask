@@ -1137,6 +1137,22 @@
         "Steve Matteson"
       ]
     },
+    "font-liberation-mono": {
+      "foundries": [
+        "Red Hat"
+      ],
+      "designers": [
+        "Steve Matteson"
+      ]
+    },
+    "font-liberation-serif": {
+      "foundries": [
+        "Red Hat"
+      ],
+      "designers": [
+        "Steve Matteson"
+      ]
+    },
     "font-libertinus": {
       "designers": [
         "Philipp H. Poll",
@@ -2530,7 +2546,42 @@
         "Dimitar Toshkov Zhekov"
       ]
     },
+    "font-tex-gyre-adventor": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-bonum": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
     "font-tex-gyre-bonum-math": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-chorus": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-cursor": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-heros": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-heros-cn": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-pagella": {
       "foundries": [
         "GUST e-foundry"
       ]
@@ -2540,7 +2591,17 @@
         "GUST e-foundry"
       ]
     },
+    "font-tex-gyre-schola": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
     "font-tex-gyre-schola-math": {
+      "foundries": [
+        "GUST e-foundry"
+      ]
+    },
+    "font-tex-gyre-termes": {
       "foundries": [
         "GUST e-foundry"
       ]

@@ -276,6 +276,18 @@ ALWAYS_INCLUDED = [
     "font-profont",
     "font-proggy-clean-tt",
     "font-zed-mono",
+    # Free fonts with the widths of a common commercial one, which a document set in it keeps its layout with.
+    "font-liberation-mono",
+    "font-liberation-mono-nerd-font",
+    "font-liberation-serif",
+    "font-tex-gyre-adventor",
+    "font-tex-gyre-bonum",
+    "font-tex-gyre-cursor",
+    "font-tex-gyre-heros",
+    "font-tex-gyre-heros-cn",
+    "font-tex-gyre-pagella",
+    "font-tex-gyre-schola",
+    "font-tex-gyre-termes",
     # Siblings that the descriptions of Meslo LG and Zed Mono mention, below the cutoff.
     "font-meslo-lg-dz",
     "font-zed-sans",
@@ -957,6 +969,20 @@ FAMILY_CASKS = {
         "files": "VeraMo",
     },
     "font-dejavu-sans-mono": {"from": "font-dejavu", "name": "DejaVu Sans Mono", "files": "DejaVuSansMono"},
+    # The cask ships Liberation Sans, for Arial. These are for Courier New and Times New Roman.
+    "font-liberation-mono": {"from": "font-liberation", "name": "Liberation Mono", "files": "LiberationMono"},
+    "font-liberation-mono-nerd-font": {
+        "from": "font-liberation-nerd-font",
+        "name": "LiterationMono Nerd Font (Liberation Mono)",
+        "files": "LiterationMonoNerdFont-",
+    },
+    "font-liberation-serif": {"from": "font-liberation", "name": "Liberation Serif", "files": "LiberationSerif"},
+    # As wide as Helvetica Narrow and Arial Narrow.
+    "font-tex-gyre-heros-cn": {
+        "from": "font-tex-gyre-heros",
+        "name": "TeX Gyre Heros Cn",
+        "files": "texgyreheroscn",
+    },
     "font-iosevka-term": {"from": "font-iosevka", "name": "Iosevka Term", **iosevka_package("IosevkaTerm")},
     "font-iosevka-term-slab": {
         "from": "font-iosevka",
@@ -986,6 +1012,8 @@ FAMILY_CASKS = {
 }
 # Names for casks Homebrew names after a whole superfamily, of which each ships one family, by token.
 CASK_NAMES = {
+    "font-liberation": "Liberation Sans",
+    "font-liberation-nerd-font": "LiterationSans Nerd Font (Liberation Sans)",
     "font-monaspace": "Monaspace Neon",
     "font-monaspace-frozen": "Monaspace Neon Frozen",
     "font-monaspace-nf": "Monaspace Neon NF",
@@ -1339,6 +1367,13 @@ CASK_STYLES = {
     "font-kjv1611": "display",
     "font-nemoy": "display",
     "font-eadui": "handwriting",
+    # The TeX Gyre fonts leave PANOSE empty.
+    "font-tex-gyre-bonum": "serif",
+    "font-tex-gyre-chorus": "handwriting",
+    "font-tex-gyre-cursor": "monospaced",
+    "font-tex-gyre-pagella": "serif",
+    "font-tex-gyre-schola": "serif",
+    "font-tex-gyre-termes": "serif",
 }
 # Apple's fonts, from AppleFonts.json, whose style the generator's PANOSE reading gets wrong: older
 # script and decorative faces leave PANOSE empty, and CJK faces often claim fixed pitch. Families
