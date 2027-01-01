@@ -46,12 +46,12 @@
       {{- range .faces }}{{ $bytes = add $bytes .bytes }}{{ end }}
       <section class="bar try{{ if $colrv1 }} colrv1{{ end }}" aria-labelledby="try-title">
         <h2 id="try-title">Try it out</h2>
-        <p class="fine">Type in {{ $.Title }}, in every face it ships{{ if .ligatures }}, with its
+        <p class="fine">Type in {{ $.Title }}, in every style{{ if .ligatures }}, with its
           ligatures{{ end }}. Loads {{ partial "bytes.html" $bytes }} of fonts.</p>
         <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
         <div class="try-editor" hidden>
           <div class="try-controls">
-            <label class="try-style"{{ if eq (len .faces) 1 }} hidden{{ end }}>Style <select></select></label>
+            <label class="try-style">Style <select></select></label>
             <label>Size <input class="try-size" type="range" min="10" max="96" value="28"></label>
             <span class="try-axes"></span>
             {{- if .ligatures }}
