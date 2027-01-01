@@ -17,7 +17,7 @@
       {{- range sort $maker.Pages "Params.popularity" -}}
         {{- if and (lt (len $cards) 4) (not .Params.glyphs) (not (in $shown .Params.token)) -}}
           {{- $cards = $cards | append (dict "slug" .Params.slug "previewFile" .Params.preview
-            "sample" .Params.sample "name" .Title) -}}
+            "card" .Params.card "name" .Title) -}}
           {{- $shown = $shown | append .Params.token -}}
         {{- end -}}
       {{- end -}}
