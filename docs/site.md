@@ -59,7 +59,8 @@ preview URLs (below), load them.
 
 More like this on a font's page, and much of the public data, come from `site/data/fontdata.json`, what
 `scripts/font-data.py` found in the same release's families (see [font-pipeline.md](font-pipeline.md#font-data)).
-Without it, More like this shows fonts of the same style and about as popular.
+Without it, More like this shows fonts of the same style and about as popular, and the measured filters and OpenType
+switches aren't there.
 
 ## Public data
 
@@ -89,7 +90,8 @@ The command shows unless the catalog marks the cask `homebrew: false` (the `EXTR
 A font whose Nerd Font (`nerdFont`) is in Homebrew offers that one's command too.
 
 Styles, below it, sets each style in itself from the web fonts, every named style of a variable font included, with
-sliders for its axes. The faces load as they come near, and a font over 5 MB waits for a press.
+sliders for its axes. Try It Out has a switch for each OpenType feature in the font data that a browser leaves off
+(`assets/js/lib/features.js`), named as the app names them. The faces load as they come near, and a font over 5 MB waits for a press.
 
 A page under the plain OFL links [/licenses/ofl/](https://typecask.app/licenses/ofl/) and carries its own copyright
 lines, rather than the same license 2,000 times over. Its own copy is at `/licenses/text/SLUG.txt`.
@@ -102,6 +104,15 @@ command, or a Brewfile. The zip is made in the browser (`assets/js/lib/zip.js`) 
 files out of each family's zip, so nothing's unpacked. The page keeps the list in its address after the #, for a
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
+
+### Comparing fonts
+
+`/compare/#inter,roboto` sets up to four fonts side by side in the visitor's own text, at one size, weight, and line
+height, or lays each over the first with their baselines together. `assets/js/compare.js` reads every font's faces and
+measurements from `js/compare.HASH.json`, about 130 KB compressed, and a font without the weight asked for shows its
+nearest. To find the characters a font lacks, it measures each with `lib/blank-font.js` as the fallback: a font from
+`scripts/blank-font.py` whose every character is eight ems wide. Font pages link it with the font and the three most like
+it, and the shortlist with its first four.
 
 ### Free alternatives and missing fonts
 
@@ -121,8 +132,8 @@ font it shows.
 
 ### The header
 
-The header has Fonts, Guides, and the shortlist. Every page about fonts has a row of tabs under it: Browse, New, Free
-alternatives, Missing fonts, and Works in once it has a page. A new way to find a font goes there, in `header.html`'s
+The header has Fonts, Guides, and the shortlist. Every page about fonts has a row of tabs under it: Browse, New, Compare,
+Free alternatives, Missing fonts, and Works in once it has a page. A new way to find a font goes there, in `header.html`'s
 `$tabs`, and everything else in the footer.
 
 ### The home page
@@ -211,7 +222,11 @@ A style's, foundry's, or designer's page has the same sorts as the catalog (`_pa
 three fonts. `assets/js/lib/order.js` has the orders for both. Recently added is `?sort=newest`, its first name.
 
 The filters combine: one design style, one writing system, and any number of tags and collections, each showing how
-many fonts it would leave and off when that's none. A search for words that name filters, like "rounded", offers
+many fonts it would leave and off when that's none. Weight, width, lowercase height, and contrast come in bands, and two
+bands of one measure show the fonts in either. `scripts/site-data.py` sorts each font into them (`BANDS`) from what
+`scripts/font-data.py` measured of its regular style, the one the page shows, so a family isn't found by its black.
+Handwriting has no weight or contrast, since a pen's strokes cross where they're measured, and nor do fonts drawn as
+outlines or distressed. A search for words that name filters, like "rounded", offers
 them. The address keeps them all (`?style=serif&tag=vintage&sort=newest`), and a filtered page's canonical URL is
 still `/fonts/`. Without JavaScript the whole catalog is still
 there in the system face, and every font still has its own page.

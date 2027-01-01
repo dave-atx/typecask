@@ -63,13 +63,18 @@ import { sortWall } from "./lib/sort-wall.js";
     var panel = document.getElementById("more-filters");
     var scriptSelect = document.getElementById("script");
     // The design styles, one at a time, and the toggles, any number together: a tag as "tag:rounded", a
-    // collection as "has:ligatures".
+    // collection as "has:ligatures", a measured band as "width:condensed". A font has to have every tag and
+    // collection that's on, and one of the bands on of each measure, since it's only ever in one.
     var styleChips = [].slice.call(document.querySelectorAll(".chip[data-style]"));
     var toggles = [].slice.call(document.querySelectorAll(".chip[data-toggle]"));
     var labels = Object.create(null);
     toggles.forEach(function (chip) {
-        labels[chip.dataset.toggle] = chip.firstChild.textContent.trim();
+        labels[chip.dataset.toggle] = chip.dataset.label || chip.firstChild.textContent.trim();
     });
+    var kindOf = function (name) { return name.slice(0, name.indexOf(":")); };
+    var toggleKinds = toggles.map(function (chip) { return kindOf(chip.dataset.toggle); })
+        .filter(function (kind, i, kinds) { return kinds.indexOf(kind) === i; });
+    var measures = toggleKinds.filter(function (kind) { return kind !== "tag" && kind !== "has"; });
     styleChips.forEach(function (chip) {
         labels["style:" + chip.dataset.style] = chip.firstChild.textContent.trim();
     });
@@ -92,6 +97,7 @@ import { sortWall } from "./lib/sort-wall.js";
         facts.set(row, {
             on: new Set(split("tags").map(function (tag) { return "tag:" + tag; })
                 .concat(split("has").map(function (name) { return "has:" + name; }))),
+            bands: split("bands"),
             scripts: split("scripts")
         });
     });
@@ -197,6 +203,23 @@ import { sortWall } from "./lib/sort-wall.js";
         wall.insertBefore(frag, before);
     }
 
+    // The kinds of filter that leave a row out: none, for one that shows.
+    function misses(row) {
+        var fact = facts.get(row);
+        var missed = [];
+        if (state.style && row.dataset.kind !== state.style) missed.push("style");
+        if (state.script && fact.scripts.indexOf(state.script) === -1) missed.push("script");
+        var bands = Object.create(null);
+        var all = state.on.every(function (name) {
+            var kind = kindOf(name);
+            if (measures.indexOf(kind) === -1) return fact.on.has(name);
+            bands[kind] = bands[kind] || fact.bands.indexOf(name) !== -1;
+            return true;
+        });
+        if (!all) missed.push("all");
+        return missed.concat(Object.keys(bands).filter(function (kind) { return !bands[kind]; }));
+    }
+
     // announce is false for the first paint, which only restores what the URL asked for.
     function apply(announce) {
         var i;
@@ -214,8 +237,8 @@ import { sortWall } from "./lib/sort-wall.js";
         // Name matches above description matches, each in the chosen order.
         var tiers = [[], [], []];
         var ranks = new Array(sorted.length);
-        // How many fonts each option would leave, counted along the way: for a toggle, those showing that have
-        // it; for a style or a writing system, those every other choice leaves.
+        // How many fonts each option would leave, counted along the way: for a tag or a collection, those showing that
+        // have it; for a style, a writing system or a band, those every other kind of choice leaves.
         var counts = Object.create(null);
         var add = function (name) {
             counts[name] = (counts[name] || 0) + 1;
@@ -225,15 +248,19 @@ import { sortWall } from "./lib/sort-wall.js";
             var fact = facts.get(row);
             var found = rank(row);
             ranks[i] = -1;
-            if (found < 0 || !state.on.every(function (name) { return fact.on.has(name); })) continue;
-            var styled = !state.style || row.dataset.kind === state.style;
-            var written = !state.script || fact.scripts.indexOf(state.script) !== -1;
-            if (written) {
+            if (found < 0) continue;
+            var missed = misses(row);
+            if (missed.length > 1) continue;
+            var only = missed[0];
+            if (!only || only === "style") {
                 add("style:");
                 add("style:" + row.dataset.kind);
             }
-            if (styled) fact.scripts.forEach(function (code) { add("script:" + code); });
-            if (!styled || !written) continue;
+            if (!only || only === "script") fact.scripts.forEach(function (code) { add("script:" + code); });
+            fact.bands.forEach(function (name) {
+                if (!only || only === kindOf(name)) add(name);
+            });
+            if (only) continue;
             fact.on.forEach(add);
             ranks[i] = found;
             tiers[found].push(row);
@@ -340,7 +367,7 @@ import { sortWall } from "./lib/sort-wall.js";
 
     // Turns one filter on or off by name.
     function turn(name, on) {
-        var kind = name.slice(0, name.indexOf(":"));
+        var kind = kindOf(name);
         var value = name.slice(kind.length + 1);
         if (kind === "style") state.style = on ? value : "";
         else if (kind === "script") state.script = on ? value : "";
@@ -368,12 +395,7 @@ import { sortWall } from "./lib/sort-wall.js";
     function leaves(names) {
         var kept = { style: state.style, script: state.script, on: state.on };
         names.forEach(function (name) { turn(name, true); });
-        var count = all.filter(function (row) {
-            var fact = facts.get(row);
-            return state.on.every(function (name) { return fact.on.has(name); }) &&
-                (!state.style || row.dataset.kind === state.style) &&
-                (!state.script || fact.scripts.indexOf(state.script) !== -1);
-        }).length;
+        var count = all.filter(function (row) { return !misses(row).length; }).length;
         state.style = kept.style;
         state.script = kept.script;
         state.on = kept.on;
@@ -404,7 +426,7 @@ import { sortWall } from "./lib/sort-wall.js";
         var params = new URLSearchParams();
         if (state.q) params.set("q", state.q);
         if (state.style) params.set("style", state.style);
-        ["tag", "has"].forEach(function (kind) {
+        toggleKinds.forEach(function (kind) {
             var values = state.on.filter(function (name) { return name.indexOf(kind + ":") === 0; });
             if (values.length) {
                 params.set(kind, values.map(function (name) { return name.slice(kind.length + 1); }).join(","));
@@ -424,7 +446,7 @@ import { sortWall } from "./lib/sort-wall.js";
         state.style = known("style:" + (params.get("style") || "")).slice(6);
         state.script = known("script:" + (params.get("script") || "")).slice(7);
         state.on = [];
-        ["tag", "has"].forEach(function (kind) {
+        toggleKinds.forEach(function (kind) {
             (params.get(kind) || "").split(",").forEach(function (value) {
                 if (known(kind + ":" + value)) turn(kind + ":" + value, true);
             });

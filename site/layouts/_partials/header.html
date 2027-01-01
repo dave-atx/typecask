@@ -3,6 +3,7 @@
 {{- $tabs := slice
   (dict "url" "/fonts/" "name" "Browse" "here" $browse)
   (dict "url" "/new/" "name" "New" "here" (eq $path "/new/"))
+  (dict "url" "/compare/" "name" "Compare" "here" (eq $path "/compare/"))
   (dict "url" "/alternatives/" "name" "Free alternatives" "here" (hasPrefix $path "/alternatives/"))
   (dict "url" "/missing-fonts/" "name" "Missing fonts" "here" (eq $path "/missing-fonts/")) }}
 {{- with site.GetPage "/works-in" }}

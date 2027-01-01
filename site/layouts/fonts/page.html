@@ -49,7 +49,10 @@
         <h2 id="try-title">Try it out</h2>
         <p class="fine">Type in {{ $.Title }}, in every style{{ if .ligatures }}, with its
           ligatures{{ end }}. Loads {{ partial "bytes.html" $bytes }} of fonts.</p>
-        <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
+        <div class="try-open">
+          <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
+          <a class="btn btn-big btn-quiet" href="{{ printf "%s#%s" ("/compare/" | relURL) $p.slug }}">Compare</a>
+        </div>
         <div class="try-editor" hidden>
           <div class="try-controls">
             <label class="try-style">Style <select></select></label>
@@ -59,12 +62,17 @@
               <label><input class="try-liga" type="checkbox" checked> Ligatures</label>
             {{- end }}
           </div>
+          <details class="try-features" hidden>
+            <summary>OpenType features</summary>
+            <div class="try-feature-list"></div>
+          </details>
           <p class="fine try-status" role="status"></p>
           <textarea class="try-text" spellcheck="false" autocapitalize="off" autocomplete="off"
             aria-label="Text set in {{ $.Title }}"></textarea>
         </div>
         <script type="application/json" class="try-data">
-          {{- jsonify (dict "base" site.Params.webFontsURL "faces" .faces "text" (printf "%s\n\n%s" $p.sample .text)) | safeJS -}}
+          {{- $known := index ((hugo.Data.fontdata | default dict).casks | default dict) $p.token | default dict }}
+          {{- jsonify (dict "base" site.Params.webFontsURL "faces" .faces "features" ($known.features | default slice) "text" (printf "%s\n\n%s" $p.sample .text)) | safeJS -}}
         </script>
       </section>
       {{- /* Every style in itself: assets/js/styles.js fills it in, where there's more than one. */}}
@@ -174,6 +182,9 @@
       <div class="bar related">
         <h2>More {{ $p.styleName }}</h2>
         {{ partial "related-cards.html" . }}
+        {{- $four := slice $p.slug }}
+        {{- range first 3 . }}{{ $four = $four | append .slug }}{{ end }}
+        <p><a class="more" href="{{ printf "%s#%s" ("/compare/" | relURL) (delimit $four ",") }}">Compare {{ $.Title }} with them →</a></p>
       </div>
     {{- end }}
   </article>

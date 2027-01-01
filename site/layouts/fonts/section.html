@@ -75,6 +75,19 @@
     {{- /* Every option says how many of the fonts showing have it, and one that would leave none is off:
       catalog.js keeps the numbers. */}}
     <div class="bar more-filters" id="more-filters" hidden>
+      {{- with $filters.measures }}
+        <div class="measures">
+          {{- range . }}
+            <fieldset class="chips">
+              <legend>{{ .label }}</legend>
+              {{- range .bands }}
+                <button type="button" class="chip" data-toggle="{{ .id }}" data-label="{{ .name }}" aria-pressed="false">
+                  {{- .label }} <span class="chip-n">{{ lang.FormatNumber 0 .count }}</span></button>
+              {{- end }}
+            </fieldset>
+          {{- end }}
+        </div>
+      {{- end }}
       {{- $groups := slice "Shape" "Look" "Feeling" }}
       {{- range $group := $groups }}
         {{- with where $filters.tags "group" $group }}
@@ -102,6 +115,9 @@
           {{- end }}
         </select>
       </label>
+      {{- if $filters.measures }}
+        <p class="fine">Weight, width, lowercase height and contrast are measured from each font's regular style.</p>
+      {{- end }}
       {{- if $filters.tags }}
         <p class="fine">Shapes, looks and feelings come from Google Fonts' scores of its own families. A Nerd Font
           has its original's.</p>
@@ -137,6 +153,7 @@
           "name" (lower $v.name)
           "tags" (delimit (.tags | default slice) " ")
           "has" (delimit $has " ")
+          "bands" (delimit (.bands | default slice) " ")
           "scripts" (delimit (.scripts | default slice) " ")
           "bytes" (int .bytes)
           "popularity" .popularity

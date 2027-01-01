@@ -115,6 +115,10 @@ const paint = () => {
   by("list-save").hidden = !shared;
   by("list-clear").hidden = Boolean(shared) || !list.length;
 
+  by("list-compare").hidden = list.length < 2;
+  by("list-compare").textContent = list.length > 4 ? "Compare the first four" : "Compare";
+  by("list-compare").href = `/compare/#${list.slice(0, 4).join(",")}`;
+
   const zipped = fonts.filter((font) => font.z);
   const bytes = zipped.reduce((sum, font) => sum + font.z[1], 0);
   const left = fonts.filter((font) => !font.z).map((font) => font.n);
