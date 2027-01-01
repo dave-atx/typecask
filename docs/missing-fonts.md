@@ -23,8 +23,8 @@ The font itself is named and never shown: its makers haven't licensed it to us.
 `site/assets/js/lib/font-names.js` matches a name from a document. A name is split into words at spaces, punctuation,
 and a capital after a small letter, then looked up whole, and again without each word at its end that names a style
 (Bold, Italic, MT), until something matches. So "Open Sans SemiBold" and "OpenSans-SemiBoldItalic" are both Open Sans,
-and "Archivo Black" is itself and not Archivo. A width isn't a style: Arial Narrow isn't Arial, whose stand-ins have
-other widths. The catalog comes before the alternatives, and a family's own name before the names in another's files.
+and "Archivo Black" is itself and not Archivo. A width isn't a style: Arial Narrow isn't Arial, and has an
+entry of its own. The catalog comes before the alternatives, and a family's own name before the names in another's files.
 
 `site/tests/font-names.json` has the cases, each a name and the font or page it should find. Any other version of this,
 the app's included, has to pass them:
