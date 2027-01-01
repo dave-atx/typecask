@@ -189,6 +189,11 @@ guide = "inspired-by-the-classics"
 about = "Max Miedinger and Eduard Hoffmann drew it in Switzerland in 1957, and it became the face of corporate logos and transit signs. Macs and iPhones include Helvetica and Helvetica Neue. Windows doesn't."
 
 [[fonts.matches]]
+token = "font-inter"
+kind = "look"
+why = "The usual answer. It has Helvetica's plain, even shapes, drawn for screens with a taller x-height and more open spacing, in every weight from Thin to Black."
+
+[[fonts.matches]]
 token = "font-nata-sans"
 kind = "look"
 why = "Made as an alternative to Helvetica: a little wider and warmer, from Thin to Black."
