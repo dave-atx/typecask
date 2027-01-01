@@ -636,7 +636,19 @@
     ]
   },
   "font-liberation": {
-    "description": "Liberation is a collection of sans-serif, serif, and monospaced typefaces designed to provide document layout compatibility with Times New Roman, Arial, and Courier New. Its fonts are intended to be substituted for those three typefaces so that documents keep their layout when set in Liberation.",
+    "description": "Liberation Sans is a sans serif with the same character widths as Arial, so a document set in Arial keeps its layout. It's one of Red Hat's three Liberation families, beside Liberation Serif, for Times New Roman, and Liberation Mono, for Courier New.",
+    "sources": [
+      "https://github.com/liberationfonts/liberation-fonts"
+    ]
+  },
+  "font-liberation-mono": {
+    "description": "Liberation Mono is a monospaced typeface with the same character widths as Courier New, so a document set in Courier New keeps its layout. It's one of Red Hat's three Liberation families, beside Liberation Sans, for Arial, and Liberation Serif, for Times New Roman.",
+    "sources": [
+      "https://github.com/liberationfonts/liberation-fonts"
+    ]
+  },
+  "font-liberation-serif": {
+    "description": "Liberation Serif is a serif with the same character widths as Times New Roman, so a document set in Times New Roman keeps its layout. It's one of Red Hat's three Liberation families, beside Liberation Sans, for Arial, and Liberation Mono, for Courier New.",
     "sources": [
       "https://github.com/liberationfonts/liberation-fonts"
     ]
@@ -1254,10 +1266,52 @@
       "https://files.ax86.net/terminus-ttf/"
     ]
   },
+  "font-tex-gyre-adventor": {
+    "description": "TeX Gyre Adventor is a geometric sans serif that can stand in for ITC Avant Garde Gothic, which Herb Lubalin and Tom Carnase designed in 1970. The GUST e-foundry, of the Polish TeX users' group, made it from URW Gothic L and added Vietnamese and Greek letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
+  "font-tex-gyre-bonum": {
+    "description": "TeX Gyre Bonum is a sturdy serif that can stand in for ITC Bookman, Edward Benguiat's 1975 redesign of a face from 1860. The GUST e-foundry, of the Polish TeX users' group, made it from URW Bookman L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
   "font-tex-gyre-bonum-math": {
     "description": "Bonum Math is an OpenType math font from the GUST e-foundry, released as the math companion to the TeX Gyre Bonum serif text font. It belongs to the TeX Gyre Math project, which was launched by TeX user groups in 2009 to provide OTF math fonts with a MATH table for both TeX engines, such as XeLaTeX and LuaLaTeX, and non-TeX software, such as Microsoft Office.",
     "sources": [
       "https://www.gust.org.pl/projects/e-foundry/tg-math"
+    ]
+  },
+  "font-tex-gyre-chorus": {
+    "description": "TeX Gyre Chorus is an italic calligraphic typeface that can stand in for ITC Zapf Chancery, which Hermann Zapf designed in 1979. The GUST e-foundry, of the Polish TeX users' group, made it from URW Chancery L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
+  "font-tex-gyre-cursor": {
+    "description": "TeX Gyre Cursor is a typewriter face that can stand in for Courier, which Howard Kettler designed for IBM. The GUST e-foundry, of the Polish TeX users' group, made it from URW's Nimbus Mono L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
+  "font-tex-gyre-heros": {
+    "description": "TeX Gyre Heros is a sans serif that can stand in for Helvetica, which Max Miedinger and Eduard Hoffmann designed in 1957. The GUST e-foundry, of the Polish TeX users' group, made it from URW's Nimbus Sans L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
+  "font-tex-gyre-heros-cn": {
+    "description": "TeX Gyre Heros Cn is the condensed cut of TeX Gyre Heros, with the letter widths of Helvetica Narrow. The GUST e-foundry, of the Polish TeX users' group, made the family from URW's Nimbus Sans L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
+  "font-tex-gyre-pagella": {
+    "description": "TeX Gyre Pagella is an old-style serif that can stand in for Palatino, which Hermann Zapf designed in the 1940s. The GUST e-foundry, of the Polish TeX users' group, made it from URW Palladio L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
     ]
   },
   "font-tex-gyre-pagella-math": {
@@ -1266,10 +1320,22 @@
       "https://www.gust.org.pl/projects/e-foundry/tg-math"
     ]
   },
+  "font-tex-gyre-schola": {
+    "description": "TeX Gyre Schola is a serif that can stand in for Century Schoolbook, which Morris Fuller Benton designed for American Type Founders in 1919. The GUST e-foundry, of the Polish TeX users' group, made it from URW Century Schoolbook L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
+    ]
+  },
   "font-tex-gyre-schola-math": {
     "description": "Schola Math is an OpenType math font from the TeX Gyre project, released by the GUST e-foundry of the Polish TeX user group. It serves as the math companion to the TeX Gyre Schola serif text font and was released in 2014 with the completion of the TeX Gyre Math project. The font was created to provide mathematical typesetting using the OpenType MATH table, a format inspired by TeX and developed with input from Barbara Beeton.",
     "sources": [
       "https://www.gust.org.pl/projects/e-foundry/tg-math"
+    ]
+  },
+  "font-tex-gyre-termes": {
+    "description": "TeX Gyre Termes is a serif that can stand in for Times, which Stanley Morison and Victor Lardent designed for the London newspaper. The GUST e-foundry, of the Polish TeX users' group, made it from URW's Nimbus Roman No9 L and added Vietnamese letters.",
+    "sources": [
+      "https://www.gust.org.pl/projects/e-foundry/tex-gyre"
     ]
   },
   "font-tex-gyre-termes-math": {
