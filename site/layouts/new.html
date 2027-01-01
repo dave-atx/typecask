@@ -1,0 +1,57 @@
+{{ define "head" }}
+  <link rel="alternate" type="application/atom+xml" title="New fonts on Typecask" href="/new/feed.xml">
+{{ end }}
+
+{{ define "main" }}
+  {{- $days := partialCached "new-fonts.html" "all" }}
+  {{- partial "feeds.html" . }}
+  <div class="bar catalog-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">The fonts most recently added, newest first.</p>
+    <p class="fine">Get these in a feed reader: <a class="more" href="/new/feed.xml">new fonts</a>
+      {{- if site.GetPage "/start" }} or <a class="more" href="/start/feed.xml">new guides</a>{{ end }}.</p>
+  </div>
+  {{- range $days }}
+    <section>
+      <div class="bar new-day" id="{{ .date }}">
+        <h2><time datetime="{{ .date }}">{{ time.Format "January 2, 2006" .date }}</time></h2>
+        <p class="fine">{{ len .pages }} {{ cond (eq (len .pages) 1) "font" "fonts" }}</p>
+      </div>
+      <div class="wall">
+        {{- range .pages }}
+          {{ partial "spec-row.html" (dict "url" .RelPermalink "rank" .Params.popularity "view" (dict
+              "slug" .Params.slug "previewFile" .Params.preview "name" .Title "styleName" .Params.styleName
+              "glyphs" .Params.glyphs "line" .Params.line)) }}
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+  {{- /* What their makers changed since the catalog came out, other than the ones above. */}}
+  {{- $new := slice }}
+  {{- range $days }}{{ range .pages }}{{ $new = $new | append .Params.slug }}{{ end }}{{ end }}
+  {{- $updated := slice }}
+  {{- with $days }}
+    {{- $since := (index (last 1 .) 0).date }}
+    {{- range sort (site.GetPage "/fonts").Pages "Params.updated" "desc" }}
+      {{- if and (ge (.Params.updated | default "") $since) (not (in $new .Params.slug)) (lt (len $updated) 40) }}
+        {{- $updated = $updated | append . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- with $updated }}
+    <section>
+      <div class="bar new-day">
+        <h2>Updated by their makers</h2>
+        <p class="fine">Most recent first</p>
+      </div>
+      <div class="wall">
+        {{- range . }}
+          {{ partial "spec-row.html" (dict "url" .RelPermalink "rank" .Params.popularity "view" (dict
+              "slug" .Params.slug "previewFile" .Params.preview "name" .Title "styleName" .Params.styleName
+              "glyphs" .Params.glyphs "line" .Params.line)) }}
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+  {{ partial "script.html" "catalog.js" }}
+{{ end }}

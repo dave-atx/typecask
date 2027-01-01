@@ -1,0 +1,39 @@
+{{ define "main" }}
+  {{- /* The guides' terms (articles/glossary.md), each with the fonts it describes, where a page lists them, and the
+    guides that use it. */}}
+  {{- $styles := dict "blackletter" "blackletter" "geometric" "geometric" "grotesque" "grotesque" "humanist" "humanist"
+    "old-style" "old-style" "pixel-font" "pixel" "slab-serif" "slab" "display-font" "display" "monospaced" "fixed-width"
+    "nerd-font" "nerd-fonts" "sans-serif" "sans-serif" "serif" "serif" }}
+  <article class="bar doc">
+    <h1>{{ .Title }}</h1>
+    <div class="prose">
+      <p>The type terms in our guides, in a sentence or two each.</p>
+      <dl class="glossary">
+        {{- range $slug, $term := (hugo.Data.articles | default dict).terms | default dict }}
+          <div id="{{ $slug }}">
+            <dt>{{ $term.term }}</dt>
+            <dd>
+              <p>{{ $term.definition | markdownify }}</p>
+              {{- $links := slice }}
+              {{- with index $styles $slug }}
+                {{- with site.GetPage (printf "/styles/%s" .) }}
+                  {{- $links = $links | append (dict "url" .RelPermalink "text" (printf "%s fonts" (strings.TrimSuffix " Fonts" .Title))) }}
+                {{- end }}
+              {{- end }}
+              {{- with site.GetPage "/start" }}
+                {{- range .Pages.ByWeight }}
+                  {{- if in (jsonify .Params.blocks) (printf "(term:%s)" $slug) }}
+                    {{- $links = $links | append (dict "url" .RelPermalink "text" .Title) }}
+                  {{- end }}
+                {{- end }}
+              {{- end }}
+              {{- with $links }}
+                <p class="fine">See {{ range $i, $link := first 4 . }}{{ if $i }}, {{ end }}<a href="{{ $link.url }}">{{ $link.text }}</a>{{ end }}</p>
+              {{- end }}
+            </dd>
+          </div>
+        {{- end }}
+      </dl>
+    </div>
+  </article>
+{{ end }}

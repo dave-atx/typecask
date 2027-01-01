@@ -104,6 +104,14 @@ The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
 `/alternatives/` and `/missing-fonts/` have [a page of their own](missing-fonts.md).
 
+### New fonts, feeds, and the glossary
+
+`/new/` lists the fonts added since the catalog came out, by day, then those their makers have updated since.
+`/new/feed.xml` has an entry for each of those days, and `/start/feed.xml` one for each guide, dated by
+`site/data/guides.toml`: a new guide needs its day there, and `scripts/articles.py check` says so. `/glossary/` is
+`articles/glossary.md` with links to the guides and styles that go with each term. A guide's Shortlist all adds every
+font it shows.
+
 ### The home page
 
 The home page leads with fonts climbing this month, then four Start Here guides picked by hand in `site/data/home.toml`,
