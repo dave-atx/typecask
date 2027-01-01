@@ -12,7 +12,7 @@
 slug = "calibri"
 name = "Calibri"
 aliases = ["Calibri Light"]
-about = "Luc(as) de Groot drew Calibri for Microsoft, and it was what a new Word document opened in from 2007 until Aptos took over. It comes with Office rather than with your iPhone, iPad, or Mac, so a document set in it can open in something else."
+about = "Luc(as) de Groot drew Calibri for Microsoft, and it was what a new Word document opened in from 2007 until Aptos took over. It comes with Windows and Office rather than with your iPhone, iPad, or Mac, so a document set in it can open in something else."
 
 [[fonts.matches]]
 token = "font-carlito"
@@ -106,19 +106,20 @@ source = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/blob/main/conf.
 [[fonts.matches]]
 token = "font-courier-prime"
 kind = "look"
-why = "Closer to what Courier looked like on paper: darker, with crisper serifs. Made for screenplays."
+why = "Keeps the typewriter serifs the other two lose, and it's darker on the page. Made for screenplays."
 
 [[fonts]]
 slug = "courier"
 name = "Courier"
 aliases = ["Courier Std", "CourierStd"]
 guide = "inspired-by-the-classics"
-about = "Howard Kettler designed Courier for IBM's electric typewriters in 1955, and screenplays are still set in it, at about a page a minute."
+about = "Howard Kettler designed Courier for IBM's typewriters in the mid-1950s, and screenplays are still set in it, at about a page a minute."
 
 [[fonts.matches]]
 token = "font-courier-prime"
-kind = "look"
-why = "Made for screenwriters. Its serifs are crisper, its bold darker, and its italics more cursive."
+kind = "spacing"
+why = "Made for screenwriters, with every letter as wide as Courier's. Its serifs are crisper, its bold darker, and its italics more cursive."
+source = "https://quoteunquoteapps.com/courierprime/"
 
 [[fonts]]
 slug = "georgia"
@@ -128,19 +129,20 @@ about = "Matthew Carter drew Georgia for Microsoft in the 1990s, to read well on
 [[fonts.matches]]
 token = "font-gelasio"
 kind = "spacing"
-why = "Its regular, bold, and two italics match Georgia's spacing. It adds medium and semibold weights that Georgia doesn't have."
+why = "Its regular, bold, and two italics match Georgia's letter widths, so lines break where they did. Lines can sit a little farther apart, so check your pages. It adds medium and semibold weights that Georgia doesn't have."
 source = "https://fonts.google.com/specimen/Gelasio/about"
 
 [[fonts]]
 slug = "segoe-ui"
 name = "Segoe UI"
 aliases = ["Segoe UI Light", "Segoe UI Semibold", "SegoeUI"]
-about = "Segoe UI is the font Windows itself is set in. It isn't licensed for use off Windows, so slides and mockups made there lose it on a Mac or an iPad."
+about = "Segoe UI is the font Windows itself is set in. Macs, iPhones, and iPads don't come with it. Microsoft 365 apps can download it, but other apps will show a document in something else."
 
 [[fonts.matches]]
 token = "font-selawik"
-kind = "look"
-why = "Microsoft's own open-source replacement for Segoe UI."
+kind = "close"
+why = "Microsoft's own open-source replacement for Segoe UI, drawn to match its widths. Its kerning differs, and it has no italics."
+source = "https://axis-praxis.org/blog/2016-12-08/16/new-font-selawik-variations-by-microsoft"
 
 [[fonts]]
 slug = "consolas"
@@ -163,7 +165,7 @@ slug = "comic-sans"
 name = "Comic Sans"
 aliases = ["Comic Sans MS", "ComicSansMS"]
 guide = "inspired-by-the-classics"
-about = "Vincent Connare drew it at Microsoft in 1994 for the speech balloons of a cartoon assistant, and it escaped onto every bake sale flyer in the world. Apple offers Comic Sans MS itself as a free download."
+about = "Vincent Connare drew it at Microsoft in 1994 for the speech balloons of a cartoon assistant, and it escaped onto every bake sale flyer in the world. It comes with Windows and Macs, and Apple offers it as a free download on iPhone and iPad."
 
 [[fonts.matches]]
 token = "font-comic-relief"
@@ -184,14 +186,19 @@ why = "The same spirit at one width per letter, for a terminal or a code editor.
 [[fonts]]
 slug = "helvetica"
 name = "Helvetica"
-aliases = ["Helvetica Neue", "HelveticaNeue", "Helvetica LT Std", "Neue Haas Grotesk"]
+aliases = ["Helvetica Neue", "HelveticaNeue", "Helvetica LT Std", "Neue Haas Grotesk", "HelveticaNeueLTStd", "Helvetica Neue LT Std", "Helvetica Now"]
 guide = "inspired-by-the-classics"
 about = "Max Miedinger and Eduard Hoffmann drew it in Switzerland in 1957, and it became the face of corporate logos and transit signs. Macs and iPhones include Helvetica and Helvetica Neue. Windows doesn't."
 
 [[fonts.matches]]
 token = "font-inter"
 kind = "look"
-why = "The usual answer. It has Helvetica's plain, even shapes, drawn for screens with a taller x-height and more open spacing, in every weight from Thin to Black."
+why = "The usual answer. It has Helvetica's plain, even shapes, drawn for screens with a taller x-height and more open spacing, in every weight from Thin to Black. Text runs a little longer."
+
+[[fonts.matches]]
+token = "font-arimo"
+kind = "look"
+why = "Arial was drawn to Helvetica's widths, and Arimo shares them, so a document in Helvetica should keep its lines. Helvetica Neue's run a little wider."
 
 [[fonts.matches]]
 token = "font-nata-sans"
@@ -202,11 +209,6 @@ why = "Made as an alternative to Helvetica: a little wider and warmer, from Thin
 token = "font-overused-grotesk"
 kind = "look"
 why = "Began as a parody of overused Swiss type, and imitates Helvetica's most distinctive features."
-
-[[fonts.matches]]
-token = "font-arimo"
-kind = "look"
-why = "Arial was drawn to Helvetica's widths, and Arimo shares them, so lines should come out about as long."
 
 [[fonts.matches]]
 token = "font-fragment-mono"
@@ -226,21 +228,21 @@ kind = "look"
 why = "Inspired by the German geometric sans serifs of the 1920s, from a hairline thin to a heavy black, with italics."
 
 [[fonts.matches]]
-token = "font-formera"
-kind = "look"
-why = "A digital version of lead type its makers believe is probably Futura's first draft."
-
-[[fonts.matches]]
 token = "font-league-spartan"
 kind = "look"
-why = "Based on the American geometric sans serifs of the early 20th century, Futura's contemporaries."
+why = "Based on the American geometric sans serifs of the early 20th century, Futura's contemporaries. Eight weights, no italics."
+
+[[fonts.matches]]
+token = "font-formera"
+kind = "look"
+why = "A digital version of lead type its makers believe is probably Futura's first draft. Light and Regular only."
 
 [[fonts]]
 slug = "franklin-gothic"
 name = "Franklin Gothic"
 aliases = ["Franklin Gothic Book", "Franklin Gothic Medium", "ITC Franklin Gothic", "Franklin Gothic Demi"]
 guide = "inspired-by-the-classics"
-about = "Morris Fuller Benton drew it for American Type Founders in 1902, and American newspapers ran on it. A version comes with Windows and Office."
+about = "Morris Fuller Benton drew it for American Type Founders in the early 1900s, and it has set a lot of newspaper headlines since. A version comes with Windows and Office."
 
 [[fonts.matches]]
 token = "font-libre-franklin"
@@ -272,7 +274,7 @@ why = "A reworking of the same style for screens, in six weights."
 [[fonts]]
 slug = "din"
 name = "DIN"
-aliases = ["FF DIN", "DIN Pro", "DINPro", "DIN Next", "DIN 1451"]
+aliases = ["FF DIN", "DIN Pro", "DINPro", "DIN Next", "DIN 1451", "Bahnschrift", "DIN Alternate", "DINOT"]
 guide = "inspired-by-the-classics"
 about = "The German standards body published DIN 1451 in 1931 for drawings, signs, and the Autobahn. FF DIN is the best known of the commercial families drawn from it. Macs and iPhones have two cuts, both bold only."
 
@@ -281,10 +283,15 @@ token = "font-dinish"
 kind = "look"
 why = "Looks like DIN 1451 but was drawn with readers in mind, in a range of weights and widths."
 
+[[fonts.matches]]
+token = "font-gidole"
+kind = "look"
+why = "A softer, simpler take on DIN 1451. One weight."
+
 [[fonts]]
 slug = "garamond"
 name = "Garamond"
-aliases = ["Adobe Garamond Pro", "AGaramondPro", "ITC Garamond", "Garamond Premier Pro"]
+aliases = ["Adobe Garamond Pro", "AGaramondPro", "Garamond Premier Pro", "GaramondPremrPro"]
 guide = "inspired-by-the-classics"
 about = "Claude Garamont cut his roman type in Paris in the 16th century. Most fonts called Garamond are 20th-century versions, and the one in Office comes from Monotype."
 
@@ -331,7 +338,7 @@ slug = "bodoni"
 name = "Bodoni"
 aliases = ["Bodoni MT", "Bodoni 72", "Bodoni Std", "Bauer Bodoni"]
 guide = "inspired-by-the-classics"
-about = "Giambattista Bodoni pushed contrast as far as it would go: thick verticals and hairline horizontals. The look still says fashion magazine. Macs and iPhones include Bodoni 72."
+about = "Giambattista Bodoni pushed contrast as far as it would go: thick verticals and hairline horizontals. The look still says fashion magazine. Macs and iPhones include Bodoni 72, and Office has Bodoni MT."
 
 [[fonts.matches]]
 token = "font-bodoni-moda"
@@ -356,9 +363,9 @@ kind = "look"
 why = "Didot's Italian rival, with the same thick stems and hairline serifs, in every weight."
 
 [[fonts.matches]]
-token = "font-playfair-display"
+token = "font-prata"
 kind = "look"
-why = "Softer than Didot, from the same age of pointed steel pens. Set it big."
+why = "Fine hairlines and teardrop endings, made for headlines. One weight."
 
 [[fonts]]
 slug = "berkeley-mono"
@@ -409,14 +416,19 @@ kind = "look"
 why = "Owes the most to Microgramma, Eurostile's predecessor: wide, square, and capable of a spaceship's dashboard."
 
 [[fonts.matches]]
-token = "font-orbitron"
+token = "font-anybody"
 kind = "look"
-why = "Made so that future designers would have an alternative to Eurostile."
+why = "Drawn with an affinity for Eurostile, from very narrow to very wide and Thin to Black, with italics. Set it a little wide to get closest."
 
 [[fonts.matches]]
 token = "font-jura"
 kind = "look"
 why = "Lighter and narrower, in the same vein, and usable in short text."
+
+[[fonts.matches]]
+token = "font-orbitron"
+kind = "look"
+why = "Made so that future designers would have an alternative to Eurostile."
 
 [[fonts]]
 slug = "cooper-black"
@@ -491,3 +503,286 @@ about = "Arial Black is the heavy headline version of Arial. It comes with Windo
 token = "font-archivo-black"
 kind = "look"
 why = "A sturdy grotesque at the same kind of weight, drawn for headlines."
+
+[[fonts]]
+slug = "aptos"
+name = "Aptos"
+aliases = ["Aptos Display", "Bierstadt"]
+about = "Steve Matteson drew Aptos for Microsoft, and it took over from Calibri as Office's default font. Office downloads it when it's needed, so a document set in it can look different in another app. Microsoft also offers Aptos itself as a download."
+
+[[fonts.matches]]
+token = "font-public-sans"
+kind = "look"
+why = "A plain sans serif with a small curve at the foot of the l, as Aptos has, in every weight from Thin to Black."
+
+[[fonts.matches]]
+token = "font-inter"
+kind = "look"
+why = "Simpler shapes in the same Swiss tradition, and easy to read at small sizes."
+
+[[fonts]]
+slug = "gotham"
+name = "Gotham"
+aliases = ["Gotham HTF", "Gotham Pro", "Gotham SSm"]
+about = "Tobias Frere-Jones drew Gotham in 2000 from the lettering on mid-20th-century buildings. It's a commercial font, and no phone or computer comes with it."
+
+[[fonts.matches]]
+token = "font-montserrat"
+kind = "look"
+why = "The usual answer. It comes from old signs too, in Buenos Aires, and has the same wide, round letters, from Thin to Black with italics."
+
+[[fonts.matches]]
+token = "font-metropolis"
+kind = "look"
+why = "A little narrower than Montserrat, with plainer capitals, and very close to Gotham."
+
+[[fonts.matches]]
+token = "font-figtree"
+kind = "look"
+why = "Lighter in mood and a little narrower, with round shapes much like Gotham's."
+
+[[fonts]]
+slug = "proxima-nova"
+name = "Proxima Nova"
+aliases = ["ProximaNova", "Proxima Nova Rg", "Proxima Nova Lt"]
+about = "Mark Simonson's Proxima Nova sits between geometric fonts like Futura and plainer ones like Helvetica. It's a commercial font and a longtime favorite on the web."
+
+[[fonts.matches]]
+token = "font-metropolis"
+kind = "look"
+why = "The closest one here: the same round letters and even strokes, with italics."
+
+[[fonts.matches]]
+token = "font-figtree"
+kind = "look"
+why = "Clean and friendly with simple curves, in seven weights with italics."
+
+[[fonts.matches]]
+token = "font-montserrat"
+kind = "look"
+why = "Wider, so text takes up more room, but with the same mix of round and plain."
+
+[[fonts]]
+slug = "avenir"
+name = "Avenir"
+aliases = ["Avenir Next", "Avenir LT Std", "AvenirLTStd", "Avenir Next LT Pro"]
+about = "Adrian Frutiger's Avenir, from 1988, is a softer, more readable take on 1920s geometric fonts like Futura. Macs and iPhones include Avenir and Avenir Next. Windows doesn't."
+
+[[fonts.matches]]
+token = "font-nunito-sans"
+kind = "look"
+why = "The usual answer: calm, round, and comfortable in text, with a full range of weights and italics."
+
+[[fonts.matches]]
+token = "font-figtree"
+kind = "look"
+why = "A little crisper and more geometric, and good for screens."
+
+[[fonts.matches]]
+token = "font-agane"
+kind = "look"
+why = "Danilo De Marco's tribute to Adrian Frutiger, inspired by Avenir and Frutiger. Four weights, no italics."
+
+[[fonts]]
+slug = "century-gothic"
+name = "Century Gothic"
+aliases = ["ITC Avant Garde Gothic", "ITC Avant Garde Gothic Std", "ITC Avant Garde Gothic Pro", "Avant Garde"]
+about = "Century Gothic is Monotype's round, open geometric sans serif, drawn to the same widths as ITC Avant Garde Gothic. It comes with Office."
+
+[[fonts.matches]]
+token = "font-questrial"
+kind = "look"
+why = "Full circles and a one-story a, like Century Gothic's. It has one weight and no italic."
+
+[[fonts.matches]]
+token = "font-poppins"
+kind = "look"
+why = "The same circles and one-story a, a little sturdier, in nine weights with italics."
+
+[[fonts.matches]]
+token = "font-didact-gothic"
+kind = "look"
+why = "Plain and light, with each letter in the form used in elementary classrooms. One weight."
+
+[[fonts]]
+slug = "gill-sans"
+name = "Gill Sans"
+aliases = ["Gill Sans MT", "Gill Sans Nova", "Gill Sans Std"]
+about = "Eric Gill drew it for Monotype in 1928, after helping with Edward Johnston's lettering for the London Underground. Macs and iPhones include Gill Sans, and Office has Gill Sans MT."
+
+[[fonts.matches]]
+token = "font-cabin"
+kind = "look"
+why = "Inspired by Gill's and Johnston's letters, with more modern proportions. Regular to Bold, with italics."
+
+[[fonts]]
+slug = "optima"
+name = "Optima"
+aliases = ["Optima LT Std", "Optima Nova", "Optima Nova LT Pro"]
+about = "Hermann Zapf's Optima, from 1958, has no serifs, but its strokes swell at the ends like carved Roman letters. Macs and iPhones include it. Windows doesn't."
+
+[[fonts.matches]]
+token = "font-linux-biolinum"
+kind = "look"
+why = "The closest one here, with the same gently swelling strokes. It has a bold and an italic, so it works in text."
+
+[[fonts.matches]]
+token = "font-belleza"
+kind = "look"
+why = "More contrast between thick and thin, for headlines. One weight."
+
+[[fonts.matches]]
+token = "font-marcellus"
+kind = "look"
+why = "Closer to the Roman inscriptions, with small flared serifs. One weight."
+
+[[fonts]]
+slug = "myriad"
+name = "Myriad"
+aliases = ["Myriad Pro", "Myriad Std", "Myriad Web"]
+about = "Robert Slimbach and Carol Twombly drew Myriad for Adobe, and Apple used it in its advertising and packaging for years. It's a commercial font."
+
+[[fonts.matches]]
+token = "font-source-sans-3"
+kind = "look"
+why = "Adobe's own free sans serif, by Paul Hunt: open, neutral, and comfortable in long text, in eight weights with italics."
+
+[[fonts.matches]]
+token = "font-open-sans"
+kind = "look"
+why = "Wider and rounder, with the same open, neutral feel."
+
+[[fonts]]
+slug = "rockwell"
+name = "Rockwell"
+aliases = ["Rockwell Std", "Rockwell Nova"]
+about = "Monotype released Rockwell in 1934, a geometric font with thick, square serifs. It comes with Office and with iPhones."
+
+[[fonts.matches]]
+token = "font-rokkitt"
+kind = "look"
+why = "Inspired by the slab serifs of Rockwell's time, in nine weights with italics. Its letters are small for their size, so set it larger."
+
+[[fonts.matches]]
+token = "font-arvo"
+kind = "look"
+why = "A geometric slab serif drawn for screens as well as print, with a bold and italics."
+
+[[fonts]]
+slug = "impact"
+name = "Impact"
+about = "Geoffrey Lee's Impact came out as metal type in 1965 and became the lettering of internet memes. Windows, Macs, and iPhones include it, but most Linux systems don't."
+
+[[fonts.matches]]
+token = "font-anton"
+kind = "look"
+why = "As heavy and tightly packed as Impact, reworked from old advertising type for screens."
+
+[[fonts.matches]]
+token = "font-alumni-sans"
+kind = "look"
+why = "Its Black was inspired by Impact, and the family runs all the way down to Thin."
+
+[[fonts]]
+slug = "trajan"
+name = "Trajan"
+aliases = ["Trajan Pro", "Trajan Pro 3"]
+about = "Carol Twombly drew Trajan for Adobe in 1989 from the inscription on Trajan's Column in Rome, and it has been on a lot of movie posters since. It's a commercial font, all in capitals."
+
+[[fonts.matches]]
+token = "font-cinzel"
+kind = "look"
+why = "The usual answer. It's inspired by first-century Roman inscriptions, in capitals and small capitals, from Regular to Black."
+
+[[fonts.matches]]
+token = "font-marcellus-sc"
+kind = "look"
+why = "Softer, with flared strokes in place of sharp serifs. One weight."
+
+[[fonts]]
+slug = "caslon"
+name = "Caslon"
+aliases = ["Adobe Caslon", "Adobe Caslon Pro", "ACaslonPro", "Big Caslon", "ITC Caslon 224"]
+about = "William Caslon cut his type in London in the 18th century, and printers have been reviving it ever since. Adobe Caslon is the version most designers know. Macs include Big Caslon, made for headlines."
+
+[[fonts.matches]]
+token = "font-libre-caslon-text"
+kind = "look"
+why = "Based on the Caslons of 1950s advertising, and drawn for reading on screens. Regular, italic, and bold."
+
+[[fonts.matches]]
+token = "font-libre-caslon-display"
+kind = "look"
+why = "The headline version, with finer details. One weight."
+
+[[fonts]]
+slug = "goudy-old-style"
+name = "Goudy Old Style"
+aliases = ["Goudy", "Goudy Oldstyle", "Goudy Oldstyle Std"]
+about = "Frederic Goudy drew it for American Type Founders in 1915. It comes with Office."
+
+[[fonts.matches]]
+token = "font-sorts-mill-goudy"
+kind = "look"
+why = "A revival of Goudy Old Style itself, with an italic but no bold."
+
+[[fonts]]
+slug = "lucida-grande"
+name = "Lucida Grande"
+aliases = ["Lucida Sans Unicode"]
+about = "Lucida Grande was the font of the Mac's menus and windows from 2000 to 2014, and it still comes with Macs. Windows has a close relative, Lucida Sans Unicode."
+
+[[fonts.matches]]
+token = "font-lunasima"
+kind = "close"
+why = "Made to stand in for Lucida Grande in Office documents, and to move as little text as possible. Regular and bold, no italics."
+source = "https://fonts.google.com/specimen/Lunasima/about"
+
+[[fonts]]
+slug = "san-francisco"
+name = "San Francisco"
+aliases = ["SF Pro", "SF Pro Text", "SF Pro Display", "SF UI Text", "SF UI Display"]
+about = "San Francisco is the font Apple's devices are set in. Apple offers it to people designing for its platforms, under a license that limits it to that."
+
+[[fonts.matches]]
+token = "font-inter"
+kind = "look"
+why = "The usual answer. It was also drawn for screens, with a tall x-height, and anyone can use it anywhere."
+
+[[fonts]]
+slug = "menlo"
+name = "Menlo"
+guide = "for-the-terminal"
+about = "Menlo has been the Mac's coding font since 2009, and Apple based it on Bitstream Vera, which is free. Macs and iPhones include it. Windows doesn't."
+
+[[fonts.matches]]
+token = "font-meslo-lg"
+kind = "look"
+why = "André Berg's customized Menlo, with a choice of three line spacings."
+
+[[fonts.matches]]
+token = "font-dejavu-sans-mono"
+kind = "look"
+why = "Grew out of the same free font Menlo did, and covers many more characters."
+
+[[fonts]]
+slug = "arial-narrow"
+name = "Arial Narrow"
+aliases = ["ArialNarrow"]
+about = "Arial Narrow is Arial squeezed to fit more on a line, and it turns up in a lot of spreadsheets and forms. It comes with Office and Macs."
+
+[[fonts.matches]]
+token = "font-archivo-narrow"
+kind = "look"
+why = "Nearly as narrow, so text takes up about the same room across the page. Lines sit a little farther apart."
+
+[[fonts]]
+slug = "clarendon"
+name = "Clarendon"
+aliases = ["Clarendon LT Std", "Clarendon BT"]
+about = "Robert Besley's foundry brought out Clarendon in London in 1845, a sturdy slab serif that set the pattern for many others. Most versions sold today are commercial."
+
+[[fonts.matches]]
+token = "font-besley"
+kind = "look"
+why = "Owen Earl's revival is named for Besley and based on his Clarendon, in a range of weights with italics."
