@@ -1,0 +1,4 @@
+{{- /* The catalog's casks by token. Call it through partialCached. */ -}}
+{{- $casks := newScratch -}}
+{{- range hugo.Data.catalog.casks }}{{ $casks.SetInMap "all" .token . }}{{ end -}}
+{{- return $casks.Get "all" -}}

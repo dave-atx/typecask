@@ -20,6 +20,7 @@ site/data/webfonts.json
 site/data/articles.json
 site/data/colrv1.json
 site/data/downloads.json
+site/data/fontdata.json
 site/data/filters.json
 site/static/release.json
 site/static/p/

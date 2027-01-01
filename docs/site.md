@@ -57,6 +57,16 @@ from `webFontsURL`, fonts.typecask.app, only once someone presses the button (`a
 release with no manifest yet leaves the section out. The bucket's CORS rule lets typecask.app, and the
 preview URLs (below), load them.
 
+More like this on a font's page, and much of the public data, come from `site/data/fontdata.json`, what
+`scripts/font-data.py` found in the same release's families (see [font-pipeline.md](font-pipeline.md#font-data)).
+Without it, More like this shows fonts of the same style and about as popular.
+
+## Public data
+
+`/data/v1/fonts.json` and a file per font in `/data/v1/fonts/` are the catalog for other people's tools, made by
+`_partials/public-data.html`. [/data/](https://typecask.app/data/) documents them, and puts them under CC0. `v1` can gain
+fields and never loses or renames one. Descriptions stay out, since most are the makers' own words.
+
 ## Getting a font
 
 A font page's Get it box (`_partials/get.html`) has every way to get the font: the whole family to download,
