@@ -110,6 +110,10 @@ final class ShortlistTests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 10))
         XCTAssertTrue(row("font-lexend", in: app).exists)
         XCTAssertFalse(row("font-inter", in: app).exists)
+        // Beside the sidebar on iPad, it was at the very edge of the column.
+        let note = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'from a link'")).firstMatch
+        XCTAssertEqual(save.frame.minX, note.frame.minX, accuracy: 1)
+        XCTAssertGreaterThanOrEqual(save.frame.minX, row("font-lexend", in: app).frame.minX + 16)
         save.tap()
         XCTAssertTrue(save.waitForNonExistence(timeout: 10))
         for token in ["font-inter", "font-lexend", "font-roboto"] {
