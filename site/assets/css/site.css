@@ -1776,10 +1776,12 @@ img {
     padding: 3px;
     border: 1px solid var(--rule-2);
     border-radius: 999px;
-    background: var(--ground-3);
+    background: var(--ground);
 }
 
 .segments button {
+    -webkit-appearance: none;
+    appearance: none;
     flex: 1;
     min-height: 36px;
     padding: 0 20px;
@@ -1794,12 +1796,12 @@ img {
 }
 
 .segments button:hover {
-    background: var(--rule-2);
+    background: var(--ground-3);
 }
 
 .segments button[aria-pressed="true"] {
-    background: var(--ink);
-    color: var(--ground);
+    background: var(--hot);
+    color: var(--hot-ink);
 }
 
 /* On a phone it has a row of its own. */
