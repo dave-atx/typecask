@@ -150,7 +150,7 @@ def features_of(font):
 
 
 def feature_names_of(font):
-    """What the designer named the numbered features, leaving out names that only repeat the number."""
+    """What the designer named the numbered features, as the font has it."""
     named = {}
     if "GSUB" not in font or not (listed := font["GSUB"].table.FeatureList):
         return named
@@ -160,11 +160,17 @@ def feature_names_of(font):
             continue
         number = getattr(details, "UINameID" if tag.startswith("ss") else "FeatUILabelNameID", 0)
         name = " ".join(name_of(font, number).split()) if number else ""
-        # Monaspace's say "SS01: Equal Symbols".
-        name = re.sub(rf"^{tag}\s*[:.-]\s*", "", name, flags=re.IGNORECASE)
-        if name and not re.fullmatch(r"(stylistic set|character variant|ss|cv|set)?[\s#-]*\d*", name, re.IGNORECASE):
+        if name:
             named[tag] = name
     return named
+
+
+def telling(names):
+    """The names that say something, without what repeats the tag: Monaspace has "SS01: Equal Symbols", and Cormorant
+    only a font editor's "Name:"."""
+    bare = {tag: re.sub(rf"^({tag}\s*[:.-]|name\s*:)\s*", "", name, flags=re.IGNORECASE) for tag, name in names.items()}
+    numbered = re.compile(r"(stylistic set|character variant|ss|cv|set)?[\s#-]*\d*", re.IGNORECASE)
+    return {tag: name for tag, name in bare.items() if not numbered.fullmatch(name)}
 
 
 class Drawn:
@@ -517,7 +523,7 @@ def build(tag, catalog, out, jobs, only=None):
     nearest = similar(entries, casks)
     made = {
         token: {key: value for key, value in entry.items() if key not in ("shapes", "missing")}
-        | {"similar": nearest.get(token, [])}
+        | {"similar": nearest.get(token, []), "featureNames": telling(entry["featureNames"])}
         for token, entry in entries.items()
     }
     store.write(f"manifests/v1/{tag}.json", {"casks": made}, lasting=False)
