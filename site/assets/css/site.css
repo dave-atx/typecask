@@ -24,6 +24,21 @@
     --wide: 1140px;
 }
 
+/* Changes nothing, since the site is always dark: it's for extensions like Noir, which darken a site that has no dark
+   mode, and may look for one here. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        background-color: #141318;
+        color: #f7f5f0;
+    }
+
+    body {
+        background-color: #141318;
+        color: #f7f5f0;
+    }
+}
+
 *,
 *::before,
 *::after {
