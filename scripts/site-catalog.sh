@@ -116,6 +116,20 @@ for kept in scripts/licenses/casks/*.txt; do
 done
 # For /licenses/ofl/, which every font under the plain OFL links.
 cp scripts/licenses/OFL.txt site/licenses/OFL.txt
+# The fonts release the version has, which its web fonts, downloads and font data are filed under.
+fonts_tag=$(git show "$tag:Typecask/FontsAsset.json" 2> /dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag"])' 2> /dev/null || true)
+
+# What's in each family, and the fonts that look most like it: what scripts/font-data.py published for the same
+# release. Without it, More like this falls back on popularity, the catalog page has no measured filters, comparing
+# fonts has no measurements, and the public data leaves out what only it knows.
+if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/fontdata.json \
+    "https://downloads.typecask.app/data/manifests/v1/$fonts_tag.json" 2> /dev/null; then
+    echo "site-catalog.sh: font data from $fonts_tag"
+else
+    echo '{}' > site/data/fontdata.json
+    echo "site-catalog.sh: no font data for ${fonts_tag:-this tag}; fonts are related by popularity" >&2
+fi
+
 # google/fonts' tag scores, for the catalog page's filters, as of the commit the version's fonts come from.
 google=$(git show "$tag:fonts.lock.json" | python3 -c 'import json, sys; print(json.load(sys.stdin)["googleFonts"])')
 if curl -fsS --retry 3 --max-time 60 -o "$tmp/families.csv" \
@@ -125,7 +139,7 @@ else
     echo "site-catalog.sh: can't read google/fonts' tags; the catalog page goes without them" >&2
     set --
 fi
-python3 scripts/site-data.py "$@"
+python3 scripts/site-data.py --measures site/data/fontdata.json "$@"
 # The previews whose only color is COLRv1, which Safari draws blank: the site says so in their place
 # there (_partials/colrv1.html).
 python3 scripts/color-fonts.py site/static/p > site/data/colrv1.json
@@ -153,7 +167,6 @@ fi
 commit=$(git rev-parse "$tag^{commit}")
 version=$(git show "$tag:Typecask.xcodeproj/project.xcproj" | sed -n 's/.*"MARKETING_VERSION": "\([^"]*\)".*/\1/p' | head -1)
 build=$(git ls-remote --tags origin 'testflight-*' | awk -v commit="$commit" '$1 == commit { sub(".*testflight-", ""); sub("\\^\\{\\}$", ""); print }' | sort -n | tail -1)
-fonts_tag=$(git show "$tag:Typecask/FontsAsset.json" 2> /dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag"])' 2> /dev/null || true)
 cat > site/data/release.json << JSON
 {
   "tag": "$tag",
@@ -192,16 +205,6 @@ if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/downloads.json \
 else
     echo '{}' > site/data/downloads.json
     echo "site-catalog.sh: no family downloads for ${fonts_tag:-this tag}; pages link the fonts' makers" >&2
-fi
-
-# What's in each family, and the fonts that look most like it: what scripts/font-data.py published for the same
-# release. Without it, More like this falls back on popularity, and the public data leaves out what only it knows.
-if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/fontdata.json \
-    "https://downloads.typecask.app/data/manifests/v1/$fonts_tag.json" 2> /dev/null; then
-    echo "site-catalog.sh: font data from $fonts_tag"
-else
-    echo '{}' > site/data/fontdata.json
-    echo "site-catalog.sh: no font data for ${fonts_tag:-this tag}; fonts are related by popularity" >&2
 fi
 
 # Served too, as typecask.app/release.json, so the Site workflow can tell when a deploy moves the site to

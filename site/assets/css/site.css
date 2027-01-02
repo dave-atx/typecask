@@ -24,6 +24,21 @@
     --wide: 1140px;
 }
 
+/* Changes nothing, since the site is always dark: it's for extensions like Noir, which darken a site that has no dark
+   mode, and may look for one here. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        background-color: #141318;
+        color: #f7f5f0;
+    }
+
+    body {
+        background-color: #141318;
+        color: #f7f5f0;
+    }
+}
+
 *,
 *::before,
 *::after {
@@ -1009,6 +1024,14 @@ img {
     position: static;
 }
 
+/* The measured filters, two to a row where there's room, and no chip stretched to the height of the row beside it. */
+.measures {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 14px 24px;
+}
+
 .more-filters[hidden] {
     display: none;
 }
@@ -1668,6 +1691,19 @@ img {
     gap: 8px;
 }
 
+.try-features summary {
+    cursor: pointer;
+    color: var(--ink-2);
+}
+
+.try-feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: 8px 20px;
+    padding-top: 10px;
+    font-size: 0.92rem;
+}
+
 .try-text {
     width: 100%;
     min-height: 22rem;
@@ -1748,6 +1784,63 @@ img {
     margin-right: auto;
 }
 
+/* What to do with someone else's list, in a box that the visitor's own doesn't have. */
+.list-shared {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 14px 18px;
+    border: 1px solid var(--hot);
+    border-radius: 14px;
+    background: var(--ground-2);
+}
+
+/* Two views of one thing, in one pill after the buttons: both read as ready to press, and the filled one is showing. */
+.segments {
+    display: flex;
+    order: 1;
+    padding: 3px;
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+    background: var(--ground);
+}
+
+.segments button {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    min-height: 36px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.segments button:hover {
+    background: var(--ground-3);
+}
+
+.segments button[aria-pressed="true"] {
+    background: var(--hot);
+    color: var(--hot-ink);
+}
+
+/* On a phone it has a row of its own. */
+@media (max-width: 640px) {
+    .list-bar .segments {
+        flex: 1 0 100%;
+    }
+}
+
 .typed {
     display: block;
     max-width: 560px;
@@ -1772,10 +1865,156 @@ img {
     color: var(--ink);
 }
 
-#list-wall + .bar {
+.list-get {
     padding-block: 32px;
     display: grid;
     gap: 16px;
+}
+
+/* ---------- comparing fonts ---------- */
+
+#compare-pick {
+    margin-bottom: 14px;
+}
+
+#compare-text {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    resize: vertical;
+    border: 1px solid var(--rule-2);
+    border-radius: 9px;
+    background: var(--ground-2);
+    color: var(--ink);
+    font: inherit;
+}
+
+#compare output {
+    min-width: 3.2em;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Side by side where there's room for it, and one under another on a phone. */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 20px;
+    padding-block: 24px;
+}
+
+.compare-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+
+.compare-head {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.compare-head h3 {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.05rem;
+}
+
+.compare-sample {
+    width: 100%;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    opacity: 0.45;
+}
+
+.is-loaded .compare-sample {
+    opacity: 1;
+}
+
+.compare-missing {
+    margin: 0;
+    color: var(--hot);
+    font-size: 0.88rem;
+}
+
+.compare-facts {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.84rem;
+}
+
+.compare-facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.compare-facts dt {
+    color: var(--ink-3);
+}
+
+.compare-facts dd {
+    margin: 0;
+    text-align: right;
+}
+
+/* One font over another: the cards keep their facts, and the words are drawn once, together. */
+.is-over .compare-sample {
+    display: none;
+}
+
+.compare-over {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 32px;
+}
+
+.over {
+    margin: 0;
+}
+
+.over figcaption {
+    margin-bottom: 8px;
+    color: var(--ink-3);
+    font-size: 0.88rem;
+}
+
+.over-lines {
+    overflow-x: auto;
+    padding: 12px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+
+.over-line {
+    display: grid;
+    align-items: baseline;
+    justify-content: start;
+}
+
+.over-line span {
+    grid-area: 1 / 1;
+    white-space: pre;
+    mix-blend-mode: screen;
+}
+
+.over-a {
+    color: var(--hot);
+}
+
+.over-b {
+    color: #4cb4ff;
 }
 
 /* ---------- articles, under /start/ ---------- */

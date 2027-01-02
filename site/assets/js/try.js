@@ -1,5 +1,6 @@
 // Try It Out on a font page: a text box set in the font's own faces, loaded from the release's web fonts
-// on R2 only once someone asks, with every named style, a slider for each axis and the ligatures switchable.
+// on R2 only once someone asks, with every named style, a slider for each axis and the ligatures and OpenType features switchable.
+import { opposite, switches } from "./lib/features.js";
 import { fontStyles, regular } from "./lib/font-styles.js";
 
 (() => {
@@ -14,6 +15,7 @@ import { fontStyles, regular } from "./lib/font-styles.js";
   const size = section.querySelector(".try-size");
   const axes = section.querySelector(".try-axes");
   const ligatures = section.querySelector(".try-liga");
+  const features = section.querySelector(".try-features");
   const loads = new Map();
   const styles = fontStyles(data.faces);
   let picked = regular(styles);
@@ -22,6 +24,25 @@ import { fontStyles, regular } from "./lib/font-styles.js";
 
   styles.forEach((s, i) => style.add(new Option(s.name, String(i), s === picked, s === picked)));
   style.parentElement.hidden = styles.length < 2;
+
+  // A switch for each feature, and how many are on beside the name of the list, which can be closed over them.
+  const offered = switches(data.features ?? []);
+  const boxes = new Map();
+  const on = () => [...boxes].filter(([, box]) => box.checked).map(([tag]) => tag);
+  for (const [tag, name] of offered) {
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.addEventListener("change", () => {
+      const other = boxes.get(opposite(tag));
+      if (box.checked && other) other.checked = false;
+      apply();
+    });
+    boxes.set(tag, box);
+    label.append(box, ` ${name}`);
+    features.querySelector(".try-feature-list").append(label);
+  }
+  features.hidden = !offered.length;
 
   const load = (i) => {
     if (!loads.has(i)) {
@@ -37,6 +58,9 @@ import { fontStyles, regular } from "./lib/font-styles.js";
     text.style.fontVariationSettings =
       Object.entries(variations).map(([tag, value]) => `"${tag}" ${value}`).join(", ") || "normal";
     text.style.fontVariantLigatures = !ligatures || ligatures.checked ? "normal" : "none";
+    const picks = on();
+    text.style.fontFeatureSettings = picks.map((tag) => `"${tag}"`).join(", ") || "normal";
+    features.querySelector("summary").textContent = `OpenType features${picks.length ? ` (${picks.length} on)` : ""}`;
   };
 
   const showAxes = () => {

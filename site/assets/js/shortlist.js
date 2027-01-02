@@ -1,5 +1,6 @@
 // The shortlist page. The list is in this browser's localStorage and in the page's # as slugs, so a bookmark or a
 // link keeps it. A link with someone else's list shows theirs and leaves the visitor's alone until they save it.
+import { compare } from "./lib/compare.js";
 import { wireCopy } from "./lib/copy.js";
 import { count } from "./lib/count.js";
 import { device } from "./lib/device.js";
@@ -33,6 +34,34 @@ const fromLink = () => {
 const own = () => read().filter(known);
 const current = () => shared ?? own();
 const address = (list) => `${location.origin}${location.pathname}${list.length ? `#${list.join(",")}` : ""}`;
+
+// Someone else's list has its own title, and a box to save it from, so it can't be taken for the visitor's.
+const lede = by("list-lede").textContent;
+const heart = document.querySelector(".nav-heart");
+const entitle = (isShared) => {
+  by("list-title").textContent = isShared ? "Shared shortlist" : "My shortlist";
+  document.title = document.title.replace(/^(My s|Shared s|S)hortlist/, by("list-title").textContent);
+  if (isShared) heart.removeAttribute("aria-current");
+  else heart.setAttribute("aria-current", "true");
+};
+const paintShared = () => {
+  entitle(Boolean(shared));
+  by("list-shared").hidden = !shared;
+  const mine = own();
+  const fresh = (shared ?? []).filter((slug) => !mine.includes(slug)).length;
+  by("list-lede").textContent = !shared
+    ? lede
+    : mine.length && fresh
+      ? `${plural(shared.length, "font")} from a link. Your own shortlist stays as it is until you save them.`
+      : `${plural(shared.length, "font")} from a link, to compare in your own words and get together.`;
+  if (!shared) return;
+  by("list-had").hidden = fresh > 0;
+  by("list-save").hidden = !fresh;
+  by("list-save").textContent =
+    fresh < shared.length ? `Save ${fresh} more to my shortlist` : "Save to my shortlist";
+  by("list-own").hidden = !mine.length;
+  by("list-own").textContent = `My shortlist (${mine.length}) →`;
+};
 
 const makeRow = (slug) => {
   const font = catalog.fonts[slug];
@@ -100,8 +129,10 @@ const makeRow = (slug) => {
 const paint = () => {
   const list = current();
   // A font whose heart was just turned off keeps its row until the page is next opened, so it can be put back.
+  let added = false;
   for (const slug of list) {
     if (!rows.has(slug)) {
+      added = true;
       rows.set(slug, makeRow(slug));
       by("list-wall").append(rows.get(slug));
     }
@@ -109,11 +140,13 @@ const paint = () => {
   const fonts = list.map((slug) => catalog.fonts[slug]);
   by("list-empty").hidden = rows.size > 0;
   by("list-tools").hidden = !rows.size;
-  by("list-count").textContent = shared
-    ? `A shortlist of ${plural(list.length, "font")}, from a link`
-    : plural(list.length, "font");
-  by("list-save").hidden = !shared;
+  by("list-count").textContent = plural(list.length, "font");
+  paintShared();
   by("list-clear").hidden = Boolean(shared) || !list.length;
+
+  by("list-views").hidden = comparable().length < 2;
+  if (comparing && comparable().length < 2) view(false);
+  else if (comparing && added) view(true);
 
   const zipped = fonts.filter((font) => font.z);
   const bytes = zipped.reduce((sum, font) => sum + font.z[1], 0);
@@ -142,6 +175,28 @@ const paint = () => {
   by("list-link").dataset.copy = address(list);
   // Kept in the address, for a bookmark.
   if (!shared) history.replaceState(null, "", address(list));
+};
+
+// The rows a font with web faces has, so one whose heart was just turned off stays in the comparison too.
+const comparable = () => [...rows.keys()].filter((slug) => catalog.fonts[slug].w);
+
+let comparing = false;
+const view = async (toCompare) => {
+  comparing = toCompare;
+  for (const [id, on] of [["view-list", !comparing], ["view-compare", comparing]]) {
+    by(id).setAttribute("aria-pressed", on);
+  }
+  if (comparing) {
+    try {
+      await compare(page.dataset.compare, comparable(), by("typed").value.trim());
+    } catch {
+      say("The fonts couldn't be compared. Try again later.");
+      if (comparing) view(false);
+      return;
+    }
+  }
+  by("compare").hidden = !comparing;
+  by("list-view").hidden = comparing;
 };
 
 const open = () => {
@@ -206,6 +261,9 @@ Each font belongs to its makers, and comes under the license in the Licenses fol
 };
 
 const start = async () => {
+  // The title needn't wait for the catalog.
+  const linked = location.hash.slice(1);
+  entitle(Boolean(linked) && linked !== read().join());
   try {
     catalog = await (await fetch(page.dataset.fonts)).json();
   } catch {
@@ -219,9 +277,13 @@ const start = async () => {
   wireCopy(page);
   wireTyped(by("typed"), () => [...rows.values()]);
 
+  by("view-list").addEventListener("click", () => view(false));
+  by("view-compare").addEventListener("click", () => view(true));
   by("list-save").addEventListener("click", () => {
     const added = shared;
     shared = null;
+    rows.clear();
+    by("list-wall").replaceChildren();
     write([...own(), ...added]);
     say("Saved to your shortlist.");
     by("list-count").focus();

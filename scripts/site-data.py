@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Readies a release's catalog, previews and licenses for the site, once site-catalog.sh has put them in site/.
 
-    scripts/site-data.py [--tags families.csv]
+    scripts/site-data.py [--tags families.csv] [--measures fontdata.json]
 
 - Each preview is renamed by what's in it, HASH.ttf, and the catalog's previewFile follows, so a browser can
   keep it for good (site/static/_headers). The app's own names stay the same from one release to the next, so
@@ -16,8 +16,8 @@
   in static/licenses/text/, since the page links the OFL rather than repeating it 2,000 times.
 - A cask whose Nerd Font is in Homebrew gets it as nerdCask.
 - Each cask gets the line its share card is drawn with (cardLine), unless Hugo would draw it wrong.
-- Each cask gets tags, from google/fonts' scores of its families (TAGS). data/filters.json lists the filters
-  the catalog page offers.
+- Each cask gets tags, from google/fonts' scores of its families (TAGS), and bands, from what font-data.py measured
+  of its regular style (BANDS). data/filters.json lists the filters the catalog page offers.
 """
 
 import argparse
@@ -135,6 +135,54 @@ TAGS = [
     ("rugged", "Rugged", "Feeling", {"/Expressive/Rugged": 75}),
 ]
 
+# The catalog page's measured filters: each id, its label, and its bands, as an id, a label, what it's called away from
+# the others, and where it ends. They're of the regular style, the one the page shows. Chosen by looking at what falls
+# either side of each end.
+BANDS = [
+    (
+        "weight",
+        "Weight",
+        [
+            ("light", "Light", "Light weight", 0.064),
+            ("regular", "Regular", "Regular weight", 0.112),
+            ("bold", "Bold", "Bold", 0.155),
+            ("heavy", "Heavy", "Heavy", None),
+        ],
+    ),
+    (
+        "width",
+        "Width",
+        [
+            ("condensed", "Condensed", "Condensed", 0.8),
+            ("narrow", "Narrow", "Narrow", 0.92),
+            ("medium", "Medium", "Medium width", 1.12),
+            ("wide", "Wide", "Wide", 1.25),
+            ("extended", "Extra wide", "Extra wide", None),
+        ],
+    ),
+    (
+        "xheight",
+        "Lowercase height",
+        [
+            ("small", "Small", "Small lowercase", 0.46),
+            ("medium", "Medium", "Medium lowercase", 0.54),
+            ("large", "Large", "Large lowercase", None),
+        ],
+    ),
+    (
+        "contrast",
+        "Contrast between thick and thin strokes",
+        [
+            ("low", "Low", "Low contrast", 1.35),
+            ("medium", "Medium", "Medium contrast", 2.2),
+            ("high", "High", "High contrast", 4),
+            ("extreme", "Extreme", "Extreme contrast", None),
+        ],
+    ),
+]
+# Looks whose strokes are broken up or drawn as outlines, so their thickness isn't the letters'.
+UNEVEN = {"outlined", "distressed", "brush"}
+
 # Fields the catalog already has, as filters: each id, its label, and the field.
 COLLECTIONS = [
     ("nerd", "Nerd Fonts", "glyphs"),
@@ -208,6 +256,19 @@ ALIASES = {
     "fun": "tag:playful",
     "deco": "tag:art-deco",
     "chinese": "script:Hans",
+    "light": "weight:light",
+    "thin": "weight:light",
+    "bold": "weight:bold",
+    "heavy": "weight:heavy",
+    "black": "weight:heavy",
+    "condensed": "width:condensed",
+    "compressed": "width:condensed",
+    "narrow": "width:narrow",
+    "wide": "width:wide",
+    "extended": "width:extended",
+    "expanded": "width:extended",
+    "high contrast": "contrast:high",
+    "low contrast": "contrast:low",
 }
 
 
@@ -297,6 +358,40 @@ def add_tags(casks, scores_path):
             patched.setdefault("tags", cask["tags"])
 
 
+def measured(cask, measures):
+    """What BANDS go by, leaving out what a font's letters don't tell."""
+    x_height, cap_height = measures["xHeight"], measures["capHeight"]
+    values = {"width": measures["width"]}
+    # With no lowercase, or small capitals for one, there's no lowercase height to speak of.
+    if x_height < cap_height * 0.9:
+        values["xheight"] = x_height
+    # A pen's strokes cross where they're measured, and a contrast under 0.7 means something else was measured too.
+    contrast = measures["contrast"]
+    if cask["style"] != "handwriting" and contrast and contrast >= 0.7 and not UNEVEN & set(cask.get("tags", ())):
+        values["contrast"] = contrast
+        # A small capital N has a thin upright where an n has a stem.
+        if not (
+            re.search(r"-(sc|titling|unicase)(-|$)", cask["token"]) or (x_height > cap_height * 0.8 and contrast > 1.6)
+        ):
+            # As a part of the type size, so fonts set at one size compare as they look.
+            values["weight"] = measures["weight"] * x_height
+    return values
+
+
+def add_bands(casks, data):
+    """Gives each cask its band in each of BANDS, as "width:condensed"."""
+    for cask in casks:
+        measures = data.get(cask["token"], {}).get("measures")
+        if not measures:
+            continue
+        values = measured(cask, measures)
+        cask["bands"] = [
+            f"{kind}:{next(band for band, _, _, end in bands if end is None or values[kind] < end)}"
+            for kind, _, bands in BANDS
+            if kind in values
+        ]
+
+
 def add_nerd_commands(casks):
     """nerdCask, a font's Nerd Font if Homebrew has it, for the command its page offers."""
     brewed = {cask["token"] for cask in casks if cask.get("homebrew", True)}
@@ -319,15 +414,33 @@ def filters(casks):
         {"id": code, "label": label, "count": sum(code in cask.get("scripts", ()) for cask in casks)}
         for code, label in SCRIPTS.items()
     ]
+    bands = [
+        {
+            "id": kind,
+            "label": label,
+            "bands": [
+                {
+                    "id": f"{kind}:{band}",
+                    "label": name,
+                    "count": sum(f"{kind}:{band}" in cask.get("bands", ()) for cask in casks),
+                }
+                for band, name, alone, _ in options
+            ],
+        }
+        for kind, label, options in BANDS
+    ]
+    bands = [item for item in bands if any(band["count"] for band in item["bands"])]
     words = {label.lower(): f"tag:{tag}" for tag, label, _, _ in TAGS}
     words |= {label.lower(): f"script:{code}" for code, label in SCRIPTS.items() if "," not in label}
     kept = {f"tag:{item['id']}" for item in tags if item["count"]} | {f"has:{name}" for name, _, _ in COLLECTIONS}
     kept |= {f"script:{item['id']}" for item in scripts if item["count"]}
+    kept |= {band["id"] for item in bands for band in item["bands"] if band["count"]}
     words = {
         word: target for word, target in (words | ALIASES).items() if target in kept or target.startswith("style:")
     }
     return {
         "tags": [item for item in tags if item["count"]],
+        "measures": bands,
         "collections": [item for item in collections if item["count"]],
         "scripts": [item for item in scripts if item["count"]],
         "words": dict(sorted(words.items())),
@@ -344,6 +457,7 @@ def whole_link(match):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tags", type=Path, help="google/fonts' tags/all/families.csv; without it, no cask has tags")
+    parser.add_argument("--measures", type=Path, help="font-data.py's manifest; without it, no cask has bands")
     arguments = parser.parse_args()
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     casks = catalog["casks"]
@@ -365,6 +479,8 @@ def main():
     add_nerd_commands(casks)
     if arguments.tags:
         add_tags(casks, arguments.tags)
+    if arguments.measures:
+        add_bands(casks, json.loads(arguments.measures.read_text(encoding="utf-8")).get("casks", {}))
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     FILTERS.write_text(json.dumps(filters(casks), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
