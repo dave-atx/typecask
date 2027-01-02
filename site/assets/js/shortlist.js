@@ -158,7 +158,6 @@ let comparing = false;
 const view = async (toCompare) => {
   comparing = toCompare;
   for (const [id, on] of [["view-list", !comparing], ["view-compare", comparing]]) {
-    by(id).classList.toggle("is-on", on);
     by(id).setAttribute("aria-pressed", on);
   }
   if (comparing) {

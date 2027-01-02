@@ -1769,6 +1769,46 @@ img {
     margin-right: auto;
 }
 
+/* Two views of one thing, in one pill after the buttons: both read as ready to press, and the filled one is showing. */
+.segments {
+    display: flex;
+    order: 1;
+    padding: 3px;
+    border: 1px solid var(--rule-2);
+    border-radius: 999px;
+    background: var(--ground-3);
+}
+
+.segments button {
+    flex: 1;
+    min-height: 36px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.segments button:hover {
+    background: var(--rule-2);
+}
+
+.segments button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--ground);
+}
+
+/* On a phone it has a row of its own. */
+@media (max-width: 640px) {
+    .list-bar .segments {
+        flex: 1 0 100%;
+    }
+}
+
 .typed {
     display: block;
     max-width: 560px;
