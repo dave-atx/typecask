@@ -446,8 +446,8 @@ changed. The bucket only grows; past `R2_DOWNLOADS_MAX_GB`, 40 unless the variab
 ### Font data
 
 The workflow's third job runs `scripts/font-data.py` on those zips, for what a catalog entry doesn't have: every style's
-names as documents spell them, axes, features, languages, a few measures of the letters, and the 12 fonts whose letters
-look most like its own. It draws each font's letters and digits at one x-height and compares the drawings. A family's own
+names as documents spell them, axes, features and what designers call the numbered ones, languages, a few measures of
+the letters, and the 12 fonts whose letters look most like its own. It draws each font's letters and digits at one x-height and compares the drawings. A family's own
 variants are left out, and so are fonts with the same letters under another name. The results go under `data/` in the
 downloads bucket, with a manifest per release, and a later run reads only the families that changed. All of them take
 about five minutes on four cores.
