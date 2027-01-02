@@ -35,6 +35,34 @@ const own = () => read().filter(known);
 const current = () => shared ?? own();
 const address = (list) => `${location.origin}${location.pathname}${list.length ? `#${list.join(",")}` : ""}`;
 
+// Someone else's list has its own title, and a box to save it from, so it can't be taken for the visitor's.
+const lede = by("list-lede").textContent;
+const heart = document.querySelector(".nav-heart");
+const entitle = (isShared) => {
+  by("list-title").textContent = isShared ? "Shared shortlist" : "My shortlist";
+  document.title = document.title.replace(/^(My s|Shared s|S)hortlist/, by("list-title").textContent);
+  if (isShared) heart.removeAttribute("aria-current");
+  else heart.setAttribute("aria-current", "true");
+};
+const paintShared = () => {
+  entitle(Boolean(shared));
+  by("list-shared").hidden = !shared;
+  const mine = own();
+  const fresh = (shared ?? []).filter((slug) => !mine.includes(slug)).length;
+  by("list-lede").textContent = !shared
+    ? lede
+    : mine.length && fresh
+      ? `${plural(shared.length, "font")} from a link. Your own shortlist stays as it is until you save them.`
+      : `${plural(shared.length, "font")} from a link, to compare in your own words and get together.`;
+  if (!shared) return;
+  by("list-had").hidden = fresh > 0;
+  by("list-save").hidden = !fresh;
+  by("list-save").textContent =
+    fresh < shared.length ? `Save ${fresh} more to my shortlist` : "Save to my shortlist";
+  by("list-own").hidden = !mine.length;
+  by("list-own").textContent = `My shortlist (${mine.length}) →`;
+};
+
 const makeRow = (slug) => {
   const font = catalog.fonts[slug];
   const row = document.createElement("div");
@@ -112,10 +140,8 @@ const paint = () => {
   const fonts = list.map((slug) => catalog.fonts[slug]);
   by("list-empty").hidden = rows.size > 0;
   by("list-tools").hidden = !rows.size;
-  by("list-count").textContent = shared
-    ? `A shortlist of ${plural(list.length, "font")}, from a link`
-    : plural(list.length, "font");
-  by("list-save").hidden = !shared;
+  by("list-count").textContent = plural(list.length, "font");
+  paintShared();
   by("list-clear").hidden = Boolean(shared) || !list.length;
 
   by("list-views").hidden = comparable().length < 2;
@@ -235,6 +261,9 @@ Each font belongs to its makers, and comes under the license in the Licenses fol
 };
 
 const start = async () => {
+  // The title needn't wait for the catalog.
+  const linked = location.hash.slice(1);
+  entitle(Boolean(linked) && linked !== read().join());
   try {
     catalog = await (await fetch(page.dataset.fonts)).json();
   } catch {
@@ -253,6 +282,8 @@ const start = async () => {
   by("list-save").addEventListener("click", () => {
     const added = shared;
     shared = null;
+    rows.clear();
+    by("list-wall").replaceChildren();
     write([...own(), ...added]);
     say("Saved to your shortlist.");
     by("list-count").focus();

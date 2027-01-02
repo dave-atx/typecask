@@ -1769,6 +1769,21 @@ img {
     margin-right: auto;
 }
 
+/* What to do with someone else's list, in a box that the visitor's own doesn't have. */
+.list-shared {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 14px 18px;
+    border: 1px solid var(--hot);
+    border-radius: 14px;
+    background: var(--ground-2);
+}
+
 /* Two views of one thing, in one pill after the buttons: both read as ready to press, and the filled one is showing. */
 .segments {
     display: flex;

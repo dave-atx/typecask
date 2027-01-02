@@ -102,8 +102,9 @@ A heart on any font adds it to the visitor's shortlist, a list of slugs in `loca
 browser. `/shortlist/` sets the fonts in the visitor's own text and gets them all at once: one zip, one Homebrew
 command, or a Brewfile. The zip is made in the browser (`assets/js/lib/zip.js`) by copying the already compressed
 files out of each family's zip, so nothing's unpacked. The page keeps the list in its address after the #, for a
-bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
-The app has a shortlist of its own, and from 1.3 opens such a link itself.
+bookmark or a link. Someone else's list opens as a Shared shortlist, which is the app's name for one too, with a box to
+save it from, and leaves My shortlist alone until then. The app has a shortlist of its own, and from 1.3 opens such a
+link itself.
 
 Its Compare view sets up to four of them side by side in the visitor's own text, at one size, weight, and line height,
 or lays each over the first with their baselines together. `assets/js/lib/compare.js` reads the faces and measurements

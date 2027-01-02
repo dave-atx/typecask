@@ -51,20 +51,24 @@
   {{- $compare := resources.FromString "js/compare.json" (dict "web" site.Params.webFontsURL "fonts" $faced | jsonify) | fingerprint -}}
   <div id="shortlist" data-fonts="{{ $file.RelPermalink }}" data-compare="{{ $compare.RelPermalink }}">
     <div class="bar catalog-head">
-      <h1>{{ .Title }}</h1>
-      <p class="lede">The fonts you've put a heart on, to compare in your own words and get together.</p>
+      <h1 id="list-title">My shortlist</h1>
+      <p class="lede" id="list-lede">The fonts you've put a heart on, to compare in your own words and get together.</p>
       <noscript><p class="note">The shortlist is kept by your browser, so it needs JavaScript. Every font can be
         downloaded from its own page without it.</p></noscript>
       <div id="list-empty" hidden>
         <p>Nothing here yet. Tap the heart on any font to add it.</p>
         <p><a class="btn btn-big btn-quiet" href="{{ "/fonts/" | relURL }}">Browse the fonts</a></p>
       </div>
+      <div class="list-shared" id="list-shared" hidden>
+        <p id="list-had" hidden>These are all on your shortlist already.</p>
+        <button type="button" class="btn" id="list-save"></button>
+        <a class="more" id="list-own" href="{{ "/shortlist/" | relURL }}"></a>
+      </div>
       <p class="fine" id="list-status" role="status"></p>
     </div>
     <div id="list-tools" hidden>
       <div class="bar list-bar">
         <h2 id="list-count" tabindex="-1"></h2>
-        <button type="button" class="btn btn-small" id="list-save" hidden>Save to my shortlist</button>
         <div class="segments" id="list-views" role="group" aria-label="View" hidden>
           <button type="button" id="view-list" aria-pressed="true">List</button>
           <button type="button" id="view-compare" aria-pressed="false">Compare</button>
