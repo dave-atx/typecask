@@ -18,6 +18,7 @@ struct ShortlistView: View {
         List {
             if shared != nil {
                 banner(casks)
+                    .listRowInsets(.horizontal, 20)
             }
             ForEach(casks) { cask in
                 NavigationLink(value: GalleryPage.item(.cask(cask))) {
@@ -71,15 +72,25 @@ struct ShortlistView: View {
             Text("^[\(casks.count) font](inflect: true) from a link. Save them to add them to your own shortlist.")
                 .font(.callout)
                 .foregroundStyle(Color(.captionText))
-            Button("Save to My Shortlist", systemImage: "heart") {
+            Button {
                 model.shortlist.add(casks.map(\.token))
                 // Back to your own, which this page is over.
                 model.show([], over: .shortlist)
+            } label: {
+                // Not a Label: a list draws its icon in the accent color, which on this button can't be seen, and in a
+                // column as wide as the sidebar's.
+                HStack(spacing: 6) {
+                    Image(systemName: "heart")
+                        .accessibilityHidden(true)
+                    Text("Save to My Shortlist")
+                }
             }
             .buttonStyle(.glassProminent)
             .accessibilityIdentifier("saveShortlist")
         }
         .padding(.vertical, 8)
+        // Else it starts under the button's words.
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
     }
 
     private var controls: some View {
