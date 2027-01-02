@@ -22,13 +22,14 @@ const NAMES = {
 };
 const ORDER = Object.keys(NAMES);
 
-// Each as its tag and name: the named ones, then the stylistic sets, then the character variants.
-export const switches = (tags) => {
+// Each as its tag and name: the named ones, then the stylistic sets, then the character variants, by the names their
+// designer gave them or by number.
+export const switches = (tags, given = {}) => {
   const numbered = (prefix, name) =>
     tags
       .filter((tag) => tag.startsWith(prefix) && Number(tag.slice(2)) > 0)
       .sort()
-      .map((tag) => [tag, `${name} ${Number(tag.slice(2))}`]);
+      .map((tag) => [tag, given[tag] ?? `${name} ${Number(tag.slice(2))}`]);
   return [
     ...ORDER.filter((tag) => tags.includes(tag)).map((tag) => [tag, NAMES[tag]]),
     ...numbered("ss", "Stylistic set"),

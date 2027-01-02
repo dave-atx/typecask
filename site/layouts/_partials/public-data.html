@@ -47,7 +47,7 @@
     {{- end -}}
     {{- $similar := slice -}}
     {{- range .similar }}{{ if index $byToken . }}{{ $similar = $similar | append (partial "cask-slug.html" .) }}{{ end }}{{ end -}}
-    {{- $full = merge $full (dict "styles" $styles "axes" .axes "features" .features "languages" .languages
+    {{- $full = merge $full (dict "styles" $styles "axes" .axes "features" .features "featureNames" (.featureNames | default dict) "languages" .languages
       "characters" .characters "measures" .measures "similar" $similar) -}}
   {{- end -}}
   {{- (resources.FromString (printf "/data/v1/fonts/%s.json" $slug) ($full | jsonify)).Publish -}}

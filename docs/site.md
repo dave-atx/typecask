@@ -91,7 +91,8 @@ A font whose Nerd Font (`nerdFont`) is in Homebrew offers that one's command too
 
 Styles, below it, sets each style in itself from the web fonts, every named style of a variable font included, with
 sliders for its axes. Try It Out has a switch for each OpenType feature in the font data that a browser leaves off
-(`assets/js/lib/features.js`), named as the app names them. The faces load as they come near, and a font over 5 MB waits for a press.
+(`assets/js/lib/features.js`), named as the app names them, with the designer's own names for the stylistic sets. The
+faces load as they come near, and a font over 5 MB waits for a press.
 
 A page under the plain OFL links [/licenses/ofl/](https://typecask.app/licenses/ofl/) and carries its own copyright
 lines, rather than the same license 2,000 times over. Its own copy is at `/licenses/text/SLUG.txt`.
@@ -355,7 +356,8 @@ typecask.app.
   until someone fills it in, leaves the links plain.
 - The Smart App Banner is the site's only way into the app. It hands the app the page's own URL as
   `app-argument`, which 1.1 and later open. Pages had an Open in Typecask button too, a `typecask://` link, but
-  Safari shows an error for one when the app isn't installed, and a page can't tell.
+  Safari shows an error for one when the app isn't installed, and a page can't tell. The shortlist's page writes its
+  list into the tag as it loads, since the list is only in the browser.
 - `_partials/app-store.html` reads the app's US rating from Apple's lookup API
   (`itunes.apple.com/lookup`) at build time, which the three-hourly rebuild keeps current. The home page
   shows it under the badge once there is one, and a failed lookup only drops it, with a warning.
