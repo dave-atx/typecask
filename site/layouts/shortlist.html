@@ -1,6 +1,7 @@
 {{- /*
   The visitor's shortlist, which only their browser knows: assets/js/shortlist.js fills it in, from one file of every
-  font's name, preview and downloads that no other page loads.
+  font's name, preview and downloads that no other page loads. Comparing them (assets/js/lib/compare.js) takes a second
+  file, of their web faces and measurements, loaded when asked for.
 */ -}}
 {{ define "main" }}
   {{- $catalog := hugo.Data.catalog -}}
@@ -25,7 +26,30 @@
   {{- $data := dict "line" $line "web" site.Params.webFontsURL "downloads" site.Params.downloadsURL
     "fonts" ($fonts.Get "all") -}}
   {{- $file := resources.FromString "js/fonts.json" ($data | jsonify) | fingerprint -}}
-  <div id="shortlist" data-fonts="{{ $file.RelPermalink }}">
+  {{- $webfonts := (hugo.Data.webfonts | default dict).casks | default dict -}}
+  {{- $known := (hugo.Data.fontdata | default dict).casks | default dict -}}
+  {{- $faced := slice -}}
+  {{- range $catalog.casks -}}
+    {{- $v := partial "cask-view.html" (dict "cask" . "sampleText" $catalog.sampleText) -}}
+    {{- $all := (index $webfonts .token).faces | default slice -}}
+    {{- $faces := where $all "italic" false | default $all -}}
+    {{- if $faces -}}
+      {{- $listed := slice -}}
+      {{- range $faces -}}
+        {{- $face := dict "f" .file "b" (int .bytes) "w" (int (.weight | default 400)) -}}
+        {{- range where .axes "tag" "wght" }}{{ $face = merge $face (dict "r" (slice .min .max)) }}{{ end -}}
+        {{- $listed = $listed | append $face -}}
+      {{- end -}}
+      {{- $font := dict "u" $v.slug "n" .name "s" $v.styleName "f" $listed -}}
+      {{- if not (in (.scripts | default (slice "Latn")) "Latn") }}{{ $font = merge $font (dict "l" $v.line) }}{{ end -}}
+      {{- with (index $known .token).measures -}}
+        {{- $font = merge $font (dict "x" (math.Round (mul .xHeight 100)) "a" (math.Round (mul .xHeight .width 100))) -}}
+      {{- end -}}
+      {{- $faced = $faced | append $font -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $compare := resources.FromString "js/compare.json" (dict "web" site.Params.webFontsURL "fonts" $faced | jsonify) | fingerprint -}}
+  <div id="shortlist" data-fonts="{{ $file.RelPermalink }}" data-compare="{{ $compare.RelPermalink }}">
     <div class="bar catalog-head">
       <h1>{{ .Title }}</h1>
       <p class="lede">The fonts you've put a heart on, to compare in your own words and get together.</p>
@@ -41,15 +65,35 @@
       <div class="bar list-bar">
         <h2 id="list-count" tabindex="-1"></h2>
         <button type="button" class="btn btn-small" id="list-save" hidden>Save to my shortlist</button>
-        <a class="btn btn-small btn-quiet" id="list-compare" href="{{ "/compare/" | relURL }}" hidden></a>
+        <div class="chips" id="list-views" role="group" aria-label="View" hidden>
+          <button type="button" class="chip is-on" id="view-list" aria-pressed="true">List</button>
+          <button type="button" class="chip" id="view-compare" aria-pressed="false">Compare</button>
+        </div>
         <button type="button" class="btn btn-small btn-quiet copy" id="list-link" data-copy="" hidden>Copy link</button>
         <button type="button" class="btn btn-small btn-quiet" id="list-clear" hidden>Clear</button>
       </div>
-      <div class="bar">
-        {{ partial "typed-field.html" . }}
+      <div id="list-view">
+        <div class="bar">
+          {{ partial "typed-field.html" . }}
+        </div>
+        <div class="wall" id="list-wall"></div>
       </div>
-      <div class="wall" id="list-wall"></div>
-      <div class="bar">
+      <div id="compare" hidden>
+        <div class="bar">
+          <div class="chips" id="compare-pick" role="group" aria-label="Fonts to compare, up to four"></div>
+          <label class="vh" for="compare-text">Your text</label>
+          <textarea id="compare-text" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="try-controls">
+            <label>Size <input id="compare-size" type="range" min="10" max="120" value="32"> <output></output></label>
+            <label>Weight <input id="compare-weight" type="range" min="100" max="900" step="50" value="400"> <output></output></label>
+            <label>Line height <input id="compare-leading" type="range" min="0.9" max="2.2" step="0.05" value="1.35"> <output></output></label>
+            <label id="compare-overlay-label"><input id="compare-overlay" type="checkbox"> Overlay</label>
+          </div>
+        </div>
+        <div class="bar compare-grid" id="compare-grid"></div>
+        <div class="bar compare-over" id="compare-over" hidden></div>
+      </div>
+      <div class="bar list-get">
         <div class="get">
           <h2>Get them all</h2>
           <div class="ways">

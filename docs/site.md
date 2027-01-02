@@ -105,14 +105,11 @@ files out of each family's zip, so nothing's unpacked. The page keeps the list i
 bookmark or a link. Opening someone else's list shows it and leaves the visitor's own alone until they save it.
 The app has a shortlist of its own, and from 1.3 opens such a link itself.
 
-### Comparing fonts
-
-`/compare/#inter,roboto` sets up to four fonts side by side in the visitor's own text, at one size, weight, and line
-height, or lays each over the first with their baselines together. `assets/js/compare.js` reads every font's faces and
-measurements from `js/compare.HASH.json`, about 130 KB compressed, and a font without the weight asked for shows its
-nearest. To find the characters a font lacks, it measures each with `lib/blank-font.js` as the fallback: a font from
-`scripts/blank-font.py` whose every character is eight ems wide. Font pages link it with the font and the three most like
-it, and the shortlist with its first four.
+Its Compare view sets up to four of them side by side in the visitor's own text, at one size, weight, and line height,
+or lays each over the first with their baselines together. `assets/js/lib/compare.js` reads the faces and measurements
+from `js/compare.HASH.json`, about 130 KB compressed, once the view is opened, and a font without the weight asked for
+shows its nearest. To find the characters a font lacks, it measures each with `lib/blank-font.js` as the fallback: a
+font from `scripts/blank-font.py` whose every character is eight ems wide.
 
 ### Free alternatives and missing fonts
 
@@ -132,8 +129,8 @@ font it shows.
 
 ### The header
 
-The header has Fonts, Guides, and the shortlist. Every page about fonts has a row of tabs under it: Browse, New, Compare,
-Free alternatives, Missing fonts, and Works in once it has a page. A new way to find a font goes there, in `header.html`'s
+The header has Fonts, Guides, and the shortlist. Every page about fonts has a row of tabs under it: Browse, New, Free
+alternatives, Missing fonts, and Works in once it has a page. A new way to find a font goes there, in `header.html`'s
 `$tabs`, and everything else in the footer.
 
 ### The home page

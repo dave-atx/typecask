@@ -6,7 +6,7 @@
 """Writes site/assets/js/lib/blank-font.js, a font with one all but empty glyph, eight ems wide, for every
 character there is.
 
-/compare/ puts it after each font it measures. A character eight ems wide is one the font before it hasn't got.
+The shortlist's Compare puts it after each font it measures. A character eight ems wide is one the font before it hasn't got.
 """
 
 import base64

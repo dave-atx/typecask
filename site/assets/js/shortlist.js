@@ -1,5 +1,6 @@
 // The shortlist page. The list is in this browser's localStorage and in the page's # as slugs, so a bookmark or a
 // link keeps it. A link with someone else's list shows theirs and leaves the visitor's alone until they save it.
+import { compare } from "./lib/compare.js";
 import { wireCopy } from "./lib/copy.js";
 import { count } from "./lib/count.js";
 import { device } from "./lib/device.js";
@@ -100,8 +101,10 @@ const makeRow = (slug) => {
 const paint = () => {
   const list = current();
   // A font whose heart was just turned off keeps its row until the page is next opened, so it can be put back.
+  let added = false;
   for (const slug of list) {
     if (!rows.has(slug)) {
+      added = true;
       rows.set(slug, makeRow(slug));
       by("list-wall").append(rows.get(slug));
     }
@@ -115,9 +118,9 @@ const paint = () => {
   by("list-save").hidden = !shared;
   by("list-clear").hidden = Boolean(shared) || !list.length;
 
-  by("list-compare").hidden = list.length < 2;
-  by("list-compare").textContent = list.length > 4 ? "Compare the first four" : "Compare";
-  by("list-compare").href = `/compare/#${list.slice(0, 4).join(",")}`;
+  by("list-views").hidden = comparable().length < 2;
+  if (comparing && comparable().length < 2) view(false);
+  else if (comparing && added) view(true);
 
   const zipped = fonts.filter((font) => font.z);
   const bytes = zipped.reduce((sum, font) => sum + font.z[1], 0);
@@ -146,6 +149,29 @@ const paint = () => {
   by("list-link").dataset.copy = address(list);
   // Kept in the address, for a bookmark.
   if (!shared) history.replaceState(null, "", address(list));
+};
+
+// The rows a font with web faces has, so one whose heart was just turned off stays in the comparison too.
+const comparable = () => [...rows.keys()].filter((slug) => catalog.fonts[slug].w);
+
+let comparing = false;
+const view = async (toCompare) => {
+  comparing = toCompare;
+  for (const [id, on] of [["view-list", !comparing], ["view-compare", comparing]]) {
+    by(id).classList.toggle("is-on", on);
+    by(id).setAttribute("aria-pressed", on);
+  }
+  if (comparing) {
+    try {
+      await compare(page.dataset.compare, comparable(), by("typed").value.trim());
+    } catch {
+      say("The fonts couldn't be compared. Try again later.");
+      if (comparing) view(false);
+      return;
+    }
+  }
+  by("compare").hidden = !comparing;
+  by("list-view").hidden = comparing;
 };
 
 const open = () => {
@@ -223,6 +249,8 @@ const start = async () => {
   wireCopy(page);
   wireTyped(by("typed"), () => [...rows.values()]);
 
+  by("view-list").addEventListener("click", () => view(false));
+  by("view-compare").addEventListener("click", () => view(true));
   by("list-save").addEventListener("click", () => {
     const added = shared;
     shared = null;

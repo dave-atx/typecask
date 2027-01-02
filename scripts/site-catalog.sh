@@ -120,8 +120,8 @@ cp scripts/licenses/OFL.txt site/licenses/OFL.txt
 fonts_tag=$(git show "$tag:Typecask/FontsAsset.json" 2> /dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag"])' 2> /dev/null || true)
 
 # What's in each family, and the fonts that look most like it: what scripts/font-data.py published for the same
-# release. Without it, More like this falls back on popularity, the catalog page has no measured filters, /compare/ has no
-# measurements, and the public data leaves out what only it knows.
+# release. Without it, More like this falls back on popularity, the catalog page has no measured filters, comparing
+# fonts has no measurements, and the public data leaves out what only it knows.
 if [ -n "$fonts_tag" ] && curl -fsS --max-time 60 -o site/data/fontdata.json \
     "https://downloads.typecask.app/data/manifests/v1/$fonts_tag.json" 2> /dev/null; then
     echo "site-catalog.sh: font data from $fonts_tag"

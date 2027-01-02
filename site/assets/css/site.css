@@ -1676,12 +1676,6 @@ img {
     gap: 8px;
 }
 
-.try-open {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
 .try-features summary {
     cursor: pointer;
     color: var(--ink-2);
@@ -1799,7 +1793,7 @@ img {
     color: var(--ink);
 }
 
-#list-wall + .bar {
+.list-get {
     padding-block: 32px;
     display: grid;
     gap: 16px;
@@ -1807,47 +1801,8 @@ img {
 
 /* ---------- comparing fonts ---------- */
 
-.compare-tools {
-    display: grid;
-    gap: 12px;
-    padding-bottom: 20px;
-}
-
-.compare-pick {
-    position: relative;
-    max-width: 560px;
-}
-
-.compare-found {
-    position: absolute;
-    z-index: 5;
-    inset: calc(100% + 4px) 0 auto;
-    margin: 0;
-    padding: 6px;
-    list-style: none;
-    border: 1px solid var(--rule-2);
-    border-radius: 12px;
-    background: var(--ground-3);
-}
-
-.compare-found button {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    width: 100%;
-    padding: 9px 10px;
-    border: 0;
-    border-radius: 8px;
-    background: none;
-    color: var(--ink);
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.compare-found button:is(:hover, :focus-visible) {
-    background: var(--ground);
+#compare-pick {
+    margin-bottom: 14px;
 }
 
 #compare-text {
@@ -1893,25 +1848,10 @@ img {
     width: 100%;
 }
 
-.compare-head h2 {
+.compare-head h3 {
     flex: 1;
     min-width: 0;
     font-size: 1.05rem;
-}
-
-.compare-remove {
-    width: 44px;
-    height: 44px;
-    margin-right: -12px;
-    border: 0;
-    background: none;
-    color: var(--ink-3);
-    font: inherit;
-    cursor: pointer;
-}
-
-.compare-remove:hover {
-    color: var(--ink);
 }
 
 .compare-sample {

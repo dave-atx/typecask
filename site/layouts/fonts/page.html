@@ -49,10 +49,7 @@
         <h2 id="try-title">Try it out</h2>
         <p class="fine">Type in {{ $.Title }}, in every style{{ if .ligatures }}, with its
           ligatures{{ end }}. Loads {{ partial "bytes.html" $bytes }} of fonts.</p>
-        <div class="try-open">
-          <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
-          <a class="btn btn-big btn-quiet" href="{{ printf "%s#%s" ("/compare/" | relURL) $p.slug }}">Compare</a>
-        </div>
+        <button type="button" class="btn btn-big btn-quiet try-start">Try It Out</button>
         <div class="try-editor" hidden>
           <div class="try-controls">
             <label class="try-style">Style <select></select></label>
@@ -182,9 +179,6 @@
       <div class="bar related">
         <h2>More {{ $p.styleName }}</h2>
         {{ partial "related-cards.html" . }}
-        {{- $four := slice $p.slug }}
-        {{- range first 3 . }}{{ $four = $four | append .slug }}{{ end }}
-        <p><a class="more" href="{{ printf "%s#%s" ("/compare/" | relURL) (delimit $four ",") }}">Compare {{ $.Title }} with them →</a></p>
       </div>
     {{- end }}
   </article>

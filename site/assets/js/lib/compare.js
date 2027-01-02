@@ -1,27 +1,15 @@
-// The Compare page: up to four fonts in the visitor's own text, at one size, weight and line height. Which fonts is in
-// the page's # as slugs, so the address is the comparison; the text stays on the page.
-import { BLANK, EMS } from "./lib/blank-font.js";
-import { wireCopy } from "./lib/copy.js";
-import { addHeart } from "./lib/heart.js";
-import { read, slugs, watch } from "./lib/shortlist.js";
+// The shortlist's Compare view: up to four of its fonts in the visitor's own text, at one size, weight and line height.
+import { BLANK, EMS } from "./blank-font.js";
+import { addHeart } from "./heart.js";
 
 const MOST = 4;
 // A face over this waits to be asked for.
 const LARGE = 3e6;
 const TEXT = "The quick brown fox jumps over the lazy dog\n0123456789 &?! “Rag”";
-const START = [
-  ["inter", "roboto", "open-sans"],
-  ["eb-garamond", "lora", "playfair-display"],
-  ["jetbrains-mono", "fira-code", "source-code-pro"],
-];
 
 const by = (id) => document.getElementById(id);
-const page = by("compare");
 const text = by("compare-text");
-const query = by("compare-q");
-const found = by("compare-found");
 const overlay = by("compare-overlay");
-const say = (words) => (by("compare-status").textContent = words);
 const element = (tag, className, words) => {
   const made = document.createElement(tag);
   if (className) made.className = className;
@@ -31,6 +19,7 @@ const element = (tag, className, words) => {
 
 let web = "";
 let fonts = new Map();
+let listed = [];
 let picked = [];
 const cards = new Map();
 const faces = new Map();
@@ -87,21 +76,12 @@ const makeCard = (slug) => {
   const font = fonts.get(slug);
   const card = element("article", "compare-card");
   const head = element("div", "compare-head");
-  const name = element("h2");
+  const name = element("h3");
   const link = element("a", "", font.n);
   link.href = `/fonts/${slug}/`;
   name.append(link);
-  const remove = element("button", "compare-remove", "✕");
-  remove.type = "button";
-  remove.setAttribute("aria-label", `Remove ${font.n}`);
-  remove.addEventListener("click", () => {
-    choose(picked.filter((other) => other !== slug));
-    say(`Removed ${font.n}.`);
-    query.focus({ preventScroll: true });
-  });
   head.append(name);
   addHeart(head, slug, font.n);
-  head.append(remove);
 
   const facts = element("dl", "compare-facts");
   const fact = (label, value) => {
@@ -211,42 +191,27 @@ const paint = async () => {
 
 // ---- which fonts ----
 
-const address = () => `${location.origin}${location.pathname}${picked.length ? `#${picked.join(",")}` : ""}`;
-
+// A chip for each font on the list, to choose which four when there are more. At least one stays.
 const offer = () => {
-  const chip = (words, label, list) => {
-    const button = element("button", "chip", words);
-    button.type = "button";
-    button.setAttribute("aria-label", label);
-    button.addEventListener("click", () => choose(list));
-    return button;
-  };
-  const name = (slug) => fonts.get(slug).n;
-  let chips = [];
-  if (picked.length < MOST) {
-    chips = read()
-      .filter((slug) => fonts.has(slug) && !picked.includes(slug))
-      .slice(0, 8)
-      .map((slug) => chip(`+ ${name(slug)}`, `Add ${name(slug)}, from your shortlist`, [...picked, slug]));
-  }
-  if (!picked.length) {
-    for (const start of START) {
-      const list = start.filter((slug) => fonts.has(slug));
-      if (list.length > 1) chips.push(chip(list.map(name).join(", "), `Compare ${list.map(name).join(", ")}`, list));
-    }
-  }
-  by("compare-offers").replaceChildren(...chips);
+  const full = picked.length === MOST;
+  by("compare-pick").hidden = listed.length < 3;
+  by("compare-pick").replaceChildren(
+    ...listed.map((slug) => {
+      const on = picked.includes(slug);
+      const chip = element("button", on ? "chip is-on" : "chip", fonts.get(slug).n);
+      chip.type = "button";
+      chip.dataset.slug = slug;
+      chip.setAttribute("aria-pressed", on);
+      chip.disabled = on ? picked.length === 1 : full;
+      return chip;
+    }),
+  );
 };
 
 const choose = (list) => {
-  picked = slugs(list).filter((slug) => fonts.has(slug)).slice(0, MOST);
+  picked = list;
   for (const slug of picked) if (!cards.has(slug)) cards.set(slug, makeCard(slug));
   by("compare-grid").replaceChildren(...picked.map((slug) => cards.get(slug)));
-  by("compare-view").hidden = !picked.length;
-  query.disabled = picked.length === MOST;
-  query.placeholder = query.disabled ? "Four fonts, the most at once" : "Add a font";
-  by("compare-link").dataset.copy = address();
-  history.replaceState(null, "", address());
   // Text a font for another script can show, until the visitor has written their own.
   if (!text.edited) {
     const other = picked.map((slug) => fonts.get(slug).l).find(Boolean);
@@ -256,84 +221,17 @@ const choose = (list) => {
   paint();
 };
 
-const fromLink = () => {
-  try {
-    return decodeURIComponent(location.hash.slice(1)).split(",");
-  } catch {
-    return [];
-  }
-};
-
-// Names that start with the words come before those that have them elsewhere, each most popular first.
-const search = () => {
-  const words = query.value.trim().toLowerCase();
-  const matches = words
-    ? [...fonts.values()].filter((font) => font.n.toLowerCase().includes(words) && !picked.includes(font.u))
-    : [];
-  const leads = (font) => font.n.toLowerCase().startsWith(words);
-  const list = [...matches.filter(leads), ...matches.filter((font) => !leads(font))].slice(0, 8);
-  found.replaceChildren(
-    ...list.map((font) => {
-      const item = element("li");
-      const button = element("button", "", font.n);
-      button.type = "button";
-      button.append(element("span", "fine", font.s));
-      button.addEventListener("click", () => add(font.u));
-      item.append(button);
-      return item;
-    }),
-  );
-  found.hidden = !list.length;
-  say(words && !list.length ? "No other font has that name." : "");
-  return list;
-};
-
-const add = (slug) => {
-  query.value = "";
-  found.hidden = true;
-  choose([...picked, slug]);
-  say(`Added ${fonts.get(slug).n}.`);
-  if (!query.disabled) query.focus({ preventScroll: true });
-};
-
-const start = async () => {
-  try {
-    const catalog = await (await fetch(page.dataset.fonts)).json();
-    web = catalog.web;
-    fonts = new Map(catalog.fonts.map((font) => [font.u, font]));
-  } catch {
-    say("The list of fonts couldn't be loaded. Reload the page to try again.");
-    return;
-  }
-  wireCopy(page);
-  choose(fromLink());
-  watch(offer);
-  addEventListener("hashchange", () => choose(fromLink()));
-
-  query.addEventListener("input", search);
-  query.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      const [first] = search();
-      if (first) add(first.u);
-    } else if (event.key === "Escape") found.hidden = true;
-    else if (event.key === "ArrowDown") {
-      event.preventDefault();
-      found.querySelector("button")?.focus();
-    }
-  });
-  found.addEventListener("keydown", (event) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-    if (event.key === "Escape") {
-      found.hidden = true;
-      query.focus();
-    }
-    if (!step) return;
-    event.preventDefault();
-    const buttons = [...found.querySelectorAll("button")];
-    (buttons[buttons.indexOf(document.activeElement) + step] ?? query).focus();
-  });
-  document.addEventListener("pointerdown", (event) => {
-    if (!event.target.closest(".compare-pick")) found.hidden = true;
+const start = async (url) => {
+  const catalog = await (await fetch(url)).json();
+  web = catalog.web;
+  fonts = new Map(catalog.fonts.map((font) => [font.u, font]));
+  by("compare-pick").addEventListener("click", (event) => {
+    const slug = event.target.closest("button")?.dataset.slug;
+    if (!slug) return;
+    // In the list's order, however they're chosen.
+    const on = picked.includes(slug);
+    choose(listed.filter((other) => (other === slug ? !on : picked.includes(other))));
+    by("compare-pick").querySelector(`[data-slug="${slug}"]`).focus();
   });
   text.addEventListener("input", () => {
     text.edited = true;
@@ -342,4 +240,23 @@ const start = async () => {
   for (const id of ["compare-size", "compare-weight", "compare-leading"]) by(id).addEventListener("input", paint);
   overlay.addEventListener("change", paint);
 };
-start();
+
+// Compares the fonts of a list, from the file at url: those chosen before that are still on it, or its first four.
+// typed is what the visitor wrote over the list, if anything.
+let started;
+export const compare = async (url, list, typed) => {
+  started ??= start(url);
+  try {
+    await started;
+  } catch (error) {
+    started = undefined;
+    throw error;
+  }
+  listed = list.filter((slug) => fonts.has(slug));
+  if (typed && !text.edited) {
+    text.value = typed;
+    text.edited = true;
+  }
+  const kept = listed.filter((slug) => picked.includes(slug));
+  choose(kept.length > 1 ? kept : listed.slice(0, MOST));
+};
