@@ -69,7 +69,7 @@
         </div>
         <script type="application/json" class="try-data">
           {{- $known := index ((hugo.Data.fontdata | default dict).casks | default dict) $p.token | default dict }}
-          {{- jsonify (dict "base" site.Params.webFontsURL "faces" .faces "features" ($known.features | default slice) "text" (printf "%s\n\n%s" $p.sample .text)) | safeJS -}}
+          {{- jsonify (dict "base" site.Params.webFontsURL "faces" .faces "features" ($known.features | default slice) "featureNames" ($known.featureNames | default dict) "text" (printf "%s\n\n%s" $p.sample .text)) | safeJS -}}
         </script>
       </section>
       {{- /* Every style in itself: assets/js/styles.js fills it in, where there's more than one. */}}

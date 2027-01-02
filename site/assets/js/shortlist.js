@@ -173,6 +173,12 @@ const paint = () => {
 
   by("get-phone").hidden = here !== "ios";
   by("list-link").dataset.copy = address(list);
+  // What the Smart App Banner opens in the app, as head.html first sets it.
+  const banner = document.querySelector('meta[name="apple-itunes-app"]');
+  if (banner) {
+    const link = `https://typecask.app/shortlist/${list.length ? `#${list.join("%2C")}` : ""}`;
+    banner.content = banner.content.replace(/app-argument=[^,]*/, `app-argument=${link}`);
+  }
   // Kept in the address, for a bookmark.
   if (!shared) history.replaceState(null, "", address(list));
 };

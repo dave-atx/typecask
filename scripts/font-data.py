@@ -14,6 +14,7 @@ too large for a zip is read from its web fonts instead, so only the styles the a
                 names a document has: Word saves "Open Sans SemiBold", Pages "Open Sans" and a style
     axes        a variable font's sliders
     features    its OpenType feature tags
+    featureNames  what its designer calls its stylistic sets and character variants, by tag, where they say
     languages   those whose every letter it has, as the app works them out, from Typecask/Languages.json
     characters  how many characters it maps
     measures    of its regular face: x-height and cap height as parts of the em, and width, weight, contrast and
@@ -55,7 +56,7 @@ from fontTools.ttLib import TTCollection, TTFont
 logging.getLogger("fontTools").setLevel(logging.ERROR)
 
 # Bump when a cask's entry changes, so cached ones are read again.
-FORMAT = 1
+FORMAT = 2
 ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = "https://downloads.typecask.app/"
 WEB_FONTS = "https://fonts.typecask.app/"
@@ -146,6 +147,30 @@ def features_of(font):
         if table in font and (listed := font[table].table.FeatureList):
             tags |= {record.FeatureTag for record in listed.FeatureRecord}
     return sorted(tags)
+
+
+def feature_names_of(font):
+    """What the designer named the numbered features, as the font has it."""
+    named = {}
+    if "GSUB" not in font or not (listed := font["GSUB"].table.FeatureList):
+        return named
+    for record in listed.FeatureRecord:
+        tag, details = record.FeatureTag, record.Feature.FeatureParams
+        if tag in named or not details or not re.fullmatch(r"(ss|cv)\d\d", tag):
+            continue
+        number = getattr(details, "UINameID" if tag.startswith("ss") else "FeatUILabelNameID", 0)
+        name = " ".join(name_of(font, number).split()) if number else ""
+        if name:
+            named[tag] = name
+    return named
+
+
+def telling(names):
+    """The names that say something, without what repeats the tag: Monaspace has "SS01: Equal Symbols", and Cormorant
+    only a font editor's "Name:"."""
+    bare = {tag: re.sub(rf"^({tag}\s*[:.-]|name\s*:)\s*", "", name, flags=re.IGNORECASE) for tag, name in names.items()}
+    numbered = re.compile(r"(stylistic set|character variant|ss|cv|set)?[\s#-]*\d*", re.IGNORECASE)
+    return {tag: name for tag, name in bare.items() if not numbered.fullmatch(name)}
 
 
 class Drawn:
@@ -273,7 +298,7 @@ def read_cask(job):
 
 
 def describe(job):
-    styles, axes, features, best = [], {}, set(), None
+    styles, axes, features, named, best = [], {}, set(), {}, None
     for file, data in files_of(job):
         suffix = Path(file).suffix.lower()
         for number, font in read(data, suffix):
@@ -282,6 +307,8 @@ def describe(job):
             for axis in axes_of(font):
                 axes.setdefault(axis["tag"], axis)
             features |= set(features_of(font))
+            for tag, name in feature_names_of(font).items():
+                named.setdefault(tag, name)
             # The app's own primary face where the family has it, else the upright face nearest regular.
             primary = job["primary"] in {style["postScript"] for style in found} | {name_of(font, 6)}
             near = min((s["italic"], abs(s["width"] - 5), abs(s["weight"] - 400)) for s in found)
@@ -319,6 +346,7 @@ def describe(job):
         ),
         "axes": [axes[tag] for tag in sorted(axes)],
         "features": sorted(features),
+        "featureNames": named,
         "languages": sorted(code for code, letters in languages.items() if covered.issuperset(map(ord, letters))),
         "characters": len(covered),
         "measures": None,
@@ -495,7 +523,7 @@ def build(tag, catalog, out, jobs, only=None):
     nearest = similar(entries, casks)
     made = {
         token: {key: value for key, value in entry.items() if key not in ("shapes", "missing")}
-        | {"similar": nearest.get(token, [])}
+        | {"similar": nearest.get(token, []), "featureNames": telling(entry["featureNames"])}
         for token, entry in entries.items()
     }
     store.write(f"manifests/v1/{tag}.json", {"casks": made}, lasting=False)

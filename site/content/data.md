@@ -19,6 +19,9 @@ One font's file also has:
 `axes`, `features`, `characters`
 : A variable font's axes, its OpenType features, and how many characters it has.
 
+`featureNames`
+: What its designer calls its stylistic sets and character variants, by tag, like `ss01`.
+
 `languages`
 : Codes like `vi` and `sr-Latn`. A language counts only when the font has every letter it needs.
 

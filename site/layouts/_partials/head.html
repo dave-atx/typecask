@@ -35,6 +35,19 @@
   opens the page it names, as it does a universal link, and anything else opens the app where it was. Universal
   links don't cover a tap within typecask.app, which iOS keeps in Safari. */}}
 <meta name="apple-itunes-app" content="app-id={{ site.Params.appStoreID }}, app-argument={{ .Permalink }}{{ with partial "campaign.html" . }}, affiliate-data={{ . }}{{ end }}">
+{{- if eq .Layout "shortlist" }}
+{{- /* The shortlist's page with the list, for the app to open and install at once. Here, and not in shortlist.js, since
+  Safari may read the tag only as the page loads. Its commas are escaped: a comma ends app-argument. */}}
+<script>
+  {
+    let list = location.hash.slice(1).replace(/%2C/gi, ",").split(",");
+    if (!list[0]) try { list = JSON.parse(localStorage.getItem("shortlist")) || []; } catch { list = []; }
+    list = list.filter((slug) => /^[a-z0-9][a-z0-9.-]*$/.test(slug)).join("%2C");
+    const banner = document.querySelector("meta[name=apple-itunes-app]");
+    banner.content = banner.content.replace(/app-argument=[^,]*/, `app-argument=https://typecask.app/shortlist/${list && `#${list}`}`);
+  }
+</script>
+{{- end }}
 {{- end }}
 
 <meta property="og:type" content="website">

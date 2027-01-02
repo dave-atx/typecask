@@ -26,7 +26,7 @@ import { fontStyles, regular } from "./lib/font-styles.js";
   style.parentElement.hidden = styles.length < 2;
 
   // A switch for each feature, and how many are on beside the name of the list, which can be closed over them.
-  const offered = switches(data.features ?? []);
+  const offered = switches(data.features ?? [], data.featureNames ?? {});
   const boxes = new Map();
   const on = () => [...boxes].filter(([, box]) => box.checked).map(([tag]) => tag);
   for (const [tag, name] of offered) {
